@@ -39,3 +39,7 @@ Làm trong phiên Claude từ gói ZIP anh Thắng gửi (bản artifact), nay �
 - **Bảo tàng ngoài trời (minh hoạ):** 9 khí tài hai bên đường dạo đỏ — phía Nam: T-54, PT-76, pháo M-46 130 mm, cao xạ 37 mm; phía Bắc: M48, M41, M113, lựu pháo M2A1 105 mm, trực thăng UH-1; mỗi hiện vật có bục và ghim thông tin.
 - **Người dân** (áo sơ mi, váy, áo dài nhiều màu): đi dạo trên đường đỏ và trục đường, đứng xem khí tài, thắp hương vái ở sân tháp biểu tượng (khói hương bay từ lư đồng).
 - **Thả hoa đăng:** 3 thuyền có người dân ngồi thả; hoa đăng có đế hoa sen phát sáng, ngọn nến, quầng sáng vẽ sau mặt nước (không còn ô sáng hình chữ nhật); máy quay mở đầu hồi 10 đặt gần thuyền.
+
+## V2.4.1 – V2.4.2 (29/11/2026)
+- **Hồi 10:** giữ nguyên nhạc nền và lời dẫn cũ; thêm lớp nhạc phụ (`episodes.json › bed`) — bài "Dòng sông phẳng lặng" bản hát tự thu âm phát nhỏ bên dưới từ đoạn thả hoa đăng. Tệp mp3 chưa đưa lên repo (chờ xác nhận quyền tác giả bài hát); thiếu tệp thì lớp này im lặng.
+- **Hồi 9 (từ 0:12):** đôi lính VNCH và QĐND ở chỗ tường vừa bị chiếm đánh giáp lá cà (đá, đánh liên tiếp, né, trúng đòn, lặp lại); máy quay đặt ngang hai người.

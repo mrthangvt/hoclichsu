@@ -1883,17 +1883,31 @@
      ]
     },
     {
-     "t": 16,
+     "t": 12,
      "follow": "vBreach",
      "i": 0,
      "off": [
-      1.6,
-      0.5,
-      0.35
+      -0.75,
+      3.4,
+      0.75
      ],
      "look": [
-      45,
-      -4
+      0.75,
+      -0.55
+     ]
+    },
+    {
+     "t": 33,
+     "follow": "vBreach",
+     "i": 0,
+     "off": [
+      -0.6,
+      -3.2,
+      0.9
+     ],
+     "look": [
+      0.75,
+      -0.55
      ]
     },
     {
@@ -2133,7 +2147,7 @@
     "simulated": [
      "Thành cổ hôm nay được dựng phỏng theo ảnh chụp trên cao và ảnh khu tháp biểu tượng: tường thành xây lại (gạch cũ, rêu lốm đốm), cầu qua hào ở bốn cổng, bãi cỏ, hàng dừa, lối dạo, quảng trường tròn, gò cỏ có tháp biểu tượng bằng đồng và lầu hương mái ngói vàng. Đây là mô hình biểu tượng, không đo đạc. Khí tài đặt dọc đường dạo, người tham quan, thuyền thả hoa đăng là cảnh minh hoạ, không phải sơ đồ trưng bày thật của di tích.",
      "Hoa đăng, ánh hoàng hôn là hình ảnh biểu tượng.",
-     "Nhạc nền: đầu hồi (đoạn thả hoa đăng) là “Dòng sông phẳng lặng”, bản hát tự thu âm; từ giây 75 là nhạc Epidemic Sound. Chỉ phát khi bật âm thanh."
+     "Nhạc nền: I Will Be Your Knight, từ giây 75 Hero Epilogue (Epidemic Sound); đoạn thả hoa đăng có thêm bài “Dòng sông phẳng lặng” (bản hát tự thu âm) phát nhỏ phía dưới. Chỉ phát khi bật âm thanh."
     ]
    },
    "state": "memorial",
@@ -2318,14 +2332,13 @@
    ],
    "music": [
     {
-     "src": "audio/nhac/dong-song-phang-lang-hat.mp3",
-     "start": 1,
+     "src": "audio/nhac/hiep-si.mp3",
+     "start": 0,
      "from": 0,
-     "volume": 0.8,
-     "fade_in": 1.2,
+     "volume": 0.38,
+     "fade_in": 2.5,
      "fade_out": 3,
-     "duck": 0.6,
-     "credit": "Nhạc nền: “Dòng sông phẳng lặng” – bản hát tự thu âm"
+     "credit": "Nhạc nền: I Will Be Your Knight – Jo Wandrini (Epidemic Sound)"
     },
     {
      "src": "audio/nhac/vi-thanh.mp3",
@@ -2335,6 +2348,18 @@
      "fade_in": 2.5,
      "fade_out": 3,
      "credit": "Nhạc nền: Hero Epilogue – Experia (Epidemic Sound)"
+    }
+   ],
+   "bed": [
+    {
+     "src": "audio/nhac/dong-song-phang-lang-hat.mp3",
+     "start": 1,
+     "from": 0,
+     "volume": 0.16,
+     "fade_in": 3,
+     "fade_out": 4,
+     "duck": 0.75,
+     "credit": "“Dòng sông phẳng lặng” – bản hát tự thu âm"
     }
    ]
   }

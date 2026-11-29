@@ -81,10 +81,12 @@ export async function start(api){
   /* ---------- nhạc nền theo chương: e.music = [{src, start (giây trong chương), from (vị trí trong bài), volume, fade_in, fade_out}]
      Chỉ phát khi bật Âm thanh; bám theo giây phim khi tua; tự hạ khi đang có lời dẫn; tắt dần ở cuối đoạn. ---------- */
   const PRE=window.__AUD||[];   /* phần tử âm thanh đã được mở khoá ngay trong lần bấm "Xem sa bàn" */
-  const MUS={el:PRE[1]||new Audio(),src:null,ok:true,duck:1,dur:{}};MUS.el.preload='auto';MUS.el.onerror=()=>{if(MUS.src)MUS.ok=false};
-  MUS.el.addEventListener('loadedmetadata',()=>{if(MUS.src)MUS.dur[MUS.src]=MUS.el.duration});
-  function segOf(e,t){const L=Array.isArray(e.music)?e.music:(e.music?[e.music]:[]);let k=-1;L.forEach((m,i)=>{if(m.start<=t)k=i});return k<0?null:{m:L[k],end:k+1<L.length?L[k+1].start:e.duration_sec}}
-  function musicTick(e,dt){const sg=e?segOf(e,D.t):null;const m=sg&&sg.m;const want=!!m&&D.mode==='story'&&D.playing&&api.audio().on;
+  /* hai lớp nhạc chạy song song: e.music (nhạc nền chính) và e.bed (lớp nhỏ phía dưới, vd. bài hát tự thu âm ở đoạn thả hoa đăng) — cùng cách khai báo */
+  function mkLayer(el){const L={el,src:null,ok:true,duck:1,dur:{}};el.preload='auto';el.onerror=()=>{if(L.src)L.ok=false};el.addEventListener('loadedmetadata',()=>{if(L.src)L.dur[L.src]=el.duration});return L}
+  const MUS=mkLayer(PRE[1]||new Audio()),BED=mkLayer(PRE[2]||new Audio());
+  function segOf(e,t,key='music'){const L=Array.isArray(e[key])?e[key]:(e[key]?[e[key]]:[]);let k=-1;L.forEach((m,i)=>{if(m.start<=t)k=i});return k<0?null:{m:L[k],end:k+1<L.length?L[k+1].start:e.duration_sec}}
+  function musicTick(e,dt){layerTick(MUS,'music',e,dt);layerTick(BED,'bed',e,dt)}
+  function layerTick(MUS,key,e,dt){const sg=e?segOf(e,D.t,key):null;const m=sg&&sg.m;const want=!!m&&D.mode==='story'&&D.playing&&api.audio().on;
     const el=MUS.el;if(!m){if(!el.paused)el.pause();return}
     if(MUS.src!==m.src){el.pause();el.muted=false;MUS.ok=true;MUS.src=m.src;el.src=m.src;el.load()}
     if(!MUS.ok)return;const from=m.from||0;const tt=D.t-m.start;const pos=from+tt;const dur=MUS.dur[m.src]||(isFinite(el.duration)?el.duration:1e9);
@@ -108,8 +110,8 @@ export async function start(api){
   let unlocked=PRE.length>0;
   const SILENT='data:audio/wav;base64,UklGRmQGAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YUAGAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
   function unlock(){if(unlocked)return;unlocked=true;
-    for(const el of [VO.el,MUS.el]){if(!el.paused)continue;   /* đang phát = đã mở khoá */
-      if(el===VO.el)VO.f=null;else MUS.src=null;el.src=SILENT;el.play().then(()=>{if(el.src===SILENT)el.pause()}).catch(()=>{})}
+    for(const el of [VO.el,MUS.el,BED.el]){if(!el.paused)continue;   /* đang phát = đã mở khoá */
+      if(el===VO.el)VO.f=null;else if(el===MUS.el)MUS.src=null;else BED.src=null;el.src=SILENT;el.play().then(()=>{if(el.src===SILENT)el.pause()}).catch(()=>{})}
     D.vline=null}   /* câu đang dở (bị chặn trước lần chạm đầu) sẽ đọc lại từ đúng chỗ ở khung hình sau */
   for(const ev of ['pointerdown','touchend','keydown'])addEventListener(ev,unlock,{passive:true,capture:true});
   function voSeek(){const el=VO.el;const off=D.t-VO.lt;if(off>1.2){if(isFinite(el.duration)&&off>el.duration-.4){el.pause();VO.active=false}else el.currentTime=off}}
@@ -154,10 +156,11 @@ export async function start(api){
     musicTick(D.mode==='story'?list[D.i]:null,dt)});
 
   /* màn hình tắt / chuyển ứng dụng: tạm dừng lời dẫn và nhạc; mở lại thì phát tiếp đúng chỗ (lần chạm đầu cũng phát lại ngay, iPhone cần thế) */
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!VO.el.paused)VO.el.pause();if(!MUS.el.paused)MUS.el.pause()}else{D.vline=null}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!VO.el.paused)VO.el.pause();if(!MUS.el.paused)MUS.el.pause();if(!BED.el.paused)BED.el.pause()}else{D.vline=null}});
   if(api.resumeHooks)api.resumeHooks.push(()=>{if(D.mode!=='story'||!D.playing)return;
     if(VO.active&&VO.el.paused&&!VO.el.ended)VO.el.play().catch(()=>{});
-    if(MUS.src&&MUS.el.paused&&api.audio().on)MUS.el.play().catch(()=>{})});
+    if(MUS.src&&MUS.el.paused&&api.audio().on)MUS.el.play().catch(()=>{});
+    if(BED.src&&BED.el.paused&&api.audio().on)BED.el.play().catch(()=>{})});
   setMode('story');goto(0,0);
   window.__STORY={D,list,goto,setMode,H};   // để kiểm thử
 }
