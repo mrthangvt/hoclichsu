@@ -7,12 +7,18 @@ import bpy, sys, os, math
 import numpy as np
 from mathutils import Vector, Matrix
 SRC, RA, CAO = sys.argv[1], sys.argv[2], float(sys.argv[3])
+DT = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dong_tac') + '/'   # động tác lái xe (Mixamo) đi kèm công cụ
+import re
 TAM_GIAC = int(sys.argv[4]) if len(sys.argv) > 4 else 8000
 KHO = (sys.argv[5] if len(sys.argv) > 5 else '/mnt/user-data/uploads/_KHO-CHUNG').rstrip('/') + '/'
 CLIP = [('dung', 'dong-tac/_nguon_fbx/Happy Idle.fbx', 1, 61, 2), ('di', 'dong-tac/_nguon_fbx/Walk.fbx', 1, 31, 1),
-        ('chi', 'dong-tac/_nguon_fbx/Pointing.fbx', 1, 84, 2), ('ngoi', 'nhan-vat/LinhQDVN1972/Male Sitting Pose (5).fbx', 1, 2, 1)]
+        ('chi', 'dong-tac/_nguon_fbx/Pointing.fbx', 1, 84, 2), ('ngoi', 'nhan-vat/LinhQDVN1972/Male Sitting Pose (5).fbx', 1, 2, 1),
+        ('lai', DT + 'Driving_1.fbx', 1, 151, 3), ('coi', DT + 'Honking_Horn.fbx', 1, 101, 2)]
 if os.environ.get('NGOI'): CLIP[3] = ('ngoi', os.environ['NGOI'], 1, 2, 1)
-if os.environ.get('CHI_NGOI'): CLIP = CLIP[3:]   # chỉ thử dáng ngồi
+if os.environ.get('CHI_NGOI'): CLIP = CLIP[3:]
+def duong(f): return f if f.startswith('/') else KHO + f
+def chuan_ten(src):   # mixamorig4:Hips → mixamorig:Hips
+    for b in src.data.bones: b.name = re.sub(r'^mixamorig\d*:', 'mixamorig:', b.name)   # chỉ thử dáng ngồi
 bpy.ops.wm.read_factory_settings(use_empty=True)
 sc = bpy.context.scene; sc.render.fps = 30
 if SRC.endswith('.blend'):
@@ -128,15 +134,21 @@ canh_nghi()
 bb = [me.matrix_world @ Vector(v) for v in me.bound_box]; z0 = min(v.z for v in bb)
 
 acts = []
+CHAN = [b for b in KEY if any(k in b for k in ('Leg', 'Foot', 'ToeBase')) and 'UpLeg' not in b]; CHAN_NGOI = {}
 for ten, f, f0, f1, buoc in CLIP:
-    before = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=KHO + f)
-    new = [o for o in bpy.data.objects if o not in before]; src = [o for o in new if o.type == 'ARMATURE'][0]
+    before = set(bpy.data.objects); bpy.ops.import_scene.fbx(filepath=duong(f))
+    new = [o for o in bpy.data.objects if o not in before]; src = [o for o in new if o.type == 'ARMATURE'][0]; chuan_ten(src)
     for o in new:
         if o is not src: bpy.data.objects.remove(o, do_unlink=True)
     act = bpy.data.actions.new(ten); ad = arm.animation_data or arm.animation_data_create(); ad.action = act
     frames = list(range(f0, f1 + 1, buoc)) if f1 > f0 else [f0]
     for i, fr in enumerate(frames):
-        retarget(src, fr); ground(ten == 'ngoi')
+        retarget(src, fr)
+        if ten == 'ngoi' and i == 0: CHAN_NGOI.update({n: arm.pose.bones[n].rotation_quaternion.copy() for n in CHAN})
+        if ten in ('lai', 'coi') and CHAN_NGOI:   # ghế Jeep thấp: chân lấy theo dáng ngồi ghế (đùi ngang, cẳng chân thẳng đứng)
+            for n in CHAN: arm.pose.bones[n].rotation_quaternion = CHAN_NGOI[n]
+            bpy.context.view_layer.update()
+        ground(ten in ('ngoi', 'lai', 'coi'))
         for n in KEY:
             pb = arm.pose.bones[n]; pb.keyframe_insert('rotation_quaternion', frame=i * buoc + 1)
             if n == 'mixamorig:Hips': pb.keyframe_insert('location', frame=i * buoc + 1)
@@ -165,7 +177,7 @@ arm.scale = [s * k2 for s in arm.scale]; bpy.context.view_layer.update(); co = d
 arm.location.x -= (co[:, 0].max() + co[:, 0].min()) / 2; arm.location.y -= (co[:, 1].max() + co[:, 1].min()) / 2; arm.location.z -= co[:, 2].min()
 bpy.context.view_layer.update(); co = do(); print('cao %.2f' % np.ptp(co[:, 2]))
 # độ cao mông khi ngồi (để đặt lên ghế xe)
-ad.action = acts[-1]; sc.frame_set(1); bpy.context.view_layer.update()
+ad.action = [a for a in acts if a.name == 'lai'][0] if any(a.name == 'lai' for a in acts) else acts[-1]; sc.frame_set(1); bpy.context.view_layer.update()
 print('mong_ngoi', round((arm.matrix_world @ arm.pose.bones['mixamorig:Hips'].head).z, 3))
 ad.action = None
 for tr in ad.nla_tracks: tr.mute = False

@@ -170,6 +170,8 @@ Theo yêu cầu chủ dự án (mở khóa giao diện cho đúng mục này).
 
 **V6.5.1 — Bảo tàng 3D V1.1 (29/11/2026, theo góp ý chủ dự án):** đi xe Jeep tham quan (tự lái hoặc tự chạy theo lối đi), đổi nhân vật trong bảo tàng, Ngắm quanh trên điện thoại tự ẩn thẻ, nút ⓘ ghi chú về mức độ hoàn thiện của mô hình và lời mời góp ý; công cụ đóng gói Artifact `vietsu/tools/sa_ban/bao_tang_quan_su/dong_goi_artifact.py`.
 
+**V6.5.4 — Bảo tàng 3D V1.4 (29/11/2026, theo yêu cầu chủ dự án):** đôi tay ảnh thật ở góc nhìn thứ nhất (đi bộ, nắm vô lăng Jeep); dáng lái Jeep từ động tác Driving, cắt chân dưới sàn xe, còi xe; thao trường rộng gấp đôi có đồi gò, xe bám địa hình, va chạm giữa các xe; trận đánh 10 xe tăng địch bắn trả, Jeep địch có lính bắn, bản đồ nhỏ thao trường, giáp xe, hoàn thành/chơi lại.
+
 **V6.5.3 — Bảo tàng 3D V1.3 (29/11/2026, theo yêu cầu chủ dự án):** 8 nhân vật (thêm bộ đội, sơ vin SG, dân Nam Bộ, áo dài SG), sửa tay quặt sau lưng khi chuyển động tác, chỉ tay khi đọc thẻ, sửa dáng ngồi Jeep; xe tăng địch di động nổ cháy ở thao trường; bay thử 11 máy bay (bắn, thả bom, tiếng bay/nổ); góc nhìn thứ nhất cho đi bộ và mọi khí tài; cây đong đưa.
 
 **V6.5.2 — Bảo tàng 3D V1.2 (29/11/2026, theo yêu cầu chủ dự án):** đường xe nhựa riêng, khách đi bộ đi lối gạch riêng (vạch qua đường: khách chờ, xe tự phanh); thao trường lái thử – bắn thử cho 13 khí tài khu 1, 2 (lái, tháp pháo ngắm theo máy quay, pháo + súng máy, mục tiêu đổ khi trúng); tiếng động cơ, pháo, súng máy, nổ từ kho âm thanh chung.

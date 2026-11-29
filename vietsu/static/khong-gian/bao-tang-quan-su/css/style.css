@@ -159,5 +159,23 @@ body.lai-thu #nutTour,body.lai-thu #nutDanhMuc{opacity:.45;pointer-events:none}
 body.dang-bay .goi-y,body.dang-bay #ganDay,body.dang-bay #theHv,body.dang-bay #nhan{display:none!important}
 body.dang-bay #nutTour,body.dang-bay #nutDanhMuc{opacity:.45;pointer-events:none}
 /* buồng lái, kính ngắm */
+#tayAnh{position:fixed;inset:0;z-index:5;pointer-events:none;overflow:hidden}
+#tayAnh img{position:absolute;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent);bottom:-7vh;height:min(44vh,58vw);will-change:transform;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+#tayTrai{left:6vw;transform-origin:30% 100%}#tayPhai{right:6vw;height:min(37vh,49vw);transform-origin:70% 100%}
+#tayAnh.xe img{bottom:auto;right:auto;transform-origin:33% 16%}
 #buongLai{position:fixed;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
 @media (max-width:760px){ #bayHud{inset:calc(150px + env(safe-area-inset-top,0px)) 0 auto 0} #bayGoiY{display:none} #bayNut{bottom:calc(30px + env(safe-area-inset-bottom,0px))} }
+
+#nutCoi{position:fixed;right:18px;bottom:96px;z-index:6;border:0;border-radius:999px;padding:12px 18px;font:700 15px/1 inherit;font-family:inherit;background:#e0a43a;color:#2a1c08;box-shadow:0 6px 18px rgba(0,0,0,.35);cursor:pointer}
+
+#ltMau{display:inline-block;width:110px;height:10px;border-radius:6px;background:rgba(255,255,255,.15);overflow:hidden;vertical-align:middle;border:1px solid rgba(255,255,255,.25)}
+#ltMau i{display:block;height:100%;width:100%;background:#6ccf6a;transition:width .3s}
+#ltDo{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(ellipse at center,rgba(255,0,0,0) 45%,rgba(200,20,10,.85) 100%)}
+#ltKq{position:fixed;inset:0;z-index:22;display:grid;place-items:center;background:rgba(0,0,0,.45);padding:16px}
+#ltKq[hidden]{display:none}
+#ltKq .kq{max-width:420px;background:var(--panel);border:1px solid var(--gold);border-radius:16px;padding:20px 22px;text-align:center;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#ltKq h3{margin:0 0 8px;font-size:20px}#ltKq p{margin:0 0 16px;line-height:1.5;color:var(--fg)}
+#ltKq .kq-nut{display:flex;gap:10px;justify-content:center}
+
+#ltMau[hidden]{display:none}
+#ltChoiLai{background:var(--gold);color:#241808;font-weight:700}

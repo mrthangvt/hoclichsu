@@ -1,4 +1,4 @@
-# Bảo tàng Quân sự 3D (V1.3, 29/11/2026)
+# Bảo tàng Quân sự 3D (V1.4, 29/11/2026)
 
 Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; nhúng trong website qua menu **Bảo tàng quân sự** (`static/v65.js`).
 
@@ -44,3 +44,10 @@ Thêm hiện vật / khu mới: chép GLB (đã nén meshopt + webp, +Y lên, m�
 - **Bay thử** cả 11 máy bay/trực thăng: tiêm kích bắn súng mũi, A-37/F-4/B-52 thả bom (B-52 thả loạt), AC-119K/UH-1 súng mạn; tiếng động cơ, bom rơi, bom nổ, hố bom.
 - **Góc nhìn thứ nhất** (nút 👁 / phím V): đi bộ (hai bàn tay đánh theo bước), Jeep (ghế lái), xe tăng (kính tiềm vọng + thước ngắm), xe tải (cabin), máy bay (buồng lái: thang độ nghiêng, đồng hồ tốc độ / độ cao / ga).
 - Cây lá đong đưa theo gió (shader).
+
+## V1.4 (29/11/2026)
+- **Đôi tay góc nhìn thứ nhất** là ảnh thật tách nền (`img/tay-trai.webp`, `img/tay-phai.webp`): đi bộ thì đánh theo bước; lái Jeep thì hai tay nắm hai bên vành vô lăng (tư thế 10 giờ – 2 giờ), vị trí lấy từ vô lăng 3D chiếu lên màn hình, xoay theo góc lái.
+- **Dáng lái Jeep**: động tác `lai` (Driving, Mixamo) và `coi` (Honking Horn) nướng cho cả 8 nhân vật; chân lấy theo dáng ngồi ghế; phần chân thò dưới sàn xe (y < 0,52) được cắt bằng mặt phẳng cắt riêng cho người lái. Nút 📯 / phím H bấm còi. Tệp động tác nằm ở `vietsu/tools/sa_ban/bao_tang_quan_su/dong_tac/`.
+- **Thao trường mở rộng** x 128–430, z −322–30, có 34 gò đất (`hDat`), xe bám mặt đất và nghiêng theo dốc, lên dốc chậm lại. Người đi bộ không vào thao trường. Xe không đi xuyên qua nhau (mỗi xe 3 vòng tròn va chạm).
+- **Trận đánh xe tăng** khi lái thử khí tài có vũ khí: 10 xe tăng địch (phe đối lập), mỗi lúc 3–4 chiếc, tìm chỗ quanh xe ta, quay tháp pháo và bắn trả; giáp xe ta 100 %, trúng pháo −17…25 %. Phe ta còn gặp 1–2 xe Jeep địch (lính lái + 2 lính đứng bắn M16, `nv/linh-vnch*.glb`). Bản đồ nhỏ đổi sang bản đồ thao trường (đồi gò, xe địch đỏ, Jeep cam). Diệt đủ 10 xe = hoàn thành (lưu `localStorage btqs-xong`), có nút chơi lại.
+
