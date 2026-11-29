@@ -1,4 +1,4 @@
-# Bảo tàng Quân sự 3D (V1.1, 29/11/2026)
+# Bảo tàng Quân sự 3D (V1.2, 29/11/2026)
 
 Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; nhúng trong website qua menu **Bảo tàng quân sự** (`static/v65.js`).
 
@@ -7,6 +7,9 @@ Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; n
 - Đi: W A S D / mũi tên (Shift hoặc nút "Đi nhanh" để đi nhanh), kéo chuột để nhìn quanh; bấm mặt đất hoặc hiện vật để đi tới; điện thoại dùng cần gạt.
 - Đến gần hiện vật: hiện "Đang xem…" → thẻ giới thiệu (loại, nguồn gốc, kích thước theo mô hình, mô tả, các chiến dịch đã sử dụng + đường vào sa bàn 3D nếu có). "Ngắm quanh" xoay máy quay quanh hiện vật.
 - **Đi xe Jeep** (V1.1): nút "🚙 Đi xe Jeep" — người tham quan ngồi ghế lái chiếc Jeep Willys MB của kho (động tác DanNgoi); W/S ga – lùi, A/D đánh lái (điện thoại: cần gạt), "Chạy nhanh" tới 10 m/s; bấm mặt đất/hiện vật hoặc Tự tham quan thì xe tự lái theo lối đi. "🚶 Xuống xe" đặt người cạnh xe.
+- **Đường xe riêng** (V1.2): xe chạy trên đường nhựa (vành đai x = ±100, hai đường ngoài nhà trưng bày x = ±40, ba đường ngang z = −100, −195, −314, nhánh vào thao trường); khách đi bộ chỉ đi lối gạch. Hai vạch qua đường (trục chính × z = −100, lối vào khu 4 × x = −40): khách đứng chờ khi Jeep tới gần, Jeep tự phanh khi có người phía trước. Lên xe ở điểm đường nhựa gần nhất (bãi xe cạnh cổng).
+- **Lái thử – bắn thử** (V1.2): nút trên thẻ hiện vật khu 1, 2 → thao trường phía Đông (x 128–266). Xe xích quay tại chỗ, xích chạy (khoá hình chay1/chay2), bánh quay; xe bánh lốp đánh lái; pháo M-46 chỉ xoay hướng. Tháp pháo/nòng ngắm theo máy quay, vòng đỏ = điểm rơi dự kiến (xanh khi trúng bia). Bắn pháo: Space / bấm chuột / nút 🔥; súng máy: giữ E / nút. 8 mục tiêu (bia, xác xe) đổ khi trúng rồi dựng lại, đếm số phát trúng.
+- **Âm thanh** (V1.2): `audio/sfx/` cắt từ `_KHO-CHUNG/nhac-nen` (tiengdong.com): tiếng xe tăng chạy (vòng lặp, cao độ theo tốc độ; xe bánh lốp phát cao hơn), pháo, súng máy, nổ, trúng mục tiêu. Nhạc nền nhỏ lại khi máy nổ.
 - **Đổi nhân vật** ngay trong bảo tàng (nút "👤 Nhân vật"), kể cả khi đang ngồi xe.
 - **Ngắm quanh trên điện thoại** tự ẩn thẻ thông tin, thay bằng dải nút nhỏ (ⓘ Thông tin / ✕).
 - **Nút ⓘ Ghi chú**: mô hình phục dựng theo bản vẽ, tư liệu chia sẻ công khai, có thể thiếu sót chi tiết — mong người học sử góp ý.

@@ -39,7 +39,7 @@
     <button class="nut" id="nutGhiChu" title="Ghi chú về mô hình" aria-label="Ghi chú về mô hình">ⓘ</button>
   </div>
 </header>
-<canvas id="banDo" width="180" height="270" aria-label="Sơ đồ bảo tàng"></canvas>
+<canvas id="banDo" width="220" height="226" aria-label="Sơ đồ bảo tàng"></canvas>
 
 <div id="chonNvTrong" class="hop-noi" hidden><b>Chọn nhân vật tham quan</b>
   <div class="chon" id="chonNv2" role="radiogroup" aria-label="Đổi nhân vật">
@@ -65,7 +65,7 @@
   <p id="hvMoTa"></p>
   <div class="cd-dau">Được sử dụng trong</div>
   <div id="hvCd" class="cd"></div>
-  <div class="the-nut"><button class="nut" id="hvDen">🚶 Đến xem</button><button class="nut" id="hvNgam">⟳ Ngắm quanh</button></div>
+  <div class="the-nut"><button class="nut" id="hvDen">🚶 Đến xem</button><button class="nut" id="hvNgam">⟳ Ngắm quanh</button><button class="nut lt" id="hvLaiThu" hidden>🎮 Lái thử</button></div>
   <small class="luu-y">Mô hình tái dựng mô phỏng, đang hoàn thiện — cần đối chiếu tư liệu.</small>
 </section>
 
@@ -73,5 +73,8 @@
 <div id="goiY" class="goi-y">W A S D / mũi tên để đi · kéo chuột để nhìn quanh · bấm vào hiện vật hoặc mặt đất để đi tới</div>
 <div id="dangBay" hidden></div>
 <div id="joy" hidden><span></span></div>
+<div id="thongBao" hidden></div>
+<div id="ltHud" hidden><div class="lt-dau"><b id="ltTen"></b><span id="ltDiem">Trúng: 0</span><button class="nut" id="ltThoat">✕ Kết thúc</button></div><small id="ltGoiY"></small></div>
+<div id="ltNut" hidden><button id="ltSm" aria-label="Súng máy (giữ để bắn)">⋯ Súng máy</button><button id="ltBan" aria-label="Bắn pháo">🔥 Bắn</button></div>
 <script type="module" src="js/app.js"></script>
 </body></html>

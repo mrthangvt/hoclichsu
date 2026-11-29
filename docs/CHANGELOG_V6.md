@@ -169,3 +169,5 @@ Theo yêu cầu chủ dự án (mở khóa giao diện cho đúng mục này).
 - Kiểm tra: Chromium (SwiftShader) 1360×860 và điện thoại 390×844 — vào bảo tàng, bày đủ 24 hiện vật, đi bộ, tự tham quan, mở thẻ từ trang mục. Chưa đo fps máy thật.
 
 **V6.5.1 — Bảo tàng 3D V1.1 (29/11/2026, theo góp ý chủ dự án):** đi xe Jeep tham quan (tự lái hoặc tự chạy theo lối đi), đổi nhân vật trong bảo tàng, Ngắm quanh trên điện thoại tự ẩn thẻ, nút ⓘ ghi chú về mức độ hoàn thiện của mô hình và lời mời góp ý; công cụ đóng gói Artifact `vietsu/tools/sa_ban/bao_tang_quan_su/dong_goi_artifact.py`.
+
+**V6.5.2 — Bảo tàng 3D V1.2 (29/11/2026, theo yêu cầu chủ dự án):** đường xe nhựa riêng, khách đi bộ đi lối gạch riêng (vạch qua đường: khách chờ, xe tự phanh); thao trường lái thử – bắn thử cho 13 khí tài khu 1, 2 (lái, tháp pháo ngắm theo máy quay, pháo + súng máy, mục tiêu đổ khi trúng); tiếng động cơ, pháo, súng máy, nổ từ kho âm thanh chung.
