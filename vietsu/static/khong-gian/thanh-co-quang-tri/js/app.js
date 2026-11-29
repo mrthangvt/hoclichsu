@@ -570,7 +570,7 @@ GRP='vBreach';for(let k=0;k<Math.round(16*MUL);k++){const onS=k%3!==2;const bx=o
    Động tác Mixamo (kho dong-tac/_moi) chuyển sang hai khung xương, ghép thành từng nhịp đòn — đòn của bên này khớp với đỡ / né / trúng đòn của bên kia,
    cuối cùng cả hai cùng ngã xuống. Thời gian lấy theo giây của hồi (tua đi, tua lại vẫn đúng). Trong lúc quay cận: ẩn mọi người khác trong 160 m,
    tắt đạn vạch và nổ để khung hình chỉ có hai người. ======== */
-const CC={x:148,y:-203,gap:1.15,t0:12,t1:36.5,close:false,q:null,v:null,ready:false,load:false};CC.c=B(CC.x,CC.y,0);CC.c.y=groundAt(CC.x,CC.y);CC.d=new THREE.Vector3(0,0,-1);
+const CC={x:148,y:-203,gap:1.15,t0:12,t1:38.6,close:false,q:null,v:null,ready:false,load:false};CC.c=B(CC.x,CC.y,0);CC.c.y=groundAt(CC.x,CC.y);CC.d=new THREE.Vector3(0,0,-1);
 GRP='melee';{const qy=CC.y+CC.gap/2,vy=CC.y-CC.gap/2;
   CC.v=spawn('V','DungNgam',CC.x,vy,faceTo(0,1),{gun:false});CC.q=spawn('Q','DungNgam',CC.x,qy,faceTo(0,-1),{gun:false,model:'B'});
   for(const h of [CC.q,CC.v])h.position.y=CC.c.y}
@@ -1248,7 +1248,7 @@ const API={RIVER:[RIVER_A,RIVER_B],AMB,THREE,scene,camera,controls,renderer,B,R,
   aimAll:()=>{for(const m of mixers){m.update(.016);const r=m.getRoot().parent;if(r&&r.userData.gun){r.updateMatrixWorld(true);aimGun(r)}}},  snapNight:()=>{NIGHT=NIGHT_T;applyLight()},towers:()=>TW.map(t=>t.broken&&t.broken.visible),setReduce:v=>{FX.reduce=!!v},setWeather:v=>{WX.user=v?1:0},weather:()=>({user:WX.user,scene:WX.scene,k:WX.k}),setIntact,intact:()=>INTACT,setLayer,layer:()=>LAYER,layerOf:st=>(STATES[st]||{}).layer||(STATES[st]||{}).layerOpt||null,flag:v=>showFlag(v),setLabels:v=>{showLbl=!!v;$('lbtn').classList.toggle('on',showLbl)},
   audio:()=>({on:audioOn,AC,listener,SND,mkBuf}),setAudio,onAudio:f=>audioHooks.push(f),
   stopTween:()=>{tween=null},setWalk,walking:()=>walking,tickHooks,stateHooks,infoHooks,viewHooks,counts:()=>({town:[TOWN.houses,TOWN.trees,TOWN.trench,TOWN.sand],npc:NPC.length,mixers:mixers.length,boom:boomFx.length,bombs:bombs.length,flares:flares.length,children:scene.children.length,calls:renderer.info.render.calls,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures})};
-API.keepAwake=keepAwake;API.resumeHooks=resumeHooks;API._spawn=spawn;API._clips={Q:clips,V:clipsV};API._flag=flag;API._T=()=>T;API._park=()=>PARK;API._cc=()=>CC;API._today=()=>({TD,built:TODAY_BUILT,obj:TODAY_OBJ.length,walk:TD.walk.length,pray:TD.pray.length,boats:TD.boats.length,today:TODAY});API._pull=()=>PULL;
+API.keepAwake=keepAwake;API.resumeHooks=resumeHooks;API._spawn=spawn;API._clips={Q:clips,V:clipsV};API._flag=flag;API._T=()=>T;API._park=()=>PARK;API._cc=()=>CC;API._npc=()=>NPC;API._V3=THREE.Vector3;API._today=()=>({TD,built:TODAY_BUILT,obj:TODAY_OBJ.length,walk:TD.walk.length,pray:TD.pray.length,boats:TD.boats.length,today:TODAY});API._pull=()=>PULL;
 window.__QT=API;   // để kiểm thử
 setState('wall_fight');applyLight();
 $('loadtxt').textContent='Đang chuẩn bị đồ hoạ…';
