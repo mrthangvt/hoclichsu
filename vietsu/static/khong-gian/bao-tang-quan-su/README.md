@@ -1,4 +1,4 @@
-# Bảo tàng Quân sự 3D (V1.0, 29/11/2026)
+# Bảo tàng Quân sự 3D (V1.1, 29/11/2026)
 
 Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; nhúng trong website qua menu **Bảo tàng quân sự** (`static/v65.js`).
 
@@ -6,6 +6,11 @@ Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; n
 - Chọn một người dân trong kho nhân vật (anh Nam áo sơ mi, chị Lan áo váy, cô Mai áo dài — mẫu `dan_*.glb` và động tác `clips_dan.json` dùng chung với sa bàn Thành cổ Quảng Trị, đường dẫn `../thanh-co-quang-tri/`).
 - Đi: W A S D / mũi tên (Shift hoặc nút "Đi nhanh" để đi nhanh), kéo chuột để nhìn quanh; bấm mặt đất hoặc hiện vật để đi tới; điện thoại dùng cần gạt.
 - Đến gần hiện vật: hiện "Đang xem…" → thẻ giới thiệu (loại, nguồn gốc, kích thước theo mô hình, mô tả, các chiến dịch đã sử dụng + đường vào sa bàn 3D nếu có). "Ngắm quanh" xoay máy quay quanh hiện vật.
+- **Đi xe Jeep** (V1.1): nút "🚙 Đi xe Jeep" — người tham quan ngồi ghế lái chiếc Jeep Willys MB của kho (động tác DanNgoi); W/S ga – lùi, A/D đánh lái (điện thoại: cần gạt), "Chạy nhanh" tới 10 m/s; bấm mặt đất/hiện vật hoặc Tự tham quan thì xe tự lái theo lối đi. "🚶 Xuống xe" đặt người cạnh xe.
+- **Đổi nhân vật** ngay trong bảo tàng (nút "👤 Nhân vật"), kể cả khi đang ngồi xe.
+- **Ngắm quanh trên điện thoại** tự ẩn thẻ thông tin, thay bằng dải nút nhỏ (ⓘ Thông tin / ✕).
+- **Nút ⓘ Ghi chú**: mô hình phục dựng theo bản vẽ, tư liệu chia sẻ công khai, có thể thiếu sót chi tiết — mong người học sử góp ý.
+- Bản Artifact: `python3 vietsu/tools/sa_ban/bao_tang_quan_su/dong_goi_artifact.py` → `dist_artifact_btqs/` → publish_files vào artifact `6b442046-c882-4a6d-a380-0ae30bbe2fc6`.
 - "Tự tham quan": nhân vật tự đi lần lượt qua từng hiện vật, dừng đọc thẻ. Đường đi theo lối gạch (đồ thị nút, Dijkstra); đường xa hơn 90 m thì chuyển cảnh tới gần rồi đi bộ nốt.
 - 5–10 khách tham quan khác tự đi xem các hiện vật.
 - Nhạc nền: 6 bài trong thư mục "Nhạc vui vẻ đồng quê" (Epidemic Sound) nén mono 64 kbps ở `audio/nhac-1…6.mp3`, phát ngẫu nhiên nối tiếp; nút 🎵 bật/tắt (nhớ lựa chọn), ⏭ đổi bài.

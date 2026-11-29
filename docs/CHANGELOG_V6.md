@@ -167,3 +167,5 @@ Theo yêu cầu chủ dự án (mở khóa giao diện cho đúng mục này).
 - 24 khí tài từ kho chung, mỗi hiện vật có bệ/sân, biển tên, nhãn nổi, thẻ giới thiệu + chiến dịch đã sử dụng (nối sa bàn Thành cổ 1972, Khe Sanh 1968, ĐBP trên không 1972, HCM 1975, ĐBP 1954).
 - Người tham quan chọn trong 3 người dân; khách tham quan khác tự đi; tự tham quan; sơ đồ thu nhỏ; nhạc nền đồng quê.
 - Kiểm tra: Chromium (SwiftShader) 1360×860 và điện thoại 390×844 — vào bảo tàng, bày đủ 24 hiện vật, đi bộ, tự tham quan, mở thẻ từ trang mục. Chưa đo fps máy thật.
+
+**V6.5.1 — Bảo tàng 3D V1.1 (29/11/2026, theo góp ý chủ dự án):** đi xe Jeep tham quan (tự lái hoặc tự chạy theo lối đi), đổi nhân vật trong bảo tàng, Ngắm quanh trên điện thoại tự ẩn thẻ, nút ⓘ ghi chú về mức độ hoàn thiện của mô hình và lời mời góp ý; công cụ đóng gói Artifact `vietsu/tools/sa_ban/bao_tang_quan_su/dong_goi_artifact.py`.

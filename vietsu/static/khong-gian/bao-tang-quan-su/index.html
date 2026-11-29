@@ -30,14 +30,30 @@
   <div class="nut-hang">
     <a class="nut" id="veTrangChu" href="../../" target="_top" hidden>⌂ Trang chủ</a>
     <button class="nut" id="nutDanhMuc" aria-expanded="false">☰ Danh mục</button>
+    <button class="nut" id="nutXe" aria-pressed="false">🚙 Đi xe Jeep</button>
+    <button class="nut" id="nutNv" aria-label="Đổi nhân vật tham quan">👤 Nhân vật</button>
     <button class="nut" id="nutTour">▶ Tự tham quan</button>
     <button class="nut" id="nutNhanh" aria-pressed="false">🏃 Đi nhanh</button>
     <button class="nut on" id="nutNhac" aria-pressed="true">🎵 Nhạc</button>
     <button class="nut" id="nutBaiKhac" title="Bài khác">⏭</button>
+    <button class="nut" id="nutGhiChu" title="Ghi chú về mô hình" aria-label="Ghi chú về mô hình">ⓘ</button>
   </div>
 </header>
 <canvas id="banDo" width="180" height="270" aria-label="Sơ đồ bảo tàng"></canvas>
 
+<div id="chonNvTrong" class="hop-noi" hidden><b>Chọn nhân vật tham quan</b>
+  <div class="chon" id="chonNv2" role="radiogroup" aria-label="Đổi nhân vật">
+    <button data-nv="0" role="radio"><b>👨 Anh Nam</b><small>áo sơ mi</small></button>
+    <button data-nv="1" role="radio"><b>👩 Chị Lan</b><small>áo váy</small></button>
+    <button data-nv="2" role="radio"><b>👘 Cô Mai</b><small>áo dài</small></button>
+  </div></div>
+<div id="ghiChu" hidden><div class="hop-ghi" role="dialog" aria-modal="true" aria-labelledby="ghiChuTieuDe">
+  <button class="x" id="dongGhiChu" aria-label="Đóng">✕</button>
+  <div class="mat">Ghi chú</div><h2 id="ghiChuTieuDe">Về các mô hình khí tài</h2>
+  <p>Các khí tài quân sự trong bảo tàng được phục dựng 3D dựa trên những bản vẽ thiết kế và tư liệu hình ảnh được chia sẻ công khai. Trong quá trình dựng mô hình, khó tránh khỏi những thiếu sót về chi tiết.</p>
+  <p>Rất mong nhận được ý kiến đóng góp của các bạn yêu lịch sử để <b>hoclichsu.com</b> ngày càng hoàn thiện hơn.</p>
+</div></div>
+<div id="ngamChip" hidden><span id="ngamTen"></span><button id="ngamThongTin">ⓘ Thông tin</button><button id="ngamThoi" aria-label="Thôi ngắm">✕</button></div>
 <aside id="danhMuc" hidden><div class="dm-dau"><b>Danh mục hiện vật</b><button class="x" id="dongDm" aria-label="Đóng">✕</button></div><div id="dmNoi"></div></aside>
 
 <section id="theHv" hidden aria-live="polite">
