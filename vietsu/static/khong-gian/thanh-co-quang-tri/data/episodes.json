@@ -1864,7 +1864,8 @@
     "simulated": [
      "Vị trí mũi tiến công và đường rút là minh hoạ; nhãn thời gian mềm (11–16/9).",
      "Vị trí cờ đặt ở cổng Tây theo chú thích ảnh USMC; ngày kéo cờ ghi 15 hoặc 16/9 tuỳ nguồn.",
-     "Cờ giải phóng trên Cổng Tiền hạ xuống khi QĐND rút khỏi thành (đêm 15/9); cờ VNCH hiển thị mờ."
+     "Cờ giải phóng trên Cổng Tiền hạ xuống khi QĐND rút khỏi thành (đêm 15/9); cờ VNCH hiển thị mờ.",
+     "Cận cảnh hai người lính đánh giáp lá cà tay không (0:12–0:35) là tái hiện hình ảnh trong phim “Mưa Đỏ”, không phải một trận đánh có ghi chép cụ thể; động tác lấy từ thư viện Mixamo."
     ]
    },
    "state": "final",
@@ -1883,21 +1884,60 @@
      ]
     },
     {
-     "t": 16,
-     "follow": "vBreach",
-     "i": 0,
-     "off": [
-      1.6,
-      0.5,
-      0.35
+     "t": 10.5,
+     "orbit": "melee",
+     "r": 3.9,
+     "h": 1.45,
+     "a0": 8,
+     "w": 8,
+     "lh": 0.95,
+     "ref": 10.5
+    },
+    {
+     "t": 32.4,
+     "orbit": "melee",
+     "r": 3.9,
+     "h": 1.45,
+     "a0": 8,
+     "w": 8,
+     "lh": 0.95,
+     "ref": 10.5
+    },
+    {
+     "t": 33.6,
+     "orbit": "melee",
+     "r": 4.3,
+     "h": 1.7,
+     "a0": 184,
+     "w": 2.5,
+     "lh": 0.45,
+     "ref": 32.4
+    },
+    {
+     "t": 37.6,
+     "orbit": "melee",
+     "r": 4.3,
+     "h": 1.7,
+     "a0": 184,
+     "w": 2.5,
+     "lh": 0.45,
+     "ref": 32.4
+    },
+    {
+     "t": 40.5,
+     "p": [
+      210,
+      -320,
+      62
      ],
-     "look": [
-      45,
-      -4
+     "l": [
+      148,
+      -203,
+      0
      ]
     },
     {
-     "t": 36,
+     "t": 43,
      "follow": "vAtk",
      "i": 4,
      "off": [
@@ -2133,7 +2173,7 @@
     "simulated": [
      "Thành cổ hôm nay được dựng phỏng theo ảnh chụp trên cao và ảnh khu tháp biểu tượng: tường thành xây lại (gạch cũ, rêu lốm đốm), cầu qua hào ở bốn cổng, bãi cỏ, hàng dừa, lối dạo, quảng trường tròn, gò cỏ có tháp biểu tượng bằng đồng và lầu hương mái ngói vàng. Đây là mô hình biểu tượng, không đo đạc. Khí tài đặt dọc đường dạo, người tham quan, thuyền thả hoa đăng là cảnh minh hoạ, không phải sơ đồ trưng bày thật của di tích.",
      "Hoa đăng, ánh hoàng hôn là hình ảnh biểu tượng.",
-     "Nhạc nền: “Dòng sông phẳng lặng”, bản phối metal tạo bằng AI (phát từ 0:35), chỉ phát khi bật âm thanh. Tệp nhạc hiện chỉ có ở bản chạy trên máy: bản phối mới vẫn dùng giai điệu, lời của bài hát gốc nên cần xác nhận quyền của tác giả trước khi đưa lên bản công khai."
+     "Nhạc nền: I Will Be Your Knight, từ giây 75 Hero Epilogue (Epidemic Sound); đoạn thả hoa đăng có thêm bài “Dòng sông phẳng lặng” (bản hát tự thu âm) phát nhỏ phía dưới. Chỉ phát khi bật âm thanh."
     ]
    },
    "state": "memorial",
@@ -2334,6 +2374,18 @@
      "fade_in": 2.5,
      "fade_out": 3,
      "credit": "Nhạc nền: Hero Epilogue – Experia (Epidemic Sound)"
+    }
+   ],
+   "bed": [
+    {
+     "src": "audio/nhac/dong-song-phang-lang-hat.mp3",
+     "start": 1,
+     "from": 0,
+     "volume": 0.16,
+     "fade_in": 3,
+     "fade_out": 4,
+     "duck": 0.75,
+     "credit": "“Dòng sông phẳng lặng” – bản hát tự thu âm"
     }
    ]
   }
