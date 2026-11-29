@@ -17,7 +17,7 @@ a.nut{font-family:inherit;cursor:pointer}
 #cho .hop{width:min(560px,100%);text-align:center;background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:26px 24px 20px}
 #cho h1{margin:6px 0 8px;font-size:clamp(26px,5vw,38px);letter-spacing:.02em}
 #cho .gt{margin:0 0 16px;color:var(--muted);line-height:1.6;font-size:14px}
-.chon{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.chon{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;margin:0 0 16px}
 .chon button{border:1px solid var(--edge);background:rgba(255,255,255,.04);border-radius:12px;padding:10px 6px;display:flex;flex-direction:column;gap:3px}
 .chon button b{font-size:14px}.chon button small{color:var(--muted);font-size:12px}
 .chon button.on{border-color:var(--gold);background:rgba(226,183,104,.18)}
@@ -147,3 +147,17 @@ body.lai-thu #nutTour,body.lai-thu #nutDanhMuc{opacity:.45;pointer-events:none}
  #ltNut{bottom:calc(40px + env(safe-area-inset-bottom,0px))}
  #thongBao{top:calc(196px + env(safe-area-inset-top,0px))}
 }
+
+/* bay thử */
+#bayHud{position:fixed;z-index:12;inset:auto 0 calc(14px + env(safe-area-inset-bottom,0px)) 0;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+#bayHud .lt-dau span{font-size:13px;font-weight:700;color:var(--gold);white-space:nowrap}
+#bayGoiY{font-size:12px;background:rgba(0,0,0,.45);padding:4px 12px;border-radius:999px;text-align:center;max-width:calc(100vw - 24px)}
+#bayNut{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(90px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:auto auto;gap:8px;pointer-events:auto}
+#bayNut button{border:2px solid rgba(255,255,255,.35);border-radius:14px;padding:10px 12px;font-weight:800;color:#fff;background:rgba(40,32,22,.85);touch-action:none;user-select:none;-webkit-user-select:none}
+#bayBom{background:radial-gradient(circle at 40% 35%,#e0563d,#8e2416)!important}
+#bayNut button[hidden]{display:none}
+body.dang-bay .goi-y,body.dang-bay #ganDay,body.dang-bay #theHv,body.dang-bay #nhan{display:none!important}
+body.dang-bay #nutTour,body.dang-bay #nutDanhMuc{opacity:.45;pointer-events:none}
+/* buồng lái, kính ngắm */
+#buongLai{position:fixed;inset:0;z-index:4;pointer-events:none;width:100%;height:100%}
+@media (max-width:760px){ #bayHud{inset:calc(150px + env(safe-area-inset-top,0px)) 0 auto 0} #bayGoiY{display:none} #bayNut{bottom:calc(30px + env(safe-area-inset-bottom,0px))} }

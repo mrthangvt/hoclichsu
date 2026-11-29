@@ -1,6 +1,6 @@
 """Đóng gói Bảo tàng Quân sự 3D thành thư mục dist_artifact_btqs/ để đăng Artifact Claude (publish_files).
 Máy chủ artifact không phục vụ .glb → GLB đổi thành base64 (.glb.b64.txt); tài nguyên dùng chung của
-Thành cổ (three.js, mẫu người dân, động tác, vải áo) chép vào chung/; nút sa bàn trỏ về hoclichsu.com.
+Thành cổ (three.js, vải áo) chép vào chung/; nút sa bàn trỏ về hoclichsu.com.
 Chạy: python3 vietsu/tools/sa_ban/bao_tang_quan_su/dong_goi_artifact.py"""
 import base64, json, shutil
 from pathlib import Path
@@ -11,11 +11,9 @@ shutil.rmtree(D, ignore_errors=True); shutil.copytree(SRC, D); (D / "README.md")
 V = TC / "vendor/three"
 for f in ["three.module.min.js", "addons/loaders/GLTFLoader.js", "addons/libs/meshopt_decoder.module.js", "addons/controls/OrbitControls.js", "addons/utils/SkeletonUtils.js", "addons/utils/BufferGeometryUtils.js"]:
     (D / "chung/vendor/three" / f).parent.mkdir(parents=True, exist_ok=True); shutil.copy(V / f, D / "chung/vendor/three" / f)
-(D / "chung/models").mkdir(parents=True); (D / "chung/data").mkdir(); (D / "chung/tex").mkdir()
-for f in TC.glob("models/dan_*.glb"): shutil.copy(f, D / "chung/models" / f.name)
-shutil.copy(TC / "data/clips_dan.json", D / "chung/data/clips_dan.json")
+(D / "chung/tex").mkdir(parents=True)
 for f in list(TC.glob("tex/vay_*.webp")) + list(TC.glob("tex/aodai_*.webp")): shutil.copy(f, D / "chung/tex" / f.name)
-for f in list(D.glob("models/*.glb")) + list(D.glob("chung/models/*.glb")):
+for f in list(D.glob("models/*.glb")) + list(D.glob("nv/*.glb")):
     f.with_name(f.name + ".b64.txt").write_text(base64.b64encode(f.read_bytes()).decode()); f.unlink()
 h = (D / "index.html").read_text(encoding="utf-8")
 h = h.replace('"three":"../thanh-co-quang-tri/vendor/three/three.module.min.js","three/addons/":"../thanh-co-quang-tri/vendor/three/addons/"', '"three":"./chung/vendor/three/three.module.min.js","three/addons/":"./chung/vendor/three/addons/"')

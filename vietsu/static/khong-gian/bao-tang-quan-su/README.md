@@ -1,4 +1,4 @@
-# Bảo tàng Quân sự 3D (V1.2, 29/11/2026)
+# Bảo tàng Quân sự 3D (V1.3, 29/11/2026)
 
 Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; nhúng trong website qua menu **Bảo tàng quân sự** (`static/v65.js`).
 
@@ -36,3 +36,11 @@ Thêm hiện vật / khu mới: chép GLB (đã nén meshopt + webp, +Y lên, m�
 - Thông tin hiện vật viết theo tư liệu phổ thông, cần chủ dự án duyệt lại; mô hình đang ở mức v0–v1 của kho.
 - Khu 4 tàu thuyền chiến: cần mẫu thuyền (Bạch Đằng, Rạch Gầm, Như Nguyệt có sẵn thuyền trong gói sa bàn).
 - Chưa đo fps trên điện thoại thật.
+
+## V1.3 (29/11/2026)
+- **8 nhân vật** nướng sẵn trong `nv/*.glb` (lưới + 4 động tác dung/di/chi/ngoi) bằng `vietsu/tools/sa_ban/bao_tang_quan_su/bake_khach.py`: Anh Nam (sơ mi hoa), Anh Tư (sơ mi sơ vin SG), Anh bộ đội, Chú Sáu (bà ba Nam Bộ), Chị Lan, Cô Mai (áo dài trắng), Chị Hoa (áo dài SG), Anh lính trẻ. Trước khi chuyển động tác, chuỗi tay của lưới được xoay về tư thế nghỉ T-pose của bộ động tác Mixamo (lưới A-pose chuyển thẳng sẽ bị tay quặt ra sau lưng).
+- Đứng đọc thẻ hiện vật → động tác chỉ tay vào khí tài. Dáng ngồi Jeep sửa lại (ghế cao đúng, tay cầm vô lăng).
+- Thao trường: xe tăng địch (M48A3, M41A3, PT-76) chạy tuần tra, trúng đạn thì nổ, cháy đen, tháp pháo bật.
+- **Bay thử** cả 11 máy bay/trực thăng: tiêm kích bắn súng mũi, A-37/F-4/B-52 thả bom (B-52 thả loạt), AC-119K/UH-1 súng mạn; tiếng động cơ, bom rơi, bom nổ, hố bom.
+- **Góc nhìn thứ nhất** (nút 👁 / phím V): đi bộ (hai bàn tay đánh theo bước), Jeep (ghế lái), xe tăng (kính tiềm vọng + thước ngắm), xe tải (cabin), máy bay (buồng lái: thang độ nghiêng, đồng hồ tốc độ / độ cao / ga).
+- Cây lá đong đưa theo gió (shader).
