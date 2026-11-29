@@ -1,0 +1,30 @@
+# Bảo tàng Quân sự 3D (V1.0, 29/11/2026)
+
+Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; nhúng trong website qua menu **Bảo tàng quân sự** (`static/v65.js`).
+
+## Tham quan
+- Chọn một người dân trong kho nhân vật (anh Nam áo sơ mi, chị Lan áo váy, cô Mai áo dài — mẫu `dan_*.glb` và động tác `clips_dan.json` dùng chung với sa bàn Thành cổ Quảng Trị, đường dẫn `../thanh-co-quang-tri/`).
+- Đi: W A S D / mũi tên (Shift hoặc nút "Đi nhanh" để đi nhanh), kéo chuột để nhìn quanh; bấm mặt đất hoặc hiện vật để đi tới; điện thoại dùng cần gạt.
+- Đến gần hiện vật: hiện "Đang xem…" → thẻ giới thiệu (loại, nguồn gốc, kích thước theo mô hình, mô tả, các chiến dịch đã sử dụng + đường vào sa bàn 3D nếu có). "Ngắm quanh" xoay máy quay quanh hiện vật.
+- "Tự tham quan": nhân vật tự đi lần lượt qua từng hiện vật, dừng đọc thẻ. Đường đi theo lối gạch (đồ thị nút, Dijkstra); đường xa hơn 90 m thì chuyển cảnh tới gần rồi đi bộ nốt.
+- 5–10 khách tham quan khác tự đi xem các hiện vật.
+- Nhạc nền: 6 bài trong thư mục "Nhạc vui vẻ đồng quê" (Epidemic Sound) nén mono 64 kbps ở `audio/nhac-1…6.mp3`, phát ngẫu nhiên nối tiếp; nút 🎵 bật/tắt (nhớ lựa chọn), ⏭ đổi bài.
+- Tham số: `?hv=<mã>` mở thẳng một hiện vật; `?nhung=1` khi nhúng (ẩn tiêu đề trùng). Trang ngoài gửi `postMessage({btqs:'chon', ma})` để đưa nhân vật tới hiện vật.
+
+## Khu trưng bày (data/hien-vat.json)
+| Khu | Nội dung |
+|---|---|
+| 1 · Xe tăng – thiết giáp | T-54B, PT-76B, K-63, M48A3, M41A3, M113A1, M24 — nhà trưng bày mái tôn bên Tây |
+| 2 · Pháo binh – xe vận tải | M-46 130 mm, ATS-59, ZIL-157, M35A2, GMC CCKW-353, Jeep Willys MB — nhà bên Đông |
+| 3 · Máy bay – trực thăng | MiG-17F, MiG-21MF, F-4E, A-37B, UH-1H, CH-46, CH-47A, C-47, AC-119K, C-130A, B-52D — sân ngoài trời |
+| 4 · Tàu thuyền chiến các thời kỳ | nhà đã dựng, biển "Sắp mở cửa" (`sap_mo: true`) |
+
+Thêm hiện vật / khu mới: chép GLB (đã nén meshopt + webp, +Y lên, mũi +Z, gốc chạm đất) vào `models/<ma>.glb`, thêm một mục trong `hien_vat` (x, z, yaw độ, `be:false` nếu đặt thẳng trên sân). Thẻ, nhãn, sơ đồ, danh mục, trang mục trên website tự cập nhật.
+
+## Nguồn mô hình
+`_KHO-CHUNG/khi-tai/*/<ma>.glb` (bản đã nén) — 24 mẫu, tổng 10,9 MB, nạp dần (4 mẫu gần cổng trước khi vào, phần còn lại hai luồng song song). Số hiệu, cờ, phù hiệu chưa dán (mẫu kho để trống).
+
+## Việc còn lại
+- Thông tin hiện vật viết theo tư liệu phổ thông, cần chủ dự án duyệt lại; mô hình đang ở mức v0–v1 của kho.
+- Khu 4 tàu thuyền chiến: cần mẫu thuyền (Bạch Đằng, Rạch Gầm, Như Nguyệt có sẵn thuyền trong gói sa bàn).
+- Chưa đo fps trên điện thoại thật.

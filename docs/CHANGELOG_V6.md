@@ -146,3 +146,24 @@ Theo yêu cầu chủ dự án.
   - menu dưới điện thoại 11px;
   - nội dung đọc trong hồ sơ 16px trên máy tính / 15px trên điện thoại, dòng 1,75–1,8.
 - **Sửa (28/11, nhánh `claude/sua-nen-che-ban-do`):** sau bản sửa trên, iPhone mở Không gian lịch sử thì nền trống đồng che hết bản đồ, mất danh sách và menu dưới. Nguyên nhân: `body` đặt `position:fixed` + `overflow:hidden` làm Safari cắt các phần tử cố định bên trong (bản đồ, ngăn danh sách, menu) theo chiều cao thật của trang (~130px). Bỏ hai thuộc tính đó trên `body`; giữ khóa cuộn ở `html` và chặn “nảy” trang bằng `touchmove` trong v63.js.
+
+
+## V6.5 — menu Bảo tàng quân sự (29/11/2026, nhánh `claude/bao-tang-quan-su`)
+Theo yêu cầu chủ dự án (mở khóa giao diện cho đúng mục này).
+
+**Menu**
+- Nút **Bảo tàng quân sự** đặt ngay sau "Không gian lịch sử" ở thanh bên (biểu tượng nhà cột) và menu dưới điện thoại (nhãn "Bảo tàng", menu thành 7 mục). Các mục khác giữ nguyên.
+- `static/v65.js`, `static/v65.css`; `build_v59.py` chèn vào trang chủ, `pages.yml` chép lên Pages/VPS.
+- Đường dẫn `/bao-tang-quan-su/` (`v59-duong-dan.js`, trang trung gian 404, `data/duong_dan.json`).
+- CMS: mục `museum` trong Thanh menu (đổi tên, ẩn, sắp thứ tự) — `vs_noidung.py`, `quan-tri.js`, `v60-cms.js`.
+- `main.py`: CSP trang chính `frame-src 'self'` (trước là `'none'`, chặn cả khung Bộ đề khi chạy bằng máy chủ Python).
+
+**Trang mục**
+- Khung 3D bảo tàng (nạp khi mở mục), nút Toàn màn hình, Mở trang riêng.
+- Danh mục hiện vật theo khu, đọc từ `khong-gian/bao-tang-quan-su/data/hien-vat.json`; bấm thẻ → nhân vật trong khung 3D đi tới hiện vật đó.
+
+**Bảo tàng 3D** (`khong-gian/bao-tang-quan-su/`, xem README trong thư mục)
+- Cổng, quảng trường, hai nhà trưng bày mái tôn (khu 1, 2), sân máy bay ngoài trời (khu 3), nhà khu 4 "Tàu thuyền chiến các thời kỳ — sắp mở cửa", lối gạch đỏ, cây, đèn.
+- 24 khí tài từ kho chung, mỗi hiện vật có bệ/sân, biển tên, nhãn nổi, thẻ giới thiệu + chiến dịch đã sử dụng (nối sa bàn Thành cổ 1972, Khe Sanh 1968, ĐBP trên không 1972, HCM 1975, ĐBP 1954).
+- Người tham quan chọn trong 3 người dân; khách tham quan khác tự đi; tự tham quan; sơ đồ thu nhỏ; nhạc nền đồng quê.
+- Kiểm tra: Chromium (SwiftShader) 1360×860 và điện thoại 390×844 — vào bảo tàng, bày đủ 24 hiện vật, đi bộ, tự tham quan, mở thẻ từ trang mục. Chưa đo fps máy thật.

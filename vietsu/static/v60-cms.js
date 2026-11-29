@@ -9,7 +9,7 @@
 const WEB=['http:','https:'].includes(location.protocol);
 const GOC_DU_LIEU=/[?&]goc=1/.test(location.search);   // CMS đọc dữ liệu gốc qua khung ẩn
 const MENU={main:['navMain','mobileMain'],hcm:['navHCM','mobileHCM'],characters:['navCharacters','mobileCharacters'],
- spaces:['navSpaces','mobileSpaces'],exam:['[data-vs-exam-new]'],school:['navSchool','mobileSchool']};
+ spaces:['navSpaces','mobileSpaces'],museum:['navMuseum','mobileMuseum'],exam:['[data-vs-exam-new]'],school:['navSchool','mobileSchool']};
 let BAN_VA={};
 
 const escH=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
