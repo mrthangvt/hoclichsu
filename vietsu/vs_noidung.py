@@ -31,7 +31,7 @@ TRUONG: dict[str, dict[str, str]] = {
 }
 TEN_LOAI = {"nhan-vat": "Nhân vật", "trieu-dai": "Triều đại", "su-kien": "Sự kiện", "hcm": "Mốc Hồ Chí Minh",
             "bai-sgk": "Bài SGK", "menu": "Thanh menu", "cai-dat": "Cài đặt"}
-MUC_MENU = ("main", "hcm", "characters", "spaces", "exam", "school")
+MUC_MENU = ("main", "hcm", "characters", "spaces", "museum", "exam", "school")
 MA_RE = re.compile(r"^[A-Za-z0-9:._-]{1,80}$")
 
 

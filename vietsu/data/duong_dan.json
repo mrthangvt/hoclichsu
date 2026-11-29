@@ -2,6 +2,12 @@
 "ghi_chu": "Tạo bằng tools/xuat_duong_dan.py — không sửa tay.",
 "duong_dan": [
 {
+"duong": "bao-tang-quan-su/",
+"ten": "Bảo tàng quân sự",
+"loai": "muc",
+"mo_ta": "Đi bộ tham quan bảo tàng khí tài quân sự 3D: xe tăng, pháo, xe vận tải, máy bay, trực thăng và các chiến dịch đã sử dụng."
+},
+{
 "duong": "bo-de-on-su/",
 "ten": "Bộ đề ôn Sử",
 "loai": "muc",

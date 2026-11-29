@@ -92,7 +92,7 @@ def _csp(path: str) -> str:
     script = "'self' 'unsafe-inline'" + (" https:" if ads else "")
     # V6.2: bản đồ MapLibre — nền OpenFreeMap, ô độ cao AWS Terrarium; thư viện tạo worker từ blob:.
     connect = "'self' https://vi.wikipedia.org https://tiles.openfreemap.org https://s3.amazonaws.com" + (" https:" if ads else "")
-    frame = "https:" if ads else "'none'"
+    frame = "'self' https:" if ads else "'self'"   # V6.5: khung Bộ đề ôn Sử, Bảo tàng quân sự 3D (cùng nguồn)
     up = " upgrade-insecure-requests;" if SITE_URL.startswith("https://") else ""
     return (f"default-src 'self'; script-src {script}; style-src 'self' 'unsafe-inline'; "
             f"img-src 'self' data: blob: https:; font-src 'self' data:; connect-src {connect}; frame-src {frame}; "
