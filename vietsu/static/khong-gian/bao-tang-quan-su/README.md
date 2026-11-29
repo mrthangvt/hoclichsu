@@ -1,4 +1,4 @@
-# Bảo tàng Quân sự 3D (V1.4, 29/11/2026)
+# Bảo tàng Quân sự 3D (V1.5, 29/11/2026)
 
 Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; nhúng trong website qua menu **Bảo tàng quân sự** (`static/v65.js`).
 
@@ -50,4 +50,10 @@ Thêm hiện vật / khu mới: chép GLB (đã nén meshopt + webp, +Y lên, m�
 - **Dáng lái Jeep**: động tác `lai` (Driving, Mixamo) và `coi` (Honking Horn) nướng cho cả 8 nhân vật; chân lấy theo dáng ngồi ghế; phần chân thò dưới sàn xe (y < 0,52) được cắt bằng mặt phẳng cắt riêng cho người lái. Nút 📯 / phím H bấm còi. Tệp động tác nằm ở `vietsu/tools/sa_ban/bao_tang_quan_su/dong_tac/`.
 - **Thao trường mở rộng** x 128–430, z −322–30, có 34 gò đất (`hDat`), xe bám mặt đất và nghiêng theo dốc, lên dốc chậm lại. Người đi bộ không vào thao trường. Xe không đi xuyên qua nhau (mỗi xe 3 vòng tròn va chạm).
 - **Trận đánh xe tăng** khi lái thử khí tài có vũ khí: 10 xe tăng địch (phe đối lập), mỗi lúc 3–4 chiếc, tìm chỗ quanh xe ta, quay tháp pháo và bắn trả; giáp xe ta 100 %, trúng pháo −17…25 %. Phe ta còn gặp 1–2 xe Jeep địch (lính lái + 2 lính đứng bắn M16, `nv/linh-vnch*.glb`). Bản đồ nhỏ đổi sang bản đồ thao trường (đồi gò, xe địch đỏ, Jeep cam). Diệt đủ 10 xe = hoàn thành (lưu `localStorage btqs-xong`), có nút chơi lại.
+
+## V1.5 (29/11/2026)
+- **Điện thoại**: ảnh vân của khí tài, nhân vật được thu nhỏ khi nạp (điện thoại 512 px, ảnh phụ 256 px; máy tính tối đa 1024 px) — trước đó ~600 MB bộ nhớ đồ hoạ làm điện thoại tràn bộ nhớ, trang tự tải lại và mô hình đen. Tỉ lệ điểm ảnh điện thoại 1,25; báo lỗi khi mất ngữ cảnh WebGL.
+- **Trận đánh**: chọn độ khó Dễ / Trung bình / Khó (`DO_KHO`: độ toả đạn, nạp đạn, sát thương, tốc độ xe địch); 5 xe tăng, mỗi lúc 2 chiếc + 1 Jeep. Xe bọc thép chở quân (M113, K-63) chỉ đấu 5 xe Jeep (mỗi lúc 2). Nhãn tên nổi trên đầu mỗi xe địch. Kíp Jeep theo phe đối lập (lính VNCH M16 hoặc bộ đội AK — `nv/linh-qdnd-ban.glb`).
+- **Thao trường nhẹ hơn**: vào thao trường thì ẩn toàn bộ khuôn viên bảo tàng, dừng cập nhật khách tham quan; nhạc nền tạm dừng khi lái thử / bay thử (chỉ còn tiếng hiệu ứng).
+- **Giao diện**: thẻ hiện vật hiện giữa màn hình, chữ to hơn (ngắm quanh thì ẩn thẻ); thanh nút đầu trang vuốt ngang được trên điện thoại; HUD trận đánh trên điện thoại nằm góc trên trái, hiện đủ.
 

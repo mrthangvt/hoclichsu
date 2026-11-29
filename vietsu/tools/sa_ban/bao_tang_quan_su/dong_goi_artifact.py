@@ -20,9 +20,9 @@ h = h.replace('"three":"../thanh-co-quang-tri/vendor/three/three.module.min.js",
 h = h.replace('<link rel="stylesheet" href="../../static/fonts/be-vietnam-pro.css" onerror="this.remove()">', '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">')
 assert "./chung/" in h; (D / "index.html").write_text(h, encoding="utf-8")
 a = (D / "js/app.js").read_text(encoding="utf-8")
-cu = "const napGLB = (u) => new Promise((ok, loi) => loader.load(u, ok, undefined, loi));"
+cu = "const napGLB0 = (u) => new Promise((ok, loi) => loader.load(u, ok, undefined, loi));"
 assert cu in a and "const DUNG_CHUNG = '../thanh-co-quang-tri/';" in a
-a = a.replace("const DUNG_CHUNG = '../thanh-co-quang-tri/';", "const DUNG_CHUNG = 'chung/';").replace(cu, """const napGLB = async (u) => {   // bản Artifact: GLB dạng base64
+a = a.replace("const DUNG_CHUNG = '../thanh-co-quang-tri/';", "const DUNG_CHUNG = 'chung/';").replace(cu, """const napGLB0 = async (u) => {   // bản Artifact: GLB dạng base64
   const r = await fetch(u + '.b64.txt'); if (!r.ok) throw new Error('Không tải được ' + u);
   const s = atob((await r.text()).trim()); const b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i);
   return new Promise((ok, loi) => loader.parse(b.buffer, '', ok, loi));

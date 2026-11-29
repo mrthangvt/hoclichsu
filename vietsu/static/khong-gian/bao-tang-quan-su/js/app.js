@@ -25,7 +25,7 @@ const MAU_PHE = (p) => /nhân dân/i.test(p) ? 'ta' : 'ho';
 /* ---------------- khung vẽ ---------------- */
 const canvas = $('#c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MOBILE, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.25 : 2));
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.05;
 renderer.shadowMap.enabled = !MOBILE; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 const scene = new THREE.Scene();
@@ -36,6 +36,7 @@ controls.minDistance = 2.2; controls.maxDistance = 70; controls.maxPolarAngle = 
 controls.rotateSpeed = MOBILE ? 0.7 : 0.55;
 function resize() { const w = innerWidth, h = innerHeight; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
 addEventListener('resize', resize); resize();
+canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); const t = document.getElementById('thongBao'); if (t) { t.textContent = '⚠ Thiết bị hết bộ nhớ đồ hoạ — hãy đóng bớt tab rồi tải lại trang'; t.hidden = false; } });
 
 // bầu trời: dải màu dọc + sương nhẹ ở xa
 {
@@ -44,7 +45,7 @@ addEventListener('resize', resize); resize();
     uniforms: { a: { value: new THREE.Color(0x7fa9d1) }, b: { value: new THREE.Color(0xe9eef0) }, c: { value: new THREE.Color(0xcfc6b0) } },
     vertexShader: 'varying float h;void main(){h=normalize(position).y;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
     fragmentShader: 'uniform vec3 a,b,c;varying float h;void main(){vec3 col=h>0.?mix(b,a,pow(clamp(h,0.,1.),.55)):mix(b,c,clamp(-h*4.,0.,1.));gl_FragColor=vec4(col,1.);}' });
-  scene.add(new THREE.Mesh(g, m));
+  { const troi = new THREE.Mesh(g, m); troi.userData.giu = true; scene.add(troi); }
   // ánh phản chiếu môi trường (bầu trời + mặt đất) cho vỏ kim loại máy bay, xe tăng
   const env = new THREE.Scene(); env.add(new THREE.Mesh(g, m));
   const dat = new THREE.Mesh(new THREE.CircleGeometry(1100, 16).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0x6f7a55 })); dat.position.y = -2; env.add(dat);
@@ -203,7 +204,7 @@ function phang(w, d, x, y, z, mat, ry = 0, lap = 1) {
 function dungKhuonVien() {
   // cỏ
   { const g = new THREE.PlaneGeometry(900, 900); g.rotateX(-Math.PI / 2); const uv = g.attributes.uv; for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) * 110, uv.getY(i) * 110);
-    const m = new THREE.Mesh(g, MAT.co); m.position.set(0, 0, -120); m.receiveShadow = true; scene.add(m); }
+    const m = new THREE.Mesh(g, MAT.co); m.position.set(0, 0, -120); m.receiveShadow = true; m.userData.giu = true; scene.add(m); }
   // quảng trường cổng + sân nền dưới hai nhà trưng bày + sân máy bay ném bom
   phang(70, 30, 0, 0.02, 42, MAT.be);
   phang(24, 112, -16, 0.02, -31, MAT.be); phang(24, 112, 16, 0.02, -31, MAT.be);
@@ -226,7 +227,7 @@ function dungKhuonVien() {
   bienKhu(-8.5, 30, 'KHU 1 · XE TĂNG – THIẾT GIÁP', '1954 – 1975', -0.5);
   bienKhu(8.5, 30, 'KHU 2 · PHÁO BINH – XE VẬN TẢI', '1954 – 1975', 0.5);
   bienKhu(6, -110, 'KHU 3 · MÁY BAY – TRỰC THĂNG', 'Sân trưng bày ngoài trời', 0);
-  dungDuongXe(); dungThaoTruong();
+  dungDuongXe(); { const n0 = scene.children.length; dungThaoTruong(); for (const o of scene.children.slice(n0)) o.userData.giu = true; }
   // nhà khu 4 (sắp mở): tàu thuyền chiến các thời kỳ
   nhaKhu4(-62, 40);
   // cột đèn dọc trục chính
@@ -383,7 +384,23 @@ function trongCay() {
 
 /* ---------------- nạp mô hình ---------------- */
 const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-const napGLB = (u) => new Promise((ok, loi) => loader.load(u, ok, undefined, loi));
+const napGLB0 = (u) => new Promise((ok, loi) => loader.load(u, ok, undefined, loi));
+// Thu nhỏ ảnh vân sau khi nạp: điện thoại 512 px (ảnh phụ: pháp tuyến, nhám 256 px), máy tính tối đa 1024 px.
+// 24 khí tài + 10 nhân vật để nguyên ảnh 1024–2048 px cần ~600 MB bộ nhớ đồ hoạ → điện thoại tràn bộ nhớ, trang tự tải lại, mô hình đen.
+const VAN_DA = new WeakSet();
+function thuNhoVan(t, lim) {
+  if (!t || VAN_DA.has(t) || !t.image || !t.image.width) return; VAN_DA.add(t);
+  const im = t.image; if (im.width <= lim && im.height <= lim) return;
+  const k = lim / Math.max(im.width, im.height), c = document.createElement('canvas'); c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); if (im.close) im.close(); t.image = c; t.needsUpdate = true;
+}
+function thuNho(gl) {
+  const L = MOBILE ? 512 : 1024, L2 = MOBILE ? 256 : 1024;
+  gl.scene.traverse((o) => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+    thuNhoVan(m.map, L); thuNhoVan(m.emissiveMap, L2); for (const k of ['normalMap', 'roughnessMap', 'metalnessMap', 'aoMap']) thuNhoVan(m[k], L2); } });
+  return gl;
+}
+const napGLB = async (u) => thuNho(await napGLB0(u));
 const CLIPS = {};
 // Nhân vật tham quan (nv/*.glb — nướng bằng vietsu/tools/sa_ban/bao_tang_quan_su/bake_khach.py, mỗi tệp có 4 động tác:
 // dung, di, chi (chỉ tay), ngoi (ngồi ghế xe; mông ở gốc toạ độ)). "nguoi_choi": có trong danh sách chọn; còn lại chỉ làm khách.
@@ -570,15 +587,15 @@ function mayQuay(dt) {
   sun.position.copy(NV.pos).add(SUN_OFF); sun.target.position.copy(NV.pos);
 }
 function batNgam(h) { NGAM.on = true; NGAM.h = h; controls.autoRotate = true; controls.autoRotateSpeed = 0.8; controls.maxDistance = 110; const r = Math.max(h.hx, h.hz) * 2.2 + 6; const v = new V3().subVectors(camera.position, controls.target).setLength(r); camera.position.set(h.wx + v.x, Math.max(h.cao * 0.9, 3) + r * 0.25, h.wz + v.z); $('#hvNgam').classList.add('on');
-  // điện thoại: ẩn thẻ để xem được hình, thay bằng dải nút nhỏ
-  if (HEP()) { $('#theHv').hidden = true; document.body.classList.remove('co-the'); $('#ngamTen').textContent = '⟳ ' + h.ten; $('#ngamChip').hidden = false; } }
+  // thẻ hiện ở giữa màn hình: khi ngắm quanh thì ẩn thẻ để xem được hình, thay bằng dải nút nhỏ
+  { $('#theHv').hidden = true; document.body.classList.remove('co-the'); $('#ngamTen').textContent = '⟳ ' + h.ten; $('#ngamChip').hidden = false; } }
 const HEP = () => innerWidth <= 760;
 function tatNgam() { if (!NGAM.on) return; NGAM.on = false; NGAM.ve = true; controls.autoRotate = false; controls.maxDistance = 70; NV.cu.copy(NV.pos); const v = new V3().subVectors(camera.position, controls.target).setLength(9); camera.position.set(NV.pos.x + v.x, 1.55 + 4, NV.pos.z + v.z); $('#hvNgam').classList.remove('on'); $('#ngamChip').hidden = true; }
 
 /* ---------------- chọn bằng chuột / chạm ---------------- */
 const ray = new THREE.Raycaster(), _p2 = new THREE.Vector2(), matDat = new THREE.Plane(new V3(0, 1, 0), 0);
 let bam = null;
-canvas.addEventListener('pointerdown', (e) => { bam = { x: e.clientX, y: e.clientY, t: performance.now() }; if (DA_VAO && NHAC.on && NHAC.el.paused) nhacPhat(); if (DA_VAO) amKhoi(); });
+canvas.addEventListener('pointerdown', (e) => { bam = { x: e.clientX, y: e.clientY, t: performance.now() }; if (DA_VAO && NHAC.on && NHAC.el.paused && !LT.on && !BAY.g) nhacPhat(); if (DA_VAO) amKhoi(); });
 canvas.addEventListener('pointerup', (e) => {
   if (BAY.g) { bam = null; return; }
   if (LT.on) { if (bam && Math.hypot(e.clientX - bam.x, e.clientY - bam.y) < 7 && performance.now() - bam.t < 400) LT.banCho = true; bam = null; return; }
@@ -919,6 +936,7 @@ function batLaiThu(h) {
   if (XE.on) xuongXe(); dungTuDong(); tatNgam(); dongThe(); amKhoi();
   LT.tro = { x: NV.pos.x, z: NV.pos.z, yaw: NV.yaw };
   chuyenCanh(() => {
+    anBaoTang(true); nhacTamDung(true);
     const { g, B } = chuanBiLT(h); LT.g = g; LT.B = B; LT.h = h; LT.kieu = kieuLT(h);
     LT.v = 0; LT.w = 0; LT.lai = 0; LT.thapYaw = 0; LT.nang = 0; LT.napT = 0; LT.xd = [0, 0]; LT.giat = 0;
     LT.dai = (h.hz - (h.be === false ? 0.2 : 0.8)); LT.rong = (h.hx - (h.be === false ? 0.2 : 0.8));
@@ -932,13 +950,13 @@ function batLaiThu(h) {
       + (B.dau ? (MOBILE ? '' : ' · Space / bấm chuột: bắn pháo') : '') + (B.sm ? (MOBILE ? '' : ' · giữ E: súng máy') : '') + (sung ? '' : ' · xe này không có vũ khí');
     $('#ltBan').hidden = !B.dau; $('#ltSm').hidden = !B.sm; $('#ltNut').hidden = !(B.dau || B.sm);
     $('#ltHud').hidden = false; document.body.classList.add('lai-thu'); NGAM_MUC.visible = !!(B.dau || B.sm);
-    thongBao(TRAN.on ? `⚔ Trận đánh: tiêu diệt ${TRAN.tong} xe tăng địch — xe địch sẽ bắn trả!` : LT.kieu === 'keo' ? 'Kéo để ngắm, bấm 🔥 Bắn' : 'Thao trường lái thử: chạy thử trên đồi gò');
+    thongBao(TRAN.on ? 'Chọn độ khó để bắt đầu trận đánh' : LT.kieu === 'keo' ? 'Kéo để ngắm, bấm 🔥 Bắn' : 'Thao trường lái thử: chạy thử trên đồi gò');
   });
 }
 function ketThucLT() {
   if (!LT.on) return; giuSungMay(false);
   chuyenCanh(() => {
-    scene.remove(LT.g); LT.g = null; LT.on = false; NV.n.g.visible = !CAM.mot; batXeDich(false); dongCo(false); controls.maxDistance = 70;
+    scene.remove(LT.g); LT.g = null; LT.on = false; anBaoTang(false); nhacTamDung(false); NV.n.g.visible = !CAM.mot; batXeDich(false); dongCo(false); controls.maxDistance = 70;
     const t = LT.tro || { x: 0, z: 50, yaw: Math.PI }; datViTri(t.x, t.z, t.yaw); NV.n.g.position.copy(NV.pos); NV.n.g.rotation.y = NV.yaw;
     $('#ltHud').hidden = true; $('#ltNut').hidden = true; document.body.classList.remove('lai-thu'); NGAM_MUC.visible = false;
   });
@@ -1075,7 +1093,7 @@ function capNhatHieuUng(dt) {
 }
 // điểm rơi dự kiến của phát bắn (vòng ngắm trên mặt đất)
 const NGAM_MUC = new THREE.Mesh(new THREE.RingGeometry(0.7, 1.0, 28).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xff5a3a, transparent: true, opacity: 0.85, depthWrite: false, fog: false }));
-NGAM_MUC.visible = false; scene.add(NGAM_MUC);
+NGAM_MUC.visible = false; NGAM_MUC.userData.giu = true; scene.add(NGAM_MUC);
 function capNhatNgam() {
   const B = LT.B; if (!(B.dau || B.sm)) return; const h = new V3(); const p = B.dau ? nongTheGioi(B, h) : huongSungMay(B, h); if (!p) return;
   const v = h.multiplyScalar(B.dau ? 240 : 420), g = 9.8 * (B.dau ? 0.35 : 0.5), q = p.clone();
@@ -1097,8 +1115,28 @@ $('#hvLaiThu').onclick = () => { if (hvMo) batLaiThu(hvMo); };
 // phe ta (lớp 'ta') còn có 1–2 xe Jeep địch chạy quanh: một lính lái, hai lính đứng sau bắn súng trường.
 // Diệt đủ 10 xe tăng = hoàn thành trải nghiệm khí tài đó (lưu trên máy). Xe, người không đi xuyên qua nhau.
 const XE_DICH = [];                 // xe tăng + Jeep địch đang có trên sân
+// vào thao trường: ẩn toàn bộ khuôn viên bảo tàng (nhà, cây, hiện vật, khách) cho nhẹ máy; ra thì hiện lại
+const AN_DS = [];
+function anBaoTang(on) {
+  if (on) { if (AN_DS.length) return; for (const o of scene.children) if (o.visible && !o.isLight && o !== sun.target && !o.userData.giu) { o.visible = false; AN_DS.push(o); } }
+  else { for (const o of AN_DS) o.visible = true; AN_DS.length = 0; }
+}
+// nhạc nền tạm dừng khi lái thử / bay thử (chỉ còn tiếng động cơ, súng, nổ)
+function nhacTamDung(on) { if (on) NHAC.el.pause(); else if (NHAC.on && DA_VAO) nhacPhat(); }
 const THAN_CHAY = new THREE.MeshStandardMaterial({ color: 0x1d1a17, roughness: 1 });
-const TRAN = { on: false, tong: 10, diet: 0, daRa: 0, hp: 100, cho: 0, ketThuc: false, jeepCho: 0, diem: 0, doT: 0 };
+const TRAN = { on: false, tong: 5, diet: 0, daRa: 0, hp: 100, cho: 0, ketThuc: false, jeepCho: 0, diem: 0, doT: 0, choChon: false, cheDo: 'tang', doKho: 'tb' };
+// độ khó: lech = độ toả đạn địch, nap = thời gian nạp đạn, sat = sát thương lên xe ta, toc = tốc độ xe địch
+const DO_KHO = { de: { ten: 'Dễ', lech: 2.2, nap: 1.7, sat: 0.5, toc: 0.75 }, tb: { ten: 'Trung bình', lech: 1, nap: 1, sat: 1, toc: 1 }, kho: { ten: 'Khó', lech: 0.55, nap: 0.7, sat: 1.3, toc: 1.15 } };
+const DK = () => DO_KHO[TRAN.doKho] || DO_KHO.tb;
+// nhãn tên nổi trên đầu xe địch (luôn thấy, kể cả sau gò đất)
+function nhanTen(chu, mau) {
+  const c = document.createElement('canvas'), k = c.getContext('2d'); k.font = '700 30px system-ui, sans-serif'; const w = Math.ceil(k.measureText(chu).width) + 34; c.width = w; c.height = 50;
+  k.font = '700 30px system-ui, sans-serif'; k.fillStyle = mau; k.beginPath(); k.roundRect ? k.roundRect(0, 0, w, 42, 12) : k.rect(0, 0, w, 42); k.fill();
+  k.beginPath(); k.moveTo(w / 2 - 8, 41); k.lineTo(w / 2 + 8, 41); k.lineTo(w / 2, 50); k.fill(); k.fillStyle = '#fff'; k.textBaseline = 'middle'; k.fillText(chu, 17, 22);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace;
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: t, depthTest: false, depthWrite: false, fog: false, sizeAttenuation: false, transparent: true }));
+  const h = MOBILE ? 0.05 : 0.036; sp.scale.set(h * w / 50, h, 1); sp.center.set(0.5, 0); sp.renderOrder = 20; return sp;
+}
 const UP = new V3(0, 1, 0), _n1 = new V3(), _n2 = new V3(), _n3 = new V3();
 // đặt khối xe lên mặt đất đồi gò: cao trung bình 4 điểm, ngóc/nghiêng theo dốc (mượt dần)
 function datTrenDat(g, st, x, z, yaw, dai, rong, dt = 1) {
@@ -1121,7 +1159,7 @@ function vaChamXe(x, z, yaw, dai, rong, boQua) {
 function phePhe(h) { return h.lop === 'ta' ? 'ta' : 'dich'; }
 // mẫu xe tăng địch: phe đối lập với xe người chơi
 function mauDich() {
-  const ds = LT.h && phePhe(LT.h) === 'ta' ? ['m48a3', 'm41a3', 'm24', 'm113'] : ['t54b', 'pt76', 'k63'];
+  const ds = LT.h && phePhe(LT.h) === 'ta' ? ['m48a3', 'm41a3', 'm24'] : ['t54b', 'pt76'];
   return ds.map((m) => HV.find((h) => h.ma === m)).filter((h) => h && h.md);
 }
 function taoXeTang(h) {
@@ -1144,7 +1182,8 @@ function raXeTang() {
   const h = mau[TRAN.daRa % mau.length]; let d = XE_DICH.find((x) => x.loai === 'tang' && x.an && x.h === h);
   if (!d) d = taoXeTang(h);
   const [x, z] = choXuatHien(d.dai, d.rong); d.pos.set(x, 0, z); d.yaw = Math.atan2(NV.pos.x - x, NV.pos.z - z); d.st = {}; d.hp = /^(m48a3|t54b)$/.test(h.ma) ? 2 : 1;
-  d.song = true; d.an = false; d.g.visible = true; d.chayT = 0; d.napT = R(4, 7); d.dich = null; d.thapYaw = 0;
+  d.song = true; d.an = false; d.g.visible = true; d.chayT = 0; d.napT = R(4, 7) * DK().nap; d.dich = null; d.thapYaw = 0; d.vMax = R(4, 6) * DK().toc; if (TRAN.doKho === 'de') d.hp = 1;
+  if (!d.nhan) { d.nhan = nhanTen(h.ten.replace(/^Xe tăng (hạng nhẹ |chủ lực )?/, '').replace(/^Xe /, ''), 'rgba(176,40,28,.92)'); scene.add(d.nhan); } d.nhan.visible = true;
   d.g.traverse((o) => { if (o.isMesh && o.userData.matGoc) { o.material = o.userData.matGoc; delete o.userData.matGoc; } });
   if (d.B.thap) { d.B.thap.position.copy(d.B.thap.userData.p0); d.B.thap.rotation.copy(d.B.thap.userData.r0); }
   for (const l of d.lua) scene.remove(l); d.lua.length = 0;
@@ -1152,13 +1191,15 @@ function raXeTang() {
   TRAN.daRa++;
 }
 // Jeep địch: lính lái (động tác lái xe) + 2 lính đứng thùng sau cầm M16 (động tác DungBan)
-let JEEP_SRC = null, LINH_LAI = null, LINH_BAN = null;
-async function napJeepDich() {
-  if (!JEEP_SRC) JEEP_SRC = napGLB('models/jeep_mb.glb'); if (!LINH_LAI) LINH_LAI = napGLB('nv/linh-vnch.glb'); if (!LINH_BAN) LINH_BAN = napGLB('nv/linh-vnch-ban.glb');
-  return Promise.all([JEEP_SRC, LINH_LAI, LINH_BAN]);
+// kíp lính theo phe đối lập với xe người chơi: xe phe ta lái → lính VNCH (M16); xe Mỹ/VNCH lái → lính QĐND (AK)
+let JEEP_SRC = null; const LINH = {};
+async function napJeepDich(phe) {
+  if (!JEEP_SRC) JEEP_SRC = napGLB('models/jeep_mb.glb');
+  if (!LINH[phe]) LINH[phe] = Promise.all(phe === 'vnch' ? [napGLB('nv/linh-vnch.glb'), napGLB('nv/linh-vnch-ban.glb')] : [napNguoi(7), napGLB('nv/linh-qdnd-ban.glb')]);
+  const [ll, lb] = await LINH[phe]; return [await JEEP_SRC, ll, lb];
 }
 async function taoJeepDich() {
-  const [j, ll, lb] = await napJeepDich(); if (!TRAN.on) return;
+  const phe = phePhe(LT.h) === 'ta' ? 'vnch' : 'qdnd'; const [j, ll, lb] = await napJeepDich(phe); if (!TRAN.on) return;
   const g = new THREE.Group(); const xe = j.scene.clone(true); g.add(xe); scene.add(g); g.visible = false;
   const banh = []; xe.traverse((o) => { if (o.isMesh) { o.castShadow = !MOBILE; } if (/^banh_(truoc|sau)/.test(o.name)) { o.rotation.order = 'YXZ'; banh.push({ o, r: +o.userData.ban_kinh || 0.37, truoc: /truoc/.test(o.name), y0: o.rotation.y }); } });
   const cat = new THREE.Plane(new V3(0, 1, 0), 0), mx = [];
@@ -1170,26 +1211,40 @@ async function taoJeepDich() {
   const ban = [linh(lb, 'DungBan', new V3(0.42, 0.55, -1.05), 0, 1.62), linh(lb, 'DungBan', new V3(-0.42, 0.55, -1.15), 0, 1.62)];
   const d = { loai: 'jeep', g, banh, cat, mx, ban, pos: new V3(), yaw: 0, v: 0, vMax: R(8.5, 11), song: false, an: true, chayT: 0, lua: [], st: {}, lai: 0,
     napT: R(1, 2), loatT: 0, dich: null, dichT: 0, dai: 1.65, rong: 0.85, r: 1.8, hp: 5 };
+  d.nhan = nhanTen(phe === 'vnch' ? 'Jeep địch · lính VNCH' : 'Jeep địch · bộ đội', 'rgba(196,110,24,.92)'); d.nhan.visible = false; scene.add(d.nhan);
   XE_DICH.push(d); return d;
 }
 function raJeep(d) {
-  const [x, z] = choXuatHien(d.dai, d.rong); d.pos.set(x, 0, z); d.yaw = R(0, 6.28); d.st = {}; d.hp = 5; d.song = true; d.an = false; d.g.visible = true; d.chayT = 0; d.v = 0;
+  const [x, z] = choXuatHien(d.dai, d.rong); d.pos.set(x, 0, z); d.yaw = R(0, 6.28); d.st = {}; d.hp = TRAN.doKho === 'de' ? 3 : 5; d.song = true; d.an = false; d.g.visible = true; d.chayT = 0; d.v = 0; d.vMax = R(8.5, 11) * DK().toc; d.nhan.visible = true;
+  if (TRAN.cheDo === 'jeep') TRAN.daRa++;
   d.g.traverse((o) => { if (o.isMesh && o.userData.matGoc) { o.material = o.userData.matGoc; delete o.userData.matGoc; } });
   for (const b of d.ban) { b.visible = true; b.rotation.x = 0; b.position.y = 0.55; } for (const l of d.lua) scene.remove(l); d.lua.length = 0;
 }
+// xe bọc thép chở quân (M113, K-63) chỉ đấu với xe Jeep; xe tăng, pháo: 5 xe tăng (2 chiếc cùng lúc) + 1 Jeep
 function batDauTran() {
-  const B = LT.B; TRAN.on = !!(B.dau || B.sm); TRAN.diet = 0; TRAN.daRa = 0; TRAN.hp = 100; TRAN.cho = 2.5; TRAN.ketThuc = false; TRAN.diem = 0; TRAN.jeepCho = 6;
+  const B = LT.B; TRAN.on = !!(B.dau || B.sm); TRAN.diet = 0; TRAN.daRa = 0; TRAN.hp = 100; TRAN.cho = 2.5; TRAN.ketThuc = false; TRAN.diem = 0; TRAN.jeepCho = 3;
+  TRAN.cheDo = /bọc thép/i.test(LT.h.loai) ? 'jeep' : 'tang'; TRAN.tong = 5;
   for (const t of MUC_TIEU) t.g.visible = !TRAN.on;   // trận đánh: cất bia tập
   veHudTran(); $('#ltMau').hidden = !TRAN.on; $('#ltKq').hidden = true;
-  if (TRAN.on && phePhe(LT.h) === 'ta') { taoJeepDich(); taoJeepDich(); }
+  if (!TRAN.on) return;
+  const coJeep = XE_DICH.filter((d) => d.loai === 'jeep').length, canJeep = TRAN.cheDo === 'jeep' ? 2 : 1;
+  for (let i = coJeep; i < canJeep; i++) taoJeepDich();
+  TRAN.choChon = true; $('#ltDoKhoMoTa').textContent = TRAN.cheDo === 'jeep' ? `${LT.h.ten}: tiêu diệt ${TRAN.tong} xe Jeep địch (mỗi lúc 2 chiếc).` : `${LT.h.ten}: tiêu diệt ${TRAN.tong} xe tăng địch (mỗi lúc 2 chiếc) và xe Jeep địch.`;
+  document.querySelectorAll('#ltDoKho button').forEach((b) => b.classList.toggle('on', b.dataset.do === TRAN.doKho)); $('#ltDoKho').hidden = false;
 }
+document.querySelectorAll('#ltDoKho button').forEach((b) => (b.onclick = () => {
+  TRAN.doKho = b.dataset.do; try { localStorage.setItem('btqs-dokho', TRAN.doKho); } catch (_) {}
+  $('#ltDoKho').hidden = true; TRAN.choChon = false; TRAN.cho = 1.5; TRAN.jeepCho = 2; amKhoi();
+  thongBao(`⚔ ${DK().ten}: tiêu diệt ${TRAN.tong} ${TRAN.cheDo === 'jeep' ? 'xe Jeep' : 'xe tăng'} địch — xe địch sẽ bắn trả!`);
+}));
+try { const k = localStorage.getItem('btqs-dokho'); if (DO_KHO[k]) TRAN.doKho = k; } catch (_) {}
 function donTran() {
-  TRAN.on = false; for (const d of XE_DICH) { scene.remove(d.g); for (const l of d.lua) scene.remove(l); if (d.mx) for (const m of d.mx) { const k = MIXERS.indexOf(m); if (k >= 0) MIXERS.splice(k, 1); } }
+  TRAN.on = false; TRAN.choChon = false; $('#ltDoKho').hidden = true; for (const d of XE_DICH) { scene.remove(d.g); if (d.nhan) scene.remove(d.nhan); for (const l of d.lua) scene.remove(l); if (d.mx) for (const m of d.mx) { const k = MIXERS.indexOf(m); if (k >= 0) MIXERS.splice(k, 1); } }
   XE_DICH.length = 0; for (const d of DAN_DICH) scene.remove(d.m); DAN_DICH.length = 0; for (const t of MUC_TIEU) t.g.visible = true;
   $('#ltKq').hidden = true; $('#ltMau').hidden = true; $('#ltDo').style.opacity = 0;
 }
 function veHudTran() {
-  if (TRAN.on) $('#ltDiem').textContent = `Diệt ${TRAN.diet}/${TRAN.tong} xe tăng` + (TRAN.diem ? ` · ${TRAN.diem} điểm` : '');
+  if (TRAN.on) $('#ltDiem').textContent = `Diệt ${TRAN.diet}/${TRAN.tong} ${TRAN.cheDo === 'jeep' ? 'Jeep' : 'xe tăng'}` + (TRAN.diem ? ` · ${TRAN.diem}đ` : '');
   const m = $('#ltMau i'); if (m) { m.style.width = Math.max(0, TRAN.hp) + '%'; m.style.background = TRAN.hp > 55 ? '#6ccf6a' : TRAN.hp > 25 ? '#e0b43a' : '#e0503a'; }
 }
 function noXeDich(d, diem = true) {
@@ -1197,12 +1252,14 @@ function noXeDich(d, diem = true) {
   const p = d.g.position.clone().setY(d.g.position.y + 1.3); no(p, d.loai === 'jeep' ? 1.2 : 1.8); amPhat('bomno', clamp(1.1 - p.distanceTo(camera.position) / 400, 0.3, 0.95), R(0.95, 1.05));
   d.g.traverse((o) => { if (o.isMesh) { if (!o.userData.matGoc) o.userData.matGoc = o.material; o.material = THAN_CHAY; } });
   if (d.B && d.B.thap) { d.B.thap.position.y += 0.9; d.B.thap.rotation.z += R(-0.4, 0.4); d.B.thap.rotation.x += 0.25; }
-  if (d.ban) for (const b of d.ban) b.visible = false;
+  if (d.ban) for (const b of d.ban) b.visible = false; if (d.nhan) d.nhan.visible = false;
   for (let i = 0; i < (d.loai === 'jeep' ? 3 : 6); i++) { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: TEX_MEM, color: 0xff8a2a, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.userData = { ph: R(0, 6), o: new V3(R(-1.2, 1.2) * d.rong, R(1, 2.2), R(-1.4, 1.4) * d.dai * 0.6) }; scene.add(s); d.lua.push(s); }
   if (!diem) return;
   if (d.loai === 'tang') {
     TRAN.diet++; TRAN.diem += 100; thongBao(`💥 Tiêu diệt ${d.h.ten.replace(/^Xe tăng (hạng nhẹ )?/, '')}! (${TRAN.diet}/${TRAN.tong})`);
     if (TRAN.diet >= TRAN.tong) setTimeout(() => ketQuaTran(true), 2200);
+  } else if (TRAN.cheDo === 'jeep' && TRAN.on) {
+    TRAN.diet++; TRAN.diem += 100; thongBao(`💥 Tiêu diệt xe Jeep địch! (${TRAN.diet}/${TRAN.tong})`); if (TRAN.diet >= TRAN.tong) setTimeout(() => ketQuaTran(true), 2200);
   } else { TRAN.diem += 40; thongBao('💥 Tiêu diệt xe Jeep địch! (+40)'); }
   if (!TRAN.on) { LT.diem += 3; $('#ltDiem').textContent = 'Trúng: ' + LT.diem; }
   veHudTran();
@@ -1225,7 +1282,7 @@ function banDich(d, lon) {
   const muc = LT.g.position.clone().add(_n2.set(0, 1.2, 0)); const kc = p.distanceTo(muc), v = lon ? 170 : 300, g = 9.8 * (lon ? 0.35 : 0.5);
   muc.addScaledVector(_n3.set(Math.sin(NV.yaw), 0, Math.cos(NV.yaw)), LT.v * kc / v * R(0.3, 0.9));   // đón đầu một phần
   const h = muc.sub(p).normalize(); h.y += 0.5 * g * kc / (v * v);
-  const lech = (lon ? 0.006 : 0.02) + kc / 9000 + Math.abs(LT.v) * 0.0018; h.x += R(-lech, lech); h.y += R(-lech, lech) * 0.6; h.z += R(-lech, lech); h.normalize();
+  const lech = ((lon ? 0.006 : 0.02) + kc / 9000 + Math.abs(LT.v) * 0.0018) * DK().lech; h.x += R(-lech, lech); h.y += R(-lech, lech) * 0.6; h.z += R(-lech, lech); h.normalize();
   const m = new THREE.Mesh(vetG, vetDichM); m.scale.set(lon ? 2 : 0.6, lon ? 2 : 0.6, lon ? 6 : 3); scene.add(m);
   DAN_DICH.push({ m, p: p.clone(), v: h.multiplyScalar(v), lon, t: 0, g });
   const am = clamp(1 - p.distanceTo(camera.position) / 320, 0.12, 0.8);
@@ -1247,7 +1304,7 @@ function capNhatDanDich(dt) {
       if (d.lon) { no(trung, xe ? 1.2 : 0.9); amPhat('no', clamp(1.2 - trung.distanceTo(camera.position) / 260, 0.25, 1), R(0.9, 1.1)); }
       else { khoi(trung, 1, 0.4, 0x8a7458); if (xe) { chop(trung, 0.4); if (Math.random() < 0.5) amPhat('trung', 0.35, R(1.3, 1.7)); } }
       const gan = !xe && d.lon && trung.distanceTo(tam) < 5;
-      if (xe || gan) biTrung(d.lon ? (xe ? R(17, 25) : 6) : 1.2);
+      if (xe || gan) biTrung((d.lon ? (xe ? R(17, 25) : 6) : 1.2) * DK().sat);
     }
   }
 }
@@ -1265,14 +1322,14 @@ function ketQuaTran(thang) {
   if (!LT.on) return; TRAN.ketThuc = true; giuSungMay(false); dongCo(false);
   if (thang) { try { const ds = JSON.parse(localStorage.getItem('btqs-xong') || '[]'); if (!ds.includes(LT.h.ma)) ds.push(LT.h.ma); localStorage.setItem('btqs-xong', JSON.stringify(ds)); } catch (_) {} }
   $('#ltKqTieuDe').textContent = thang ? '🏆 Hoàn thành trải nghiệm' : '🔥 Xe đã bị bắn cháy';
-  $('#ltKqNoiDung').textContent = thang ? `Bạn đã điều khiển ${LT.h.ten} tiêu diệt đủ ${TRAN.tong} xe tăng địch · ${TRAN.diem} điểm · giáp còn ${Math.max(0, Math.round(TRAN.hp))}%.`
-    : `${LT.h.ten} đã diệt ${TRAN.diet}/${TRAN.tong} xe tăng địch · ${TRAN.diem} điểm. Mẹo: vừa chạy vừa bắn, nấp sau gò đất khi đang nạp đạn.`;
+  $('#ltKqNoiDung').textContent = thang ? `Bạn đã điều khiển ${LT.h.ten} tiêu diệt đủ ${TRAN.tong} ${TRAN.cheDo === 'jeep' ? 'xe Jeep' : 'xe tăng'} địch (${DK().ten}) · ${TRAN.diem} điểm · giáp còn ${Math.max(0, Math.round(TRAN.hp))}%.`
+    : `${LT.h.ten} đã diệt ${TRAN.diet}/${TRAN.tong} ${TRAN.cheDo === 'jeep' ? 'xe Jeep' : 'xe tăng'} địch · ${TRAN.diem} điểm. Mẹo: vừa chạy vừa bắn, nấp sau gò đất khi đang nạp đạn.`;
   $('#ltKq').hidden = false;
 }
 function choiLai() {
   $('#ltKq').hidden = true; const h = LT.h;
   LT.g.traverse((o) => { if (o.isMesh && o.userData.matGoc) { o.material = o.userData.matGoc; delete o.userData.matGoc; } });
-  for (const d of XE_DICH) { d.song = false; d.an = true; d.g.visible = false; for (const l of d.lua) scene.remove(l); d.lua.length = 0; }
+  for (const d of XE_DICH) { d.song = false; d.an = true; d.g.visible = false; if (d.nhan) d.nhan.visible = false; for (const l of d.lua) scene.remove(l); d.lua.length = 0; }
   for (const d of DAN_DICH) scene.remove(d.m); DAN_DICH.length = 0;
   NV.pos.set(SAN.xp, 0, SAN.zp); NV.yaw = Math.PI / 2; LT.v = 0; LT.st = {};
   batDauTran(); if (!h) return;
@@ -1283,10 +1340,11 @@ function chonDich(d) {
   d.dich = [clamp(NV.pos.x + Math.sin(g) * kc, SAN.x0 + 18, SAN.x1 - 18), clamp(NV.pos.z + Math.cos(g) * kc, SAN.z0 + 18, SAN.z1 - 18)]; d.dichT = R(9, 16);
 }
 function capNhatXeDich(dt, t) {
-  if (TRAN.on && !TRAN.ketThuc) {
-    const song = XE_DICH.filter((d) => d.loai === 'tang' && d.song).length, muon = TRAN.diet >= 6 ? 4 : 3;
-    TRAN.cho -= dt; if (song < muon && TRAN.daRa < TRAN.tong && TRAN.cho <= 0) { raXeTang(); TRAN.cho = R(3, 6); }
-    TRAN.jeepCho -= dt; if (TRAN.jeepCho <= 0) { TRAN.jeepCho = 8; const j = XE_DICH.find((d) => d.loai === 'jeep' && d.an); if (j && XE_DICH.filter((d) => d.loai === 'jeep' && d.song).length < 2) raJeep(j); }
+  if (TRAN.on && !TRAN.ketThuc && !TRAN.choChon) {
+    const song = XE_DICH.filter((d) => d.loai === 'tang' && d.song).length;
+    TRAN.cho -= dt; if (TRAN.cheDo === 'tang' && song < 2 && TRAN.daRa < TRAN.tong && TRAN.cho <= 0) { raXeTang(); TRAN.cho = R(3, 6); }
+    const jSong = XE_DICH.filter((d) => d.loai === 'jeep' && d.song).length, jMax = TRAN.cheDo === 'jeep' ? 2 : 1;
+    TRAN.jeepCho -= dt; if (TRAN.jeepCho <= 0) { TRAN.jeepCho = TRAN.cheDo === 'jeep' ? 4 : 10; const j = XE_DICH.find((d) => d.loai === 'jeep' && d.an); if (j && jSong < jMax && (TRAN.cheDo !== 'jeep' || TRAN.daRa < TRAN.tong)) raJeep(j); }
   }
   for (const d of XE_DICH) {
     if (d.an) continue;
@@ -1311,20 +1369,21 @@ function capNhatXeDich(dt, t) {
         const kc = Math.hypot(NV.pos.x - d.pos.x, NV.pos.z - d.pos.z);
         if (d.B.nong) { const muon = clamp(Math.atan2(hDat(NV.pos.x, NV.pos.z) - d.g.position.y, kc) + 0.01, d.B.nangMin, d.B.nangMax); d.nang = lerp(d.nang, muon, 1 - Math.pow(0.1, dt)); d.B.nong.rotation.x = d.B.nong.userData.r0.x - d.nang; }
         d.napT -= dt;
-        if (TRAN.on && !TRAN.ketThuc && d.napT <= 0 && Math.abs(dt2) < 0.07 && kc < 240) { d.napT = R(5.5, 9); if (d.B.dau || !d.B.thap) banDich(d, true); }
+        if (TRAN.on && !TRAN.ketThuc && d.napT <= 0 && Math.abs(dt2) < 0.07 && kc < 240) { d.napT = R(5.5, 9) * DK().nap; if (d.B.dau || !d.B.thap) banDich(d, true); }
       } else {
         for (const b of d.banh) { b.o.rotation.x += s / b.r; if (b.truoc) b.o.rotation.y = b.y0 + clamp(w, -0.5, 0.5); }
         for (const b of d.ban) b.rotation.y = Math.atan2(NV.pos.x - d.pos.x, NV.pos.z - d.pos.z) - d.yaw;   // lính quay về phía xe ta
         const kc = Math.hypot(NV.pos.x - d.pos.x, NV.pos.z - d.pos.z); d.napT -= dt;
-        if (TRAN.on && !TRAN.ketThuc && kc < 140 && d.napT <= 0) { if (d.loatT <= 0) d.loatT = R(4, 7); d.loatT--; banDich(d, false); d.napT = d.loatT > 0 ? R(0.18, 0.35) : R(2.5, 4.5); }
+        if (TRAN.on && !TRAN.ketThuc && kc < 140 && d.napT <= 0) { if (d.loatT <= 0) d.loatT = R(4, 7); d.loatT--; banDich(d, false); d.napT = d.loatT > 0 ? R(0.18, 0.35) : R(2.5, 4.5) * DK().nap; }
       }
     } else {
       d.chayT -= dt; const k = clamp(d.chayT / 14, 0, 1);
       for (const s of d.lua) { const u = s.userData; s.position.copy(u.o).applyQuaternion(d.g.quaternion).add(d.g.position); s.position.y += Math.sin(t * 9 + u.ph) * 0.25; s.scale.setScalar((1.5 + Math.sin(t * 13 + u.ph) * 0.4) * (0.4 + k)); s.material.opacity = 0.9 * Math.min(1, k * 3); }
       if (Math.random() < dt * 5) khoi(d.g.position.clone().setY(d.g.position.y + 2.5), 1, 2.2, 0x2a2420);
-      if (d.chayT <= 0) { d.an = true; d.g.visible = false; for (const l of d.lua) scene.remove(l); d.lua.length = 0; if (!TRAN.on) raXeTang(); }
+      if (d.chayT <= 0) { d.an = true; d.g.visible = false; if (d.nhan) d.nhan.visible = false; for (const l of d.lua) scene.remove(l); d.lua.length = 0; if (!TRAN.on) raXeTang(); }
     }
     datTrenDat(d.g, d.st, d.pos.x, d.pos.z, d.yaw, d.dai, d.rong, dt);
+    if (d.nhan) d.nhan.position.set(d.pos.x, d.g.position.y + (d.loai === 'jeep' ? 3.4 : (d.h.cao || 3) + 1.6), d.pos.z);
     if (d.cat) { d.g.updateMatrixWorld(true); _n1.set(0, 1, 0).applyQuaternion(d.g.quaternion); d.cat.setFromNormalAndCoplanarPoint(_n1, d.g.localToWorld(_n2.set(0, 0.52, 0))); }
   }
   if (TRAN.on) capNhatDanDich(dt);
@@ -1352,6 +1411,7 @@ function batBay(h) {
   if (XE.on) xuongXe(); if (LT.on) return; dungTuDong(); tatNgam(); dongThe(); amKhoi();
   const ts = BAY_TS[h.ma] || { v: [40, 80] }; BAY.ts = ts; BAY.tro = { x: NV.pos.x, z: NV.pos.z, yaw: NV.yaw };
   chuyenCanh(() => {
+    nhacTamDung(true);
     const md = h.md.clone(true); md.position.y = h.day; const g = new THREE.Group(); g.add(md); BAY.quat = [];
     md.traverse((o) => { if (o.isMesh) { o.castShadow = !MOBILE; delete o.userData.hv; } const e = o.userData; if (e && e.quay_lien_tuc) BAY.quat.push({ o, ax: TRUC_QUAY[e.truc_xoay] || TRUC_QUAY.Z, w: Math.min(+e.vong_phut || 320, 420) * Math.PI / 30 * (/giảm|\(−\)/.test(e.ghi_chu || '') ? -1 : 1) }); });
     BAY.g = g; BAY.h = h; scene.add(g); BAY.truc = !!ts.truc; BAY.dai = h.hz; BAY.cao = h.cao;
@@ -1370,7 +1430,7 @@ function batBay(h) {
 function ketThucBay() {
   if (!BAY.on) return; giuSungBay(false);
   chuyenCanh(() => {
-    scene.remove(BAY.g); BAY.g = null; BAY.on = false; dongCo(false); if (BAY.am) { amDung(BAY.am, 0.4); BAY.am = null; }
+    scene.remove(BAY.g); BAY.g = null; BAY.on = false; dongCo(false); nhacTamDung(false); if (BAY.am) { amDung(BAY.am, 0.4); BAY.am = null; }
     NV.n.g.visible = !CAM.mot; controls.enabled = !CAM.mot; const t = BAY.tro; NV.pos.set(t.x, 0, t.z); datViTri(t.x, t.z, t.yaw); NV.n.g.position.copy(NV.pos);
     $('#bayHud').hidden = true; document.body.classList.remove('dang-bay');
   });
@@ -1604,7 +1664,7 @@ async function moiKhach() {
   const so = MOBILE ? 6 : 13;
   for (let i = 0; i < so; i++) {
     const mi = KHACH_MAU[i % KHACH_MAU.length], mau = MAU_NV[mi]; let src; try { src = await napNguoi(mi); } catch (_) { continue; }
-    const n = taoNguoi(src, mau, mau.vai[(i >> 1) % mau.vai.length]);
+    const n = taoNguoi(src, mau, mau.vai[(i >> 1) % mau.vai.length]); n.mixer._khach = true;
     const nut = NUT[(Math.random() * NUT.length) | 0];
     const k = { n, pos: new V3(nut.x + R(-1, 1), 0, nut.z + R(-1, 1)), yaw: R(0, 6.28), duong: [], cho: R(0, 4), toc: 0, v: R(1.0, 1.3), chi: false, nhin: null };
     k.n.g.position.copy(k.pos); KHACH.push(k);
@@ -1704,9 +1764,9 @@ const dongHo = new THREE.Clock(); let tBD = 0, tGan = 0;
 function vong() {
   requestAnimationFrame(vong);
   const dt = Math.min(dongHo.getDelta(), 0.05);
-  if (DA_VAO) { diChuyenNV(dt); capNhatKhach(dt); capNhatDan(dt); capNhatHieuUng(dt); capNhatBom(dt); if (LT.on) capNhatXeDich(dt, dongHo.elapsedTime); }
+  if (DA_VAO) { diChuyenNV(dt); if (!LT.on) capNhatKhach(dt); capNhatDan(dt); capNhatHieuUng(dt); capNhatBom(dt); if (LT.on) capNhatXeDich(dt, dongHo.elapsedTime); }
   GIO.value = dongHo.elapsedTime;
-  for (const m of MIXERS) m.update(dt);
+  for (const m of MIXERS) { if (LT.on && (m._khach || (NV.n && m === NV.n.mixer))) continue; m.update(dt); }
   mayQuay(dt);
   if (VONG.visible) { vongT -= dt * 1.4; VONG.material.opacity = Math.max(0, vongT); VONG.scale.setScalar(1 + (1 - vongT) * 0.8); if (vongT <= 0) VONG.visible = false; }
   if (DA_VAO) { capNhatNhan(); if ((tGan += dt) > 0.15) { tGan = 0; capNhatGan(); } if ((tBD += dt) > 0.1) { tBD = 0; veBanDo(); } }
