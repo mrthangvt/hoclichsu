@@ -213,3 +213,6 @@ body.dang-bay #nutTour,body.dang-bay #nutDanhMuc{opacity:.45;pointer-events:none
 #ltDoKho .kq-nut{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
 #ltDoKho .kq-nut button{min-width:104px;padding:10px 14px;font-size:15px}
 #ltDoKho small{display:block;margin-top:10px;color:var(--muted);font-size:12.5px}
+
+.nut.doc{border-color:rgba(226,183,104,.7);background:rgba(226,183,104,.16)}
+.nut.doc.on{background:rgba(226,183,104,.38);color:#fff3da}

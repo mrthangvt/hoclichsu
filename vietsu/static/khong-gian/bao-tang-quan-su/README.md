@@ -1,4 +1,4 @@
-# Bảo tàng Quân sự 3D (V1.5, 29/11/2026)
+# Bảo tàng Quân sự 3D (V1.6, 29/11/2026)
 
 Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; nhúng trong website qua menu **Bảo tàng quân sự** (`static/v65.js`).
 
@@ -56,4 +56,11 @@ Thêm hiện vật / khu mới: chép GLB (đã nén meshopt + webp, +Y lên, m�
 - **Trận đánh**: chọn độ khó Dễ / Trung bình / Khó (`DO_KHO`: độ toả đạn, nạp đạn, sát thương, tốc độ xe địch); 5 xe tăng, mỗi lúc 2 chiếc + 1 Jeep. Xe bọc thép chở quân (M113, K-63) chỉ đấu 5 xe Jeep (mỗi lúc 2). Nhãn tên nổi trên đầu mỗi xe địch. Kíp Jeep theo phe đối lập (lính VNCH M16 hoặc bộ đội AK — `nv/linh-qdnd-ban.glb`).
 - **Thao trường nhẹ hơn**: vào thao trường thì ẩn toàn bộ khuôn viên bảo tàng, dừng cập nhật khách tham quan; nhạc nền tạm dừng khi lái thử / bay thử (chỉ còn tiếng hiệu ứng).
 - **Giao diện**: thẻ hiện vật hiện giữa màn hình, chữ to hơn (ngắm quanh thì ẩn thẻ); thanh nút đầu trang vuốt ngang được trên điện thoại; HUD trận đánh trên điện thoại nằm góc trên trái, hiện đủ.
+
+## V1.6 (29/11/2026)
+- **Đường nhựa toàn bộ** (`dungMangDuong`): lối đi bộ và đường xe đều đổ nhựa, dựng thành một khối từ đồ thị đường; góc cua bo cong (vành khuyên đồng tâm, bán kính trong 6 m), ngã ba/ngã tư có cung lượn góc; vạch mép liền + vạch tim đứt 3 m/3 m trên đường xe (cong theo góc cua); vạch qua đường ngựa vằn + vạch dừng ở 3 điểm lối bộ cắt đường xe (0,−100), (0,−195), (−40,40); bãi xe có vạch ô đỗ.
+- **Cây**: bớt một nửa (130 cây máy tính / 60 điện thoại), dùng 6 mẫu cây 3D của sa bàn Điện Biên Phủ (`models/cay.glb`, từ `DBP_3D/web_raw/cay_mau.glb`), tán lá có pháp tuyến hướng ra từ tâm tán + màu xanh biến thiên, lay theo gió.
+- **Âm thanh**: bỏ nhạc nền (đã xoá `audio/nhac-*.mp3`); tiếng bước chân tổng hợp bằng WebAudio theo nhịp bước (chạy thì nặng hơn).
+- **Tốc độ đi**: mặc định *Đi nhanh* (2,5 m/s); nút đổi vòng *Đi chậm* 1,4 → *Đi nhanh* 2,5 → *Chạy* 4,4 m/s; giữ Shift nhanh thêm một bậc.
+- **Giọng đọc giới thiệu**: mở thẻ hiện vật là tự đọc `audio/gioi-thieu/<mã>.mp3` (nút 🔊 / ⏸); chưa có tệp thì đọc tạm bằng giọng tiếng Việt của trình duyệt (nếu có). Tạo mp3 bằng giọng riêng trên Vbee: `vietsu/tools/sa_ban/bao_tang_quan_su/tao_voice_vbee.py` (`--giong` xem mã giọng, `--tao` tạo hàng loạt qua API, `--kich-ban` xuất văn bản để dán tay vào studio.vbee.vn).
 
