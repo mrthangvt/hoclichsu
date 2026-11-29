@@ -92,7 +92,7 @@ export async function start(api){
     if(el.readyState>=1&&Math.abs(el.currentTime-pos)>1.2)el.currentTime=Math.max(0,pos);
     if(el.playbackRate!==D.speed)el.playbackRate=D.speed;
     if(el.paused)el.play().catch(()=>{});
-    MUS.duck+=((voBusy()?.45:1)-MUS.duck)*Math.min(1,(dt||.016)*2.5);   /* hạ nhạc mềm khi có lời dẫn */
+    MUS.duck+=((voBusy()?(m.duck??.45):1)-MUS.duck)*Math.min(1,(dt||.016)*2.5);   /* hạ nhạc mềm khi có lời dẫn */
     const end=Math.min(sg.end-m.start,dur-from);let v=(m.volume??.8)*MUS.duck;v*=Math.min(1,tt/(m.fade_in||2.5));v*=Math.min(1,Math.max(0,(end-tt)/(m.fade_out||3)));el.volume=Math.max(0,Math.min(1,v))}
   window.__MUS=MUS;
 

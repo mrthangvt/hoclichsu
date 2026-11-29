@@ -2133,7 +2133,7 @@
     "simulated": [
      "Thành cổ hôm nay được dựng phỏng theo ảnh chụp trên cao và ảnh khu tháp biểu tượng: tường thành xây lại (gạch cũ, rêu lốm đốm), cầu qua hào ở bốn cổng, bãi cỏ, hàng dừa, lối dạo, quảng trường tròn, gò cỏ có tháp biểu tượng bằng đồng và lầu hương mái ngói vàng. Đây là mô hình biểu tượng, không đo đạc. Khí tài đặt dọc đường dạo, người tham quan, thuyền thả hoa đăng là cảnh minh hoạ, không phải sơ đồ trưng bày thật của di tích.",
      "Hoa đăng, ánh hoàng hôn là hình ảnh biểu tượng.",
-     "Nhạc nền: “Dòng sông phẳng lặng”, bản phối metal tạo bằng AI (phát từ 0:35), chỉ phát khi bật âm thanh. Tệp nhạc hiện chỉ có ở bản chạy trên máy: bản phối mới vẫn dùng giai điệu, lời của bài hát gốc nên cần xác nhận quyền của tác giả trước khi đưa lên bản công khai."
+     "Nhạc nền: đầu hồi (đoạn thả hoa đăng) là “Dòng sông phẳng lặng”, bản hát tự thu âm; từ giây 75 là nhạc Epidemic Sound. Chỉ phát khi bật âm thanh."
     ]
    },
    "state": "memorial",
@@ -2318,13 +2318,14 @@
    ],
    "music": [
     {
-     "src": "audio/nhac/hiep-si.mp3",
-     "start": 0,
+     "src": "audio/nhac/dong-song-phang-lang-hat.mp3",
+     "start": 1,
      "from": 0,
-     "volume": 0.38,
-     "fade_in": 2.5,
+     "volume": 0.8,
+     "fade_in": 1.2,
      "fade_out": 3,
-     "credit": "Nhạc nền: I Will Be Your Knight – Jo Wandrini (Epidemic Sound)"
+     "duck": 0.6,
+     "credit": "Nhạc nền: “Dòng sông phẳng lặng” – bản hát tự thu âm"
     },
     {
      "src": "audio/nhac/vi-thanh.mp3",
