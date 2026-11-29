@@ -116,3 +116,10 @@ body.cine #cineBars{display:block}
 body.cine #cineExit{display:block;pointer-events:none}body.cine #cineExit.show{opacity:1;pointer-events:auto}
 @media (max-width:640px){body.cine #sub{left:14px;right:14px;bottom:calc(8vh + env(safe-area-inset-bottom,0px));font-size:15px}#cineBars i{height:4vh}}
 @media (max-width:480px){.sb-row{gap:4px}.sb-title{min-width:0}#sbName{display:none}.sb-btn.sb-speed{min-width:40px;padding:0 6px}}
+
+/* ghi chú cận cảnh giáp lá cà (hồi 9) */
+#ccnote{position:fixed;left:50%;top:calc(env(safe-area-inset-top,0px) + 86px);transform:translateX(-50%);z-index:30;pointer-events:none;
+  padding:6px 14px;border-radius:999px;background:rgba(10,12,14,.62);color:#f3e6c8;font:italic 500 14px/1.3 'Be Vietnam Pro',system-ui,sans-serif;
+  letter-spacing:.01em;opacity:0;transition:opacity .6s;white-space:nowrap}
+#ccnote.on{opacity:1}
+@media(max-width:600px){#ccnote{font-size:12.5px;top:calc(env(safe-area-inset-top,0px) + 74px)}}

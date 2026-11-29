@@ -42,4 +42,4 @@ Làm trong phiên Claude từ gói ZIP anh Thắng gửi (bản artifact), nay �
 
 ## V2.4.1 – V2.4.2 (29/11/2026)
 - **Hồi 10:** giữ nguyên nhạc nền và lời dẫn cũ; thêm lớp nhạc phụ (`episodes.json › bed`) — bài "Dòng sông phẳng lặng" bản hát tự thu âm phát nhỏ bên dưới từ đoạn thả hoa đăng. Tệp mp3 chưa đưa lên repo (chờ xác nhận quyền tác giả bài hát); thiếu tệp thì lớp này im lặng.
-- **Hồi 9 (từ 0:12):** đôi lính VNCH và QĐND ở chỗ tường vừa bị chiếm đánh giáp lá cà (đá, đánh liên tiếp, né, trúng đòn, lặp lại); máy quay đặt ngang hai người.
+- **Hồi 9 (0:12–0:35), V2.4.3:** cận cảnh hai người lính QĐND và VNCH bỏ súng, đánh giáp lá cà tay không trên mặt đất trong thành, sát đoạn tường phía Nam (tái hiện hình ảnh trong phim "Mưa Đỏ", có dòng ghi chú trên màn hình). Mười nhịp: thủ thế → đấm liên tiếp / đỡ → đá thẳng / né → cùi chỏ / né → húc đầu / trúng đòn → đá vòng / né → đá xoay / đỡ → thủ thế → lao vào nhau → cả hai cùng ngã xuống. Máy quay thấp xoay quanh hai người (kiểu cú máy mới `orbit`), rồi nâng lên góc cao. Trong lúc quay cận ẩn người, xe trong 160 m, tắt đạn vạch, nổ, mũi tên, ghim chữ.

@@ -563,29 +563,53 @@ GRP='vCrawl';for(let k=0;k<Math.round(18*MUL);k++){let ax=R(-180,180),ay=R(-500,
   const h=spawn('V','TruonToi_TaiCho',ax,ay,0,{extra:['KhomChe']});const a=B(ax,ay,0),b=B(tx,ty,0);
   h.userData.run={a,b,dur:a.distanceTo(b)/R(.5,.8),hold:R(20,40),ph:R(0,220),rot:Math.atan2(b.x-a.x,b.z-a.z),cr:'TruonToi_TaiCho',ch:'KhomChe'};h.rotation.y=h.userData.run.rot;runners.push(h)}
 /* VNCH đã lên được góc Đông Nam mặt thành (những ngày cuối) */
-/* V2.4.2: đôi giáp lá cà ở chỗ tường vừa bị chiếm (hồi 9, máy quay bám người đầu tiên của nhóm vBreach):
-   lính VNCH và lính QĐND đối mặt, lần lượt đá (Mixamo "Rifle Turn And Kick"), đánh liên tiếp ("Dual Weapon Combo"),
-   né ("Standing Dodge Left"), trúng đòn (TrungDanNhe). Động tác tải sau, khi vào hồi có nhóm này. */
-GRP='vBreach';const MELEE=[];{const bx=R(150,210),by=-249.6,dy=1.45;
-  const v=spawn('V','DungBan',bx,by,faceTo(0,1),{gun:true});const q=spawn('Q','QuyBan',bx+.15,by+dy,faceTo(0,-1),{gun:true,model:QM()});
-  MELEE.push({q,v,ph:0,ready:false});
-  // dời lính QĐND đứng sẵn quá gần chỗ này trên mặt thành
-  for(const h of NPC){if(h.userData.grp!=='qWall')continue;const hx=h.position.x,hy=-h.position.z;if(Math.hypot(hx-bx,hy-by)<5){const nx=bx+(hx<bx?-7:7);h.position.copy(B(nx,hy,0));h.position.y=groundAt(nx,hy)}}}
-let MELEE_LOAD=false;
-async function loadMelee(){MELEE_LOAD=true;const J=await fetch(ASSETS.clipsMelee||'data/clips_giap_la_ca.json').then(r=>r.json());
-  for(const [side,L] of [['Q',J.Q],['V',J.V]])for(const j of L){const c=THREE.AnimationClip.parse(j);(side==='Q'?clips:clipsV)[c.name]=c}
-  for(const M of MELEE){for(const [h,CL] of [[M.q,clips],[M.v,clipsV]]){const a=h.userData.acts,m=h.userData.mixer;
-      for(const n of ['DaGiapLaCa','DanhCombo','NeTrai','TrungDanNhe'])if(!a[n]&&CL[n]){const x=m.clipAction(CL[n]);x.play();x.setEffectiveWeight(0);a[n]=x}}M.ready=true}}
-/* nhịp một hiệp: QĐND đá (V né rồi trúng đòn) → VNCH đánh liên tiếp (Q né rồi trúng đòn) → nghỉ thế thủ */
-const MEL_A=2.77,MEL_B=3.63,MEL_C=.9,MEL_T=MEL_A+MEL_B+MEL_C;
-function melSet(h,name,restart){const a=h.userData.acts;if(!a[name])return;if(h.userData.mel===name)return;h.userData.mel=name;for(const k in a)a[k].setEffectiveWeight(k===name?1:0);if(restart)a[name].reset().play()}
-function updMelee(T){if(!ACT.has('vBreach'))return;if(!MELEE_LOAD){loadMelee().catch(e=>console.warn('giáp lá cà',e));return}
-  for(const M of MELEE){if(!M.ready)continue;const t=(T+M.ph)%MEL_T;
-    if(t<MEL_A){melSet(M.q,'DaGiapLaCa',true);melSet(M.v,t<1.15?'NeTrai':'TrungDanNhe',true)}
-    else if(t<MEL_A+MEL_B){const u=t-MEL_A;melSet(M.v,'DanhCombo',true);melSet(M.q,u<.9?'NeTrai':'TrungDanNhe',true)}
-    else{melSet(M.q,'QuyBan',true);melSet(M.v,'DungBan',true)}}}
-for(let k=0;k<Math.round(16*MUL);k++){const onS=k%3!==2;const bx=onS?R(120,240):R(248.5,251),by=onS?R(-251,-248.5):R(-240,-140);
+GRP='vBreach';for(let k=0;k<Math.round(16*MUL);k++){const onS=k%3!==2;const bx=onS?R(120,240):R(248.5,251),by=onS?R(-251,-248.5):R(-240,-140);
   const h=spawn('V',['DungBan','QuyBan','DungNgam','KhomChe'][k%4],bx,by,onS?faceTo(R(-.3,.1),1):faceTo(-1,R(-.2,.3)),{flash:true});PT(h.position.clone().add(UP14))}
+/* ======== V2.4.3: cận cảnh giáp lá cà tay không (hồi 9, 0:12–0:36) — tái hiện hình ảnh trong phim "Mưa Đỏ".
+   Một lính QĐND và một lính VNCH bỏ súng, đánh nhau trên mặt đất trong thành, sát chân đoạn tường phía Nam vừa bị chiếm.
+   Động tác Mixamo (kho dong-tac/_moi) chuyển sang hai khung xương, ghép thành từng nhịp đòn — đòn của bên này khớp với đỡ / né / trúng đòn của bên kia,
+   cuối cùng cả hai cùng ngã xuống. Thời gian lấy theo giây của hồi (tua đi, tua lại vẫn đúng). Trong lúc quay cận: ẩn mọi người khác trong 160 m,
+   tắt đạn vạch và nổ để khung hình chỉ có hai người. ======== */
+const CC={x:148,y:-203,gap:1.15,t0:12,t1:36.5,close:false,q:null,v:null,ready:false,load:false};CC.c=B(CC.x,CC.y,0);CC.c.y=groundAt(CC.x,CC.y);CC.d=new THREE.Vector3(0,0,-1);
+GRP='melee';{const qy=CC.y+CC.gap/2,vy=CC.y-CC.gap/2;
+  CC.v=spawn('V','DungNgam',CC.x,vy,faceTo(0,1),{gun:false});CC.q=spawn('Q','DungNgam',CC.x,qy,faceTo(0,-1),{gun:false,model:'B'});
+  for(const h of [CC.q,CC.v])h.position.y=CC.c.y}
+/* kịch bản: [giây bắt đầu (tính từ 0:12), động tác QĐND, động tác VNCH] — đòn bên này đi cùng đỡ / né / trúng đòn bên kia */
+const CC_BEATS=[
+  [0.0,'ThuThe','ThuThe'],          // thủ thế, dò nhau
+  [1.7,'ChanDon','DamLienTiep'],    // VNCH đấm liên tiếp — QĐND đỡ đòn
+  [4.9,'DaThang','NeDon'],          // QĐND đá thẳng — VNCH né
+  [7.1,'NeDon','DamCui'],           // VNCH thúc cùi chỏ — QĐND né
+  [8.8,'HucDau','TrungDanNhe'],     // QĐND húc đầu — VNCH trúng đòn
+  [10.9,'NeDon','DaVong'],          // VNCH đá vòng — QĐND né
+  [12.2,'DaXoay','ChanDon'],        // QĐND đá xoay — VNCH đỡ
+  [15.2,'ThuThe','ThuThe'],         // lùi lại thủ thế, thở dốc
+  [16.9,'DamLienTiep','DamLienTiep'],// lao vào nhau lần cuối
+  [20.1,'NgaNguaChet','NgaTraiChet']// cả hai cùng gục xuống
+];
+const CC_FADE=.25;
+let ccEl=null;function ccNote(on){if(!ccEl){ccEl=document.createElement('div');ccEl.id='ccnote';ccEl.textContent='Tái hiện hình ảnh trong phim Mưa Đỏ';document.body.appendChild(ccEl)}ccEl.classList.toggle('on',on)}
+async function loadCC(){CC.load=true;const J=await fetch(ASSETS.clipsCanChien||'data/clips_can_chien.json').then(r=>r.json());
+  for(const [side,L] of [['Q',J.Q],['V',J.V]])for(const j of L){const c=THREE.AnimationClip.parse(j);(side==='Q'?clips:clipsV)[c.name]=c}
+  for(const [h,CL,k] of [[CC.q,clips,1],[CC.v,clipsV,2]]){const a=h.userData.acts,m=h.userData.mixer;
+    for(const b of CC_BEATS){const n=b[k];if(!a[n]&&CL[n]){const x=m.clipAction(CL[n]);x.play();x.setEffectiveWeight(0);a[n]=x}}}
+  CC.ready=true}
+function ccPose(h,k,u){const a=h.userData.acts;let j=0;while(j<CC_BEATS.length-1&&CC_BEATS[j+1][0]<=u)j++;
+  const cur=CC_BEATS[j],n=cur[k],lt=u-cur[0];const w=j>0?Math.min(1,lt/CC_FADE):1;const pn=j>0?CC_BEATS[j-1][k]:null;
+  for(const key in a){const x=a[key];let wt=0;if(key===n)wt=w;if(key===pn&&pn!==n)wt=1-w;x.setEffectiveWeight(wt);if(wt>0)x.paused=true}
+  const setT=(name,t)=>{const x=a[name];if(!x)return;const d=x.getClip().duration;x.time=/Chet$/.test(name)?Math.min(t,d-.02):((t%d)+d)%d};
+  setT(n,lt);if(pn&&pn!==n&&w<1)setT(pn,cur[0]-CC_BEATS[j-1][0]+lt)}
+function updMelee(T,dt){const S=window.__STORY,D=S&&S.D;const inCh=STATE==='final'&&D&&D.mode==='story'&&D.i===8;const t=inCh?D.t:-1;
+  const close=inCh&&t>=CC.t0-1&&t<=CC.t1;if(close!==CC.close){CC.close=close;trLine.visible=!close;
+    for(const h of NPC){if(h===CC.q||h===CC.v)continue;h.userData.ccHide=close&&h.position.distanceTo(CC.c)<160}
+    for(const tk of tankObjs){if(close){tk.ccv=tk.o.visible;if(tk.o.position.distanceTo(CC.c)<160)tk.o.visible=false}else if(tk.ccv!==undefined){tk.o.visible=tk.ccv;tk.ccv=undefined}}
+    for(const k in LAYERS)LAYERS[k].visible=!close&&k===LAYER;   /* mũi tên, chữ hướng tiến công */
+    for(const b of bunkers)if(b.position.distanceTo(CC.c)<40)b.visible=!close;
+    ccNote(close)}
+  if(close)for(const k in LAYERS)LAYERS[k].visible=false;   /* đổi trạng thái giữa lúc quay cận cũng không hiện lại mũi tên */
+  if(!ACT.has('melee'))return;if(!CC.load){loadCC().catch(e=>console.warn('cận chiến',e));return}if(!CC.ready)return;
+  const u=inCh?t-CC.t0:(STATE==='final'?99:0);   /* ngoài hồi 9 (khám phá tự do): hai người đã nằm xuống */
+  ccPose(CC.q,1,Math.max(0,u));ccPose(CC.v,2,Math.max(0,u))}
 /* QĐND trú dưới hoả lực trong thành */
 const M_CRATE=new THREE.MeshStandardMaterial({color:0x5b4a30,roughness:.9}),M_SLAB=new THREE.MeshStandardMaterial({color:0x8d877c,roughness:.95,flatShading:true});
 const M_CONC2=new THREE.MeshStandardMaterial({color:0x7f7a71,roughness:.97,flatShading:true});
@@ -814,7 +838,7 @@ function updTanks(dt){tankFlashT-=dt;tankFlash.visible=tankFlashT>0&&!FX.reduce;
 /* ---------------- đường đạn lửa giữa 2 bên ---------------- */
 const TR=MOBILE?60:130;const trGeo=new THREE.BufferGeometry();const trPos=new Float32Array(TR*6);trGeo.setAttribute('position',new THREE.BufferAttribute(trPos,3));
 const trMat=new THREE.LineBasicMaterial({color:0xffc070,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,fog:false});
-scene.add(new THREE.LineSegments(trGeo,trMat));
+const trLine=new THREE.LineSegments(trGeo,trMat);scene.add(trLine);
 let pavnPts=[],arvnPts=[];
 function rebuildTracerPts(){pavnPts=[];arvnPts=[];for(const g of ACT){const a=PTS[g];if(!a)continue;(GSIDE[g]==='Q'?pavnPts:arvnPts).push(...a)}for(const r of tracers)r.t=1+Math.random()}
 const tracers=[];for(let i=0;i<TR;i++)tracers.push({t:1+Math.random()});
@@ -1082,7 +1106,7 @@ Object.assign(STATES,{
     pl:{on:true,cx:-20,cy:-60,rx:[340,400],ry:[400,470],zone:CITADEL_ZONE},tk:()=>B(R(-200,200),R(-240,-120),0)},
   bunker_night:{grp:['qRest','qWall'],tanks:null,night:1,lamp:true,fx:{on:true,gap:[7,13],zones:{southFar:.5,citadel:.3,wallE:.2},fire:.04,fires:true,smoke:true,big:.4},pl:{on:false}},
   rain_ruins:{grp:['qRepair','qWall','qBunker'],tanks:null,night:.3,weather:1,fx:{on:true,gap:[8,16],zones:{southFar:.6,citadel:.4},fire:.06,fires:false,smoke:true,big:.3},pl:{on:false}},
-  final:{grp:['vAtk','vRun','vCrawl','vBreach','qWall','qBack','qSwimBack','tanks'],tanks:'front',night:0,layer:'final',
+  final:{grp:['vAtk','vRun','vCrawl','vBreach','qWall','qBack','qSwimBack','tanks','melee'],tanks:'front',night:0,layer:'final',
     fx:{on:true,gap:[.7,1.6],zones:{wallS:.2,wallE:.2,citadel:.3,moatS:.1,wallW:.1,landing:.1},fire:1,fires:true,smoke:true,big:.25},
     pl:{on:true,cx:-20,cy:-80,rx:[360,420],ry:[420,500],zone:CITADEL_ZONE},tk:()=>B(R(-150,200),R(-200,150),0)},
   memorial:{grp:['today'],tanks:null,night:.55,lanterns:true,fx:{on:false,fire:0,fires:false,smoke:false},pl:{on:false}}});
@@ -1161,7 +1185,7 @@ const infoHooks=[],tickHooks=[];
 $('infox').onclick=()=>$('info').hidden=true;
 let showLbl=true;$('lbtn').onclick=function(){showLbl=!showLbl;this.classList.toggle('on',showLbl);this.setAttribute('aria-pressed',showLbl)};
 const pv=new THREE.Vector3();
-function updLabels(){const w=innerWidth,h=innerHeight;for(const l of lbls){pv.copy(l.p).project(camera);const vis=showLbl&&(!l.st||l.st.includes(STATE))&&pv.z<1&&Math.abs(pv.x)<1.1&&Math.abs(pv.y)<1.1&&camera.position.distanceTo(l.p)<2200;
+function updLabels(){const w=innerWidth,h=innerHeight;for(const l of lbls){pv.copy(l.p).project(camera);const vis=showLbl&&!CC.close&&(!l.st||l.st.includes(STATE))&&pv.z<1&&Math.abs(pv.x)<1.1&&Math.abs(pv.y)<1.1&&camera.position.distanceTo(l.p)<2200;
   l.d.classList.toggle('hidden',!vis);if(vis){l.d.style.left=((pv.x+1)/2*w)+'px';l.d.style.top=((1-pv.y)/2*h)+'px'}}}
 
 /* ---------------- góc nhìn ---------------- */
@@ -1214,6 +1238,7 @@ function npcHead(h){if(!h.userData.head){h.traverse(o=>{if(!h.userData.head&&/He
 // anchor: vị trí + hướng tiến của một đối tượng đang chuyển động (thuyền, người bơi, nhân vật theo nhóm)
 function anchor(kind,i=0){
   if(kind==='tank'){const t=tankObjs[i%tankObjs.length];if(!t)return null;const r=t.o.rotation.y;return {pos:t.o.position.clone(),dir:new THREE.Vector3(Math.sin(r),0,Math.cos(r)),obj:t.o}}
+  if(kind==='melee')return {pos:CC.c.clone(),dir:CC.d.clone(),obj:null};
   if(kind==='boat'){const g=boats[i%boats.length];const u=g.userData.boat;return {pos:g.position.clone(),dir:u.b.clone().sub(u.a).setY(0).normalize(),obj:g}}
   const list=kind==='swimmer'?swimmers.filter(h=>h.userData.grp==='qSwim'):NPC.filter(h=>h.userData.grp===kind);if(!list.length)return null;
   const h=list[i%list.length];let dir;if(h.userData.swim){const u=h.userData.swim;dir=u.b.clone().sub(u.a).setY(0).normalize()}else{const r=h.rotation.y;dir=new THREE.Vector3(Math.sin(r),0,Math.cos(r))}
@@ -1223,7 +1248,7 @@ const API={RIVER:[RIVER_A,RIVER_B],AMB,THREE,scene,camera,controls,renderer,B,R,
   aimAll:()=>{for(const m of mixers){m.update(.016);const r=m.getRoot().parent;if(r&&r.userData.gun){r.updateMatrixWorld(true);aimGun(r)}}},  snapNight:()=>{NIGHT=NIGHT_T;applyLight()},towers:()=>TW.map(t=>t.broken&&t.broken.visible),setReduce:v=>{FX.reduce=!!v},setWeather:v=>{WX.user=v?1:0},weather:()=>({user:WX.user,scene:WX.scene,k:WX.k}),setIntact,intact:()=>INTACT,setLayer,layer:()=>LAYER,layerOf:st=>(STATES[st]||{}).layer||(STATES[st]||{}).layerOpt||null,flag:v=>showFlag(v),setLabels:v=>{showLbl=!!v;$('lbtn').classList.toggle('on',showLbl)},
   audio:()=>({on:audioOn,AC,listener,SND,mkBuf}),setAudio,onAudio:f=>audioHooks.push(f),
   stopTween:()=>{tween=null},setWalk,walking:()=>walking,tickHooks,stateHooks,infoHooks,viewHooks,counts:()=>({town:[TOWN.houses,TOWN.trees,TOWN.trench,TOWN.sand],npc:NPC.length,mixers:mixers.length,boom:boomFx.length,bombs:bombs.length,flares:flares.length,children:scene.children.length,calls:renderer.info.render.calls,geo:renderer.info.memory.geometries,tex:renderer.info.memory.textures})};
-API.keepAwake=keepAwake;API.resumeHooks=resumeHooks;API._spawn=spawn;API._clips={Q:clips,V:clipsV};API._flag=flag;API._T=()=>T;API._park=()=>PARK;API._melee=()=>MELEE;API._today=()=>({TD,built:TODAY_BUILT,obj:TODAY_OBJ.length,walk:TD.walk.length,pray:TD.pray.length,boats:TD.boats.length,today:TODAY});API._pull=()=>PULL;
+API.keepAwake=keepAwake;API.resumeHooks=resumeHooks;API._spawn=spawn;API._clips={Q:clips,V:clipsV};API._flag=flag;API._T=()=>T;API._park=()=>PARK;API._cc=()=>CC;API._today=()=>({TD,built:TODAY_BUILT,obj:TODAY_OBJ.length,walk:TD.walk.length,pray:TD.pray.length,boats:TD.boats.length,today:TODAY});API._pull=()=>PULL;
 window.__QT=API;   // để kiểm thử
 setState('wall_fight');applyLight();
 $('loadtxt').textContent='Đang chuẩn bị đồ hoạ…';
@@ -1259,15 +1284,15 @@ renderer.setAnimationLoop(()=>{
   if(!paused){T+=dt;
     const camP=camera.position;
     WU.uTime.value=T;updSwimmers(dt,T);
-    updRunners(T);updBoats(T);PULL.upd(T);updToday(T,dt);updMelee(T);
+    updRunners(T);updBoats(T);PULL.upd(T);updToday(T,dt);updMelee(T,dt);
     const FAR2=Q.far**2;_pm.multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);
     for(const m of mixers){const r=m.getRoot().parent;r.getWorldPosition(tmpV);const d2=tmpV.distanceToSquared(camP);
-      if(r.parent===scene){if(!ACT.has(r.userData.grp)||r.userData.hidden){r.visible=false;continue}_sph.center.copy(tmpV);_sph.center.y+=1;r.visible=d2<FAR2&&_fr.intersectsSphere(_sph);if(!r.visible)continue}else if(!r.parent.visible)continue;
+      if(r.parent===scene){if(!ACT.has(r.userData.grp)||r.userData.hidden||r.userData.ccHide){r.visible=false;continue}_sph.center.copy(tmpV);_sph.center.y+=1;r.visible=d2<FAR2&&_fr.intersectsSphere(_sph);if(!r.visible)continue}else if(!r.parent.visible)continue;
       const sh=!MOBILE&&d2<170*170;if(r.userData.sh!==sh&&r.userData.meshes){r.userData.sh=sh;for(const o of r.userData.meshes)o.castShadow=sh}
       m._acc=(m._acc||0)+dt;if(d2<150*150||(d2<500*500?m._acc>.1:m._acc>.25)){m.update(m._acc);m._acc=0;if(r.userData.gun&&d2<260*260){r.updateMatrixWorld(true);aimGun(r)}if(r.userData.post&&d2<220*220){r.updateMatrixWorld(true);r.userData.post(r,T)}}}
     updFlashes(dt);
     updSmoke(dt);updTracers(dt);updBoom(dt);updPlanes(T,dt);updTanks(dt);
-    if(FX.on&&!INTACT&&T>nextBoom){spawnBoom(randomTarget(),Math.random()<FX.big);nextBoom=T+R(FX.gap[0],FX.gap[1])}
+    if(FX.on&&!INTACT&&!CC.close&&T>nextBoom){spawnBoom(randomTarget(),Math.random()<FX.big);nextBoom=T+R(FX.gap[0],FX.gap[1])}
     updFlares(dt);updWeather(dt);updFlag(T);updLanterns(T,dt);for(const f of tickHooks)f(dt,T);
     for(const g of fires){g.visible=FX.fires&&!INTACT;if(!g.visible)continue;for(const s of g.children)if(s.isSprite){const k=Math.sin(T*9+s.userData.ph)*.5+.5;s.scale.set(3+k*2,4+k*3,1)}if(g.userData.L)g.userData.L.intensity=45+Math.sin(T*13+g.position.x)*15}
     turrets.forEach(t=>t.o.rotation.y=t.base+Math.sin(T*.4+t.ph)*.15);

@@ -1864,7 +1864,8 @@
     "simulated": [
      "Vị trí mũi tiến công và đường rút là minh hoạ; nhãn thời gian mềm (11–16/9).",
      "Vị trí cờ đặt ở cổng Tây theo chú thích ảnh USMC; ngày kéo cờ ghi 15 hoặc 16/9 tuỳ nguồn.",
-     "Cờ giải phóng trên Cổng Tiền hạ xuống khi QĐND rút khỏi thành (đêm 15/9); cờ VNCH hiển thị mờ."
+     "Cờ giải phóng trên Cổng Tiền hạ xuống khi QĐND rút khỏi thành (đêm 15/9); cờ VNCH hiển thị mờ.",
+     "Cận cảnh hai người lính đánh giáp lá cà tay không (0:12–0:35) là tái hiện hình ảnh trong phim “Mưa Đỏ”, không phải một trận đánh có ghi chép cụ thể; động tác lấy từ thư viện Mixamo."
     ]
    },
    "state": "final",
@@ -1883,35 +1884,40 @@
      ]
     },
     {
-     "t": 12,
-     "follow": "vBreach",
-     "i": 0,
-     "off": [
-      -0.75,
-      3.4,
-      0.75
+     "t": 10.5,
+     "orbit": "melee",
+     "r": 3.9,
+     "h": 1.45,
+     "a0": -60,
+     "w": 8,
+     "lh": 0.95,
+     "ref": 10.5
+    },
+    {
+     "t": 34.6,
+     "orbit": "melee",
+     "r": 3.9,
+     "h": 1.45,
+     "a0": -60,
+     "w": 8,
+     "lh": 0.95,
+     "ref": 10.5
+    },
+    {
+     "t": 39,
+     "p": [
+      210,
+      -320,
+      62
      ],
-     "look": [
-      0.75,
-      -0.55
+     "l": [
+      148,
+      -203,
+      0
      ]
     },
     {
-     "t": 33,
-     "follow": "vBreach",
-     "i": 0,
-     "off": [
-      -0.6,
-      -3.2,
-      0.9
-     ],
-     "look": [
-      0.75,
-      -0.55
-     ]
-    },
-    {
-     "t": 36,
+     "t": 43,
      "follow": "vAtk",
      "i": 4,
      "off": [

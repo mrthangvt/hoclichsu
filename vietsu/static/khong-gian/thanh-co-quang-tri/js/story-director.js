@@ -22,7 +22,10 @@ export async function start(api){
     const d=a.dir,s=new THREE.Vector3(-d.z,0,d.x);
     const base=kind==='boat'?a.pos.clone().setY(api.WATER_Y):(a.head&&kind!=='swimmer')?a.head.clone():a.pos.clone();
     return {p:base.clone().addScaledVector(d,-off[0]).addScaledVector(s,off[1]).addScaledVector(UP,off[2]),l:base.clone().addScaledVector(d,look[0]).addScaledVector(UP,look[1])}}   /* look[0]=0: nhìn thẳng vào nhân vật */
-  function pose(k){if(k.p)return {p:B(...k.p),l:B(...k.l)};if(k.view){const v=api.VIEWS[k.view];return {p:v[0].clone(),l:v[1].clone()}}
+  /* orbit: máy quay thấp xoay quanh một điểm (vd. đôi giáp lá cà): r bán kính, h độ cao mắt, a0 góc đầu (độ), w tốc độ (độ/giây), lh độ cao điểm nhìn */
+  function orbit(k){const a=api.anchor(k.orbit,0);if(!a)return null;const c=a.pos,ang=((k.a0||0)+(k.w||10)*(D.t-(k.ref??k.t)))*Math.PI/180;
+    return {p:new THREE.Vector3(c.x+Math.cos(ang)*(k.r||3.5),c.y+(k.h||1.4),c.z+Math.sin(ang)*(k.r||3.5)),l:new THREE.Vector3(c.x,c.y+(k.lh||1.0),c.z)}}
+  function pose(k){if(k.p)return {p:B(...k.p),l:B(...k.l)};if(k.orbit)return orbit(k);if(k.view){const v=api.VIEWS[k.view];return {p:v[0].clone(),l:v[1].clone()}}
     if(k.follow)return follow(k.follow,k.i||0,k.off||[6,3,2.4],k.look||[4,.5],k.high,k.clip);return null}
   const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
   function camAt(e,t){const ks=e.cam;let j=0;while(j<ks.length-1&&ks[j+1].t<=t)j++;const a=pose(ks[j]);if(!a)return null;if(j>=ks.length-1)return a;

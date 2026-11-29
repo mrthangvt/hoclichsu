@@ -16,3 +16,6 @@ Hai mẫu Tripo trong `_KHO-CHUNG/nhan-vat/LinhQDVN1972` (đầu trần, mũ tai
 
 # V2.4.2 (29/11/2026): giáp lá cà
 9. `data/clips_giap_la_ca.json` ({Q:[…], V:[…]}): Mixamo "Rifle Turn And Kick" (DaGiapLaCa), "Dual Weapon Combo" (DanhCombo), "Standing Dodge Left" (NeTrai) chuyển sang cả khung QĐND (`retarget.mjs`) và khung VNCH (`retarget_v.mjs`, đích `vnch.glb`), hông giữ tại chỗ, bớt một nửa số khoá. Tải sau, khi vào hồi có nhóm vBreach.
+
+# V2.4.3 (29/11/2026): cận chiến tay không
+10. `data/clips_can_chien.json` ({Q, V}, tải sau): 12 động tác trong kho `dong-tac/_moi` (Boxing → ThuThe, Body Block → ChanDon, Punching Bag → DamLienTiep, Kicking → DaThang, Esquiva 5 → NeDon, Elbow Punch → DamCui, Headbutt → HucDau, Martelo 2 → DaVong, Chapa-Giratoria → DaXoay, Brutal Assassination → HaGuc, Standing Death Backward/Left 01 → NgaNguaChet/NgaTraiChet). Các FBX này đặt tên xương `mixamorig4:` → `fbxanim2.py` đổi về `mixamorig:` trước khi xuất. Đòn đánh, né giữ hông tại chỗ (bỏ trôi tuyến tính); động tác ngã giữ nguyên chuyển động.
