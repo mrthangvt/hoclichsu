@@ -170,6 +170,8 @@ Theo yêu cầu chủ dự án (mở khóa giao diện cho đúng mục này).
 
 **V6.5.1 — Bảo tàng 3D V1.1 (29/11/2026, theo góp ý chủ dự án):** đi xe Jeep tham quan (tự lái hoặc tự chạy theo lối đi), đổi nhân vật trong bảo tàng, Ngắm quanh trên điện thoại tự ẩn thẻ, nút ⓘ ghi chú về mức độ hoàn thiện của mô hình và lời mời góp ý; công cụ đóng gói Artifact `vietsu/tools/sa_ban/bao_tang_quan_su/dong_goi_artifact.py`.
 
+**V6.5.7 — Bảo tàng 3D V1.6.1 (29/11/2026):** giọng đọc giới thiệu 24 khí tài bằng giọng của chủ dự án (Vbee); thay mẫu A-37B và C-47 mới; sửa xe tăng lơ lửng (hộp bao chính xác, bỏ biên độ khoá hình xích).
+
 **V6.5.6 — Bảo tàng 3D V1.6 (29/11/2026, theo yêu cầu chủ dự án):** toàn bộ đường đổ nhựa, cua bo cong, vạch sơn chuẩn và vạch qua đường; bỏ một nửa cây, thay bằng cây 3D của sa bàn Điện Biên Phủ; bỏ nhạc nền, thêm tiếng bước chân; mặc định đi nhanh, có đi chậm/chạy; giọng đọc giới thiệu khí tài (tệp mp3 tạo bằng Vbee, công cụ `tao_voice_vbee.py`).
 
 **V6.5.5 — Bảo tàng 3D V1.5 (29/11/2026, theo yêu cầu chủ dự án):** sửa điện thoại tự tải lại / mô hình đen (thu nhỏ ảnh vân khi nạp); trận đánh có độ khó Dễ – Trung bình – Khó, 5 xe tăng (2 cùng lúc) + 1 Jeep, xe bọc thép chỉ đấu Jeep, nhãn tên trên đầu xe địch; vào thao trường ẩn khuôn viên bảo tàng, tạm dừng nhạc nền; thẻ hiện vật giữa màn hình chữ to; thanh nút điện thoại vuốt được; HUD trận đánh trên điện thoại hiện đủ.

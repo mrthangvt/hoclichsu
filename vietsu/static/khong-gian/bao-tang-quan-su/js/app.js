@@ -571,7 +571,8 @@ function bienTen(h) {
 async function bayHienVat(h) {
   let gl; try { gl = await napGLB('models/' + h.ma + '.glb'); } catch (e) { console.warn('Không nạp được', h.ma, e); return; }
   const md = gl.scene; md.traverse((o) => { if (o.isMesh) { o.castShadow = !MOBILE; o.receiveShadow = true; o.userData.hv = h.i; HV_MESH.push(o); } });
-  const bb = new THREE.Box3().setFromObject(md), sz = bb.getSize(new V3()), tam = bb.getCenter(new V3());
+  // hộp bao chính xác theo đỉnh: hộp bao nhanh của three.js cộng cả biên độ khoá hình (morph) của xích → xe tăng bị nâng ~0,35 m, trông như bay
+  const bb = new THREE.Box3().setFromObject(md, true), sz = bb.getSize(new V3()), tam = bb.getCenter(new V3());
   const be = h.be === false ? 0 : 0.35;
   const g = new THREE.Group(); g.position.set(h.x, 0, h.z); g.rotation.y = h.yaw; scene.add(g);
   md.position.y = be - bb.min.y; g.add(md); h.md = md; h.day = -bb.min.y;
@@ -1559,7 +1560,7 @@ function batBay(h) {
   chuyenCanh(() => {
     nhacTamDung(true);
     const md = h.md.clone(true); md.position.y = h.day; const g = new THREE.Group(); g.add(md); BAY.quat = [];
-    md.traverse((o) => { if (o.isMesh) { o.castShadow = !MOBILE; delete o.userData.hv; } const e = o.userData; if (e && e.quay_lien_tuc) BAY.quat.push({ o, ax: TRUC_QUAY[e.truc_xoay] || TRUC_QUAY.Z, w: Math.min(+e.vong_phut || 320, 420) * Math.PI / 30 * (/giảm|\(−\)/.test(e.ghi_chu || '') ? -1 : 1) }); });
+    md.traverse((o) => { if (o.isMesh) { o.castShadow = !MOBILE; delete o.userData.hv; } const e = o.userData; if (o.name === 'than' && e && e.goc_do_dat != null) o.rotation.x = 0;   /* máy bay càng đuôi (C-47): thân về tư thế bay */ if (e && e.quay_lien_tuc) BAY.quat.push({ o, ax: TRUC_QUAY[e.truc_xoay] || TRUC_QUAY.Z, w: Math.min(+e.vong_phut || 320, 420) * Math.PI / 30 * (/giảm|\(−\)/.test(e.ghi_chu || '') ? -1 : 1) }); });
     BAY.g = g; BAY.h = h; scene.add(g); BAY.truc = !!ts.truc; BAY.dai = h.hz; BAY.cao = h.cao;
     if (BAY.truc) { BAY.pos.set(0, 30, 20); BAY.v = 0; BAY.vy = 0; } else { BAY.pos.set(0, 150, 160); BAY.v = (ts.v[0] + ts.v[1]) / 2; BAY.ga = 0.55; }
     BAY.q.setFromAxisAngle(Y_UP, Math.PI); BAY.bomCon = ts.bom || 0; BAY.on = true; BAY.roi = false;

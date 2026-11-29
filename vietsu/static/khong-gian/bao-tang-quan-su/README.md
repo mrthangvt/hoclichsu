@@ -64,3 +64,8 @@ Thêm hiện vật / khu mới: chép GLB (đã nén meshopt + webp, +Y lên, m�
 - **Tốc độ đi**: mặc định *Đi nhanh* (2,5 m/s); nút đổi vòng *Đi chậm* 1,4 → *Đi nhanh* 2,5 → *Chạy* 4,4 m/s; giữ Shift nhanh thêm một bậc.
 - **Giọng đọc giới thiệu**: mở thẻ hiện vật là tự đọc `audio/gioi-thieu/<mã>.mp3` (nút 🔊 / ⏸); chưa có tệp thì đọc tạm bằng giọng tiếng Việt của trình duyệt (nếu có). Tạo mp3 bằng giọng riêng trên Vbee: `vietsu/tools/sa_ban/bao_tang_quan_su/tao_voice_vbee.py` (`--giong` xem mã giọng, `--tao` tạo hàng loạt qua API, `--kich-ban` xuất văn bản để dán tay vào studio.vbee.vn).
 
+## V1.6.1 (29/11/2026)
+- **Giọng đọc thật**: 24 tệp `audio/gioi-thieu/<mã>.mp3` đọc bằng giọng "Trường Thắng Documentary" (Vbee, giọng nhân bản của chủ dự án), nội dung đúng hàm `vanBanDoc()`; nén mono 56 kbps (~4,4 MB tổng).
+- **Mẫu mới**: A-37B Dragonfly và C-47 Dakota làm lại từ kho (`_KHO-CHUNG/khi-tai/maybay-A37`, `maybay-C47-dakota`, có ảnh bề mặt WebP). C-47 càng đuôi: khi bay thử, `than.rotation.x = 0` (tư thế bay).
+- **Xe tăng chạm đất**: hộp bao hiện vật tính chính xác theo đỉnh (`Box3.setFromObject(md, true)`); hộp bao nhanh cộng biên độ khoá hình của xích làm xe bị nâng ~0,35 m.
+
