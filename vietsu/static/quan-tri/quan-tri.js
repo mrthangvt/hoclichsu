@@ -79,8 +79,11 @@ function taiGoc(){
           const sach=o=>JSON.parse(JSON.stringify(o));
           const ng={};for(const [k,p] of Object.entries(d.persons)){const {avatar,...r}=p;ng[k]=sach(r);}
           GOC={persons:ng,details:sach(d.details),battles:sach(d.battles||{}),su_kien:sach(d.su_kien),
-            hcm:sach(d.hcmEvents),sgk:sach(d.sgk),chuyen_de:d.chuyen_de?sach(d.chuyen_de):null,duong:sach(w.HLS_DUONG_DAN.bang().theoMa),goc:w.HLS_GOC||'/'};
-          f.src='about:blank';$('#trangThai').textContent='';ok(GOC);
+            hcm:sach(d.hcmEvents),sgk:sach(d.sgk),chuyen_de:d.chuyen_de?sach(d.chuyen_de):null,duong:sach(w.HLS_DUONG_DAN.bang().theoMa),goc:w.HLS_GOC||'/',bai_v66:{}};
+          // V6.6: bài chuyên đề đầy đủ của các thời kỳ (static/v66/chuyen-de) làm nội dung gốc để biên tập.
+          const v66=w.HLS_CHUYEN_DE_V66;
+          (v66?v66.mucLuc().then(ml=>Promise.all(Object.keys(ml).map(ma=>v66.bai(ma).then(h=>{if(h)GOC.bai_v66[ma]=h;})))):Promise.resolve())
+           .catch(()=>{}).then(()=>{f.src='about:blank';$('#trangThai').textContent='';ok(GOC);});
         }catch(e){loi(e);}},400);
         return;
       }
@@ -123,6 +126,7 @@ const LOAI={
 const doanHtml=a=>(a||[]).filter(t=>t&&!/^Nguồn:/i.test(String(t).trim())).map(t=>'<p>'+esc(t)+'</p>').join('');
 function gocGiau(loai,ma,goc){
  const cd=GOC.chuyen_de;
+ if(loai==='trieu-dai'&&GOC.bai_v66&&GOC.bai_v66[ma])return GOC.bai_v66[ma];   // V6.6: bài chuyên đề đầy đủ
  if(loai==='trieu-dai'){const k=cd&&((cd.aliases[ma]&&cd.topics[cd.aliases[ma]])?cd.aliases[ma]:ma);const t=cd&&cd.topics[k];
   return t&&t.paragraphs?doanHtml(t.paragraphs):doanHtml(String(goc.desc||'').split(/\n\s*\n/));}
  if(loai==='nhan-vat'){const f=cd&&cd.figures[ma];const a=goc.bioParagraphs&&goc.bioParagraphs.length?goc.bioParagraphs:(f&&f.paragraphs)||[goc.desc];
