@@ -65,6 +65,13 @@
    "so_ghi_chu": 23,
    "so_muc": 15
   },
+  "letrung": {
+   "ten": "Thời Lê trung hưng (1533–1789)",
+   "v": "eaec1f5080",
+   "so_chu": 3005,
+   "so_ghi_chu": 19,
+   "so_muc": 14
+  },
   "ly": {
    "ten": "Nhà Lý (1009–1225)",
    "v": "ef39a2942f",
@@ -190,6 +197,7 @@
   "hongbang": "vanlang",
   "khuc-duong": "khuc",
   "le-so": "leso",
+  "le-trung-hung": "letrung",
   "minh-thuoc": "minhthuoc",
   "thuc": "aulac",
   "tien-ly": "vanxuan"
