@@ -181,3 +181,30 @@ Theo yêu cầu chủ dự án (mở khóa giao diện cho đúng mục này).
 **V6.5.3 — Bảo tàng 3D V1.3 (29/11/2026, theo yêu cầu chủ dự án):** 8 nhân vật (thêm bộ đội, sơ vin SG, dân Nam Bộ, áo dài SG), sửa tay quặt sau lưng khi chuyển động tác, chỉ tay khi đọc thẻ, sửa dáng ngồi Jeep; xe tăng địch di động nổ cháy ở thao trường; bay thử 11 máy bay (bắn, thả bom, tiếng bay/nổ); góc nhìn thứ nhất cho đi bộ và mọi khí tài; cây đong đưa.
 
 **V6.5.2 — Bảo tàng 3D V1.2 (29/11/2026, theo yêu cầu chủ dự án):** đường xe nhựa riêng, khách đi bộ đi lối gạch riêng (vạch qua đường: khách chờ, xe tự phanh); thao trường lái thử – bắn thử cho 13 khí tài khu 1, 2 (lái, tháp pháo ngắm theo máy quay, pháo + súng máy, mục tiêu đổ khi trúng); tiếng động cơ, pháo, súng máy, nổ từ kho âm thanh chung.
+
+## V6.6 — Bài chuyên đề đầy đủ cho thời kỳ, bắt đầu từ Nhà Lý (01/12/2026, nhánh `claude/chuyen-de-nha-ly`)
+Theo yêu cầu chủ dự án: nội dung các thời kỳ trên Dòng thời gian quá vắn tắt, chưa đủ để học tập, khảo cứu. Chủ dự án duyệt bố cục và làm mẫu Nhà Lý trước.
+
+**Nội dung** — `vietsu/static/v66/chuyen-de/ly.html` (~5.700 chữ, 19 mục, 69 ghi chú nguồn):
+thông tin nhanh · bối cảnh ra đời · bảng 9 đời vua · diễn biến 4 giai đoạn · lãnh thổ và kinh đô (Chiếu dời đô, 24 lộ, ba châu phía nam, đòi đất Quảng Nguyên) ·
+tổ chức nhà nước · pháp luật (Hình thư 1042) · kinh tế (tịch điền, đê Cơ Xá, thuế, gấm vóc, Vân Đồn) · quân sự (ngụ binh ư nông, Nùng Trí Cao, kháng chiến chống Tống 1075–1077) ·
+ngoại giao · văn hóa · tín ngưỡng, tôn giáo · giáo dục, khoa cử · nhân vật · suy vong · di sản · dòng thời gian 30 mốc · điểm cần nhớ · 10 câu hỏi ôn tập · nguồn tham khảo.
+- Nguồn (PDF chủ dự án trong `Hoc-lich-su/Tai-Lieu-Su`): Đại Việt sử ký toàn thư (bản dịch 1993, tr. PDF 78–158), Việt Nam sử lược (tr. PDF 38–47),
+  Việt sử toàn thư của Phạm Văn Sơn (tr. 131–160), SGK Lịch sử và Địa lí 7 bài 11–12 (theo dữ liệu `sgk_kntt_lop7.json`), tài liệu bồi dưỡng HSG Sử 10.
+- Viết lại bằng lời mới, không chép nguyên văn. Mỗi đoạn có ghi chú nguồn kèm số trang (hiện thành số [n] và danh sách Ghi chú cuối bài).
+  Chỗ các sách chép khác nhau đều ghi rõ: niên đại trận Như Nguyệt (Toàn thư 1076, SGK 1077), cuộc tiến công sang đất Tống chép hai lần trong Toàn thư,
+  tên húy Cao Tông (Long Trát / Long Cán), số thị nữ bị giết cùng thái hậu Thượng Dương (76 / 72), năm thành lập nhà Trần (tháng chạp Ất Dậu ≈ đầu 1226).
+  Truyện sấm, điềm lạ, “hóa hổ” được ghi là huyền thoại; giả thuyết về gốc Chiêm của điệu Nam Ai, Nam Bình được ghi là giả thuyết.
+
+**Hiển thị** — `vietsu/static/v66.js` (thêm vào `build_v59.py`, `pages.yml`):
+- Mở hồ sơ triều đại có bài (tab Tổng quan) → tải `static/v66/chuyen-de/<mã>.html?v=<mã phiên bản>` và đặt vào khối “Chuyên đề sử liệu” sẵn có, thay các đoạn tóm tắt cũ (giữ dòng nguồn cũ).
+  Không thêm khối, tab, nút; dùng kiểu chữ `.hls-bai` (V6.4) và `HLS_NOI_DUNG.trangTri` để đánh số ghi chú, tự liên kết tên nhân vật.
+- Ưu tiên: bài chuyên đề sửa trong CMS > bài V6.6 > đoạn tóm tắt cũ. Chạy cả khi không có máy chủ (GitHub Pages).
+- CMS (`quan-tri.js`): mục Triều đại → Nhà Lý → “Bài chuyên đề” mở sẵn bài V6.6 làm nội dung gốc để biên tập tiếp.
+- `vietsu/tools/build_chuyen_de.py` (build_v59.py tự gọi): kiểm tra bài chỉ dùng thẻ CMS giữ được (`vs_lamsach.lam_sach` không đổi gì), có đủ Điểm cần nhớ / Câu hỏi ôn tập / Nguồn tham khảo
+  và ghi chú nguồn; sinh `static/v66/chuyen-de/muc-luc.json`. Thêm thời kỳ mới = thêm `<mã triều đại>.html` rồi chạy công cụ này.
+
+**Kiểm tra** (Chrome, 1440 px và 390 px, bản dựng như GitHub Pages; máy chủ FastAPI cục bộ cho CMS): bài hiện đủ 19 mục, 69 ghi chú, 23 liên kết nhân vật (đã sửa tên vua Lý dễ nhầm với vua Lê);
+chuyển tab rồi quay lại không nhân đôi; Nhà Trần không bị ảnh hưởng; không lỗi JS; bản vá CMS thay bài V6.6, xóa bản vá thì bài V6.6 hiện lại; trình biên tập CMS mở đúng bài.
+
+**Tiếp theo**: Trần → Lê sơ → Lê Trung hưng → Nguyễn → các thời kỳ còn lại (mỗi đợt một PR). Câu hỏi chờ chủ dự án: có tách thêm thời kỳ Minh thuộc (1407–1427), Pháp thuộc (1858–1945) không.
