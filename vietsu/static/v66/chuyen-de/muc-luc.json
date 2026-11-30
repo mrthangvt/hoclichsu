@@ -16,6 +16,13 @@
    "so_ghi_chu": 12,
    "so_muc": 10
   },
+  "dinh": {
+   "ten": "Nhà Đinh (968–980)",
+   "v": "351f343013",
+   "so_chu": 1360,
+   "so_ghi_chu": 13,
+   "so_muc": 11
+  },
   "donghan-thuoc": {
    "ten": "Thuộc Đông Hán (43–186)",
    "v": "a8a9891a27",
@@ -58,6 +65,13 @@
    "so_ghi_chu": 14,
    "so_muc": 9
   },
+  "ngo": {
+   "ten": "Nhà Ngô (939–965)",
+   "v": "4688d3f2a9",
+   "so_chu": 1223,
+   "so_ghi_chu": 12,
+   "so_muc": 9
+  },
   "si-nhiep": {
    "ten": "Thời Sĩ Nhiếp (187–226)",
    "v": "bd15246874",
@@ -65,12 +79,26 @@
    "so_ghi_chu": 8,
    "so_muc": 9
   },
+  "su-quan": {
+   "ten": "Loạn mười hai sứ quân (965–968)",
+   "v": "46dfcd7ac1",
+   "so_chu": 1092,
+   "so_ghi_chu": 8,
+   "so_muc": 8
+  },
   "tayhan-thuoc": {
    "ten": "Thuộc Tây Hán (111 TCN – 39)",
    "v": "69a0e9519c",
    "so_chu": 1105,
    "so_ghi_chu": 10,
    "so_muc": 9
+  },
+  "tienle": {
+   "ten": "Nhà Tiền Lê (980–1009)",
+   "v": "e684df5ef8",
+   "so_chu": 1832,
+   "so_ghi_chu": 17,
+   "so_muc": 11
   },
   "trieu-viet-vuong": {
    "ten": "Triệu Việt Vương (548–571)",
