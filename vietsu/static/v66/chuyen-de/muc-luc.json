@@ -58,6 +58,13 @@
    "so_ghi_chu": 11,
    "so_muc": 10
   },
+  "leso": {
+   "ten": "Nhà Lê sơ (1428–1527)",
+   "v": "bbe0fa75ba",
+   "so_chu": 3187,
+   "so_ghi_chu": 23,
+   "so_muc": 15
+  },
   "ly": {
    "ten": "Nhà Lý (1009–1225)",
    "v": "ef39a2942f",
@@ -175,6 +182,7 @@
   "hau-tran": "hautran",
   "hongbang": "vanlang",
   "khuc-duong": "khuc",
+  "le-so": "leso",
   "minh-thuoc": "minhthuoc",
   "thuc": "aulac",
   "tien-ly": "vanxuan"
