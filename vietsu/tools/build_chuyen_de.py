@@ -47,6 +47,8 @@ def kiem_tra(ma: str, html: str) -> dict:
         raise AssertionError(f"{ma}: bài là đoạn HTML, không có html/head/body/script/style")
     if chuan(lam_sach(html)) != chuan(html):
         raise AssertionError(f"{ma}: có thẻ hoặc thuộc tính CMS không giữ được (so với vs_lamsach.lam_sach)")
+    if re.search(r'<p>\s*(<span class="ghi-chu"[^>]*></span>\s*)+</p>', html):
+        raise AssertionError(f"{ma}: đoạn chỉ có ghi chú sẽ bị trang xóa (đoạn trống) — gắn ghi chú vào câu/mục trước")
     tieu_de = re.findall(r"<h2>(.*?)</h2>", html)
     for m in MUC_BAT_BUOC:
         if m not in tieu_de:

@@ -9,6 +9,34 @@
    "so_ghi_chu": 17,
    "so_muc": 12
   },
+  "bacthuoc": {
+   "ten": "Thời kỳ Bắc thuộc (179 TCN – 938)",
+   "v": "189f697d5b",
+   "so_chu": 1820,
+   "so_ghi_chu": 12,
+   "so_muc": 10
+  },
+  "donghan-thuoc": {
+   "ten": "Thuộc Đông Hán (43–186)",
+   "v": "a8a9891a27",
+   "so_chu": 1048,
+   "so_ghi_chu": 11,
+   "so_muc": 8
+  },
+  "hau-ly": {
+   "ten": "Hậu Lý Nam Đế (571–602)",
+   "v": "87644601fa",
+   "so_chu": 751,
+   "so_ghi_chu": 7,
+   "so_muc": 7
+  },
+  "khuc": {
+   "ten": "Họ Khúc và quyền tự chủ (905–938)",
+   "v": "d3996d7d47",
+   "so_chu": 1215,
+   "so_ghi_chu": 11,
+   "so_muc": 10
+  },
   "ly": {
    "ten": "Nhà Lý (1009–1225)",
    "v": "ef39a2942f",
@@ -16,12 +44,68 @@
    "so_ghi_chu": 69,
    "so_muc": 19
   },
+  "namviet": {
+   "ten": "Nam Việt – nhà Triệu (207–111 TCN)",
+   "v": "46b125cadb",
+   "so_chu": 1781,
+   "so_ghi_chu": 14,
+   "so_muc": 11
+  },
+  "ngo-tan-nam-trieu": {
+   "ten": "Thuộc Ngô, Tấn, Tống, Tề, Lương (227–540)",
+   "v": "ba84f9d629",
+   "so_chu": 1571,
+   "so_ghi_chu": 14,
+   "so_muc": 9
+  },
+  "si-nhiep": {
+   "ten": "Thời Sĩ Nhiếp (187–226)",
+   "v": "bd15246874",
+   "so_chu": 1101,
+   "so_ghi_chu": 8,
+   "so_muc": 9
+  },
+  "tayhan-thuoc": {
+   "ten": "Thuộc Tây Hán (111 TCN – 39)",
+   "v": "69a0e9519c",
+   "so_chu": 1105,
+   "so_ghi_chu": 10,
+   "so_muc": 9
+  },
+  "trieu-viet-vuong": {
+   "ten": "Triệu Việt Vương (548–571)",
+   "v": "879e26464d",
+   "so_chu": 999,
+   "so_ghi_chu": 10,
+   "so_muc": 9
+  },
+  "trung-vuong": {
+   "ten": "Trưng Nữ Vương (40–43)",
+   "v": "1a377508c7",
+   "so_chu": 1347,
+   "so_ghi_chu": 12,
+   "so_muc": 10
+  },
+  "tuy-duong": {
+   "ten": "Thuộc Tùy – Đường (603–905)",
+   "v": "bda5badfa1",
+   "so_chu": 1463,
+   "so_ghi_chu": 15,
+   "so_muc": 12
+  },
   "vanlang": {
    "ten": "Văn Lang – thời Hùng Vương (khoảng thế kỷ VII – thế kỷ III TCN)",
    "v": "d9a8ffe2f6",
    "so_chu": 2284,
    "so_ghi_chu": 19,
    "so_muc": 16
+  },
+  "vanxuan": {
+   "ten": "Vạn Xuân – Lý Nam Đế (544–548)",
+   "v": "c1b9f0ce99",
+   "so_chu": 1237,
+   "so_ghi_chu": 12,
+   "so_muc": 10
   },
   "xichquy": {
    "ten": "Xích Quỷ (truyền thuyết)",
@@ -33,6 +117,8 @@
  },
  "bi_danh": {
   "hongbang": "vanlang",
-  "thuc": "aulac"
+  "khuc-duong": "khuc",
+  "thuc": "aulac",
+  "tien-ly": "vanxuan"
  }
 }

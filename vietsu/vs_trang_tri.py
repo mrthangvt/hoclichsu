@@ -27,7 +27,8 @@ def ten_bien_the(ten: str) -> list[str]:
     # (Thái Tông, Thánh Tông, Nhân Tông…) lặp lại ở nhiều triều nên dễ nối nhầm người.
     if len(phan) == 2 and " " in phan[1] and re.fullmatch(r"\S+\s+(Tông|Tổ)", phan[0]):
         phan[0] = phan[1].split()[0] + " " + phan[0]
-    ra = [ten] + phan
+    # Phần tách ra chỉ dùng khi mọi chữ đều viết hoa như tên riêng (bỏ "Bắc triều", "Tiết độ sứ"…).
+    ra = [ten] + [x for x in phan if all(c[:1].isupper() for c in x.split())]
     # Tên đủ dài, ít nhất hai chữ: tránh nối nhầm từ thường.
     return [x for i, x in enumerate(ra) if len(x) >= 5 and " " in x and x not in ra[:i]]
 

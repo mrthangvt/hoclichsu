@@ -189,7 +189,8 @@ function bienThe(ten){
  // V6.6: "Thánh Tông – Trần Hoảng" → "Trần Thánh Tông" thay cho "Thánh Tông" trơn: miếu hiệu trơn
  // (Thái Tông, Thánh Tông, Nhân Tông…) lặp lại ở nhiều triều nên dễ nối nhầm người.
  if(phan.length===2&&/\s/.test(phan[1])&&/^\S+\s+(Tông|Tổ)$/u.test(phan[0]))phan[0]=phan[1].split(/\s+/)[0]+' '+phan[0];
- const ra=[ten,...phan];
+ // Phần tách ra chỉ dùng khi mọi chữ đều viết hoa như tên riêng (bỏ "Bắc triều", "Tiết độ sứ", "thời Hùng Vương"…).
+ const ra=[ten,...phan.filter(x=>x.split(/\s+/).every(c=>/^\p{Lu}/u.test(c)))];
  return ra.filter((x,i)=>x.length>=5&&/\s/.test(x)&&ra.indexOf(x)===i);
 }
 function bangTuKhoa(){
