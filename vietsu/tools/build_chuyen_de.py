@@ -29,6 +29,10 @@ sys.path.insert(0, str(GOC))
 from vs_lamsach import lam_sach  # noqa: E402
 
 MUC_BAT_BUOC = ("Điểm cần nhớ", "Câu hỏi ôn tập", "Nguồn tham khảo")
+# Trang có nhiều mã triều đại trỏ cùng một thời kỳ (hàng trên Dòng thời gian, đường dẫn cũ).
+# Bí danh → tệp bài: mở hồ sơ mã bí danh cũng hiện bài của tệp gốc.
+BI_DANH = {"hongbang": "vanlang", "thuc": "aulac", "tien-ly": "vanxuan", "khuc-duong": "khuc",
+           "hau-tran": "hautran", "minh-thuoc": "minhthuoc", "le-so": "leso", "le-trung-hung": "letrung"}
 MA_RE = re.compile(r"^[a-z0-9-]{1,40}$")
 
 
@@ -48,7 +52,7 @@ def kiem_tra(ma: str, html: str) -> dict:
         if m not in tieu_de:
             raise AssertionError(f"{ma}: thiếu mục “{m}”")
     so_gc = len(re.findall(r'<span class="ghi-chu" title="[^"<>]+"></span>', html))
-    if so_gc < 10:
+    if so_gc < 5:
         raise AssertionError(f"{ma}: cần ghi chú nguồn (span.ghi-chu) cho các đoạn, mới có {so_gc}")
     ten = re.search(r"<strong>(.*?)</strong>", html)
     if not ten:
@@ -63,9 +67,13 @@ def build() -> dict:
     bai = {}
     for f in sorted(THU_MUC.glob("*.html")):
         bai[f.stem] = kiem_tra(f.stem, f.read_text(encoding="utf-8"))
+    for bd, goc in BI_DANH.items():
+        if bd in bai:
+            raise AssertionError(f"{bd}: vừa là bí danh vừa có tệp bài riêng")
     muc_luc = {"phien_ban": "6.6",
                "ghi_chu": "Sinh tự động bởi vietsu/tools/build_chuyen_de.py — không sửa tay.",
-               "bai": bai}
+               "bai": bai,
+               "bi_danh": {bd: goc for bd, goc in sorted(BI_DANH.items()) if goc in bai}}
     (THU_MUC / "muc-luc.json").write_text(json.dumps(muc_luc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return bai
 

@@ -2,12 +2,37 @@
  "phien_ban": "6.6",
  "ghi_chu": "Sinh tự động bởi vietsu/tools/build_chuyen_de.py — không sửa tay.",
  "bai": {
+  "aulac": {
+   "ten": "Âu Lạc (cuối thế kỷ III – đầu thế kỷ II TCN)",
+   "v": "2746e1dcb3",
+   "so_chu": 1901,
+   "so_ghi_chu": 17,
+   "so_muc": 12
+  },
   "ly": {
    "ten": "Nhà Lý (1009–1225)",
-   "v": "1c9f280817",
-   "so_chu": 5716,
+   "v": "ef39a2942f",
+   "so_chu": 5717,
    "so_ghi_chu": 69,
    "so_muc": 19
+  },
+  "vanlang": {
+   "ten": "Văn Lang – thời Hùng Vương (khoảng thế kỷ VII – thế kỷ III TCN)",
+   "v": "d9a8ffe2f6",
+   "so_chu": 2284,
+   "so_ghi_chu": 19,
+   "so_muc": 16
+  },
+  "xichquy": {
+   "ten": "Xích Quỷ (truyền thuyết)",
+   "v": "7f46afa0ea",
+   "so_chu": 1385,
+   "so_ghi_chu": 10,
+   "so_muc": 10
   }
+ },
+ "bi_danh": {
+  "hongbang": "vanlang",
+  "thuc": "aulac"
  }
 }

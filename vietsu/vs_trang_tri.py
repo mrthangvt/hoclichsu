@@ -22,7 +22,12 @@ LOAI_LIEN_KET = ("nhan-vat", "trieu-dai", "su-kien")
 def ten_bien_the(ten: str) -> list[str]:
     """'Trần Hưng Đạo – Trần Quốc Tuấn (1228)' → ['Trần Hưng Đạo – Trần Quốc Tuấn', 'Trần Hưng Đạo', 'Trần Quốc Tuấn']"""
     ten = re.sub(r"\s*\([^)]*\)", "", ten or "").strip()
-    ra = [ten] + [x.strip() for x in re.split(r"\s+[–—-]\s+", ten)]
+    phan = [x.strip() for x in re.split(r"\s+[–—-]\s+", ten)]
+    # V6.6: "Thánh Tông – Trần Hoảng" → "Trần Thánh Tông" thay cho "Thánh Tông" trơn: miếu hiệu trơn
+    # (Thái Tông, Thánh Tông, Nhân Tông…) lặp lại ở nhiều triều nên dễ nối nhầm người.
+    if len(phan) == 2 and " " in phan[1] and re.fullmatch(r"\S+\s+(Tông|Tổ)", phan[0]):
+        phan[0] = phan[1].split()[0] + " " + phan[0]
+    ra = [ten] + phan
     # Tên đủ dài, ít nhất hai chữ: tránh nối nhầm từ thường.
     return [x for i, x in enumerate(ra) if len(x) >= 5 and " " in x and x not in ra[:i]]
 
@@ -34,12 +39,23 @@ def _bang_tu_khoa() -> tuple[re.Pattern | None, dict[str, str]]:
         ds = json.loads(tep.read_text(encoding="utf-8")).get("duong_dan", [])
     except (OSError, ValueError):
         return None, {}
-    bang: dict[str, str] = {}
+    cho: dict[str, set[str]] = {}
+    ten_du: dict[str, str] = {}
     for x in ds:
         if x.get("loai") not in LOAI_LIEN_KET:
             continue
-        for t in ten_bien_the(x.get("ten", "")):
-            bang.setdefault(t, "/" + x["duong"])
+        for i, t in enumerate(ten_bien_the(x.get("ten", ""))):
+            cho.setdefault(t, set()).add("/" + x["duong"])
+            if i == 0:
+                ten_du.setdefault(t, "/" + x["duong"])
+    # V6.6: tên rút gọn trùng giữa nhiều mục (vd. "Thánh Tông" nhà Lý, Trần, Lê) thì không tự liên kết,
+    # trừ khi đó là tên đầy đủ của một mục.
+    bang: dict[str, str] = {}
+    for t, ds_url in cho.items():
+        if len(ds_url) == 1:
+            bang[t] = next(iter(ds_url))
+        elif t in ten_du:
+            bang[t] = ten_du[t]
     if not bang:
         return None, {}
     mau = "|".join(re.escape(t) for t in sorted(bang, key=len, reverse=True))

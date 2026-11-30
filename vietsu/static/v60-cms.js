@@ -185,17 +185,24 @@ function theoDoiHoSo(){
 let TU_KHOA=null;
 function bienThe(ten){
  ten=String(ten||'').replace(/\s*\([^)]*\)/g,'').trim();
- const ra=[ten,...ten.split(/\s+[–—-]\s+/).map(x=>x.trim())];
+ const phan=ten.split(/\s+[–—-]\s+/).map(x=>x.trim());
+ // V6.6: "Thánh Tông – Trần Hoảng" → "Trần Thánh Tông" thay cho "Thánh Tông" trơn: miếu hiệu trơn
+ // (Thái Tông, Thánh Tông, Nhân Tông…) lặp lại ở nhiều triều nên dễ nối nhầm người.
+ if(phan.length===2&&/\s/.test(phan[1])&&/^\S+\s+(Tông|Tổ)$/u.test(phan[0]))phan[0]=phan[1].split(/\s+/)[0]+' '+phan[0];
+ const ra=[ten,...phan];
  return ra.filter((x,i)=>x.length>=5&&/\s/.test(x)&&ra.indexOf(x)===i);
 }
 function bangTuKhoa(){
  if(TU_KHOA)return TU_KHOA;
  const H=window.HLS_DUONG_DAN;let theoMa={};try{theoMa=H?H.bang().theoMa:{};}catch(_){}
- const bang=new Map();
- const them=(ma,ten)=>{if(!theoMa[ma])return;for(const t of bienThe(ten))if(!bang.has(t))bang.set(t,ma);};
+ const bang=new Map(),cho=new Map(),tenDu=new Map();
+ // V6.6: tên rút gọn trùng nhau giữa nhiều mục (vd. "Thánh Tông" của nhà Lý, Trần, Lê) thì không tự liên kết,
+ // trừ khi đó là tên đầy đủ của một mục; tránh nối nhầm sang người khác.
+ const them=(ma,ten)=>{if(!theoMa[ma])return;bienThe(ten).forEach((t,i)=>{if(!cho.has(t))cho.set(t,new Set());cho.get(t).add(ma);if(i===0&&!tenDu.has(t))tenDu.set(t,ma);});};
  if(typeof persons!=='undefined')for(const [ma,p] of Object.entries(persons))them(ma,p&&p.name);
  if(typeof details!=='undefined')for(const [ma,d] of Object.entries(details))them(ma,d&&d.name);
  if(typeof battles!=='undefined')for(const [ma,b] of Object.entries(battles))them(ma,b&&b.name);
+ for(const [t,ds] of cho){if(ds.size===1)bang.set(t,[...ds][0]);else if(tenDu.has(t))bang.set(t,tenDu.get(t));}
  const ten=[...bang.keys()].sort((a,b)=>b.length-a.length).map(t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'));
  TU_KHOA={bang,theoMa,re:ten.length?new RegExp('(?<![\\p{L}\\p{N}])('+ten.join('|')+')(?![\\p{L}\\p{N}])','u'):null};
  return TU_KHOA;

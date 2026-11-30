@@ -12,9 +12,11 @@ let mucLuc=null;const bai=new Map();
 
 function layMucLuc(){
  if(!mucLuc)mucLuc=fetch(THU_MUC+'muc-luc.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null)
-  .then(j=>(j&&j.bai)||{}).catch(()=>({}));
+  .then(j=>({bai:(j&&j.bai)||{},bi_danh:(j&&j.bi_danh)||{}})).catch(()=>({bai:{},bi_danh:{}}));
  return mucLuc;
 }
+// Mã hồ sơ → [mã tệp bài, thông tin] (mã có thể là bí danh, ví dụ le-so → leso).
+function timBai(ml,ma){const goc=ml.bai[ma]?ma:ml.bi_danh[ma];return goc&&ml.bai[goc]?[goc,ml.bai[goc]]:null;}
 function layBai(ma,v){
  if(!bai.has(ma))bai.set(ma,fetch(THU_MUC+encodeURIComponent(ma)+'.html?v='+encodeURIComponent(v||''))
   .then(r=>r.ok?r.text():'').catch(()=>''));
@@ -53,8 +55,8 @@ let hen=0;
 function xem(){
  hen=0;const ma=dangMo();if(!ma)return;
  layMucLuc().then(ml=>{
-  const x=ml[ma];if(!x)return;
-  return Promise.resolve(window.HLS_CMS_SAN).then(()=>layBai(ma,x.v)).then(h=>{if(h)chen(ma,h);});
+  const t=timBai(ml,ma);if(!t)return;
+  return Promise.resolve(window.HLS_CMS_SAN).then(()=>layBai(t[0],t[1].v)).then(h=>{if(h)chen(ma,h);});
  }).catch(e=>console.warn('V6.6 chuyên đề',e));
 }
 function batDau(){
@@ -66,6 +68,8 @@ function batDau(){
  goi();
 }
 // Cho CMS (/admin) đọc bài làm nội dung gốc để biên tập tiếp.
-window.HLS_CHUYEN_DE_V66={mucLuc:layMucLuc,bai:(ma)=>layMucLuc().then(ml=>ml[ma]?layBai(ma,ml[ma].v):'')};
+window.HLS_CHUYEN_DE_V66={
+ cacMa:()=>layMucLuc().then(ml=>[...Object.keys(ml.bai),...Object.keys(ml.bi_danh)]),
+ bai:(ma)=>layMucLuc().then(ml=>{const t=timBai(ml,ma);return t?layBai(t[0],t[1].v):'';})};
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',batDau);else batDau();
 })();
