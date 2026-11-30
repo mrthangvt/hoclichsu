@@ -82,7 +82,7 @@ function taiGoc(){
             hcm:sach(d.hcmEvents),sgk:sach(d.sgk),chuyen_de:d.chuyen_de?sach(d.chuyen_de):null,duong:sach(w.HLS_DUONG_DAN.bang().theoMa),goc:w.HLS_GOC||'/',bai_v66:{}};
           // V6.6: bài chuyên đề đầy đủ của các thời kỳ (static/v66/chuyen-de) làm nội dung gốc để biên tập.
           const v66=w.HLS_CHUYEN_DE_V66;
-          (v66?v66.mucLuc().then(ml=>Promise.all(Object.keys(ml).map(ma=>v66.bai(ma).then(h=>{if(h)GOC.bai_v66[ma]=h;})))):Promise.resolve())
+          (v66?v66.cacMa().then(ds=>Promise.all(ds.map(ma=>v66.bai(ma).then(h=>{if(h)GOC.bai_v66[ma]=h;})))):Promise.resolve())
            .catch(()=>{}).then(()=>{f.src='about:blank';$('#trangThai').textContent='';ok(GOC);});
         }catch(e){loi(e);}},400);
         return;
