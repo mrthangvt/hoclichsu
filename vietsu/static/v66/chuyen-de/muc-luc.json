@@ -37,6 +37,13 @@
    "so_ghi_chu": 7,
    "so_muc": 7
   },
+  "hautran": {
+   "ten": "Nhà Hậu Trần (1407–1414)",
+   "v": "f2f1733ee8",
+   "so_chu": 1888,
+   "so_ghi_chu": 14,
+   "so_muc": 9
+  },
   "ho": {
    "ten": "Nhà Hồ (1400–1407)",
    "v": "aba98f2910",
@@ -158,6 +165,7 @@
   }
  },
  "bi_danh": {
+  "hau-tran": "hautran",
   "hongbang": "vanlang",
   "khuc-duong": "khuc",
   "thuc": "aulac",
