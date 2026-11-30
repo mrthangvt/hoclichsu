@@ -65,6 +65,13 @@
    "so_ghi_chu": 69,
    "so_muc": 19
   },
+  "minhthuoc": {
+   "ten": "Thời thuộc Minh và khởi nghĩa Lam Sơn (1407–1427)",
+   "v": "cee99b0300",
+   "so_chu": 2697,
+   "so_ghi_chu": 20,
+   "so_muc": 11
+  },
   "namviet": {
    "ten": "Nam Việt – nhà Triệu (207–111 TCN)",
    "v": "46b125cadb",
@@ -168,6 +175,7 @@
   "hau-tran": "hautran",
   "hongbang": "vanlang",
   "khuc-duong": "khuc",
+  "minh-thuoc": "minhthuoc",
   "thuc": "aulac",
   "tien-ly": "vanxuan"
  }
