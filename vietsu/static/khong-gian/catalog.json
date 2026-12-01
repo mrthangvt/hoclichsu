@@ -77,6 +77,36 @@
       "year": 1972,
       "url": "engine/2.2.0/sa-ban.html?goi=dien-bien-phu-tren-khong-1972",
       "status": "thu-nghiem"
+    },
+    {
+      "id": "mau-than-1968",
+      "version": "1.1.0",
+      "kind": "battle",
+      "title": "Mậu Thân 1968 – Mùa xuân làm rung chuyển nước Mỹ",
+      "period": "vndcch",
+      "year": 1968,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=mau-than-1968",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "van-tuong-1965",
+      "version": "0.1.0",
+      "kind": "battle",
+      "title": "Vạn Tường 1965",
+      "period": "vndcch",
+      "year": 1965,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=van-tuong-1965",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "ban-pha-mien-bac-1965",
+      "version": "0.1.0",
+      "kind": "battle",
+      "title": "Miền Bắc 1965–1968 – Bầu trời rực lửa",
+      "period": "vndcch",
+      "year": 1965,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=ban-pha-mien-bac-1965",
+      "status": "thu-nghiem"
     }
   ]
 }

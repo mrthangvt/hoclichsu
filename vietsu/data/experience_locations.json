@@ -88,5 +88,35 @@
     "year": 1858,
     "category": "Chiến trận – sa bàn",
     "source_note": "Vị trí đại diện: thành Điện Hải, tả ngạn cửa sông Hàn (16,076 B, 108,222 Đ); sa bàn trải khắp vịnh Đà Nẵng, bán đảo Sơn Trà và tuyến đồn lũy phía nam."
+  },
+  {
+    "id": "mau-than-1968",
+    "kind": "battle",
+    "lat": 10.7835,
+    "lon": 106.7036,
+    "name": "Tết Mậu Thân 1968",
+    "year": 1968,
+    "category": "Chiến dịch – sa bàn",
+    "source_note": "Vị trí đại diện: Đài phát thanh Sài Gòn (một trong các mục tiêu đêm 30 rạng 31/1/1968); sa bàn gồm Khe Sanh, Sài Gòn, Huế, các đô thị miền Nam."
+  },
+  {
+    "id": "van-tuong-1965",
+    "kind": "battle",
+    "lat": 15.3,
+    "lon": 108.852,
+    "name": "Vạn Tường",
+    "year": 1965,
+    "category": "Chiến dịch – sa bàn",
+    "source_note": "Vị trí đại diện: thôn Vạn Tường (xã Bình Hải, Bình Sơn, Quảng Ngãi); vị trí các thôn, bãi đổ bộ, bãi đáp trong sa bàn là ước lượng."
+  },
+  {
+    "id": "ban-pha-mien-bac-1965",
+    "kind": "battle",
+    "lat": 19.862,
+    "lon": 105.795,
+    "name": "Hàm Rồng – Bầu trời miền Bắc",
+    "year": 1965,
+    "category": "Chiến dịch – sa bàn",
+    "source_note": "Vị trí đại diện: cầu Hàm Rồng (Thanh Hóa); sa bàn gồm Quảng Bình, Hà Nội, Hàm Rồng."
   }
 ]

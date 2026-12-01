@@ -298,5 +298,116 @@
         "text": "Hệ thống đồn lũy Liên Trì – Thạc Gián – Nại Hiên chặn bước tiến của liên quân trên bộ."
       }
     ]
+  },
+  {
+    "id": "mau-than-1968",
+    "title": "Mậu Thân 1968 – Mùa xuân làm rung chuyển nước Mỹ",
+    "period": "Tết Mậu Thân 1968",
+    "entity_id": "",
+    "timeline_year": 1968,
+    "mode": "battle3d",
+    "reconstruction_level": "concept",
+    "asset_url": "/khong-gian/engine/2.2.0/sa-ban.html?goi=mau-than-1968",
+    "notes": "Sa bàn 3D (bộ máy 2.2.0, gói packs/mau-than-1968) — tái dựng mô phỏng theo lời dẫn thu âm; số liệu, mốc thời gian theo nguồn trong sources.json; vị trí, số người, số xe là minh họa.",
+    "source_urls": [],
+    "status": "prototype",
+    "hotspots": [
+      {
+        "id": "sai-gon",
+        "name": "Sài Gòn",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Đài phát thanh, Tòa đại sứ Mỹ, Tân Sơn Nhất (31/1/1968)."
+      },
+      {
+        "id": "hue",
+        "name": "Huế",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Trận Huế (31/1 – 24/2/1968)."
+      }
+    ]
+  },
+  {
+    "id": "van-tuong-1965",
+    "title": "Vạn Tường 1965",
+    "period": "17 – 19/8/1965",
+    "entity_id": "",
+    "timeline_year": 1965,
+    "mode": "battle3d",
+    "reconstruction_level": "concept",
+    "asset_url": "/khong-gian/engine/2.2.0/sa-ban.html?goi=van-tuong-1965",
+    "notes": "Sa bàn 3D (bộ máy 2.2.0, gói packs/van-tuong-1965) — tái dựng mô phỏng theo lời dẫn thu âm; số liệu, mốc thời gian theo nguồn trong sources.json; vị trí, số người, số xe là minh họa.",
+    "source_urls": [],
+    "status": "prototype",
+    "hotspots": [
+      {
+        "id": "van-tuong",
+        "name": "Vạn Tường",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Thôn Vạn Tường và các thôn lân cận, nơi diễn ra trận đánh."
+      },
+      {
+        "id": "chu-lai",
+        "name": "Chu Lai",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Căn cứ thủy quân lục chiến Mỹ, nơi xuất phát cuộc hành quân."
+      }
+    ]
+  },
+  {
+    "id": "ban-pha-mien-bac-1965",
+    "title": "Miền Bắc 1965–1968 – Bầu trời rực lửa",
+    "period": "1965 – 1968",
+    "entity_id": "",
+    "timeline_year": 1965,
+    "mode": "battle3d",
+    "reconstruction_level": "concept",
+    "asset_url": "/khong-gian/engine/2.2.0/sa-ban.html?goi=ban-pha-mien-bac-1965",
+    "notes": "Sa bàn 3D (bộ máy 2.2.0, gói packs/ban-pha-mien-bac-1965) — tái dựng mô phỏng theo lời dẫn thu âm; số liệu, mốc thời gian theo nguồn trong sources.json; vị trí, số người, số xe là minh họa.",
+    "source_urls": [],
+    "status": "prototype",
+    "hotspots": [
+      {
+        "id": "ham-rong",
+        "name": "Cầu Hàm Rồng",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Trận địa phòng không bảo vệ cầu Hàm Rồng (3 – 4/4/1965)."
+      },
+      {
+        "id": "quang-binh",
+        "name": "Quảng Bình",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Tuyến giao thông vận tải qua sông Gianh, Đồng Hới."
+      }
+    ]
   }
 ]
