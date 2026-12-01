@@ -55,7 +55,7 @@ scene.add(sun,sun.target);
 const loader=new GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
 const texL=new THREE.TextureLoader();
 // Đường dẫn tài nguyên. Bản artifact Claude ghi đè bằng window.ASSETS (file .glb.txt base64).
-const ASSETS=Object.assign({static:'models/static.glb',qdnd:'models/qdnd.glb',vnch:'models/vnch.glb',lib:'models/thuvien.glb',boat:'models/thuyen.glb',qdvnA:'models/qdvn_a.glb',qdvnB:'models/qdvn_b.glb',m48:'models/m48.glb',m41:'models/m41.glb',clipsMoi:'data/clips_moi.json',
+const ASSETS=Object.assign({static:'models/static.glb',qdnd:'models/qdnd.glb',vnch:'models/vnch.glb',lib:'models/thuvien.glb',boat:'models/thuyen.glb',qdvnA:'models/qdvn_a.glb',qdvnB:'models/qdvn_b.glb',m48:'models/kho/m48a3.glb',m41:'models/kho/m41a3.glb',bt_t54:'models/kho/t54b.glb',bt_pt76:'models/kho/pt76.glb',bt_m46:'models/kho/m46.glb',bt_m113:'models/kho/m113.glb',bt_uh1:'models/kho/uh1h.glb',clipsMoi:'data/clips_moi.json',
   scene:'data/scene.json',rai:'data/rai.json',tex:'tex/'},window.ASSETS||{});
 const files={static:ASSETS.static,qdnd:ASSETS.qdnd,vnch:ASSETS.vnch,lib:ASSETS.lib,boat:ASSETS.boat,qdvnA:ASSETS.qdvnA,qdvnB:ASSETS.qdvnB,m48:ASSETS.m48,m41:ASSETS.m41};
 const progress={};function setProg(k,v){if(!(k in files))return;progress[k]=v;const t=Object.values(progress);const p=t.reduce((a,b)=>a+b,0)/Object.keys(files).length;$('fill').style.width=(p*100).toFixed(0)+'%'}
@@ -441,7 +441,10 @@ const TANKS=[{n:'XeTang_VNCH_0',p:[-203,-150],o:[-1,0]},{n:'XeTang_VNCH_1',p:[-6
 const tankObjs=[];GRP='vTank';
 /* V2.4: thay mẫu M41 cũ (khối thô trong static.glb) bằng mẫu M48A3 / M41A3 dựng từ ảnh (gói HCM 1975, mũi xe và nòng theo +Z).
    Quảng Trị 1972: Thiết đoàn 20 (M48A3) và các thiết đoàn M41 của Lữ đoàn 1 Kỵ binh (xem INFO). */
-const TANK_M={m48:{g:gM48,muz:new THREE.Vector3(0,2.35,3.95)},m41:{g:gM41,muz:new THREE.Vector3(0,2.05,3.3)}};
+/* 01/12/2026 (anh Thắng): thay mẫu Tripo khối liền bằng mẫu Blender của kho chung (models/kho/*.glb, _KHO-CHUNG/khi-tai) — cùng quy ước mũi +Z, gốc ở mặt đất;
+   chớp lửa đặt ở điểm đầu nòng của mẫu (nút dau_nong). Khí tài trưng bày (BT) cũng dùng mẫu kho, trừ pháo cao xạ 37 mm và lựu pháo 105 mm (kho chưa có). */
+const muzOf=(g,d)=>{const n=g.scene.getObjectByName('dau_nong');if(!n)return d;g.scene.updateMatrixWorld(true);return n.getWorldPosition(new THREE.Vector3())};
+const TANK_M={m48:{g:gM48,muz:muzOf(gM48,new THREE.Vector3(0,2.35,3.95))},m41:{g:gM41,muz:muzOf(gM41,new THREE.Vector3(0,2.05,3.3))}};
 function tankMesh(kind,burnt){const o=TANK_M[kind].g.scene.clone(true);o.traverse(m=>{if(m.isMesh){m.castShadow=!MOBILE;m.receiveShadow=!MOBILE;
     if(burnt){m.material=m.material.clone();m.material.color.setRGB(.28,.25,.22);m.material.roughness=1}}});return o}
 const TANK_KIND=['m48','m41','m48','m41'];

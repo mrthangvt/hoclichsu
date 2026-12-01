@@ -14,6 +14,8 @@ const SA_BAN_3D={
  battle1789:{title:'Ngọc Hồi – Đống Đa 1789',href:'khong-gian/ngoc-hoi-dong-da/'},
  war1954:{title:'Điện Biên Phủ 1954',href:'khong-gian/dien-bien-phu/'},
  war1972:{title:'Thành cổ Quảng Trị 1972',href:'khong-gian/thanh-co-quang-tri/'},
+ war1968:{title:'Mậu Thân 1968 – Mùa xuân làm rung chuyển nước Mỹ',href:'khong-gian/engine/2.2.0/sa-ban.html?goi=mau-than-1968'},
+ war1965:{title:'Vạn Tường 1965',href:'khong-gian/engine/2.2.0/sa-ban.html?goi=van-tuong-1965'},
  war1975:{title:'Chiến dịch Hồ Chí Minh 1975',href:'khong-gian/engine/2.2.0/sa-ban.html?goi=ho-chi-minh-1975'}
 };
 
@@ -68,10 +70,10 @@ function saBanButton(){
  const text=document.createElement('div');text.className='vs53-3d-text';
  const tag=document.createElement('span');tag.className='vs53-3d-tag';tag.textContent='ĐÃ CÓ SA BÀN 3D';
  const name=document.createElement('b');name.textContent=item.title;
- const note=document.createElement('small');note.textContent='Tái dựng mô phỏng · mở trong thẻ mới';
+ const note=document.createElement('small');note.textContent='Tái dựng mô phỏng · bấm ⏻ Thoát trong sa bàn để quay lại';
  text.append(tag,name,note);
  const a=document.createElement('a');a.className='v46-3d-button vs53-3d-button';
- a.href=item.href;a.target='_blank';a.rel='noopener noreferrer';
+ a.href=item.href;
  const b3=document.createElement('b');b3.className='v46-3d-badge';b3.textContent='3D';
  a.append(b3,document.createTextNode('Vào sa bàn 3D'));
  box.append(text,a);

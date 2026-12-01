@@ -95,6 +95,11 @@ Trường thêm ở 1.1: `terrain.water` (`"shader"` = nước theo độ sâu),
 
 `sources.json`: `reconstruction` (mức độ phục dựng) và `sources[]`: `title`, `type` (sử liệu, chuyên khảo, bản đồ, OSM, DEM, ảnh quét…), `url` hoặc trang PDF, `license`, `used_for`. Dữ liệu OSM ghi "© OpenStreetMap contributors (ODbL)".
 
+### 3b. Quy chuẩn chung từ 01/12/2026 (bắt buộc cho mọi gói, mọi trang sa bàn)
+- **Nút ⏻ Thoát**: mọi trang sa bàn nạp `khong-gian/chung/thoat.js` (bộ máy đã nạp sẵn trong `engine/*/sa-ban.html`; trang riêng thêm `<script src="../chung/thoat.js" defer>`). Không tự làm nút "về trang chủ" riêng; mã gói muốn mở hộp thì gọi `window.HLS_THOAT.mo()`. Hộp có hai lựa chọn: Không gian lịch sử / Trang chủ.
+- **Nút bắt đầu** ở màn tải ghi "▶ Xem phim" (nút phụ "🧭 Khám phá sa bàn"). Nút vào sa bàn trên trang chủ: "3D Vào sa bàn 3D", mở trong cùng thẻ.
+- **Khí tài**: chỉ dùng mẫu Blender của kho chung (`_KHO-CHUNG/khi-tai`, Project › kho-khi-tai-v0.md; bản trong repo: `bao-tang-quan-su/models/`). Gói 2.2 ghép khối kho bằng `python3 vietsu/tools/sa_ban/kho_khi_tai/ghep_kho.py <gói> vietsu/static/khong-gian/bao-tang-quan-su/models <tệp cũ>=<mã> …` (bánh lăn, xích chạy, cánh quạt quay, lưới gộp khi xa). Không đưa mẫu Tripo khối liền vào gói mới khi kho đã có mẫu.
+
 ## 4. Bộ máy (engine) — mô-đun và API
 Bộ máy 1.0.0 tách từ sa bàn Ngọc Hồi – Đống Đa V10 bằng `tools/sa_ban/tach_bo_may.py` (ghi lại từng chỗ sửa). Các phần trong `sa-ban.js`: tải gói; địa hình, nước, nền chân trời, núi xa; vật thể đặt hàng loạt; nhãn, mốc, bản đồ nhỏ; ghi chú review; trời, ngày đêm; mũi tên; phim tự động (máy quay theo `keys`, phụ đề, voice làm đồng hồ); khám phá, đi bộ; so sánh hai mốc; nhân vật (tải `.nvz` dần theo cảnh), binh khí, cờ theo phe; góc nhìn nhân vật; hiệu ứng; âm nền theo cảnh. Từ 1.1 sẽ tách thành tệp mô-đun riêng (`core/`, `story/`, `fx/`…) — không đổi định dạng gói. Phần của Quảng Trị (follow, units GLB có xương) và Điện Biên Phủ (director, shots, hist) gộp vào ở Giai đoạn 3.
 

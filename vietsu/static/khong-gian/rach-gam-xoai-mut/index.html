@@ -964,7 +964,7 @@ async function init() {
   for (let k = 0; k < 8; k++) await new Promise((r) => requestAnimationFrame(r));   // vài khung hình thật để dựng xong lưới, kết cấu
   clearTimeout(loadWatch);
   setStep("Đã tải xong", 1);
-  const nut = document.createElement("button"); nut.id = "batdau"; nut.type = "button"; nut.textContent = "▶  Bắt đầu xem";
+  const nut = document.createElement("button"); nut.id = "batdau"; nut.type = "button"; nut.textContent = "▶ Xem phim";
   nut.style.cssText = "margin-top:18px;padding:14px 30px;border-radius:999px;border:1px solid var(--gold);background:rgba(120,22,18,.9);color:#fff6e0;font:700 17px/1.2 'Be Vietnam Pro',system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 28px rgba(0,0,0,.45)";
   $("load").querySelector(".box").append(nut); nut.focus();
   nut.onclick = async () => {
@@ -3188,5 +3188,6 @@ function frame() {
 
 init().catch((e) => { clearTimeout(loadWatch); $("err").textContent = "Không dựng được sa bàn: " + e.message + ". Hãy tải lại trang; nếu vẫn lỗi, trình duyệt có thể chưa hỗ trợ WebGL."; console.error(e); });
 </script>
+<script src="../chung/thoat.js" defer></script><!-- nút ⏻ Thoát dùng chung (01/12/2026) -->
 </body>
 </html>

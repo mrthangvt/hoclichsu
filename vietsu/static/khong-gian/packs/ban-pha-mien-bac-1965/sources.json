@@ -1,0 +1,148 @@
+{
+ "pack": "ban-pha-mien-bac-1965",
+ "reconstruction": "Tái dựng mô phỏng — cần đối chiếu tư liệu. Lời dẫn theo kịch bản của anh Thắng (KICH_BAN_CAMERA_CLAUDE_12_CANH_60_SHOT.md, voice banpha-mienbac-1965.mp3). Khí tài: B-52D, MiG-21, S-75 + bệ phóng, xe ra-đa, cao xạ 37 mm, súng 12,7 mm (gói ĐBPK 1972), xe tải, pháo 130 mm làm pháo ven bờ (gói HCM 1975); MiG-17, F-8, A-4, F-105, F-4, tàu sân bay, tàu khu trục, tàu tuần tiễu, đoàn tàu hoả, phà, cầu Hàm Rồng, cầu phao dựng bằng hình khối giản lược (MINH HOẠ). Vị trí trận địa, đường bay, điểm bom, điểm rơi, nhà, làng là MINH HOẠ. Nông dân, người sơ tán tạm dùng mẫu dân áo bà ba của gói HCM 1975.",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Quân và dân miền Bắc đánh thắng chiến tranh phá hoại lần thứ nhất của đế quốc Mỹ (1965–1968)",
+   "type": "báo chí (Quân đội nhân dân) — nguồn chính kịch bản chỉ định",
+   "url": "https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/lich-su-quan-doi-nhan-dan-viet-nam/quan-va-dan-mien-bac-danh-thang-chien-tranh-pha-hoai-lan-thu-nhat-cua-de-quoc-my-1965-1968-801443",
+   "license": "trích dẫn",
+   "used_for": "mốc 1965–1968, số liệu chiến công theo tổng kết phía Việt Nam trong lời dẫn (24–27/7/1965: 10 máy bay; 19/5/1967: 10 máy bay…)"
+  },
+  {
+   "id": "S2",
+   "title": "Xây dựng chủ nghĩa xã hội và đánh thắng cuộc chiến tranh phá hoại lần thứ nhất của Mỹ",
+   "type": "Cổng thông tin điện tử Chính phủ",
+   "url": "https://chinhphu.vn/giai-doan-1955-1975-xay-dung-cnxh-va-dau-tranh-thong-nhat-dat-nuoc/3-xay-dung-chu-nghia-xa-hoi-va-danh-thang-cuoc-chien-tranh-pha-hoai-lan-thu-nhat-cua-my-10001576",
+   "license": "trích dẫn",
+   "used_for": "chuẩn bị phòng không năm 1964 (Cảnh 2); 3–4/4/1965 Thanh Hóa, Nghệ An, Quảng Bình, Cồn Cỏ"
+  },
+  {
+   "id": "S3",
+   "title": "Operation Flaming Dart (Mũi Lao Lửa)",
+   "type": "bách khoa (Wikipedia, tổng hợp nguồn Mỹ)",
+   "url": "https://en.wikipedia.org/wiki/Operation_Flaming_Dart",
+   "license": "trích dẫn",
+   "used_for": "7/2/1965: máy bay từ tàu sân bay đánh doanh trại Đồng Hới, Vít Thù Lù (Vĩnh Linh); 11/2: Hancock, Coral Sea, Ranger"
+  },
+  {
+   "id": "S4",
+   "title": "Operation Rolling Thunder (Sấm Rền)",
+   "type": "bách khoa (Wikipedia) + Naval History and Heritage Command H-Gram 017",
+   "url": "https://en.wikipedia.org/wiki/Operation_Rolling_Thunder",
+   "license": "trích dẫn",
+   "used_for": "2/3/1965 – 2/11/1968; con số 160 lượt ngày đầu ở sông Gianh theo lời dẫn (tài liệu lịch sử quân sự Việt Nam) — chưa tìm thấy bản gốc trực tuyến, cần đối chiếu"
+  },
+  {
+   "id": "S5",
+   "title": "Bộ đội Không quân nhân dân Việt Nam trong sự nghiệp bảo vệ bầu trời Tổ quốc",
+   "type": "báo chí (Nhân Dân, chuyên trang)",
+   "url": "https://special.nhandan.vn/bo-doi-khong-quan-nhan-dan-Viet-Nam-trong-su-nghiep-bao-ve-bau-troi-To-quoc/index.html",
+   "license": "trích dẫn",
+   "used_for": "3/4/1965: biên đội MiG-17 Phạm Ngọc Lan, Hồ Văn Quỳ, Phan Văn Túc, Trần Minh Phương bắn rơi 2 F-8U trên bầu trời Hàm Rồng; 4/4/1965 bắn rơi 2 F-105"
+  },
+  {
+   "id": "S6",
+   "title": "Gathering held on 60th anniversary of foundation day of missile troops",
+   "type": "báo chí (Quân đội nhân dân, tiếng Anh)",
+   "url": "https://en.qdnd.vn/military/news/gathering-held-on-60th-anniversary-of-foundation-day-of-missile-troops-580489",
+   "license": "trích dẫn",
+   "used_for": "Trung đoàn 236 thành lập 7/1/1965; 24/7/1965 trận đầu bắn rơi máy bay F-4 (Cảnh 6). Nhân Dân: trận đầu ở vùng trời tây bắc Thủ đô — trận địa trên sa bàn MINH HOẠ"
+  },
+  {
+   "id": "S7",
+   "title": "U.S. B-52s Bomb the Mu Gia Pass in North Vietnam (12/4/1966)",
+   "type": "cơ quan nhà nước Mỹ (Vietnam War Commemoration)",
+   "url": "https://www.vietnamwar50th.com/1966-1967_taking_the_offensive/U-S-B-52s-Bomb-the-Mu-Gia-Pass-in-North-Vietnam/",
+   "license": "trích dẫn",
+   "used_for": "B-52 lần đầu đánh mục tiêu ở miền Bắc: đèo Mụ Giạ, tháng 4/1966 (Cảnh 7)"
+  },
+  {
+   "id": "S8",
+   "title": "Lời dẫn kịch bản (19/5/1967 — 10 máy bay, theo tổng kết phía Việt Nam)",
+   "type": "kịch bản anh Thắng (KICH_BAN_CAMERA_CLAUDE_12_CANH_60_SHOT.md)",
+   "url": "",
+   "license": "trích dẫn",
+   "used_for": "số liệu 19/5/1967 — cần đối chiếu bản gốc (S1)"
+  },
+  {
+   "id": "S9",
+   "title": "Operation Sea Dragon (Rồng Biển)",
+   "type": "bách khoa (Wikipedia) + Texas Tech Vietnam Center",
+   "url": "https://en.wikipedia.org/wiki/Operation_Sea_Dragon_(Vietnam_War)",
+   "license": "trích dẫn",
+   "used_for": "25/10/1966 – 31/10/1968: tàu khu trục, tàu tuần dương Mỹ bắn phá bờ biển miền Bắc; nhiều tàu bị pháo bờ biển bắn trúng (Cảnh 10)"
+  },
+  {
+   "id": "S10",
+   "title": "Đánh thắng cuộc chiến tranh phá hoại lần thứ nhất của Mỹ (1965–1968)",
+   "type": "báo chí (Nhân Dân)",
+   "url": "https://nhandan.vn/post-517770.html",
+   "license": "trích dẫn",
+   "used_for": "tổng kết chung 1965–1968"
+  },
+  {
+   "id": "S11",
+   "title": "Chiến tranh phá hoại của Mỹ ở miền Bắc Việt Nam (7/2/1965 – 15/1/1973)",
+   "type": "TTXVN (nvsk.vnanet.vn) — trích qua bách khoa Rolling Thunder",
+   "url": "https://nvsk.vnanet.vn/print/chien-tranh-pha-hoai-cua-my-o-mien-bac-viet-nam-7-02-1965-15-01-1973-34010.vna",
+   "license": "trích dẫn",
+   "used_for": "3.243 máy bay, 363 phi công (Cảnh 12; 143 tàu chiến theo lời dẫn)"
+  },
+  {
+   "id": "M1",
+   "title": "President Johnson's Address to the Nation, 31/3/1968 (FRUS 1964–68 vol. VI, doc. 169)",
+   "type": "văn kiện ngoại giao Mỹ (Office of the Historian)",
+   "url": "https://history.state.gov/historicaldocuments/frus1964-68v06/d169",
+   "license": "trích dẫn",
+   "used_for": "31/3/1968 hạn chế ném bom (Cảnh 11). Lệch nguồn: lời dẫn ghi vĩ tuyến 20; tài liệu Mỹ ghi lệnh thực hiện từ 1/4 ở vĩ tuyến 19 hoặc 20 — xem lech"
+  },
+  {
+   "id": "M2",
+   "title": "Thanh Hóa Bridge (cầu Hàm Rồng)",
+   "type": "bách khoa (Wikipedia, nguồn Mỹ)",
+   "url": "https://en.wikipedia.org/wiki/Thanh_Hoa_Bridge",
+   "license": "trích dẫn",
+   "used_for": "cầu khánh thành 1964, dài ~160 m, cao ~15 m trên mặt sông; trận 3/4/1965; hồ sơ phía Mỹ khác với tổng kết phía Việt Nam"
+  },
+  {
+   "id": "D1",
+   "title": "Độ cao: AWS Terrain Tiles (Terrarium) — Mapzen, SRTM, GMTED…",
+   "type": "dữ liệu địa hình",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "license": "xem nguồn",
+   "used_for": "ba tầng địa hình, ảnh nền bản đồ miền Bắc"
+  },
+  {
+   "id": "D2",
+   "title": "OpenStreetMap (Overpass), tải 28/11/2026",
+   "type": "dữ liệu bản đồ © OpenStreetMap contributors (ODbL)",
+   "url": "https://www.openstreetmap.org/copyright",
+   "license": "xem nguồn",
+   "used_for": "sông, đường, đường sắt, cầu, làng (tên hiện nay, lọc sơ bộ theo năm 1965)"
+  },
+  {
+   "id": "D3",
+   "title": "Natural Earth 10m (biên giới, sông)",
+   "type": "dữ liệu bản đồ miền công cộng",
+   "url": "https://www.naturalearthdata.com/",
+   "license": "xem nguồn",
+   "used_for": "ảnh nền thẻ bản đồ"
+  },
+  {
+   "id": "D4",
+   "title": "Địa hình, nhà phố, khí tài gói Hà Nội – Điện Biên Phủ trên không 1972",
+   "type": "gói sa bàn cùng dự án",
+   "url": "",
+   "license": "xem nguồn",
+   "used_for": "tầng Hà Nội, B-52D, MiG-21, S-75, xe ra-đa, cao xạ 37 mm, 12,7 mm"
+  }
+ ],
+ "lech": [
+  "Trận 3/4/1965: phía Việt Nam tổng kết bắn rơi 2 F-8U (S5); hồ sơ phía Mỹ ghi chiếc F-8E của trung tá Spence Thomas bị hư hại nhưng về được tàu, chiếc thứ hai là A-4 (M2).",
+  "31/3/1968: lời dẫn ghi \"ngừng đánh phá từ vĩ tuyến 20 trở ra\"; một số tài liệu Mỹ ghi lệnh thực hiện từ 1/4/1968 ở vĩ tuyến 19 (M1).",
+  "Số liệu 1965–1968 (3.243 máy bay, 363 phi công, 143 tàu) là tổng kết phía Việt Nam (S11); phía Mỹ công bố số máy bay mất thấp hơn nhiều.",
+  "Cảnh 4: \"160 lượt máy bay ngày đầu ở khu vực sông Gianh\" theo lời dẫn; tài liệu Mỹ ghi ngày 2/3/1965 đánh kho đạn Xóm Bàng và căn cứ hải quân Quảng Khê — cần đối chiếu bản gốc phía Việt Nam (S4)."
+ ]
+}

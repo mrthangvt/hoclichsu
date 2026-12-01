@@ -5,7 +5,7 @@
 "duong": "bao-tang-quan-su/",
 "ten": "Bảo tàng quân sự",
 "loai": "muc",
-"mo_ta": "Đi bộ tham quan bảo tàng khí tài quân sự 3D: xe tăng, pháo, xe vận tải, máy bay, trực thăng và các chiến dịch đã sử dụng."
+"mo_ta": ""
 },
 {
 "duong": "bo-de-on-su/",
@@ -833,6 +833,15 @@
 "anh": ""
 },
 {
+"duong": "khong-gian-lich-su/ban-pha-mien-bac-1965/",
+"ten": "Miền Bắc 1965–1968 – Bầu trời rực lửa",
+"phu": "1965 – 1968",
+"mo_ta": "Sa bàn đánh thắng chiến tranh phá hoại lần thứ nhất của không quân Mỹ (1965 – 1968): Quảng Bình, sông Gianh, cầu Hàm Rồng, bầu trời Hà Nội; pháo cao xạ, tên lửa S-75, MiG-17, MiG-21, giao thông vận tải dưới mưa bom.…",
+"loai": "khong-gian",
+"nhan": "Không gian lịch sử",
+"anh": ""
+},
+{
 "duong": "khong-gian-lich-su/dien-bien-phu-tren-khong-1972/",
 "ten": "Hà Nội – Điện Biên Phủ trên không 1972",
 "phu": "18 – 29/12/1972",
@@ -869,6 +878,15 @@
 "anh": ""
 },
 {
+"duong": "khong-gian-lich-su/mau-than-1968/",
+"ten": "Mậu Thân 1968 – Mùa xuân làm rung chuyển nước Mỹ",
+"phu": "Tết Mậu Thân 1968",
+"mo_ta": "Sa bàn Tổng tiến công và nổi dậy Tết Mậu Thân 1968: Khe Sanh nghi binh, các mũi đánh vào Sài Gòn (Đài phát thanh, Tòa đại sứ Mỹ, Tân Sơn Nhất), trận Huế, các đô thị miền Nam và tác động tới nước Mỹ. Phim tự động 12…",
+"loai": "khong-gian",
+"nhan": "Không gian lịch sử",
+"anh": ""
+},
+{
 "duong": "khong-gian-lich-su/ngoc-hoi-dong-da/",
 "ten": "Ngọc Hồi – Đống Đa",
 "phu": "Tết Kỷ Dậu 1789",
@@ -900,6 +918,15 @@
 "ten": "Liên quân Pháp – Tây Ban Nha đánh Đà Nẵng 1858",
 "phu": "1858 – 1860",
 "mo_ta": "Sa bàn trận Đà Nẵng 1858 – 1860: chiến hạm liên quân Pháp – Tây Ban Nha nổ súng sáng 1/9/1858, thành Điện Hải, An Hải và các đồn ven vịnh thất thủ; Nguyễn Tri Phương đắp hệ thống đồn lũy Liên Trì – Thạc Gián – Nại…",
+"loai": "khong-gian",
+"nhan": "Không gian lịch sử",
+"anh": ""
+},
+{
+"duong": "khong-gian-lich-su/van-tuong-1965/",
+"ten": "Vạn Tường 1965",
+"phu": "17 – 19/8/1965",
+"mo_ta": "Sa bàn trận Vạn Tường (17 – 19/8/1965): cuộc hành quân \"Ánh sáng sao\" của thủy quân lục chiến Mỹ từ Chu Lai, đổ bộ đường biển và trực thăng, Trung đoàn 1 Quân Giải phóng và du kích chiến đấu tại Vạn Tường. Phim tự…",
 "loai": "khong-gian",
 "nhan": "Không gian lịch sử",
 "anh": ""

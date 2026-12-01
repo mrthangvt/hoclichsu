@@ -10,6 +10,15 @@
     'bach-dang-938': { title: 'Chiến thắng Bạch Đằng 938',
                    href: 'khong-gian/engine/2.1.1/sa-ban.html?goi=bach-dang-938',
                    subtitle: 'Sa bàn tương tác Three.js · phim tự động 12:51 có lời dẫn, khám phá, góc nhìn nhân vật, thủy triều · tái dựng mô phỏng' },
+    'mau-than-1968': { title: 'Mậu Thân 1968 – Mùa xuân làm rung chuyển nước Mỹ',
+                   href: 'khong-gian/engine/2.2.0/sa-ban.html?goi=mau-than-1968',
+                   subtitle: 'Sa bàn tương tác Three.js · phim tự động 12:11 có lời dẫn, khám phá, góc nhìn nhân vật · tái dựng mô phỏng' },
+    'van-tuong-1965': { title: 'Vạn Tường 1965',
+                   href: 'khong-gian/engine/2.2.0/sa-ban.html?goi=van-tuong-1965',
+                   subtitle: 'Sa bàn tương tác Three.js · phim tự động 15:03 có lời dẫn, khám phá, góc nhìn nhân vật · tái dựng mô phỏng' },
+    'ban-pha-mien-bac-1965': { title: 'Miền Bắc 1965–1968 – Bầu trời rực lửa',
+                   href: 'khong-gian/engine/2.2.0/sa-ban.html?goi=ban-pha-mien-bac-1965',
+                   subtitle: 'Sa bàn tương tác Three.js · phim tự động 13:13 có lời dẫn, khám phá, góc nhìn nhân vật · tái dựng mô phỏng' },
     'tran-da-nang-1858': { title: 'Đà Nẵng 1858',
                    href: 'khong-gian/tran-da-nang-1858/',
                    subtitle: 'Sa bàn tương tác Three.js · phim tự động 9:54 có lời dẫn, khám phá, bảo tàng đi bộ tham quan · tái dựng mô phỏng' },
@@ -123,11 +132,11 @@
     const title = document.createElement('h3'); title.textContent = scene.title;
     const p = document.createElement('p');p.textContent = scene.subtitle;
     const link = document.createElement('a');link.className='v46-3d-button';
-    link.href = scene.href;link.target='_blank';link.rel='noopener noreferrer';
+    link.href = scene.href;   // mở ngay trong thẻ này; trong sa bàn có nút ⏻ Thoát để quay về (01/12/2026)
     const b3 = document.createElement('b'); b3.className = 'v46-3d-badge'; b3.textContent = '3D';
-    link.append(b3, document.createTextNode('Vào trải nghiệm sa bàn 3D'));
+    link.append(b3, document.createTextNode('Vào sa bàn 3D'));
     const small = document.createElement('small');
-    small.textContent = 'Mở trong thẻ mới · Có thể quay lại hồ sơ địa điểm bất cứ lúc nào';
+    small.textContent = 'Trong sa bàn, bấm ⏻ Thoát để về Không gian lịch sử hoặc Trang chủ';
     panel.append(label,title,p,link,small);
     body.prepend(panel);
     const oldNote = body.querySelector('#v2HotspotInfo');

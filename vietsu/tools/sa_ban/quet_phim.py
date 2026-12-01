@@ -32,7 +32,7 @@ async def main():
         pg = await b.new_page(viewport={'width': 640, 'height': 400})
         errs = []
         pg.on('pageerror', lambda e: errs.append('PAGEERR ' + str(e)[:300]))
-        await pg.goto(f'http://localhost:{CONG}/khong-gian/engine/2.2.0/sa-ban.html?goi={goi}&tang={tang}&tu={tu}&den={den}')
+        await pg.goto(f'http://127.0.0.1:{CONG}/khong-gian/engine/2.2.0/sa-ban.html?goi={goi}&tang={tang}&tu={tu}&den={den}')
         await pg.wait_for_function('window.__sa !== undefined', timeout=300000)
         await pg.wait_for_timeout(2000)
         # bắt lỗi in ra console (vòng vẽ có try/catch nên lỗi không nổi lên thành pageerror)
