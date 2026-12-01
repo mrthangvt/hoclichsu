@@ -91,6 +91,11 @@ function apTroLy(c){
 
 /* ---------- Câu trích dẫn cột trái + khung “Học Lịch Sử trên điện thoại” (CMS → Menu & trang chủ) ---------- */
 function apTrangChu(c){
+ // V6.7: nhớ cài đặt lên máy để lần tải sau ẩn/hiện ngay từ đầu (đầu trang đọc 'hls_trang_chu'), không nháy.
+ const goc=document.documentElement;
+ goc.classList.toggle('hls-an-quote',!!c&&c.quote_bat===false);
+ goc.classList.toggle('hls-an-app',!!c&&c.app_bat===false);
+ try{localStorage.setItem('hls_trang_chu',JSON.stringify({quote_bat:!(c&&c.quote_bat===false),app_bat:!(c&&c.app_bat===false)}));}catch(_){}
  if(!c)return;
  const q=document.querySelector('.sidebar-foot .aside-note');
  if(q){if(c.quote_bat===false)q.style.display='none';else if(c.quote)q.textContent=c.quote;}
@@ -258,12 +263,14 @@ function layChuyenDe(){
 
 let xong;
 window.HLS_CMS_SAN=new Promise(r=>xong=r);
+// V6.7: câu trích dẫn + khung ứng dụng ẩn (lớp hls-cho-cms, đặt ở đầu trang) cho tới khi biết cài đặt CMS.
+function hienTrangChu(){document.documentElement.classList.remove('hls-cho-cms');}
 function batDau(){
- if(!WEB||GOC_DU_LIEU){xong();return;}
+ if(!WEB||GOC_DU_LIEU){xong();hienTrangChu();return;}
  const hen=setTimeout(xong,2500);
  fetch('/api/v6/noi-dung',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(j=>{
   if(j&&j.noi_dung){BAN_VA=j.noi_dung;try{apDung(BAN_VA);theoDoiHoSo();}catch(e){console.warn('HLS CMS',e);}}
- }).catch(()=>{}).finally(()=>{clearTimeout(hen);xong();});
+ }).catch(()=>{}).finally(()=>{clearTimeout(hen);xong();hienTrangChu();});
  nutSua();
 }
 window.HLS_CMS={apDung,apMenu,banVa:()=>BAN_VA};

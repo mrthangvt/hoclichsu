@@ -228,3 +228,11 @@ tập 5, 6, 8, 9 (nhà Nguyễn); bài VNCH dẫn tập 12–13. Chỗ sách có
 (đã sửa các chỗ “nhà Lê” viết thường tự liên kết sang Lê trung hưng, “Nam Việt Nam” liên kết sang Nam Việt, “chiến dịch Hồ Chí Minh” liên kết sang nhân vật), không lỗi JS.
 
 **Còn mở**: thời kỳ 1945 – nay chưa có hộp triều đại để gắn bài; có tách thêm thời kỳ Pháp thuộc (1858–1945) hay không — chờ chủ dự án quyết.
+
+## V6.7 (01/12/2026, nhánh `claude/v67-thu-phap`) — Chữ thư pháp, chống nháy, nền trống đồng sáng, ghi chú nguồn
+Theo yêu cầu chủ dự án (mở khoá giao diện cho đúng các mục dưới đây). Tệp: `static/v67.css`, `static/v67.js`, `static/v67/`, sửa `v60-cms.js`, `tools/build_v59.py`, `pages.yml`.
+- **Chữ thư pháp cho tiêu đề lớn:** `.hero h1`, `.hcm-intro>h2`, `.v25-characters-header h1`, `.v23-spaces-header h1`, `.v21-school-header h1`, `.vs52-exam-head h1`, `.vs65-head h1`. Font Protest Revolution (nét bút lông khô, gần logo; có đủ dấu tiếng Việt), cắt gọn còn Latin + tiếng Việt (141 KB, nạp sớm). Màu theo logo: vàng kim chuyển sắc (tối), nâu mực (sáng). `v67.js` đổi tiêu đề in hoa sang chữ hoa đầu từ, theo dõi cả khi CMS đổi tiêu đề; tiêu đề ẩn tới lúc đổi xong (quá 1,2 giây CSS tự hiện).
+- **Chống nháy câu trích dẫn + khung ứng dụng:** trước đây hai khối hiện theo HTML rồi mới bị CMS tắt khi trang tải xong. Nay đầu trang đặt lớp `hls-cho-cms` (chỉ trên web), `v60-cms.js` gỡ lớp khi đã áp cài đặt (hoặc lỗi API); cài đặt lần trước lưu `localStorage.hls_trang_chu` → lớp `hls-an-quote` / `hls-an-app` đặt ngay từ đầu. An toàn: 9 giây sau tự gỡ `hls-cho-cms`.
+- **Nền trống đồng giao diện sáng:** `body.theme-light::before` dùng cùng ảnh trống đồng của giao diện tối (tách ra `v67/trong-dong.webp`), nhuộm nâu, `multiply`, độ đậm 0,17.
+- **Ghi chú trích dẫn:** chỉ ghi sách + trang. Đã sửa nguồn trong `static/v66/chuyen-de/*.html`, `data/v59_nhan_vat.json`, `data/v59_su_kien.json` (→ `v59-data.js`), `data/duong_dan.json`; `v67.js` (`window.HLS_SACH_NGUON`) lọc thêm khi hiển thị cho phần nằm trong HTML gốc V4.1 (khoá, không sửa) và bài mới đăng từ CMS. Lưu ý: số trang vốn là số trang của tệp PDF.
+- **Căn đều hai bên** cho đoạn văn, danh sách, trích dẫn, ghi chú trong cửa sổ bài viết (bảng, chú thích ảnh giữ căn trái/giữa).
