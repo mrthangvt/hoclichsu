@@ -208,3 +208,23 @@ ngoại giao · văn hóa · tín ngưỡng, tôn giáo · giáo dục, khoa c�
 chuyển tab rồi quay lại không nhân đôi; Nhà Trần không bị ảnh hưởng; không lỗi JS; bản vá CMS thay bài V6.6, xóa bản vá thì bài V6.6 hiện lại; trình biên tập CMS mở đúng bài.
 
 **Tiếp theo**: Trần → Lê sơ → Lê Trung hưng → Nguyễn → các thời kỳ còn lại (mỗi đợt một PR). Câu hỏi chờ chủ dự án: có tách thêm thời kỳ Minh thuộc (1407–1427), Pháp thuộc (1858–1945) không.
+
+## V6.6 đợt 2 — Chuyên đề cho mọi thời kỳ + bổ sung từ bộ Lịch sử Việt Nam 15 tập (01/12/2026, nhánh `claude/chuyen-de-thoi-ky`)
+Theo yêu cầu chủ dự án “làm lần lượt từ đầu đến hết” rồi “tổng hợp thêm từ bộ Lich-Su-Viet-Nam-15Tap”.
+
+**Bài mới** (`vietsu/static/v66/chuyen-de/`, cùng khung với bài Nhà Lý): xichquy, vanlang, aulac, namviet, bacthuoc, tayhan-thuoc, trung-vuong, donghan-thuoc,
+si-nhiep, ngo-tan-nam-trieu, vanxuan, trieu-viet-vuong, hau-ly, tuy-duong, khuc, ngo, su-quan, dinh, tienle, tran, ho, hautran, minhthuoc, leso, mac, letrung,
+tayson, nguyenvn, south (Việt Nam Cộng hòa — viết trung lập, có mục “Về tên gọi” và “Những cách nhìn khác nhau”). Bí danh mã thời kỳ trong `build_chuyen_de.py`
+(hongbang, thuc, tien-ly, khuc-duong, hau-tran, minh-thuoc, le-so, le-trung-hung).
+
+**Bổ sung từ bộ Lịch sử Việt Nam 15 tập** (Viện Sử học, NXB Khoa học Xã hội 2013–2017): mỗi bài có thêm mục “Bổ sung từ bộ Lịch sử Việt Nam…” ngay trước Dòng thời gian,
+ghi chú theo **trang in** của sách, nguồn thêm vào “Nguồn tham khảo”: tập 1 (Xích Quỷ → họ Khúc), tập 2 (Ngô → Trần), tập 3 (Hồ → Mạc), tập 4 (Lê trung hưng, Tây Sơn),
+tập 5, 6, 8, 9 (nhà Nguyễn); bài VNCH dẫn tập 12–13. Chỗ sách có hai con số khác nhau thì bỏ con số (ví dụ số khoa thi Hội thời Lê sơ).
+- Tập 3 và tập 7 là bản quét không có chữ: OCR trên máy anh Thắng (`pdftoppm` + `tesseract -l vie`), văn bản để trong thư mục `_van-ban/` cạnh bộ sách
+  (`Tai-Lieu-Su/Lich-Su-Viet-Nam-15Tap/_van-ban/`). Văn bản các tập khác cũng ở đó.
+- Không chép nguyên văn; trích dẫn ngắn đặt trong ngoặc kép.
+
+**Kiểm tra**: `build_chuyen_de.py` đạt cho cả 30 bài; mở từng bài trên bản dựng tĩnh (Chromium) — đủ mục, ghi chú đánh số, tự liên kết đúng
+(đã sửa các chỗ “nhà Lê” viết thường tự liên kết sang Lê trung hưng, “Nam Việt Nam” liên kết sang Nam Việt, “chiến dịch Hồ Chí Minh” liên kết sang nhân vật), không lỗi JS.
+
+**Còn mở**: thời kỳ 1945 – nay chưa có hộp triều đại để gắn bài; có tách thêm thời kỳ Pháp thuộc (1858–1945) hay không — chờ chủ dự án quyết.
