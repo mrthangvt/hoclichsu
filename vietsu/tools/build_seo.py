@@ -30,6 +30,7 @@ LA_CHINH = URL == CHINH
 TEN = "Học Lịch Sử"
 EMAIL = os.environ.get("HLS_EMAIL", "truongthangadw@gmail.com")
 INDEXNOW = "78a356685a73db59c301eabb3f7777f0"
+BING = "E39206EA0F1E1BC5153836A3FA929EAB"   # xác minh Bing Webmaster Tools (anh Thắng, 01/12/2026): thẻ meta + BingSiteAuth.xml
 NGUONG = 600          # ký tự nội dung tối thiểu để Google lập chỉ mục
 HOM_NAY = datetime.date.today().isoformat()
 UA = {"User-Agent": "Mozilla/5.0 (compatible; HocLichSu-build/1.0; +https://hoclichsu.com/gioi-thieu/)"}   # tường lửa của VPS chặn User-Agent mặc định của Python (HTTP 403)
@@ -723,6 +724,8 @@ def main():
     i = s.find("<title>"); j = s.find("</title>", i) + len("</title>")
     them = BD.the_meta(tieu_de, BD.MO_TA_WEB, CHINH + "/", anh_web).replace(f"<title>{html.escape(tieu_de)}</title>", "", 1)
     them += f'<meta name="robots" content="{"index,follow,max-image-preview:large" if LA_CHINH else "noindex,follow"}">'
+    if LA_CHINH:
+        them += f'<meta name="msvalidate.01" content="{BING}">'
     ld_chu = {"@context": "https://schema.org", "@graph": [WEB, ORG]}
     them += f'<script type="application/ld+json">{json.dumps(ld_chu, ensure_ascii=False, separators=(",", ":"))}</script>'
     s = s[:j] + them + s[j:]
@@ -759,6 +762,8 @@ def main():
         robots = "# Bản xem thử — trang chính là https://hoclichsu.com\nUser-agent: *\nDisallow: /\n"
     (SITE / "robots.txt").write_text(robots, encoding="utf-8")
     (SITE / f"{INDEXNOW}.txt").write_text(INDEXNOW, encoding="utf-8")
+    if LA_CHINH:
+        (SITE / "BingSiteAuth.xml").write_text(f'<?xml version="1.0"?>\n<users>\n\t<user>{BING}</user>\n</users>\n', encoding="utf-8")
 
     def dong(d):
         m = tat_ca[d]
