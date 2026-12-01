@@ -1,4 +1,4 @@
-// Bảo tàng Quân sự 3D · V1.9 (30/11/2026: khu 5 phòng không – tên lửa, ZiS-150) · V1.8 một lớp nền, đường đồng cấp · V1.7 hồ tàu thuyền + thủy chiến · V1.0 (29/11/2026)
+// Bảo tàng Quân sự 3D · V2.0 (01/12/2026: 10 khí tài Vạn Tường 1965, ảnh đại diện) · V1.9 (30/11/2026: khu 5 phòng không – tên lửa, ZiS-150) · V1.8 một lớp nền, đường đồng cấp · V1.7 hồ tàu thuyền + thủy chiến · V1.0 (29/11/2026)
 // Một người dân (lấy trong kho nhân vật, mẫu dùng chung với sa bàn Thành cổ Quảng Trị) đi bộ tham quan
 // khí tài quân sự trong kho chung (_KHO-CHUNG/khi-tai). Mỗi hiện vật có thẻ giới thiệu + chiến dịch đã sử dụng.
 // Toạ độ: x Đông, z Nam (m); cổng ở phía Nam (z dương). GLB khí tài: +Y lên, mũi xe +Z, gốc giữa thân chạm đất.
@@ -21,7 +21,7 @@ const DUNG_CHUNG = '../thanh-co-quang-tri/';           // mẫu người dân + 
 const GIOI = { x0: -520, x1: 270, z0: -338, z1: 72 };   // khuôn viên bảo tàng + thao trường lái thử (phía Đông) + hồ tàu thuyền (phía Tây)
 const TOC_DI = 1.4, TOC_NHANH = 3.1, TOC_GOC = 1.53;   // m/s; động tác đi gốc bước 1,53 m/s
 const CHE_DO_DI = [{ ten: '🐢 Đi chậm', v: 1.4 }, { ten: '🚶 Đi nhanh', v: 2.5 }, { ten: '🏃 Chạy', v: 4.4 }];   // mặc định: đi nhanh
-const MAU_PHE = (p) => /nhân dân|Tây Sơn|Đại Việt|nhà Nguyễn/i.test(p) ? 'ta' : 'ho';
+const MAU_PHE = (p) => /nhân dân|giải phóng|Tây Sơn|Đại Việt|nhà Nguyễn/i.test(p) ? 'ta' : 'ho';
 
 /* ---------------- khung vẽ ---------------- */
 const canvas = $('#c');
@@ -1243,8 +1243,8 @@ function thongBao(t) { const el = $('#thongBao'); el.textContent = t; el.hidden 
 // Bản sao mẫu hiện vật đưa ra thao trường: xe xích quay tại chỗ, xích chạy (khoá hình chay1/chay2), bánh quay;
 // xe bánh lốp đánh lái bánh trước; pháo kéo M-46 chỉ xoay hướng bắn. Tháp pháo, nòng ngắm theo hướng nhìn của máy quay.
 const LT = { on: false, h: null, g: null, v: 0, w: 0, lai: 0, thapYaw: 0, nang: 0, napT: 0, smT: 0, smAm: null, giuSm: false, diem: 0, giat: 0, rung: 0, tro: null };
-const LAI_THU = (h) => h.khu === 'thiet-giap' || h.khu === 'phao-xe' || (h.khu === 'phong-khong' && h.ma !== 's75');
-function kieuLT(h) { return h.ma === 'm46' ? 'keo' : /^(t54b|pt76|k63|m48a3|m41a3|m113|m24|ats59)$/.test(h.ma) ? 'xich' : 'banh'; }
+const LAI_THU = (h) => !/^(s75|coi60|coi82)$/.test(h.ma) && (h.khu === 'thiet-giap' || h.khu === 'phao-xe' || h.khu === 'phong-khong');
+function kieuLT(h) { return h.ma === 'm46' ? 'keo' : /^(t54b|pt76|k63|m48a3|m41a3|m113|m24|ats59|lvtp5|ontos)$/.test(h.ma) ? 'xich' : 'banh'; }
 function chuanBiLT(h) {
   const md = h.md.clone(true); md.position.y = h.day; const g = new THREE.Group(); g.add(md);
   const B = { thap: null, nong: null, dau: null, sm: null, xich: [[], []], banh: [] };
@@ -1750,7 +1750,8 @@ const BAY_TS = {
   b52d: { v: [45, 80], bom: 30, loat: true, am: [['phanluc', 0.72, 0.6], ['maybay', 0.85, 0.35]] },
   c47: { v: [30, 55], bom: 0, am: [['canhquat', 1, 0.6]] }, c130a: { v: [35, 65], bom: 0, am: [['canhquat', 0.95, 0.5], ['phanluc', 1.45, 0.12]] },
   ac119k: { v: [30, 60], bom: 0, sung: 'man', am: [['canhquat', 0.9, 0.55], ['phanluc', 1.3, 0.14]] },
-  uh1h: { truc: true, sung: 'man', am: [['tructhang', 1, 0.75]] }, ch46: { truc: true, am: [['tructhang2', 1.08, 0.7]] }, ch47a: { truc: true, am: [['tructhang2', 0.96, 0.8]] },
+  uh1h: { truc: true, sung: 'man', am: [['tructhang', 1, 0.75]] }, uh1b: { truc: true, sung: 'man', am: [['tructhang', 1.04, 0.75]] }, uh34d: { truc: true, am: [['tructhang', 1.35, 0.7], ['canhquat', 1.2, 0.25]] },
+  a4c: { v: [45, 95], bom: 4, sung: 'mui', am: [['phanluc', 1.12, 0.5]] }, ch46: { truc: true, am: [['tructhang2', 1.08, 0.7]] }, ch47a: { truc: true, am: [['tructhang2', 0.96, 0.8]] },
 };
 // tiếng máy bay: mỗi lớp [tệp, tốc độ phát gốc, âm lượng]; phản lực/cánh quạt lên giọng theo ga, trực thăng đập mạnh hơn khi kéo cần chung (lên cao, tăng tốc)
 function amMayBay(B, dt) {
@@ -2327,7 +2328,7 @@ if (MOBILE) document.body.classList.add('dt');   // V1.8: điện thoại, máy 
 
 async function khoiDong() {
   tien(0.05, 'Đang đọc danh mục hiện vật…');
-  DL = await (await fetch('data/hien-vat.json?v=1.9')).json();
+  DL = await (await fetch('data/hien-vat.json?v=2.0')).json();
   for (const k of DL.khu) KHU[k.id] = k;
   HV = DL.hien_vat.map((h, i) => ({ ...h, i, yaw: (h.yaw || 0) * D2R, lop: MAU_PHE(h.phe), banKinh: h.khu === 'may-bay' ? 18 : 7, wx: h.x, wz: h.z, cao: 3 }));
   // máy bay lớn: bán kính tránh trồng cây theo kích thước

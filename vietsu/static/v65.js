@@ -50,23 +50,50 @@ function prepare(){
 function loadFrame(){const f=$('vs65Frame');if(f&&!f.getAttribute('src')){frameReady=false;f.src=url(DUONG+'?nhung=1');}}
 function catalog(){
  if(dataP)return dataP;
- dataP=fetch(url(DUONG+'data/hien-vat.json')).then(r=>r.json()).then(d=>{
+ dataP=fetch(url(DUONG+'data/hien-vat.json?v='+PB)).then(r=>r.json()).then(d=>{
   const box=$('vs65Catalog');let html='';
   for(const k of d.khu){
    html+='<div class="vs65-zone"><h2><span>Khu '+k.so+'</span> '+esc(k.ten)+'</h2><p>'+esc(k.mo_ta)+'</p>';
    if(k.sap_mo){html+='<div class="vs65-soon">Sắp mở cửa — khu trưng bày đang được chuẩn bị.</div></div>';continue;}
    html+='<div class="vs65-grid">';
    for(const h of d.hien_vat.filter(x=>x.khu===k.id)){
-    const ta=/nhân dân|Tây Sơn|Đại Việt|nhà Nguyễn/i.test(h.phe);
+    const ta=/nhân dân|giải phóng|Tây Sơn|Đại Việt|nhà Nguyễn/i.test(h.phe);
     const cds=(h.chien_dich||[]).map(id=>d.chien_dich[id]).filter(Boolean).map(c=>'<span>'+esc(c.ten)+'</span>').join('');
-    html+='<button type="button" class="vs65-card" data-ma="'+esc(h.ma)+'"><b>'+esc(h.ten)+'</b><i class="'+(ta?'ta':'ho')+'">'+esc(h.phe)+'</i><small>'+esc(h.loai)+' · '+esc(h.nguon_goc)+'</small><div class="vs65-cd">'+cds+'</div><em>Đến xem trong bảo tàng 3D ›</em></button>';
+    html+='<button type="button" class="vs65-card" data-ma="'+esc(h.ma)+'"><span class="vs65-anh" aria-hidden="true"><span style="background-image:url(\''+anh(h.ma,'')+'\')"></span></span><b>'+esc(h.ten)+'</b><i class="'+(ta?'ta':'ho')+'">'+esc(h.phe)+'</i><small>'+esc(h.loai)+' · '+esc(h.nguon_goc)+'</small><div class="vs65-cd">'+cds+'</div><em>Đến xem trong bảo tàng 3D ›</em></button>';
    }
    html+='</div></div>';
   }
   box.innerHTML=html;
   box.querySelectorAll('.vs65-card').forEach(b=>b.onclick=()=>goTo(b.dataset.ma));
+  ganXoay(box);
  }).catch(()=>{$('vs65Catalog').innerHTML='<div class="vs65-loading">Chưa tải được danh mục hiện vật.</div>';dataP=null;});
  return dataP;
+}
+// 01/12/2026: ảnh đại diện khí tài (img/xoay/<ma>.webp, dựng bằng tools/sa_ban/bao_tang_quan_su/anh_xoay).
+// Ảnh tĩnh tải ngay; dải 24 khung xoay 360° (<ma>-360.webp, ~40–110 KB) chỉ tải khi rê chuột vào thẻ (máy tính)
+// hoặc khi thẻ hiện trên màn hình (điện thoại, iPad). Người dùng bật "giảm chuyển động" thì đứng yên.
+const PB='2.0';
+const anh=(ma,duoi)=>url(DUONG+'img/xoay/'+ma+duoi+'.webp?v='+PB);
+function batXoay(a){
+ const ma=a.closest('.vs65-card').dataset.ma,u=anh(ma,'-360');a._chay=true;
+ const bat=()=>{if(!a._chay)return;a.firstChild.style.backgroundImage="url('"+u+"')";a.classList.add('xoay');};
+ if(a._co)return bat();
+ const im=new Image();im.onload=()=>{a._co=true;bat();};im.src=u;
+}
+function dungXoay(a){
+ a._chay=false;if(!a.classList.contains('xoay'))return;
+ a.classList.remove('xoay');a.firstChild.style.backgroundImage="url('"+anh(a.closest('.vs65-card').dataset.ma,'')+"')";
+}
+function ganXoay(box){
+ const ds=[...box.querySelectorAll('.vs65-anh')];
+ if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(window.matchMedia&&matchMedia('(hover: hover) and (pointer: fine)').matches){
+  ds.forEach(a=>{const c=a.closest('.vs65-card');c.addEventListener('mouseenter',()=>batXoay(a));c.addEventListener('mouseleave',()=>dungXoay(a));
+   c.addEventListener('focus',()=>batXoay(a));c.addEventListener('blur',()=>dungXoay(a));});
+ }else if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting?batXoay(e.target):dungXoay(e.target)),{threshold:.6});
+  ds.forEach(a=>io.observe(a));
+ }
 }
 function goTo(ma){
  const f=$('vs65Frame');if(!f)return;loadFrame();

@@ -1,4 +1,11 @@
-# Bảo tàng Quân sự 3D (V1.9, 30/11/2026)
+# Bảo tàng Quân sự 3D (V2.0, 01/12/2026)
+
+## V2.0 (01/12/2026)
+- **10 khí tài trận Vạn Tường 1965** (mẫu Blender mới trong `_KHO-CHUNG/khi-tai`, chiến dịch `van-tuong-1965` → sa bàn Vạn Tường): cường kích **A-4C Skyhawk** (sân máy bay, bay thử, 4 bom), trực thăng vũ trang **UH-1B** (XM16) và trực thăng vận tải **UH-34D Seahorse** (bay thử), xe lội nước **LVTP-5** (bệ bên bờ hồ, mũi ra nước), pháo tự hành **M50A1 Ontos** (cuối hàng khu 1), **cối 82 mm Kiểu 53** và **cối 60 mm Kiểu 31** của Quân giải phóng (cuối hàng khu 2, không lái thử), xuồng đổ bộ **LCVP** (đậu cạnh cầu tàu), tàu khu trục **USS Orleck DD-886** và tàu vận tải tấn công **USS Bayfield APA-33** (neo phía Bắc hồ, ngoài vùng thủy chiến, có chỗ đứng xem trên bờ `dung_xem`). LVTP-5, Ontos lái thử kiểu xích.
+- Phe "Quân giải phóng miền Nam Việt Nam" tô màu phe ta (thẻ trong bảo tàng và danh mục trang chính).
+- **Giọng giới thiệu Vbee** (Trường Thắng Documentary) cho 10 khí tài mới, lời đọc phiên âm sẵn ở `vietsu/tools/sa_ban/bao_tang_quan_su/loi_doc_van_tuong_1965.txt` (tiêu đề trên Vbee `btqs <mã>`); cùng 4 giọng tàu thuyền tạo 30/11.
+- **Ảnh đại diện xoay 360°** cho thẻ khí tài ở danh mục trang chính (`v65.js`/`v65.css`): `img/xoay/<mã>.webp` (ảnh tĩnh 1–7 KB, tải ngay) + `img/xoay/<mã>-360.webp` (dải 24 khung, 35–115 KB, chỉ tải khi rê chuột vào thẻ trên máy tính, hoặc khi thẻ hiện trên màn hình ở điện thoại/iPad; "giảm chuyển động" thì đứng yên). Dựng lại bằng `python3 vietsu/tools/sa_ban/bao_tang_quan_su/anh_xoay/chup_anh_xoay.py [mã…]` mỗi khi thêm/sửa mẫu.
+
 
 ## V1.9 (30/11/2026 khuya)
 - **Khu 5 · Phòng không – Tên lửa** (khối phía Tây khu 1, lát gạch): tổ hợp tên lửa S-75 (bệ SM-63 + V-750) trong ụ đất vành khuyên (cửa mở về đường x = −40, chỗ đứng xem đặt sẵn `dung_xem`), xe ra-đa P-15 trên ZIL-157 (ăng-ten quay ~6 vòng/phút), xe chở – nạp tên lửa ZIL-131. Lái thử được P-15, ZIL-131.

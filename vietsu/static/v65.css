@@ -22,6 +22,13 @@
 .vs65-card{display:flex;flex-direction:column;align-items:flex-start;gap:5px;text-align:left;font:inherit;color:inherit;cursor:pointer;background:var(--panel);border:1px solid var(--edge);border-radius:14px;padding:13px 14px;transition:border-color .15s,transform .15s}
 .vs65-card:hover{border-color:var(--gold,#d6b16a);transform:translateY(-1px)}
 .vs65-card b{font-size:15.5px;line-height:1.35}
+/* 01/12/2026: ảnh đại diện khí tài — ảnh tĩnh, rê chuột / hiện trên màn hình thì xoay 360° (dải 24 khung) */
+.vs65-anh{align-self:stretch;position:relative;aspect-ratio:400/224;margin:-3px -4px 3px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse 62% 48% at 50% 64%,rgba(214,177,106,.16),rgba(214,177,106,0) 72%),rgba(255,255,255,.025)}
+.vs65-anh>span{position:absolute;inset:0;background-repeat:no-repeat;background-position:0 0;background-size:100% 100%}
+.vs65-anh.xoay>span{background-size:2400% 100%;animation:vs65xoay 3.6s steps(24) infinite}
+@keyframes vs65xoay{from{background-position:0 0}to{background-position:104.3478% 0}}
+body.theme-light .vs65-anh{background:radial-gradient(ellipse 62% 48% at 50% 64%,rgba(160,112,47,.14),rgba(160,112,47,0) 72%),rgba(0,0,0,.03)}
+@media (prefers-reduced-motion:reduce){.vs65-anh.xoay>span{animation:none}}
 .vs65-card i{font-style:normal;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid}
 .vs65-card i.ta{color:#e8957f;border-color:rgba(216,112,90,.6);background:rgba(216,112,90,.12)}
 .vs65-card i.ho{color:#9fb7d6;border-color:rgba(130,160,200,.55);background:rgba(130,160,200,.1)}

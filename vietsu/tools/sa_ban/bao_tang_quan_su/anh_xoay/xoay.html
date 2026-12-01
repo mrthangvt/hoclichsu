@@ -1,0 +1,52 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Trang dựng ảnh đại diện xoay 360° cho danh mục Bảo tàng Quân sự. Chạy qua chup_anh_xoay.py (Playwright), không phát hành. -->
+<script type="importmap">{"imports":{"three":"/static/khong-gian/thanh-co-quang-tri/vendor/three/three.module.min.js","three/addons/":"/static/khong-gian/thanh-co-quang-tri/vendor/three/addons/"}}</script>
+<style>html,body{margin:0;background:transparent}canvas{display:block}</style></head><body>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
+const nap = (u) => new Promise((ok, loi) => loader.load(u, ok, undefined, loi));
+const MD = '/static/khong-gian/bao-tang-quan-su/models/';
+window.chup = async ({ ma, buom, n = 24, w = 400, h = 224, el = 17, az0 = 38 }) => {
+  const r = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  r.setPixelRatio(1); r.setSize(w, h); r.setClearColor(0x000000, 0);
+  r.outputColorSpace = THREE.SRGBColorSpace; r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.2;
+  document.body.innerHTML = ''; document.body.appendChild(r.domElement);
+  const sc = new THREE.Scene();
+  sc.add(new THREE.HemisphereLight(0xe4ecff, 0x6b5a46, 1.7));
+  const d1 = new THREE.DirectionalLight(0xfff1dc, 2.6); d1.position.set(-4, 7, 5); sc.add(d1);
+  const d2 = new THREE.DirectionalLight(0xbcd2ff, 0.8); d2.position.set(5, 3, -4); sc.add(d2);
+  const g = (await nap(MD + ma + '.glb')).scene;
+  if (buom) { try { g.add((await nap(MD + buom + '.glb')).scene); } catch (e) {} }
+  const xoay = new THREE.Group(); sc.add(xoay); xoay.add(g);
+  const hop = new THREE.Box3().setFromObject(g), tam = hop.getCenter(new THREE.Vector3());
+  g.position.set(-tam.x, -tam.y, -tam.z);
+  const sz = hop.getSize(new THREE.Vector3());
+  const cam = new THREE.PerspectiveCamera(26, w / h, 0.05, 5000);
+  const goc = (k) => THREE.MathUtils.degToRad(az0) + k * Math.PI * 2 / n;
+  // đặt máy ảnh: hướng nhìn chếch xuống el độ; tìm khoảng cách sao cho mọi khung hình đều nằm gọn
+  const dir = new THREE.Vector3(0, Math.sin(THREE.MathUtils.degToRad(el)), Math.cos(THREE.MathUtils.degToRad(el)));
+  // lấy mẫu đỉnh thật của mô hình (không dùng 8 góc hộp bao — hộp bao xoay lên to hơn vật nhiều)
+  const goc8 = []; g.updateMatrixWorld(true);
+  g.traverse((o) => { if (!o.isMesh || !o.geometry.attributes.position) return; const pa = o.geometry.attributes.position, buoc = Math.max(1, Math.floor(pa.count / 1500));
+    for (let i = 0; i < pa.count; i += buoc) goc8.push(new THREE.Vector3().fromBufferAttribute(pa, i).applyMatrix4(o.matrixWorld)); });
+  let D = sz.length() * 2.2;
+  for (let lap = 0; lap < 4; lap++) {
+    cam.position.copy(dir).multiplyScalar(D); cam.lookAt(0, 0, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
+    let m = 0;
+    for (let k = 0; k < n; k++) {
+      const q = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), goc(k));
+      for (const p of goc8) { const v = p.clone().applyQuaternion(q).project(cam); m = Math.max(m, Math.abs(v.x), Math.abs(v.y)); }
+    }
+    D *= m / 0.92;
+  }
+  cam.position.copy(dir).multiplyScalar(D); cam.lookAt(0, 0, 0);
+  const anh = [];
+  for (let k = 0; k < n; k++) { xoay.rotation.y = goc(k); r.render(sc, cam); anh.push(r.domElement.toDataURL('image/png')); }
+  r.dispose();
+  return anh;
+};
+window.SAN_SANG = true;
+</script></body></html>

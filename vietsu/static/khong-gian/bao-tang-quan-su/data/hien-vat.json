@@ -1,6 +1,6 @@
 {
  "ghi_chu": "Bảo tàng Quân sự 3D — danh mục hiện vật. Mẫu 3D lấy từ kho chung _KHO-CHUNG/khi-tai (xuất GLB nén meshopt + webp). Toạ độ trưng bày x (Đông), z (Nam) tính bằng mét, yaw tính bằng độ (0 = mũi xe hướng về cổng, phía Nam). Thêm khu mới (ví dụ tàu thuyền chiến) = thêm một mục trong 'khu' và các hiện vật có 'khu' tương ứng. Khu tàu thuyền: hiện vật có 'nuoc': true nổi trên mặt hồ; 'moc' = mớn nước (m, từ đáy mô hình tới đường nước), 'buom' = tệp buồm GLB rời ghép vào mô hình.",
- "phien_ban": "1.2.0",
+ "phien_ban": "1.3.0",
  "chien_dich": {
   "dien-bien-phu-1954": {
    "ten": "Chiến dịch Điện Biên Phủ 1954",
@@ -35,6 +35,10 @@
   "da-nang-1858": {
    "ten": "Liên quân Pháp – Tây Ban Nha tấn công Đà Nẵng 1858",
    "url": "../tran-da-nang-1858/"
+  },
+  "van-tuong-1965": {
+   "ten": "Trận Vạn Tường 1965",
+   "url": "../engine/2.2.0/sa-ban.html?goi=van-tuong-1965"
   }
  },
  "khu": [
@@ -639,6 +643,196 @@
    "x": 16,
    "z": -76,
    "yaw": -60
+  },
+  {
+   "ma": "a4c",
+   "khu": "may-bay",
+   "ten": "Cường kích A-4C Skyhawk",
+   "ten_ngan": "A-4C Skyhawk",
+   "phe": "Mỹ (Thủy quân lục chiến)",
+   "loai": "Máy bay cường kích (tấn công mặt đất)",
+   "nguon_goc": "Mỹ (hãng Douglas)",
+   "mo_ta": "Máy bay cường kích một động cơ phản lực, cánh tam giác nhỏ, gọn nhẹ, mang bom và rốc-két dưới 5 giá treo để yểm trợ bộ binh. Năm 1965, các phi đoàn A-4 của Thủy quân lục chiến Mỹ hoạt động từ sân bay Chu Lai (Quảng Nam), ném bom yểm trợ cuộc hành quân đánh vào Vạn Tường (Quảng Ngãi) tháng 8/1965.",
+   "kich_thuoc": "Sải cánh 8,38 m · dài 12,2 m (13,5 m cả cần tiếp dầu) · cao 4,57 m",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": 84,
+   "z": -224,
+   "yaw": -60,
+   "be": false
+  },
+  {
+   "ma": "uh1b",
+   "khu": "may-bay",
+   "ten": "Trực thăng vũ trang Bell UH-1B",
+   "ten_ngan": "UH-1B vũ trang",
+   "phe": "Mỹ",
+   "loai": "Trực thăng vũ trang",
+   "nguon_goc": "Mỹ (hãng Bell)",
+   "mo_ta": "Phiên bản đầu của dòng trực thăng \"Huey\", lắp bộ vũ khí XM16 gồm 4 súng máy M60 và 2 giàn rốc-két 7 ống hai bên thân, dùng hộ tống trực thăng vận tải và bắn yểm trợ đổ quân. Trong trận Vạn Tường tháng 8/1965, trực thăng vũ trang hộ tống các đợt đổ quân bằng đường không của lính thủy đánh bộ Mỹ.",
+   "kich_thuoc": "Dài cả cánh quạt 14,8 m · Ø cánh quạt 13,4 m · cao 4,5 m",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": -78,
+   "z": -118,
+   "yaw": 60,
+   "be": false
+  },
+  {
+   "ma": "uh34d",
+   "khu": "may-bay",
+   "ten": "Trực thăng Sikorsky UH-34D Seahorse",
+   "ten_ngan": "UH-34D Seahorse",
+   "phe": "Mỹ (Thủy quân lục chiến)",
+   "loai": "Trực thăng vận tải",
+   "nguon_goc": "Mỹ (hãng Sikorsky)",
+   "mo_ta": "Trực thăng vận tải một động cơ pít-tông đặt ở mũi, buồng lái cao phía trên, chở được một tiểu đội lính. Đây là trực thăng chủ lực của Thủy quân lục chiến Mỹ những năm đầu chiến tranh; ngày 18/8/1965, các trực thăng UH-34D đổ quân xuống những bãi đáp phía tây Vạn Tường.",
+   "kich_thuoc": "Ø cánh quạt chính 17,06 m · dài thân 12,4 m · cao 4,87 m",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": -82,
+   "z": -224,
+   "yaw": 60,
+   "be": false
+  },
+  {
+   "ma": "lvtp5",
+   "khu": "thiet-giap",
+   "ten": "Xe lội nước chở quân LVTP-5",
+   "ten_ngan": "LVTP-5",
+   "phe": "Mỹ (Thủy quân lục chiến)",
+   "loai": "Xe bánh xích lội nước chở quân",
+   "nguon_goc": "Mỹ",
+   "mo_ta": "Xe bánh xích bơi được trên mặt nước, cửa dốc lớn ở mũi, chở vài chục lính từ tàu vào bờ. Sáng 18/8/1965, lính thủy đánh bộ Mỹ dùng xe LVTP-5 đổ bộ lên bờ biển phía đông Vạn Tường (Quảng Ngãi). Trong trận, Quân giải phóng đã bắn cháy nhiều xe lội nước và xe tăng của đối phương. Xe đặt bên bờ hồ, mũi hướng ra mặt nước.",
+   "kich_thuoc": "Dài 9,03 m · rộng 3,65 m · cao 2,93 m",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": -116,
+   "z": -118,
+   "yaw": -90
+  },
+  {
+   "ma": "ontos",
+   "khu": "thiet-giap",
+   "ten": "Pháo tự hành chống tăng M50A1 Ontos",
+   "ten_ngan": "Ontos",
+   "phe": "Mỹ (Thủy quân lục chiến)",
+   "loai": "Pháo tự hành chống tăng",
+   "nguon_goc": "Mỹ",
+   "mo_ta": "Xe bánh xích nhỏ, nhẹ, mang sáu súng không giật 106 mm trên một bệ quay, dùng chống tăng và bắn phá công sự. Ontos chỉ có trong biên chế Thủy quân lục chiến Mỹ; trong trận Vạn Tường, xe Ontos đi cùng các đơn vị bộ binh và xe lội nước.",
+   "kich_thuoc": "Dài 4,17 m · rộng 2,56 m · cao 2,17 m",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": -16,
+   "z": -89,
+   "yaw": 60
+  },
+  {
+   "ma": "coi82",
+   "khu": "phao-xe",
+   "ten": "Cối 82 mm Kiểu 53",
+   "ten_ngan": "Cối 82 mm",
+   "phe": "Quân giải phóng miền Nam Việt Nam",
+   "loai": "Súng cối",
+   "nguon_goc": "Trung Quốc (theo mẫu 82-BM-37 của Liên Xô)",
+   "mo_ta": "Súng cối cỡ trung, nòng trơn đặt trên bàn đế tròn và giá hai chân, bắn cầu vồng vượt qua vật cản, tầm bắn khoảng 3 km. Khi hành quân, bộ đội tháo ra mang vác thành ba phần: nòng, giá và bàn đế. Trong trận Vạn Tường, các khẩu cối của Trung đoàn 1 Quân giải phóng bắn vào đội hình xe và bộ binh đối phương.",
+   "kich_thuoc": "Nòng dài 1,22 m · đặt ở góc bắn 60°",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": 10,
+   "z": -89,
+   "yaw": -60
+  },
+  {
+   "ma": "coi60",
+   "khu": "phao-xe",
+   "ten": "Cối 60 mm Kiểu 31",
+   "ten_ngan": "Cối 60 mm",
+   "phe": "Quân giải phóng miền Nam Việt Nam",
+   "loai": "Súng cối",
+   "nguon_goc": "Trung Quốc (theo mẫu M2 của Mỹ)",
+   "mo_ta": "Súng cối cỡ nhỏ, nhẹ, một người mang được, đi cùng đại đội bộ binh để bắn vào mục tiêu ở gần, sau vật che khuất, tầm bắn khoảng 1,5 km. Cối 60 mm là hỏa lực quen thuộc của bộ đội và du kích trong kháng chiến chống Mỹ, có mặt trong trận Vạn Tường năm 1965.",
+   "kich_thuoc": "Nòng dài 0,67 m · đặt ở góc bắn 60°",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": 22,
+   "z": -89,
+   "yaw": -60
+  },
+  {
+   "ma": "lcvp",
+   "khu": "tau-thuyen",
+   "ten": "Xuồng đổ bộ LCVP",
+   "ten_ngan": "Xuồng LCVP",
+   "phe": "Mỹ (Hải quân)",
+   "loai": "Xuồng đổ bộ chở quân, xe",
+   "nguon_goc": "Mỹ (kiểu xuồng Higgins)",
+   "mo_ta": "Xuồng đáy bằng, cửa dốc thép ở mũi, chở khoảng 36 lính hoặc một xe nhỏ từ tàu mẹ vào bãi biển. Xuồng treo trên giàn bên mạn các tàu vận tải tấn công như USS Bayfield và được thả xuống nước khi đổ bộ.",
+   "kich_thuoc": "Dài 11 m · rộng 3,3 m",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": -198,
+   "z": -145.6,
+   "yaw": -90,
+   "be": false,
+   "nuoc": true,
+   "moc": 0
+  },
+  {
+   "ma": "dd886",
+   "khu": "tau-thuyen",
+   "ten": "Tàu khu trục USS Orleck (DD-886)",
+   "ten_ngan": "Khu trục Orleck",
+   "phe": "Mỹ (Hải quân)",
+   "loai": "Tàu khu trục lớp Gearing (cải tiến FRAM I)",
+   "nguon_goc": "Mỹ (hạ thủy năm 1945)",
+   "mo_ta": "Tàu khu trục dài gần 120 m, mang hai tháp pháo nòng đôi 127 mm, tên lửa chống ngầm ASROC và sàn cho trực thăng không người lái. Trong trận Vạn Tường ngày 18/8/1965, tàu Orleck cùng các tàu chiến khác bắn pháo từ ngoài khơi yểm trợ cuộc đổ bộ của Thủy quân lục chiến Mỹ. Mô hình mức chi tiết vừa, để xem từ xa.",
+   "kich_thuoc": "Dài 119,6 m · rộng 12,6 m · cao 27,5 m trên mặt nước",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": -160,
+   "z": -45,
+   "yaw": 180,
+   "be": false,
+   "nuoc": true,
+   "moc": 0,
+   "dung_xem": [
+    -122,
+    -45
+   ]
+  },
+  {
+   "ma": "apa33",
+   "khu": "tau-thuyen",
+   "ten": "Tàu vận tải tấn công USS Bayfield (APA-33)",
+   "ten_ngan": "Tàu Bayfield",
+   "phe": "Mỹ (Hải quân)",
+   "loai": "Tàu vận tải tấn công (chở quân đổ bộ)",
+   "nguon_goc": "Mỹ (hạ thủy năm 1943)",
+   "mo_ta": "Tàu chở quân và xuồng đổ bộ: hai bên mạn treo nhiều xuồng LCVP, trên boong có cần cẩu nâng xuồng và xe, mang pháo, súng phòng không tự vệ. Tàu từng tham gia cuộc đổ bộ Normandie năm 1944. Tháng 8/1965, tàu Bayfield chở một tiểu đoàn Thủy quân lục chiến Mỹ tới vùng biển Vạn Tường để đổ bộ vào bờ bằng xuồng.",
+   "kich_thuoc": "Dài 152,5 m · rộng 23,4 m · cao 38,9 m",
+   "chien_dich": [
+    "van-tuong-1965"
+   ],
+   "x": -192,
+   "z": -28,
+   "yaw": 180,
+   "be": false,
+   "nuoc": true,
+   "moc": 0,
+   "dung_xem": [
+    -122,
+    -15
+   ]
   }
  ]
 }
