@@ -8,6 +8,9 @@ import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import {createAudio} from './audio.js';
 import {startDirector} from './director.js';
+import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
+import {dungHaoVaDuong} from './hao.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const $=id=>document.getElementById(id);
 const MOBILE=matchMedia('(pointer:coarse)').matches;
@@ -47,11 +50,11 @@ const sun=new THREE.DirectionalLight(0xfff1dc,2.6);scene.add(sun,sun.target);
 const flashLight=new THREE.PointLight(0xffa050,0,6000,1.1);scene.add(flashLight);
 
 /* ---------------- tải tài nguyên ---------------- */
-const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_mau.glb',hq:'models/hq.glb',
+const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_mau.glb',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
   cay:'data/cay.bin',dat:'tex/dat.webp',datn:'tex/dat_n.webp',chim:'audio/chim-buoi-sang.mp3',xuan:'audio/nhac-xuan-ve-tren-ban-mong.mp3',gp:'audio/nhac-giai-phong-dien-bien.mp3',caymeta:'data/cay.json',matdat:MOBILE?'tex/matdat_2k.jpg':'tex/matdat_4k.jpg',draco:'vendor/three/addons/libs/draco/',dracoType:'wasm'},window.ASSETS||{});
 const draco=new DRACOLoader();draco.setDecoderPath(ASSETS.draco);draco.setDecoderConfig({type:ASSETS.dracoType});
-const loader=new GLTFLoader();loader.setDRACOLoader(draco);
-const W8={static:.34,mau:.1,nhanvat:.1,linh:.1,phap:.03,giap:.02,caymau:.02,hq:.03,matdat:.16,cay:.12};const prog={};
+const loader=new GLTFLoader();loader.setDRACOLoader(draco);loader.setMeshoptDecoder(MeshoptDecoder);   /* mẫu kho khí tài: meshopt + ảnh webp */
+const W8={static:.34,mau:.1,nhanvat:.1,linh:.1,phap:.03,giap:.02,caymau:.02,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
 function setProg(k,v){prog[k]=v;let s=0;for(const q in W8)s+=(prog[q]||0)*W8[q];$('fill').style.width=(s*100).toFixed(0)+'%'}
 function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpRequest();const b64=url.endsWith('.txt');x.open('GET',url);x.responseType=b64?'text':'arraybuffer';
   x.onprogress=e=>{if(e.total)setProg(key,e.loaded/e.total)};x.onerror=()=>rej(new Error('Không tải được '+url));
@@ -60,10 +63,12 @@ function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpReq
 const parse=buf=>new Promise((res,rej)=>loader.parse(buf,'',res,rej));
 const json=u=>fetch(u).then(r=>r.json());
 const imgTex=(buf,type='image/jpeg')=>new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([buf],{type}));new THREE.TextureLoader().load(url,t=>{URL.revokeObjectURL(url);res(t)},undefined,rej)});
-const [gS,gM,gN,gL,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES]=await Promise.all([
+const [gS,gM,gN,gL,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,kM24,kGMC,kJEEP,kC47]=await Promise.all([
   fetchBuf(ASSETS.static,'static').then(parse),fetchBuf(ASSETS.mau,'mau').then(parse),fetchBuf(ASSETS.nhanvat,'nhanvat').then(parse),fetchBuf(ASSETS.linh,'linh').then(parse),fetchBuf(ASSETS.phap,'phap').then(parse),fetchBuf(ASSETS.giap,'giap').then(parse),fetchBuf(ASSETS.xucdat,'xucdat').then(parse),fetchBuf(ASSETS.caymau,'caymau').then(parse),fetchBuf(ASSETS.hq,'hq').then(parse),
   fetchBuf(ASSETS.matdat,'matdat').then(imgTex),fetchBuf(ASSETS.dat,'dat').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.datn,'datn').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.cay,'cay').then(b=>new Int16Array(b)),json(ASSETS.caymeta),
-  json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json')
+  json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json'),
+  fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),
+  ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null}))
 ]).catch(e=>{$('loadtxt').textContent=e.message;throw e});
 $('loadtxt').textContent='Đang dựng sa bàn…';
 
@@ -138,10 +143,38 @@ for(const o of [...world.children]){const n=o.name;
   if(/^(Ham_|UngCoi_|Ung_|DoanhTrai_|XeTai_)/.test(n)&&!/^Ham_ChiTiet|^Ham_ChiHuy/.test(n)){const b=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());if(inRunway(b.x,-b.z,10)){world.remove(o);CAT.fortifications=CAT.fortifications.filter(x=>x!==o)}}
   if(/^MayBay_(F8F|C47)|^U_BaoVe/.test(n)){world.remove(o);CAT.fortifications=CAT.fortifications.filter(x=>x!==o)}}
 for(const o of CAT.supply)world.remove(o);CAT.supply.length=0;
+/* ---------- khí tài: thay mẫu khối thô bằng model Tripo trong kho chung (models/khitai.glb, 26/11/2026) ----------
+   Mẫu trong khitai.glb: gốc ở tâm đáy, mũi/nòng hướng +X Blender giống mẫu cũ, kích thước thật (m).
+   KT_Phao_M2A1_105 (lựu pháo 105 mm M2A1), KT_CaoXa_37 (pháo cao xạ 37 mm), KT_Jeep_Willys, KT_PhongKhong_12_7 (súng máy phòng không 12,7 mm) */
+const KT={};gK.scene.traverse(o=>{if(o.isMesh&&/^KT_/.test(o.name)){KT[o.name]=o;o.material.roughness=Math.max(o.material.roughness??.8,.7);o.material.metalness=Math.min(o.material.metalness??.3,.3)}});
+function ktSwap(node,name){const k=KT[name];if(!k)return false;
+  if(node.isMesh){node.geometry=k.geometry;node.material=k.material;return true}
+  for(const c of [...node.children])if(c.isMesh)node.remove(c);const m=new THREE.Mesh(k.geometry,k.material);m.name=name;node.add(m);return true}
+const KT_DOI={french105:0,caoxa:0,jeep:0};
+/* 01/12/2026 (anh Thắng: thay khí tài Tripo khối liền bằng mẫu Blender của kho chung _KHO-CHUNG/khi-tai, Project › kho-khi-tai-v0.md):
+   models/kho/m24.glb (xe tăng M24 Chaffee), gmc_cckw.glb, jeep_mb.glb, c47.glb — mũi +Z three, gốc ở mặt đất giữa xe, mét.
+   Mẫu cũ trong sa bàn mũi +X → quay mẫu kho +90° quanh trục đứng; bù tỉ lệ của nút cũ để giữ kích thước thật. */
+function khoSwap(node,g){if(!g)return false;const s=node.userData.s0||node.scale;
+  for(const c of [...node.children])if(c.isMesh)node.remove(c);if(node.isMesh){node.geometry=new THREE.BufferGeometry();}
+  const k=g.scene.clone(true);k.rotation.y=Math.PI/2;k.scale.set(1/(s.x||1),1/(s.y||1),1/(s.z||1));
+  k.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true;if(/^mui_bat|^khung_mui/.test(m.name))m.visible=false}});node.add(k);node.userData.kho=true;return true}
+{let gmc=0;for(const o of world.children){const n=o.name;
+  if(/^Phao_105_/.test(n)){if(ktSwap(o,'KT_Phao_M2A1_105'))KT_DOI.french105++}
+  else if(/^CaoXa_\d+_Phao37/.test(n)){if(ktSwap(o,'KT_CaoXa_37'))KT_DOI.caoxa++}
+  // xe GMC trong doanh trại: kho chưa có model GMC → một nửa đổi thành xe jeep Willys (xe đầu tiên làm mẫu cho xe chạy tuần tra)
+  // 01/12/2026: kho đã có GMC CCKW (Blender) → xe GMC dùng mẫu kho; một nửa vẫn là jeep (mẫu kho Willys MB) như đợt 11
+  else if(/^XeTai_GMC/.test(n)){if(gmc++%2===0?khoSwap(o,kJEEP):khoSwap(o,kGMC))KT_DOI.jeep++}
+  else if(/^XeTang_M24/.test(n)){if(khoSwap(o,kM24))KT_DOI.m24=(KT_DOI.m24||0)+1}}}
+// súng máy phòng không 12,7 mm cạnh mỗi cụm cao xạ 37 mm (2 khẩu/cụm, hố bao cát nhỏ)
+{const grp={};for(const o of world.children){const m=/^CaoXa_(\d+)_Phao37/.exec(o.name);if(m)(grp[m[1]]=grp[m[1]]||[]).push(o)}
+  for(const k in grp){const L=grp[k];const c=new THREE.Vector3();for(const o of L)c.add(o.position);c.divideScalar(L.length);let far=0;for(const o of L)far=Math.max(far,o.position.distanceTo(c));
+    for(let j=0;j<2&&KT.KT_PhongKhong_12_7;j++){const a=(+k*1.7+j*2.6),r=far+18;const x=c.x+Math.cos(a)*r,y=-(c.z+Math.sin(a)*r);
+      const g=new THREE.Group();g.name='CaoXa_'+k+'_DShK_'+j;const m=new THREE.Mesh(KT.KT_PhongKhong_12_7.geometry,KT.KT_PhongKhong_12_7.material);m.rotation.y=a;g.add(m);
+      g.position.copy(B(x,y,hAt(x,y)));world.add(g);CAT.vn.push(g)}}}
 for(const t of[TDAT,TDATN]){t.wrapS=t.wrapT=THREE.RepeatWrapping;t.anisotropy=8}TDAT.colorSpace=THREE.SRGBColorSpace;
 const EARTH=/^(Bao_Cat|BaoCat|Hao_DayToi|Dat_|Van_DayHao|Go_CotHao|Go_MaiHam)/;
 function earthify(m){if(m.userData.earth)return;m.userData.earth=true;const ob=m.onBeforeCompile;m.onBeforeCompile=(sh,r)=>{if(ob)ob(sh,r);sh.uniforms.tDat={value:TDAT};
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;varying vec3 vNq;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWq=(modelMatrix*vec4(transformed,1.)).xyz;vNq=normalize(mat3(modelMatrix)*objectNormal);');
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;varying vec3 vNq;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n{vec4 _wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n_wq=instanceMatrix*_wq;\n#endif\nvWq=(modelMatrix*_wq).xyz;}vNq=normalize(mat3(modelMatrix)*objectNormal);');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWq;varying vec3 vNq;uniform sampler2D tDat;')
    .replace('#include <map_fragment>','#include <map_fragment>\n{vec3 n=abs(vNq);vec3 tx=texture2D(tDat,vWq.zy*.45).rgb*n.x+texture2D(tDat,vWq.xz*.45).rgb*n.y+texture2D(tDat,vWq.xy*.45).rgb*n.z;tx/=max(.001,n.x+n.y+n.z);diffuseColor.rgb*=tx*2.1;}')};
   const k=m.customProgramCacheKey?m.customProgramCacheKey():'';m.customProgramCacheKey=()=>k+'earth'}
@@ -153,32 +186,21 @@ const PCX=-720,PCY=-703;
 for(const o of CAT.fortifications){const b=new THREE.Box3().setFromObject(o);const c=b.getCenter(new THREE.Vector3());o.userData.d=Math.hypot(c.x-PCX,-c.z-PCY);o.userData.s0=o.scale.clone()}
 
 /* vật liệu có "dựng dần" (reveal theo bán kính) và "hào mọc dần" (theo khoảng cách tới cứ điểm) */
-function patch(mat,kind){const m=mat.clone();const prev=mat.onBeforeCompile&&mat.userData.earth?mat.onBeforeCompile:null;m.userData.u={uR:{value:1e9},uC:{value:new THREE.Vector2(PCX,-PCY)},uT:{value:1e9},uRw:{value:new THREE.Vector4(RW.s[0],-RW.s[1],RW.u[0],-RW.u[1])}};
+function patch(mat,kind){const m=mat.clone();const prev=mat.onBeforeCompile&&(mat.userData.earth||mat.userData.giuObc)?mat.onBeforeCompile:null;m.userData.u={uR:{value:1e9},uC:{value:new THREE.Vector2(PCX,-PCY)},uT:{value:1e9},uRw:{value:new THREE.Vector4(RW.s[0],-RW.s[1],RW.u[0],-RW.u[1])}};
   m.onBeforeCompile=(sh,r)=>{if(prev)prev(sh,r);Object.assign(sh.uniforms,m.userData.u);
     sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;'+(kind==='kc'?'attribute float kc;varying float vKc;':''))
-      .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;'+(kind==='kc'?'vKc=kc;':''));
+      .replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n{vec4 _wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n_wq=instanceMatrix*_wq;\n#endif\nvWp=(modelMatrix*_wq).xyz;}'+(kind==='kc'?'vKc=kc;':''));
     sh.fragmentShader=sh.fragmentShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;uniform float uR,uT;uniform vec2 uC;uniform vec4 uRw;'+(kind==='kc'?'varying float vKc;':''))
-      .replace('void main() {','void main() {\n{vec2 d=vWp.xz-uRw.xy;float a=dot(d,uRw.zw),b=abs(d.x*uRw.w-d.y*uRw.z);if(a>-90.&&a<'+(RW.L+90).toFixed(1)+'&&b<'+RW.half.toFixed(1)+'.)discard;}\n'+(kind==='kc'?'if(vKc<uT)discard;':'if(distance(vWp.xz,uC)>uR)discard;'))};
-  m.customProgramCacheKey=()=>'p'+kind+(prev?'e':'');return m}
+      .replace('void main() {','void main() {\n{vec2 d=vWp.xz-uRw.xy;float a=dot(d,uRw.zw),b=abs(d.x*uRw.w-d.y*uRw.z);if(a>-90.&&a<'+(RW.L+90).toFixed(1)+'&&b<'+RW.half.toFixed(1)+')discard;}\n'+(kind==='kc'?'if(vKc<uT)discard;':'if(distance(vWp.xz,uC)>uR)discard;'))};
+  m.customProgramCacheKey=()=>'p'+kind+(prev?'e':'')+(mat.userData.khoa||'');return m}
 function patchObj(o,kind){if(!o)return null;const U=[];o.traverse(c=>{if(c.isMesh){if(Array.isArray(c.material))c.material=c.material.map(x=>{const p=patch(x,kind);U.push(p.userData.u);return p});else{c.material=patch(c.material,kind);U.push(c.material.userData.u)}}});return U}
-const REV_FR=[...(patchObj(CAT.trench_fr,'r')||[]),...(patchObj(CAT.wire,'r')||[])];
-// hào bao vây: thuộc tính kc = khoảng cách (m) tới rìa cứ điểm gần nhất → hào "mọc" từ chân núi vào
-const SITES=SC.cu_diem;let KC_MAX=0;
-if(CAT.trench_vn){CAT.trench_vn.traverse(c=>{if(!c.isMesh)return;const p=c.geometry.attributes.position,kc=new Float32Array(p.count);
-  for(let i=0;i<p.count;i++){const x=p.getX(i),y=-p.getZ(i);let d=1e9;for(const s of SITES)d=Math.min(d,Math.hypot(x-s.x,y-s.y)-s.r);kc[i]=d;if(d>KC_MAX)KC_MAX=d}
-  c.geometry.setAttribute('kc',new THREE.BufferAttribute(kc,1))})}
-const REV_VN=patchObj(CAT.trench_vn,'kc')||[];
-// ---- hào đào xuống đất: hạ hào/công sự xuống, "khoét" mặt đất đúng miệng hào bằng stencil ----
-// miệng hào = lưới đáy hào (giữ ở độ cao cũ) chỉ ghi stencil; mặt đất bỏ qua các điểm ảnh đã đánh dấu → nhìn xuống lòng hào
-function sinkTrench(o,drop,floorRe){if(!o)return;const mouths=[];
-  o.traverse(c=>{if(!c.isMesh)return;const ms=Array.isArray(c.material)?c.material:[c.material];if(ms.some(m=>m&&floorRe.test(m.name||'')))mouths.push(c)});
-  for(const c of mouths){const src=Array.isArray(c.material)?c.material[0]:c.material;if(src.color)src.color.setRGB(.2,.15,.11);// đáy hào tối, ẩm
-    const mm=src.clone();mm.onBeforeCompile=src.onBeforeCompile;if(src.customProgramCacheKey)mm.customProgramCacheKey=src.customProgramCacheKey;
-    Object.assign(mm,{colorWrite:false,depthWrite:false,side:THREE.DoubleSide,stencilWrite:true,stencilRef:1,stencilFunc:THREE.AlwaysStencilFunc,stencilZPass:THREE.ReplaceStencilOp,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.ReplaceStencilOp});
-    const m=new THREE.Mesh(c.geometry,mm);m.position.y=drop+.12;m.renderOrder=-5;m.frustumCulled=c.frustumCulled;c.add(m)}
-  o.position.y-=drop}
-sinkTrench(CAT.trench_fr,1.25,/Hao_DayToi/);sinkTrench(CAT.trench_vn,1.1,/Hao_DayToi/);
-for(const o of world.children)if(/^Ham_ChiTiet_/.test(o.name))sinkTrench(o,1.35,/Van_DayHao/);
+const REV_FR=[...(patchObj(CAT.wire,'r')||[])],REV_VN=[];let KC_MAX=0;const SITES=SC.cu_diem;
+// hào cũ xuất từ Blender (Hao_Phap: gờ bao cát nổi trên mặt đất; Hao_QDND_BaoVay) bỏ đi, dựng lại trong js/hao.js theo ảnh hiện vật
+if(CAT.trench_fr)world.remove(CAT.trench_fr);if(CAT.trench_vn)world.remove(CAT.trench_vn);CAT.trench_fr=CAT.trench_vn=null;
+// hầm hào chi tiết các cứ điểm: ẩn bao cát, cọc chống, ván lót cũ (đã thay), giữ biển báo bãi mìn
+for(const o of world.children)if(/^Ham_ChiTiet_/.test(o.name)){const posts=[];o.traverse(c=>{if(!c.isMesh)return;const n=(c.material&&c.material.name)||'';
+  if(/^(BaoCat_ChiTiet|Van_DayHao)/.test(n))c.visible=false;else if(/^Go_CotHao/.test(n))posts.push(c)});
+  posts.sort((a,b)=>b.geometry.attributes.position.count-a.geometry.attributes.position.count);if(posts[0])posts[0].visible=false}
 
 /* mặt đất: tô trạng thái cứ điểm và vùng kiểm soát thẳng lên địa hình (bám dốc) */
 TEX.flipY=false;TEX.colorSpace=THREE.SRGBColorSpace;TEX.anisotropy=renderer.capabilities.getMaxAnisotropy();
@@ -187,7 +209,7 @@ const GU={tDat:{value:TDAT},uPl:{value:Array.from({length:NR},()=>new THREE.Vect
   uCtrl:{value:new THREE.Vector4(0,0,0,0)},uCtrlC:{value:new THREE.Color(0x4f74b8)},uWet:{value:0}};
 const groundMat=new THREE.MeshLambertMaterial({map:TEX,stencilWrite:true,stencilRef:1,stencilFunc:THREE.NotEqualStencilFunc,stencilFail:THREE.KeepStencilOp,stencilZFail:THREE.KeepStencilOp,stencilZPass:THREE.KeepStencilOp});
 groundMat.onBeforeCompile=sh=>{Object.assign(sh.uniforms,GU);
-  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n{vec4 _wq=vec4(transformed,1.);\n#ifdef USE_INSTANCING\n_wq=instanceMatrix*_wq;\n#endif\nvWp=(modelMatrix*_wq).xyz;}');
   sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
 varying vec3 vWp;uniform sampler2D tDat;uniform vec3 uPl[${NR}];uniform vec4 uPc[${NR}];uniform vec4 uCtrl;uniform vec3 uCtrlC;uniform float uWet;`)
   .replace('#include <map_fragment>',`#include <map_fragment>
@@ -200,7 +222,7 @@ varying vec3 vWp;uniform sampler2D tDat;uniform vec3 uPl[${NR}];uniform vec4 uPc
   if(uCtrl.w>0.){float d=distance(vWp.xz,uCtrl.xy);float edge=smoothstep(16.,0.,abs(d-uCtrl.z));float inn=1.-smoothstep(uCtrl.z-10.,uCtrl.z,d);
     diffuseColor.rgb=mix(diffuseColor.rgb,uCtrlC,(edge*.8+inn*.16)*uCtrl.w*camF);}`)};
 groundMat.customProgramCacheKey=()=>'ground';
-ground.material=groundMat;
+ground.material=groundMat;ground.renderOrder=-3;   // mặt đất vẽ trước để miệng hào khoét đúng chỗ
 
 /* ---------------- rừng cây (từ data/cay.bin) ---------------- */
 const TREES=[],TPER=[];(function(){const step=MOBILE?6:2,N=CAY.length/5,types=CAYM.loai,dims=CAYM.kich_thuoc;
@@ -219,6 +241,21 @@ function clearTreesNear(polys,rad){const m4=new THREE.Matrix4(),p=new THREE.Vect
       if(Math.hypot(x-a[0]-u*dx,y-a[1]-u*dy)<rad){hit=true;break}}if(hit){mC.setMatrixAt(i,zero);mT.setMatrixAt(i,zero);ch=true;break}}}
     if(ch){mC.instanceMatrix.needsUpdate=mT.instanceMatrix.needsUpdate=true}}}
 
+/* ---------------- hầm hào, hầm vòm tôn, đường đất (js/hao.js) ---------------- */
+const HAO=dungHaoVaDuong({THREE,B,hAt,world,patch,earthify,SC,HAO:HAOJ,MOBILE,mergeGeometries});
+world.add(HAO.FR.grp,HAO.VN.grp);CAT.trench_fr=HAO.FR.grp;CAT.trench_vn=HAO.VN.grp;REV_FR.push(...HAO.FR.U);REV_VN.push(...HAO.VN.U);KC_MAX=HAO.KC_MAX;
+for(const o of CAT.routes)world.remove(o);CAT.routes.length=0;for(const r of HAO.roads){world.add(r.mesh);CAT.routes.push(r.mesh)}
+// dọn cây trên mặt đường đất (lưới ô 40 m để chạy nhanh)
+{const CS=40,G=new Map();for(const r of HAO.roads){const P=r.poly,rad=r.W/2+3;for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1];
+    for(const [x,y] of[a,b]){const k=Math.floor(x/CS)+':'+Math.floor(y/CS);if(!G.has(k))G.set(k,[]);G.get(k).push([a,b,rad])}}}
+  const m4=new THREE.Matrix4(),p=new THREE.Vector3(),zero=new THREE.Matrix4().makeScale(0,0,0);let n=0;
+  for(let t=0;t<TREES.length;t+=2){const mC=TREES[t],mT=TREES[t+1];let ch=false;for(let i=0;i<mC.count;i++){mC.getMatrixAt(i,m4);p.setFromMatrixPosition(m4);const x=p.x,y=-p.z;
+      const gx=Math.floor(x/CS),gy=Math.floor(y/CS);let hit=false;
+      for(let u=-1;u<=1&&!hit;u++)for(let v=-1;v<=1&&!hit;v++){const L=G.get((gx+u)+':'+(gy+v));if(!L)continue;for(const [a,b,rad] of L){const dx=b[0]-a[0],dy=b[1]-a[1],l=dx*dx+dy*dy||1;const f=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/l));if(Math.hypot(x-a[0]-f*dx,y-a[1]-f*dy)<rad){hit=true;break}}}
+      if(hit){mC.setMatrixAt(i,zero);mT.setMatrixAt(i,zero);ch=true;n++}}if(ch)mC.instanceMatrix.needsUpdate=mT.instanceMatrix.needsUpdate=true}
+  HAO.thongKe.cayDon=n}
+console.info('[DBP] hầm hào/đường đất',HAO.thongKe,'khí tài đổi',KT_DOI);
+
 /* ---------------- Sở Chỉ huy Mường Phăng (bối cảnh riêng, đặt ngoài khung sa bàn ở x=30000) ---------------- */
 const hq=gH.scene;scene.add(hq);hq.visible=false;
 {const L=new THREE.PointLight(0xffb060,45,40,1.6);L.position.copy(B(30000.9,.2,1.6));hq.add(L);const L2=new THREE.PointLight(0xffc080,18,50,1.4);L2.position.copy(B(29998,-3,2.6));hq.add(L2);const moon=new THREE.DirectionalLight(0x8090c0,1.4);moon.position.copy(B(30020,-30,40));moon.target.position.copy(B(30000,0,0));hq.add(moon,moon.target)}
@@ -234,6 +271,9 @@ const mapCard=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
 
 /* ---------------- mô hình mẫu + nhân vật có hoạt hình ---------------- */
 const MAU={};for(const o of gM.scene.children)MAU[o.name]=o;
+// pháo kéo lên dốc: dùng model M2A1 mới (cùng quy ước hướng) thay mẫu M101 cũ; thêm các mẫu khí tài vào thư viện mẫu
+for(const n in KT)MAU[n]=KT[n];if(kC47){const c=kC47.scene;c.name='MayBay_C47_Kho';c.rotation.set(0,Math.PI/2,0);const w=new THREE.Group();w.name='MayBay_C47_Kho';w.add(c);MAU.MayBay_C47_Kho=w;}   /* C-47 kho: mũi +X như mẫu máy bay cũ */
+if(KT.KT_Phao_M2A1_105)MAU.Phao_M101_105=KT.KT_Phao_M2A1_105;
 function mau(name){const o=MAU[name];if(!o)return new THREE.Group();const c=o.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);return c}
 const CLIPS={};for(const c of gN.animations)CLIPS[c.name]=c;
 const CLIPS_L={};for(const c of gL.animations)CLIPS_L[c.name]=c;
@@ -380,12 +420,12 @@ const treeLOD=(()=>{const NEAR=MOBILE?260:520,CAP=MOBILE?350:1400;const src={};g
       if(!far&&T.mC.visible){const n=T.xy.length/2;for(let i=0;i<n&&k<CAP;i++){if(!T.ok[i])continue;const dx=T.xy[i*2]-cam.x,dz=T.xy[i*2+1]-cam.z;if(dx*dx+dz*dz>NEAR*NEAR)continue;
         m4.fromArray(T.orig,i*16);for(const im of T.parts)im.setMatrixAt(k,m4);T.mC.setMatrixAt(i,zero);T.mT.setMatrixAt(i,zero);T.hid.push(i);k++}}
       for(const im of T.parts){im.count=k;im.visible=T.mC.visible;im.instanceMatrix.needsUpdate=true}if(k||hadHid){T.mC.instanceMatrix.needsUpdate=T.mT.instanceMatrix.needsUpdate=true}}}})();
-const API={THREE,scene,camera,controls,renderer,B,hAt,hT,PEAK,safeEye,world,ground,groundMat,GU,CAT,REV_FR,REV_VN,KC_MAX,TREES,hq,mapCard,mini,
+const API={THREE,scene,camera,controls,renderer,B,hAt,hT,PEAK,safeEye,world,ground,groundMat,GU,CAT,REV_FR,REV_VN,KC_MAX,TREES,hq,mapCard,mini,HAO,KT,MAU,earthify,
   mau,makeChar,FIRE,SMOKE,T_DOT,rain,SKY,hemi,sun,flashLight,SC,PLACES,PL,EV,EVENTS,SCENES,SOURCES,STATE_COL,STATE_VI,stateAt,setPlaceVis,labels,LAY,SECT,
   updLabels,audio,MOBILE,ts,RAINSCR,ASSETS,CLOUDS,inRunway,RW,onHotspot:()=>{},tick:[]};
 window.__DBP=API;
 await startDirector(API);
 const clock=new THREE.Clock();let fN=0,fT=0;
-renderer.setAnimationLoop(()=>{const dt=Math.min(.1,clock.getDelta());treeLOD(camera.position);for(const f of API.tick)f(dt);
+renderer.setAnimationLoop(()=>{const dt=Math.min(.1,clock.getDelta());treeLOD(camera.position);HAO.tick(camera.position);for(const f of API.tick)f(dt);
   fN++;fT+=dt;if(fT>1){$('fps').textContent=fN+' fps';fN=0;fT=0}});
 $('load').classList.add('done');

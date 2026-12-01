@@ -158,7 +158,8 @@ export async function startDirector(A){
     gunCrew()}
   // đổ quân dù Castor: máy bay vận tải bay đội hình, dù rơi xuống bãi
   function castor(act){const P0=new THREE.Vector3(),P1=new THREE.Vector3();const from=[1800,3600],to=[-4000,-2600];const alt=hAt(-1100,-100)+360;const dir=new THREE.Vector3(to[0]-from[0],0,-(to[1]-from[1])).normalize();
-    const NP=3;const planes=[];for(let i=0;i<NP;i++){const p=A.mau('MayBay_B26_Marauder');p.userData.isPlane=true;scene.add(p);planes.push({p,o:new THREE.Vector3((i-1)*45,(i%2)*14,-Math.abs(i-1)*55)})}
+    const NP=3;const planes=[];for(let i=0;i<NP;i++){const p=A.mau(A.MAU&&A.MAU.MayBay_C47_Kho?'MayBay_C47_Kho':'MayBay_B26_Marauder');   /* 01/12: lính dù nhảy từ C-47 Dakota (mẫu kho) */
+    p.userData.isPlane=true;scene.add(p);planes.push({p,o:new THREE.Vector3((i-1)*45,(i%2)*14,-Math.abs(i-1)*55)})}
     const dur=act.t1-act.t0;const tdur=dur*1.1;
     const chute=new THREE.Mesh(new THREE.SphereGeometry(4,10,6,0,Math.PI*2,0,Math.PI/2),new THREE.MeshLambertMaterial({color:0xe8e4da,side:THREE.DoubleSide}));
     const lines=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-3.5,.2,0),new THREE.Vector3(0,-5,0),new THREE.Vector3(3.5,.2,0),new THREE.Vector3(0,-5,0)]),new THREE.LineBasicMaterial({color:0xccccbb}));
@@ -173,7 +174,8 @@ export async function startDirector(A){
     extra.push(...planes.map(p=>p.p),...drops.map(d=>d.g))}
   const hT0=(x,z)=>A.hT(x,z);
   // tiếp tế đường không (cảnh 07): máy bay lượn, dù hàng rơi — có dù rơi lệch khỏi vùng phòng ngự
-  function airdrop(act){const rnd=rngOf(7);const C=[-800,-500];const planes=[];for(let i=0;i<2;i++){const p=A.mau('MayBay_B26_Marauder');p.userData.isPlane=true;scene.add(p);planes.push(p)}
+  function airdrop(act){const rnd=rngOf(7);const C=[-800,-500];const planes=[];for(let i=0;i<2;i++){const p=A.mau(A.MAU&&A.MAU.MayBay_C47_Kho?'MayBay_C47_Kho':'MayBay_B26_Marauder');   /* 01/12: thả dù tiếp tế bằng C-47 Dakota (mẫu kho) */
+    p.userData.isPlane=true;scene.add(p);planes.push(p)}
     const alt=hAt(-800,-500)+600;const posAt=(t,i,out)=>{const a=(t*.05+i*Math.PI);out.copy(B(C[0]+Math.cos(a)*1700,C[1]+Math.sin(a)*1400,alt+i*60));return a};
     const box=new THREE.Mesh(new THREE.BoxGeometry(1.2,1,1.2),new THREE.MeshLambertMaterial({color:0x5b5a3a}));const can=new THREE.Mesh(new THREE.SphereGeometry(3.5,10,6,0,Math.PI*2,0,Math.PI/2),new THREE.MeshLambertMaterial({color:0xd8cfae,side:THREE.DoubleSide}));
     const drops=[];for(let k=0;k<(A.MOBILE?14:28);k++){const td=act.t0+rnd()*(act.t1-act.t0-10);const i=k%2;const s=new THREE.Vector3();posAt(td,i,s);const g=new THREE.Group();const c=can.clone();c.position.y=5;g.add(c,box.clone());scene.add(g);
@@ -252,10 +254,10 @@ export async function startDirector(A){
 
   const REST_POSES=[['NgoiNghi',0],['NamNapDan',0],['NupQuanSat',0],['QuyNghi',0],['NgoiNghi',1],['DungNgam',0],['NamNapDan',1],['QuyNghi',1]];
   function trenchRest(cx,cy,ang,n,poses){const g=new THREE.Group();const dir=new THREE.Vector3(Math.sin(ang),0,-Math.cos(ang));const L=34;
-    const earth=new THREE.MeshLambertMaterial({color:0x3e3024}),floor=new THREE.MeshLambertMaterial({color:0x2a2018}),wood=new THREE.MeshLambertMaterial({color:0x4a3522}),bag=new THREE.MeshLambertMaterial({color:0x6d6046});
+    const earth=new THREE.MeshLambertMaterial({color:0x3e3024}),floor=new THREE.MeshLambertMaterial({color:0x2a2018}),wood=new THREE.MeshLambertMaterial({color:0x4a3522}),bag=new THREE.MeshLambertMaterial({color:0x6d6046});A.earthify(earth);A.earthify(floor);A.earthify(bag);
     const base=B(cx,cy,hAt(cx,cy));g.position.copy(base);g.rotation.y=ang;scene.add(g);
     for(const sd of[-1,1]){const w=new THREE.Mesh(new THREE.BoxGeometry(L,1.25,1.6),earth);w.position.set(0,.62,sd*1.9);g.add(w);
-      for(let k=0;k<12;k++){const b=new THREE.Mesh(new THREE.BoxGeometry(.6,.22,.4),bag);b.position.set(-L/2+1.5+k*2.7,1.32,sd*1.35);b.rotation.y=(k%2)*.2;g.add(b)}
+      for(let k=0;k<32;k++){const b=new THREE.Mesh(A.HAO.bagGeo,bag);b.position.set(-L/2+1.2+k*1.02+(k%3)*.05,1.33,sd*1.38);b.rotation.y=(k%2?.12:-.1);g.add(b)}   // bao cát gối dẹt một hàng dọc mép hào như ảnh hiện vật
       for(let k=0;k<12;k++){const post=new THREE.Mesh(new THREE.CylinderGeometry(.06,.07,1.4,5),wood);post.position.set(-L/2+1+k*2.9,.7,sd*1.05);g.add(post)}}
     const fl=new THREE.Mesh(new THREE.BoxGeometry(L,.05,2.2),floor);fl.position.y=.03;g.add(fl);
     const lamp=new THREE.PointLight(0xffa860,0,14,1.6);lamp.position.set(2,1.1,.6);g.add(lamp);extra.push(g);
@@ -362,7 +364,7 @@ export async function startDirector(A){
 
   /* ---------- áp cảnh tại thời điểm t (idempotent) ---------- */
   function evalScene(i,t,dt){FF.length=0;TT.length=0;const s=SCN[i];const ms=histMs(s,t);const base=stateLayers(ms);const L={...base};if(s.actions.some(a=>a.do==='convoy'||a.do==='keophao'))L.routes=1;const Ls=s.layers;
-    L.fort=Ls.fortifications===0?0:1;L.vn=Ls.vn?1:0;L.supply=Ls.vn?1:0;L.routes=Ls.routes?1:0;L.hq=s.hq?1:0;
+    L.fort=Ls.fortifications===0?0:1;L.vn=Ls.vn?1:0;L.supply=Ls.vn?1:0;L.routes=(Ls.routes||s.actions.some(a=>/^(convoy|keophao)/.test(a.do)))?1:0;   // có đoàn xe thồ/kéo pháo thì luôn hiện đường đấtL.hq=s.hq?1:0;
     const act=n=>s.actions.find(a=>a.do===n);
     if(Ls.fortifications==='reveal'){const a=act('reveal');L.reveal=lerp(0,7200,clamp((t-a.t0)/(a.t1-a.t0),0,1))}
     if(typeof Ls.trenches_vn==='number')L.trench=Ls.trenches_vn;else if(Ls.trenches_vn==='grow'){const a=act('trench');L.trench=lerp(a.s0,a.s1,clamp((t-a.t0)/(a.t1-a.t0),0,1))}else L.trench=0;
