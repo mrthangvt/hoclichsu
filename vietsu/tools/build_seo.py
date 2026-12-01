@@ -28,7 +28,7 @@ URL = os.environ.get("SITE_URL", "https://mrthangvt.github.io/hoclichsu").rstrip
 CHINH = "https://hoclichsu.com"
 LA_CHINH = URL == CHINH
 TEN = "Học Lịch Sử"
-EMAIL = os.environ.get("HLS_EMAIL", "lienhe@hoclichsu.com")
+EMAIL = os.environ.get("HLS_EMAIL", "truongthangadw@gmail.com")
 INDEXNOW = "78a356685a73db59c301eabb3f7777f0"
 NGUONG = 600          # ký tự nội dung tối thiểu để Google lập chỉ mục
 HOM_NAY = datetime.date.today().isoformat()
