@@ -1,11 +1,11 @@
 /* Học Lịch Sử V6.7 — theo yêu cầu chủ dự án (01/12/2026):
-   1) Tiêu đề lớn của các mục dùng chữ thư pháp nét bút lông giống logo (Protest Revolution, SIL OFL — static/v67/OFL-ProtestRevolution.txt).
+   1) Tiêu đề lớn của các mục dùng chữ thư pháp NT LYF LoveFilm Việt hoá (anh Thắng gửi 01/12/2026; tệp ghi giấy phép SIL OFL).
    2) Câu trích dẫn + khung “Học Lịch Sử trên điện thoại” không còn nháy hiện rồi tắt khi mới tải trang.
    3) Giao diện sáng có nền trống đồng như giao diện tối.
    4) Bài viết căn đều hai bên; ghi chú trích dẫn chỉ ghi sách và trang (xử lý chữ trong v67.js). */
 
 /* ---------- 1. Chữ thư pháp cho tiêu đề lớn (nét bút lông khô, màu như logo static/v53/logo-chu-*.webp) ---------- */
-@font-face{font-family:"HLS Thu Phap";src:url("v67/protest-revolution.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"HLS Thu Phap";src:url("v67/lovefilm.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
 html body .hero h1,
 html body .hcm-intro>h2,
 html body .v25-characters-header h1,
@@ -14,24 +14,20 @@ html body .v21-school-header h1,
 html body .vs52-exam-head h1,
 html body .vs65-head h1{
  font-family:"HLS Thu Phap","Be Vietnam Pro",cursive!important;font-weight:400!important;
- text-transform:none!important;letter-spacing:.01em!important;line-height:1.2!important;
- font-size:clamp(40px,4.8vw,64px)!important;padding:.04em .08em .08em!important;
+ text-transform:none!important;letter-spacing:.02em!important;word-spacing:.08em;text-wrap:balance;line-height:1.15!important;
+ font-size:clamp(46px,5.6vw,76px)!important;padding:.04em .08em .08em!important;
  /* Vàng kim như chữ logo bản tối */
  color:#f2bd45!important;background:linear-gradient(180deg,#f8d684 0%,#f2bd45 45%,#dc9d36 80%,#a8752c 100%);
  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
  filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
-html body .hero h1{font-size:clamp(44px,5.4vw,72px)!important}
+html body .hero h1{font-size:clamp(52px,6.4vw,88px)!important}
 /* Giao diện sáng: nâu mực như chữ logo bản sáng */
 body.theme-light :is(.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1){
  color:#45220e!important;background:linear-gradient(180deg,#5a3216 0%,#3f1f0a 60%,#2e1504 100%);
  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:none}
-/* Chữ in hoa được v67.js đổi sang chữ hoa đầu từ trước khi hiện; nếu script lỗi thì 1,2 giây sau vẫn hiện chữ. */
-html.hls-tp-cho :is(.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1):not([data-hls-tp]){
- visibility:hidden;animation:hlsTpHien 0s 1.2s forwards}
-@keyframes hlsTpHien{to{visibility:visible}}
 @media (max-width:760px){
  html body .hero h1,html body .hcm-intro>h2,html body .v25-characters-header h1,html body .v23-spaces-header h1,
- html body .v21-school-header h1,html body .vs52-exam-head h1,html body .vs65-head h1{font-size:clamp(34px,9.5vw,52px)!important}
+ html body .v21-school-header h1,html body .vs52-exam-head h1,html body .vs65-head h1{font-size:clamp(28px,8vw,50px)!important}
 }
 
 /* ---------- 2. Chờ cài đặt CMS rồi mới hiện câu trích dẫn / khung ứng dụng ---------- */

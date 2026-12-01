@@ -116,7 +116,7 @@ def build():
         raise AssertionError("Không đúng cấu trúc V5.8")
     if "static/v59" in source:
         raise AssertionError("V5.8 không được chứa mã V5.9")
-    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/protest-revolution.woff2","v67/trong-dong.webp"]:
+    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp"]:
         if not (STATIC/f).is_file():
             raise AssertionError("Thiếu tệp "+f)
     result=source.replace("</head>",css+"</head>",1).replace("</body>",js+"</body>",1)
@@ -131,14 +131,13 @@ def build():
     assert result.find('<head><meta charset="utf-8">')>=0
     # V6.7 (01/12/2026): chống nháy khi mới tải. Trên web, câu trích dẫn + khung ứng dụng ẩn cho tới khi v60-cms.js
     # biết cài đặt CMS (lớp hls-cho-cms); cài đặt lần trước nhớ trong localStorage 'hls_trang_chu' nên lần sau hiện đúng ngay.
-    # Tiêu đề thư pháp ẩn cho tới khi v67.js đổi chữ in hoa (hls-tp-cho); quá 1,2 giây thì CSS tự hiện.
-    cho=('<script>(function(){var h=document.documentElement,c=h.classList;c.add("hls-tp-cho");'
+    cho=('<script>(function(){var c=document.documentElement.classList;'
          'if(/^https?:$/.test(location.protocol)){var s=null;try{s=JSON.parse(localStorage.getItem("hls_trang_chu")||"null")}catch(e){}'
          'if(s){if(s.quote_bat===false)c.add("hls-an-quote");if(s.app_bat===false)c.add("hls-an-app")}else c.add("hls-cho-cms");'
          'setTimeout(function(){c.remove("hls-cho-cms")},9000)}})();</script>')
     result=result.replace('<head><meta charset="utf-8">','<head><meta charset="utf-8">'+goc+cho,1)
     # Nạp sớm chữ thư pháp cho tiêu đề lớn (v67.css).
-    result=result.replace("</head>",'<link rel="preload" href="static/v67/protest-revolution.woff2" as="font" type="font/woff2" crossorigin></head>',1)
+    result=result.replace("</head>",'<link rel="preload" href="static/v67/lovefilm.woff2" as="font" type="font/woff2" crossorigin></head>',1)
     # Favicon Học Lịch Sử (25/11/2026): chữ "Sử" vàng trên nền xanh đen, tệp trong static/favicon/.
     fav=('<link rel="icon" href="static/favicon/favicon.ico" sizes="any">'
          '<link rel="icon" type="image/png" sizes="32x32" href="static/favicon/favicon-32.png">'

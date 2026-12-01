@@ -1,27 +1,8 @@
-/* Học Lịch Sử V6.7 — theo yêu cầu chủ dự án (01/12/2026). Đi cùng v67.css.
-   1) Tiêu đề lớn của các mục (Khám phá dòng lịch sử, Chủ tịch Hồ Chí Minh, Nhân vật lịch sử, Không gian lịch sử,
-      Bảo tàng quân sự, Bộ đề ôn Sử, Sách giáo khoa Lịch sử) viết chữ thư pháp: chữ IN HOA đổi sang Chữ Hoa Đầu Từ,
-      vì chữ thư pháp viết in hoa toàn bộ rất khó đọc. Tiêu đề sửa trong CMS cũng được đổi theo.
-   2) Ghi chú trích dẫn chỉ ghi sách và trang: bỏ chữ “PDF” (“tr. PDF 47” → “tr. 47”), bỏ câu “Số trang ghi theo tệp PDF.”
+/* Học Lịch Sử V6.7 — theo yêu cầu chủ dự án (01/12/2026). Đi cùng v67.css (chữ thư pháp tiêu đề, nền trống đồng…).
+   Ghi chú trích dẫn chỉ ghi sách và trang: bỏ chữ “PDF” (“tr. PDF 47” → “tr. 47”), bỏ câu “Số trang ghi theo tệp PDF.”
       và “(bản điện tử … trang)”. Áp cho mọi nội dung hiện ra, kể cả bài mới đăng từ CMS (/admin). */
 (function(){
 'use strict';
-const TIEU_DE='.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1';
-
-/* ---------- 1. Tiêu đề thư pháp ---------- */
-function hoaDauTu(t){
- return t.toLocaleLowerCase('vi').replace(/(^|[\s\-–—·(“"'])(\p{L})/gu,(m,a,c)=>a+c.toLocaleUpperCase('vi'));
-}
-function doiTieuDe(){
- document.querySelectorAll(TIEU_DE).forEach(h=>{
-  // Chỉ đổi tiêu đề chỉ có chữ (không chứa thẻ con), toàn chữ in hoa.
-  if(!h.children.length){
-   const t=h.textContent;
-   if(/\p{Lu}/u.test(t)&&t===t.toLocaleUpperCase('vi')){const m=hoaDauTu(t);if(m!==t)h.textContent=m;}
-  }
-  if(!h.hasAttribute('data-hls-tp'))h.setAttribute('data-hls-tp','');
- });
-}
 
 /* ---------- 2. Ghi chú trích dẫn: chỉ sách + trang ---------- */
 const CO_PDF=/PDF|bản điện tử/;
@@ -49,12 +30,9 @@ function lamSach(goc){
 let cho=new Set(),hen=0;
 function xuLy(){
  hen=0;const ds=[...cho];cho.clear();
- doiTieuDe();
  ds.forEach(n=>{if(n.isConnected)lamSach(n);});
 }
 function batDau(){
- doiTieuDe();
- document.documentElement.classList.remove('hls-tp-cho');
  lamSach(document.body);
  new MutationObserver(rs=>{
   for(const r of rs){
