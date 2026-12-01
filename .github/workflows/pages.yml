@@ -36,6 +36,7 @@ jobs:
           python-version: '3.12'
       - name: Gom file tĩnh
         run: |
+          python3 -m pip install --quiet pillow
           python3 vietsu/tools/build_v59.py
           mkdir -p _site/static
           cp vietsu/static/Viet_Su_Timeline_V5.9_Offline.html _site/index.html

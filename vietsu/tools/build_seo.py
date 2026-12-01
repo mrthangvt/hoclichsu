@@ -176,7 +176,8 @@ def trang(duong, tieu_de, mo_ta, anh, json_ld, index=True, loai_og="article", ch
                   f'<script type="application/ld+json">{ld_chuoi(json_ld)}</script></head>', 1)
     if cua_so:
         nhan, ten, phu, than = cua_so
-        s = s.replace('<div class="overlay" id="overlay"', '<div class="overlay show" id="overlay"', 1)
+        # "view-full": cỡ cửa sổ mặc định khi app mở bài (setModalView('full')) — dựng sẵn đúng cỡ để không nhảy bố cục (CLS).
+        s = s.replace('<div class="overlay" id="overlay"', '<div class="overlay show view-full" id="overlay"', 1)
         s = re.sub(r'<span class="mod-eyebrow" id="modtype">[^<]*</span>', f'<span class="mod-eyebrow" id="modtype">{e(nhan)}</span>', s, count=1)
         s = s.replace('<h2 id="modtitle"></h2>', f'<h2 id="modtitle">{e(ten)}</h2>', 1)
         s = s.replace('<div class="modal-intro" id="moddesc"></div>', f'<div class="modal-intro" id="moddesc">{e(phu)}</div>', 1)

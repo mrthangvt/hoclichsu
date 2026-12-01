@@ -32,3 +32,8 @@ body.theme-light .hls-chan-cuoi{color:#7d7266;border-top-color:rgba(0,0,0,.08)}
 .hls-chan-ds li{break-inside:avoid;margin:0 0 4px}
 .hls-chan-ds small{color:#8e9a9c}
 body.theme-light .hls-chan-ds summary,body.theme-light .hls-chan-ds h3{color:#8a5a1c}
+/* Tải trang (V6.9): mã chạy sau khi trang đã vẽ (defer) — giữ sẵn chỗ cho các phần mã dựng ra (thanh năm, dòng thời gian)
+   để nội dung bên dưới không bị đẩy xuống khi mã chạy xong (chỉ số CLS của PageSpeed). */
+#yearNav:empty{min-height:48px}
+@media (max-width:760px){#yearNav:empty{min-height:44px}}
+#timeline:empty{min-height:300vh}
