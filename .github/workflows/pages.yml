@@ -11,8 +11,11 @@ name: Deploy bản xem thử lên GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ['vietsu/static/**', 'vietsu/tools/build_v42.py', 'vietsu/tools/build_v43.py', 'vietsu/tools/build_v44.py', 'vietsu/tools/build_v45.py', 'vietsu/tools/build_v46.py', 'vietsu/tools/build_v47.py', 'vietsu/tools/build_v48.py', 'vietsu/tools/build_v49.py', 'vietsu/tools/build_v411.py', 'vietsu/tools/check_v411_exam.py', 'vietsu/tools/check_v48_assets.py', 'vietsu/tools/build_v52.py', 'vietsu/static/v52.js', 'vietsu/static/v52.css', 'vietsu/tools/build_v53.py', 'vietsu/tools/build_v54.py', 'vietsu/tools/build_v55.py', 'vietsu/tools/build_v56.py', 'vietsu/tools/build_v57.py', 'vietsu/tools/build_v58.py', 'vietsu/tools/build_v59.py', 'vietsu/data/sgk_kntt_lop*.json', 'vietsu/data/v59_*.json', 'vietsu/data/duong_dan.json', 'vietsu/tools/build_duong_dan.py', 'vietsu/tools/fonts/**', 'vietsu/*.py', 'vietsu/requirements.txt', 'vietsu/Dockerfile', 'vietsu/.dockerignore', 'vietsu/data/**', 'tools/vps/**', '.github/workflows/pages.yml']
+    paths: ['vietsu/static/**', 'vietsu/tools/build_seo.py', 'vietsu/tools/xuat_noi_dung.py', 'vietsu/tools/bao_indexnow.py', 'vietsu/tools/build_v42.py', 'vietsu/tools/build_v43.py', 'vietsu/tools/build_v44.py', 'vietsu/tools/build_v45.py', 'vietsu/tools/build_v46.py', 'vietsu/tools/build_v47.py', 'vietsu/tools/build_v48.py', 'vietsu/tools/build_v49.py', 'vietsu/tools/build_v411.py', 'vietsu/tools/check_v411_exam.py', 'vietsu/tools/check_v48_assets.py', 'vietsu/tools/build_v52.py', 'vietsu/static/v52.js', 'vietsu/static/v52.css', 'vietsu/tools/build_v53.py', 'vietsu/tools/build_v54.py', 'vietsu/tools/build_v55.py', 'vietsu/tools/build_v56.py', 'vietsu/tools/build_v57.py', 'vietsu/tools/build_v58.py', 'vietsu/tools/build_v59.py', 'vietsu/data/sgk_kntt_lop*.json', 'vietsu/data/v59_*.json', 'vietsu/data/duong_dan.json', 'vietsu/tools/build_duong_dan.py', 'vietsu/tools/fonts/**', 'vietsu/*.py', 'vietsu/requirements.txt', 'vietsu/Dockerfile', 'vietsu/.dockerignore', 'vietsu/data/**', 'tools/vps/**', '.github/workflows/pages.yml']
   workflow_dispatch:
+  # Dựng lại mỗi đêm (03:17 giờ Việt Nam) để trang tĩnh cho Google/AI cập nhật nội dung sửa trong CMS (/admin).
+  schedule:
+    - cron: '17 20 * * *'
 permissions:
   contents: write   # đẩy bản dựng cho VPS lên nhánh ban-may-chu
   pages: write
@@ -36,7 +39,7 @@ jobs:
           python3 vietsu/tools/build_v59.py
           mkdir -p _site/static
           cp vietsu/static/Viet_Su_Timeline_V5.9_Offline.html _site/index.html
-          cp vietsu/static/v42.css vietsu/static/v42.js vietsu/static/v43.css vietsu/static/v43.js vietsu/static/v44.js vietsu/static/v45.css vietsu/static/v45.js vietsu/static/v46.css vietsu/static/v46.js vietsu/static/v49-data.js vietsu/static/v49.js vietsu/static/v411.js vietsu/static/v52.css vietsu/static/v52.js vietsu/static/v53.css vietsu/static/v53.js vietsu/static/v54.css vietsu/static/v54.js vietsu/static/v55.css vietsu/static/v55.js vietsu/static/v56.css vietsu/static/v56-data.js vietsu/static/v56.js vietsu/static/v57.css vietsu/static/v57.js vietsu/static/v58.css vietsu/static/v58-sgk.js vietsu/static/v58.js vietsu/static/v59.css vietsu/static/v59-data.js vietsu/static/v59.js vietsu/static/v59-duong-dan.js vietsu/static/v60-cms.js vietsu/static/v61.css vietsu/static/v61.js vietsu/static/v62.css vietsu/static/v62.js vietsu/static/v63.css vietsu/static/v63.js vietsu/static/v64.css vietsu/static/v65.css vietsu/static/v65.js vietsu/static/v66.js vietsu/static/v67.css vietsu/static/v67.js _site/static/
+          cp vietsu/static/v42.css vietsu/static/v42.js vietsu/static/v43.css vietsu/static/v43.js vietsu/static/v44.js vietsu/static/v45.css vietsu/static/v45.js vietsu/static/v46.css vietsu/static/v46.js vietsu/static/v49-data.js vietsu/static/v49.js vietsu/static/v411.js vietsu/static/v52.css vietsu/static/v52.js vietsu/static/v53.css vietsu/static/v53.js vietsu/static/v54.css vietsu/static/v54.js vietsu/static/v55.css vietsu/static/v55.js vietsu/static/v56.css vietsu/static/v56-data.js vietsu/static/v56.js vietsu/static/v57.css vietsu/static/v57.js vietsu/static/v58.css vietsu/static/v58-sgk.js vietsu/static/v58.js vietsu/static/v59.css vietsu/static/v59-data.js vietsu/static/v59.js vietsu/static/v59-duong-dan.js vietsu/static/v60-cms.js vietsu/static/v61.css vietsu/static/v61.js vietsu/static/v62.css vietsu/static/v62.js vietsu/static/v63.css vietsu/static/v63.js vietsu/static/v64.css vietsu/static/v65.css vietsu/static/v65.js vietsu/static/v66.js vietsu/static/v67.css vietsu/static/v67.js vietsu/static/v69.css vietsu/static/v69.js _site/static/
           cp -r vietsu/static/avatar-v45 _site/static/avatar-v45
           cp -r vietsu/static/v43 _site/static/v43
           cp -r vietsu/static/v49 _site/static/v49
@@ -47,20 +50,29 @@ jobs:
           cp -r vietsu/static/v62 _site/static/v62
           cp -r vietsu/static/v66 _site/static/v66
           cp -r vietsu/static/v67 _site/static/v67
+          cp -r vietsu/static/v69 _site/static/v69
           cp vietsu/static/favicon/favicon.ico _site/favicon.ico
           cp -r vietsu/static/on-thi _site/on-thi
           cp -r vietsu/static/assets _site/assets
           cp -r vietsu/static/khong-gian _site/khong-gian
           touch _site/.nojekyll
-      - name: Trang chia sẻ cho từng đường dẫn (ảnh 1200×630, Open Graph)
+      - name: Xuất nội dung từng bài (Chrome ẩn, kèm nội dung sửa trong CMS)
+        # Lỗi ở bước này không chặn đăng trang: build_seo.py dùng bản chụp vietsu/data/noi_dung_seo.json.gz.
+        continue-on-error: true
+        run: |
+          python3 -m pip install --quiet playwright pillow
+          timeout 1500 python3 vietsu/tools/xuat_noi_dung.py _site /tmp/noi_dung.json --cms https://hoclichsu.com
+      - name: Trang nội dung cho Google và trợ lý AI (tools/build_seo.py), ảnh chia sẻ, sitemap, robots, llms.txt
         # Khi có tên miền riêng: Settings → Secrets and variables → Actions → Variables → SITE_URL = https://hoclichsu.com
         env:
           SITE_URL: ${{ vars.SITE_URL || 'https://mrthangvt.github.io/hoclichsu' }}
         run: |
           python3 -m pip install --quiet pillow
           cp -r _site _vps
-          python3 vietsu/tools/build_duong_dan.py _site
-          SITE_URL=https://hoclichsu.com python3 vietsu/tools/build_duong_dan.py _vps
+          python3 vietsu/tools/build_seo.py _site /tmp/noi_dung.json
+          SITE_URL=https://hoclichsu.com python3 vietsu/tools/build_seo.py _vps /tmp/noi_dung.json
+          python3 -c "import json;print(len(json.load(open('_vps/static/seo/ban-ghi.json'))))" > /dev/null
+          cp _vps/static/seo/ban-ghi.json /tmp/ban-ghi-moi.json
       - name: Bản cho VPS hoclichsu.com (nhánh ban-may-chu, aaPanel tự tải về — xem docs/VPS_AAPANEL.md)
         run: |
           export GIT_INDEX_FILE="$RUNNER_TEMP/vps-index"
@@ -86,3 +98,7 @@ jobs:
           path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
+      - name: Báo IndexNow các trang mới/sửa (Bing → ChatGPT tìm kiếm, Copilot; Yandex…)
+        continue-on-error: true
+        timeout-minutes: 12
+        run: python3 vietsu/tools/bao_indexnow.py /tmp/ban-ghi-moi.json --doi 420

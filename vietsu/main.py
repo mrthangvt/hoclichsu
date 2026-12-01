@@ -20,7 +20,7 @@ from urllib.parse import quote
 
 from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.gzip import GZipMiddleware
-from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, Response
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field, field_validator
 
@@ -863,6 +863,10 @@ FEMALE_IDS = {"auco", "mychau", "trungtrac", "trungnhi", "batrieu", "buithixuan"
 
 @app.get("/nhan-vat/{slug}", response_class=HTMLResponse)
 def character_detail_page(slug: str):
+    # V6.9 (01/12/2026): hồ sơ nhân vật có trang tĩnh đầy đủ ở /nhan-vat-lich-su/<slug>/ (tools/build_seo.py, cùng slug
+    # v25PersonSlug) → chuyển hẳn 301 để Google gộp một địa chỉ, không còn hai trang trùng nội dung.
+    if re.fullmatch(r"[a-z0-9-]{1,120}", slug or ""):
+        return RedirectResponse(f"/nhan-vat-lich-su/{slug}/", status_code=301)
     person = next((p for p in historical_characters() if p.get("slug") == slug), None)
     if person is None:
         raise HTTPException(404, "Không có hồ sơ")

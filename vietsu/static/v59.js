@@ -16,7 +16,7 @@ const namChu=y=>y<0?Math.abs(y)+' TCN':String(y);
 function themNhanVat(){
  const ps=P();if(!ps)return 0;let n=0;
  (D.nhan_vat||[]).forEach(x=>{
-  const nguon='Nguồn: '+x.src+'. Viết lại bằng lời mới.';
+  const nguon='Nguồn: '+x.src+'.';
   if(ps[x.id]){ // hồ sơ đã có: bổ sung tiểu sử nếu còn sơ sài
    const p=ps[x.id];
    if(x.bo_sung&&!p.vs59&&(!p.bioParagraphs||p.bioParagraphs.join(' ').length<x.bio.join(' ').length)){
@@ -49,7 +49,7 @@ function hoSoHCM(){
 function capNhatHCM(){
  if(typeof hcmEvents==='undefined'||!Array.isArray(hcmEvents)||!D.hcm)return;
  D.hcm.forEach(m=>{
-  const detail=m.doan.map(esc).join('</p><p>')+'</p><p class="vs59-nguon">Nguồn: '+esc(D.hcm_nguon)+(m.trang?', tr. '+esc(m.trang):'')+'. Viết lại bằng lời mới.';
+  const detail=m.doan.map(esc).join('</p><p>')+'</p><p class="vs59-nguon">Nguồn: '+esc(D.hcm_nguon)+(m.trang?', tr. '+esc(m.trang):'')+'.';
   const e=hcmEvents.find(x=>x.year===m.nam);
   if(e){e.date=m.ngay;e.title=m.ten;e.detail=detail;}
   else hcmEvents.push({year:m.nam,date:m.ngay,title:m.ten,detail});
@@ -124,7 +124,7 @@ function moSuKien(id){
  const lien=(e.lien||[]).filter(x=>ps[x]);
  if(lien.length)h+='<section><h3>Nhân vật liên quan</h3><div class="vs59-nut">'+lien.map(x=>'<button type="button" class="secondary" onclick="openItem(\''+esc(x)+'\')">'+esc(ps[x].name)+' ↗</button>').join('')+'</div></section>';
  h+='<div class="vs59-nut"><button type="button" class="secondary" data-vs59-nam="'+esc(e.nam)+'">Đến năm '+esc(namChu(e.nam))+' trên Dòng thời gian ↗</button></div>';
- h+='<p class="vs59-nguon">Nguồn: '+esc(e.src)+'. Viết lại bằng lời mới.</p></div>';
+ h+='<p class="vs59-nguon">Nguồn: '+esc(e.src)+'.</p></div>';
  document.getElementById('modtype').textContent='SỰ KIỆN LỊCH SỬ';
  document.getElementById('modtitle').textContent=e.ten;
  const md=document.getElementById('moddesc');if(md)md.textContent=namChu(e.nam);

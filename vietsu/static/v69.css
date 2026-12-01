@@ -1,0 +1,34 @@
+/* Học Lịch Sử V6.9 — chuẩn bị ra mắt 22/12/2026 (theo yêu cầu chủ dự án, 01/12/2026).
+   1) Ẩn nút “Đăng ký | Đăng nhập” với khách: thành viên chưa có chức năng, chưa xác nhận email. Người biên tập đã đăng nhập
+      (từ /admin) vẫn thấy tên mình và menu tài khoản.
+   2) Chân trang: liên kết các mục, Giới thiệu, Liên hệ, Chính sách bảo mật, Điều khoản, Cài đặt cookie (v69.js đặt vào cuối cột nội dung). */
+
+/* ---------- 1. Tài khoản ---------- */
+#v26AuthButton,.v61-tk:not(:has(#v61TkTen)){display:none!important}
+
+/* ---------- 2. Chân trang ---------- */
+.hls-chan{margin:56px 0 0;padding:28px 4px 96px;border-top:1px solid rgba(214,172,92,.28);color:#b9c3c4;font-size:14px;line-height:1.7}
+.hls-chan-luoi{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(2,minmax(160px,1fr));gap:28px}
+.hls-chan h2{font-size:12.5px!important;letter-spacing:.14em;text-transform:uppercase;color:#d6ac5c;margin:0 0 10px!important;font-weight:700}
+.hls-chan ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.hls-chan a{color:#e8ddc7;text-decoration:none}
+.hls-chan a:hover{color:#f2c56b;text-decoration:underline}
+.hls-chan p{margin:0 0 8px;max-width:46ch}
+.hls-chan-cuoi{margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.07);font-size:12.5px;color:#8e9a9c;display:flex;flex-wrap:wrap;gap:6px 18px}
+.hls-chan button{all:unset;cursor:pointer;color:#e8ddc7}
+.hls-chan button:hover{color:#f2c56b;text-decoration:underline}
+body.theme-light .hls-chan{color:#5d5246;border-top-color:rgba(140,100,50,.3)}
+body.theme-light .hls-chan h2{color:#8a5a1c}
+body.theme-light .hls-chan a,body.theme-light .hls-chan button{color:#3d3125}
+body.theme-light .hls-chan-cuoi{color:#7d7266;border-top-color:rgba(0,0,0,.08)}
+@media (max-width:760px){.hls-chan-luoi{grid-template-columns:1fr 1fr}.hls-chan-luoi>div:first-child{grid-column:1/-1}.hls-chan{padding-bottom:120px}}
+/* Chân trang chỉ hiện ở các mục cuộn được (ẩn khi đang ở Bảo tàng 3D toàn khung) */
+.hls-chan[hidden]{display:none!important}
+/* Danh sách đầy đủ (thu gọn) ở chân trang các mục — cho người đọc tra nhanh và cho máy tìm kiếm đi tới mọi bài */
+.hls-chan-ds{margin-top:22px;border-top:1px solid rgba(255,255,255,.07);padding-top:14px;font-size:13.5px}
+.hls-chan-ds summary{cursor:pointer;color:#d6ac5c;font-weight:600}
+.hls-chan-ds h3{font-size:13px!important;color:#d6ac5c;margin:14px 0 6px!important;letter-spacing:.04em}
+.hls-chan-ds ul{display:block!important;columns:4 220px;column-gap:24px;margin:8px 0 0}
+.hls-chan-ds li{break-inside:avoid;margin:0 0 4px}
+.hls-chan-ds small{color:#8e9a9c}
+body.theme-light .hls-chan-ds summary,body.theme-light .hls-chan-ds h3{color:#8a5a1c}
