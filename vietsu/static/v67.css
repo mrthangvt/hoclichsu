@@ -1,0 +1,55 @@
+/* Học Lịch Sử V6.7 — theo yêu cầu chủ dự án (01/12/2026):
+   1) Tiêu đề lớn của các mục dùng chữ thư pháp NT LYF LoveFilm Việt hoá (anh Thắng gửi 01/12/2026; tệp ghi giấy phép SIL OFL).
+   2) Câu trích dẫn + khung “Học Lịch Sử trên điện thoại” không còn nháy hiện rồi tắt khi mới tải trang.
+   3) Giao diện sáng có nền trống đồng như giao diện tối.
+   4) Bài viết căn đều hai bên; ghi chú trích dẫn chỉ ghi sách và trang (xử lý chữ trong v67.js). */
+
+/* ---------- 1. Chữ thư pháp cho tiêu đề lớn (nét bút lông khô, màu như logo static/v53/logo-chu-*.webp) ---------- */
+@font-face{font-family:"HLS Thu Phap";src:url("v67/lovefilm.woff2") format("woff2");font-weight:400;font-style:normal;font-display:block}
+html body .hero h1,
+html body .hcm-intro>h2,
+html body .v25-characters-header h1,
+html body .v23-spaces-header h1,
+html body .v21-school-header h1,
+html body .vs52-exam-head h1,
+html body .vs65-head h1{
+ font-family:"HLS Thu Phap","Be Vietnam Pro",cursive!important;font-weight:400!important;
+ text-transform:none!important;letter-spacing:.02em!important;word-spacing:.08em;text-wrap:balance;line-height:1.15!important;
+ font-size:clamp(46px,5.6vw,76px)!important;padding:.04em .08em .08em!important;
+ /* Vàng kim như chữ logo bản tối */
+ color:#f2bd45!important;background:linear-gradient(180deg,#f8d684 0%,#f2bd45 45%,#dc9d36 80%,#a8752c 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+ filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
+html body .hero h1{font-size:clamp(52px,6.4vw,88px)!important}
+/* Giao diện sáng: nâu mực như chữ logo bản sáng */
+body.theme-light :is(.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1){
+ color:#45220e!important;background:linear-gradient(180deg,#5a3216 0%,#3f1f0a 60%,#2e1504 100%);
+ -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:none}
+@media (max-width:760px){
+ html body .hero h1,html body .hcm-intro>h2,html body .v25-characters-header h1,html body .v23-spaces-header h1,
+ html body .v21-school-header h1,html body .vs52-exam-head h1,html body .vs65-head h1{font-size:clamp(28px,8vw,50px)!important}
+}
+
+/* ---------- 2. Chờ cài đặt CMS rồi mới hiện câu trích dẫn / khung ứng dụng ---------- */
+html.hls-cho-cms .sidebar-foot .aside-note,
+html.hls-cho-cms .v25-app-banner,
+html.hls-an-quote .sidebar-foot .aside-note,
+html.hls-an-app .v25-app-banner{display:none!important}
+
+/* ---------- 3. Nền trống đồng cho giao diện sáng ---------- */
+body.theme-light::before{
+ opacity:.17!important;
+ background-image:radial-gradient(ellipse at center,transparent 32%,rgba(246,239,226,.55) 88%),url("v67/trong-dong.webp")!important;
+ background-repeat:no-repeat!important;background-position:center center,center center!important;
+ background-size:cover,min(1180px,88vw) auto!important;
+ mix-blend-mode:multiply!important;filter:sepia(1) saturate(1.6) hue-rotate(-8deg) brightness(.78)!important}
+@media (max-width:900px){body.theme-light::before{background-size:cover,min(900px,140vw) auto!important}}
+
+/* ---------- 4. Bài viết: căn đều hai bên ---------- */
+#modalbody p,#modalbody li,#modalbody blockquote,#modalbody dd,
+.hls-bai p,.hls-bai li,.hls-bai blockquote,
+.v34-study p,.vs59-bai p,.v24-article p,.story-text p,.hls-gc-ds li{
+ text-align:justify!important;text-justify:inter-word}
+/* Không căn đều những chỗ chỉ có một dòng ngắn hoặc ở giữa */
+#modalbody .chip,#modalbody figcaption,#modalbody td,#modalbody th,.hls-bai figcaption,.hls-bai td,.hls-bai th{text-align:left!important}
+.hls-bai figure,.hls-bai figcaption{text-align:center!important}

@@ -110,13 +110,13 @@ def build():
     subprocess.run([sys.executable,str(HERE/"build_chuyen_de.py")],check=True)
     n=du_lieu()
     source=(STATIC/"Viet_Su_Timeline_V5.8_Offline.html").read_text(encoding="utf-8")
-    css='<link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css">'
-    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script>'
+    css='<link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css">'
+    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script>'
     if source.count("</head>")!=1 or source.count("</body>")!=1:
         raise AssertionError("Không đúng cấu trúc V5.8")
     if "static/v59" in source:
         raise AssertionError("V5.8 không được chứa mã V5.9")
-    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json"]:
+    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp"]:
         if not (STATIC/f).is_file():
             raise AssertionError("Thiếu tệp "+f)
     result=source.replace("</head>",css+"</head>",1).replace("</body>",js+"</body>",1)
@@ -129,7 +129,15 @@ def build():
          'var b=m?m[1]:p.replace(/[^\\/]*$/,"");window.HLS_GOC=b;'
          'if(/^https?:$/.test(location.protocol))document.write(\'<base href="\'+b+\'">\');})();</script>')
     assert result.find('<head><meta charset="utf-8">')>=0
-    result=result.replace('<head><meta charset="utf-8">','<head><meta charset="utf-8">'+goc,1)
+    # V6.7 (01/12/2026): chống nháy khi mới tải. Trên web, câu trích dẫn + khung ứng dụng ẩn cho tới khi v60-cms.js
+    # biết cài đặt CMS (lớp hls-cho-cms); cài đặt lần trước nhớ trong localStorage 'hls_trang_chu' nên lần sau hiện đúng ngay.
+    cho=('<script>(function(){var c=document.documentElement.classList;'
+         'if(/^https?:$/.test(location.protocol)){var s=null;try{s=JSON.parse(localStorage.getItem("hls_trang_chu")||"null")}catch(e){}'
+         'if(s){if(s.quote_bat===false)c.add("hls-an-quote");if(s.app_bat===false)c.add("hls-an-app")}else c.add("hls-cho-cms");'
+         'setTimeout(function(){c.remove("hls-cho-cms")},9000)}})();</script>')
+    result=result.replace('<head><meta charset="utf-8">','<head><meta charset="utf-8">'+goc+cho,1)
+    # Nạp sớm chữ thư pháp cho tiêu đề lớn (v67.css).
+    result=result.replace("</head>",'<link rel="preload" href="static/v67/lovefilm.woff2" as="font" type="font/woff2" crossorigin></head>',1)
     # Favicon Học Lịch Sử (25/11/2026): chữ "Sử" vàng trên nền xanh đen, tệp trong static/favicon/.
     fav=('<link rel="icon" href="static/favicon/favicon.ico" sizes="any">'
          '<link rel="icon" type="image/png" sizes="32x32" href="static/favicon/favicon-32.png">'

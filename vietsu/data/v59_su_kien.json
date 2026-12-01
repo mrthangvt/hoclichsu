@@ -1,5 +1,5 @@
 {
- "ghi_chu": "Sự kiện bổ sung cho Dòng thời gian V5.9, theo Việt sử toàn thư (Phạm Văn Sơn); viết lại bằng lời mới. Số trang là trang của tệp PDF chủ dự án cung cấp.",
+ "ghi_chu": "Sự kiện bổ sung cho Dòng thời gian V5.9, theo Việt sử toàn thư (Phạm Văn Sơn); viết lại bằng lời mới.",
  "su_kien": [
   {
    "id": "vs59-sk-722",
@@ -13,7 +13,7 @@
    "lien": [
     "maithucloan"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 103"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 103"
   },
   {
    "id": "vs59-sk-791",
@@ -27,7 +27,7 @@
    "lien": [
     "phunghung"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 103"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 103"
   },
   {
    "id": "vs59-sk-863",
@@ -41,7 +41,7 @@
    "lien": [
     "vs59-caobien"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 101"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 101"
   },
   {
    "id": "vs59-sk-968",
@@ -57,7 +57,7 @@
     "vs56-dinhlien",
     "nguyenbac"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 115"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 115"
   },
   {
    "id": "vs59-sk-1010",
@@ -72,7 +72,7 @@
     "lythaito",
     "vanhanh"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 133"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 133"
   },
   {
    "id": "vs59-sk-1044",
@@ -86,7 +86,7 @@
    "lien": [
     "vs56-lythaitong"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 138"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 138"
   },
   {
    "id": "vs59-sk-1054",
@@ -100,7 +100,7 @@
    "lien": [
     "vs56-lythanhtong"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 138"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 138"
   },
   {
    "id": "vs59-sk-1069",
@@ -115,7 +115,7 @@
     "vs56-lythanhtong",
     "lythuongkiet"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 151"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 151"
   },
   {
    "id": "vs59-sk-1070",
@@ -131,7 +131,7 @@
     "lynhantong",
     "levanthinh"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 159"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 159"
   },
   {
    "id": "vs59-sk-1282",
@@ -147,7 +147,7 @@
     "hungdao",
     "vs56-tranquoctoan"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 182"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 182"
   },
   {
    "id": "vs59-sk-1284",
@@ -163,7 +163,7 @@
     "nhantong",
     "vs59-toado"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 183"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 183"
   },
   {
    "id": "vs59-sk-1306",
@@ -180,7 +180,7 @@
     "vs59-huyentran",
     "vs59-trankhacchung"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 204"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 204"
   },
   {
    "id": "vs59-sk-1371",
@@ -196,7 +196,7 @@
     "vs56-tranduetong",
     "vs59-chebongnga"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 223"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 223"
   },
   {
    "id": "vs59-sk-1397",
@@ -211,7 +211,7 @@
     "hoquyly",
     "vs56-hohanthuong"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 231",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 231",
    "hang": [
     "Nhà Trần",
     "Cuối thời Trần · Hồ Quý Ly nắm quyền",
@@ -232,7 +232,7 @@
     "vs56-hohanthuong",
     "vs56-honguyentrung"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 235"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 235"
   },
   {
    "id": "vs59-sk-1426",
@@ -247,7 +247,7 @@
     "leloi",
     "nguyentrai"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 250",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 250",
    "hang": [
     "Khởi nghĩa Lam Sơn",
     "1418–1427",
@@ -270,7 +270,7 @@
     "vs59-lieuthang",
     "vs59-nguyenchich"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 251",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 251",
    "hang": [
     "Khởi nghĩa Lam Sơn",
     "1418–1427",
@@ -292,7 +292,7 @@
     "lethanhtong",
     "vs59-nguyenthilo"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 272"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 272"
   },
   {
    "id": "vs59-sk-1471",
@@ -306,7 +306,7 @@
    "lien": [
     "lethanhtong"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 280"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 280"
   },
   {
    "id": "vs59-sk-1527",
@@ -321,7 +321,7 @@
     "macdangdung",
     "vs56-lecunghoang"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 293"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 293"
   },
   {
    "id": "vs59-sk-1533",
@@ -337,7 +337,7 @@
     "vs56-letrangtong",
     "vs56-trinhkiem"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang)"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư"
   },
   {
    "id": "vs59-sk-1558",
@@ -352,7 +352,7 @@
     "vs56-nguyenhoang",
     "vs56-trinhkiem"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 324",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 324",
    "hang": [
     "Lê trung hưng – chúa Trịnh, chúa Nguyễn",
     "1533–1789",
@@ -372,7 +372,7 @@
     "trinhtung",
     "vs56-macmauhop"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 318"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 318"
   },
   {
    "id": "vs59-sk-1627",
@@ -386,7 +386,7 @@
    "lien": [
     "vs56-daoduytu"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 327"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 327"
   },
   {
    "id": "vs59-sk-1672",
@@ -398,7 +398,7 @@
     "Đất nước bị chia cắt khoảng một thế kỉ: Đàng Ngoài do chúa Trịnh, Đàng Trong do chúa Nguyễn cai quản."
    ],
    "lien": [],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 338",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 338",
    "hang": [
     "Lê trung hưng – chúa Trịnh, chúa Nguyễn",
     "1533–1789",
@@ -417,7 +417,7 @@
    "lien": [
     "vs59-nguyenhuucanh"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang)",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư",
    "hang": [
     "Lê trung hưng – chúa Trịnh, chúa Nguyễn",
     "1533–1789",
@@ -437,7 +437,7 @@
     "nguyennhac",
     "quangtrung"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang)"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư"
   },
   {
    "id": "vs59-sk-1792",
@@ -453,7 +453,7 @@
     "vs56-canhthinh",
     "ngothinham"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 387"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 387"
   },
   {
    "id": "vs59-sk-1802",
@@ -467,7 +467,7 @@
    "lien": [
     "gialong"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 400"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 400"
   },
   {
    "id": "vs59-sk-1833",
@@ -483,7 +483,7 @@
     "vs59-levankhoi",
     "vs59-nongvanvan"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 421"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 421"
   },
   {
    "id": "vs59-sk-1838",
@@ -497,7 +497,7 @@
    "lien": [
     "minhmang"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang)"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư"
   },
   {
    "id": "vs59-sk-1847",
@@ -511,7 +511,7 @@
    "lien": [
     "vs56-thieutri"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 428"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 428"
   },
   {
    "id": "vs59-sk-1861",
@@ -528,7 +528,7 @@
     "vs59-nguyentrungtruc",
     "vs59-truongdinh"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 442"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 442"
   },
   {
    "id": "vs59-sk-1867",
@@ -543,7 +543,7 @@
     "vs56-tuduc",
     "vs59-phanthanhgian"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 445"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 445"
   },
   {
    "id": "vs59-sk-1873",
@@ -559,7 +559,7 @@
     "vs56-tuduc",
     "vs59-hoangkeviem"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 451"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 451"
   },
   {
    "id": "vs59-sk-1882",
@@ -574,7 +574,7 @@
     "vs56-hoangdieu",
     "vs59-hoangkeviem"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 455"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 455"
   },
   {
    "id": "vs59-sk-1885",
@@ -593,7 +593,7 @@
     "vs59-nguyenthienthuat",
     "vs59-nguyenquangbich"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 465"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 465"
   },
   {
    "id": "vs59-sk-1896",
@@ -608,7 +608,7 @@
     "vs56-phandinhphung",
     "vs59-caothang"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 468"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 468"
   },
   {
    "id": "vs59-sk-1905",
@@ -624,7 +624,7 @@
     "vs59-cuongde",
     "vs59-dangthaithan"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 473",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 473",
    "hang": [
     "Việt Nam thuộc địa",
     "1858–1945 · triều Nguyễn dưới chế độ bảo hộ",
@@ -646,7 +646,7 @@
     "vs59-phanchautrinh",
     "vs59-tranquycap"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 474",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 474",
    "hang": [
     "Việt Nam thuộc địa",
     "1858–1945 · triều Nguyễn dưới chế độ bảo hộ",
@@ -667,7 +667,7 @@
     "vs59-thaiphien",
     "vs59-trancaovan"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 478",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 478",
    "hang": [
     "Việt Nam thuộc địa",
     "1858–1945 · triều Nguyễn dưới chế độ bảo hộ",
@@ -686,7 +686,7 @@
    "lien": [
     "vs59-nguyenthaihoc"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 487",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 487",
    "hang": [
     "Việt Nam thuộc địa",
     "1858–1945 · triều Nguyễn dưới chế độ bảo hộ",
@@ -708,7 +708,7 @@
     "vs59-nguyenthiminhkhai",
     "vs59-vovantan"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang), tr. PDF 487",
+   "src": "Phạm Văn Sơn, Việt sử toàn thư, tr. 487",
    "hang": [
     "Việt Nam thuộc địa",
     "1858–1945 · triều Nguyễn dưới chế độ bảo hộ",
@@ -729,7 +729,7 @@
     "vs56-baodai",
     "vs59-trantrongkim"
    ],
-   "src": "Phạm Văn Sơn, Việt sử toàn thư (bản điện tử 520 trang)"
+   "src": "Phạm Văn Sơn, Việt sử toàn thư"
   }
  ]
 }
