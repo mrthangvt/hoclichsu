@@ -39,17 +39,17 @@
   },
   "hautran": {
    "ten": "Nhà Hậu Trần (1407–1414)",
-   "v": "f2f1733ee8",
-   "so_chu": 1888,
-   "so_ghi_chu": 14,
-   "so_muc": 9
+   "v": "41f32e25bb",
+   "so_chu": 2174,
+   "so_ghi_chu": 18,
+   "so_muc": 10
   },
   "ho": {
    "ten": "Nhà Hồ (1400–1407)",
-   "v": "aba98f2910",
-   "so_chu": 2215,
-   "so_ghi_chu": 16,
-   "so_muc": 10
+   "v": "99313d57ef",
+   "so_chu": 2715,
+   "so_ghi_chu": 22,
+   "so_muc": 11
   },
   "khuc": {
    "ten": "Họ Khúc và quyền tự chủ (905–938)",
@@ -60,10 +60,10 @@
   },
   "leso": {
    "ten": "Nhà Lê sơ (1428–1527)",
-   "v": "d8b6f0651e",
-   "so_chu": 3190,
-   "so_ghi_chu": 23,
-   "so_muc": 15
+   "v": "8d907310da",
+   "so_chu": 3580,
+   "so_ghi_chu": 29,
+   "so_muc": 16
   },
   "letrung": {
    "ten": "Thời Lê trung hưng (1533–1789)",
@@ -81,17 +81,17 @@
   },
   "mac": {
    "ten": "Nhà Mạc và thời Nam – Bắc triều (1527–1592)",
-   "v": "6b88bc09fb",
-   "so_chu": 2247,
-   "so_ghi_chu": 16,
-   "so_muc": 12
+   "v": "fdc4c4d99a",
+   "so_chu": 2592,
+   "so_ghi_chu": 21,
+   "so_muc": 13
   },
   "minhthuoc": {
    "ten": "Thời thuộc Minh và khởi nghĩa Lam Sơn (1407–1427)",
-   "v": "8e24235ae7",
-   "so_chu": 2700,
-   "so_ghi_chu": 20,
-   "so_muc": 11
+   "v": "cc62f3f2f8",
+   "so_chu": 3055,
+   "so_ghi_chu": 25,
+   "so_muc": 12
   },
   "namviet": {
    "ten": "Nam Việt – nhà Triệu (207–111 TCN)",
