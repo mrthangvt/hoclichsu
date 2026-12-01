@@ -30,6 +30,7 @@ import vs_taikhoan
 import vs_noidung
 import vs_tep
 import vs_baiviet
+import vs_do_luong
 import avatar_v46
 import periods_v47
 from vs_core import (ALLOWED_HOSTS, BASE, DATA, ENABLE_DOCS, MAX_BODY_BYTES, SITE_URL, STATIC, UPLOADS, VERSION,
@@ -77,21 +78,26 @@ if KHONG_GIAN.is_dir():
 NOINDEX_PREFIXES = ("/admin", "/api/", "/static/admin", "/static/costumes_admin")
 
 
+# V6.8: Google Analytics 4 / Tag Manager (vs_do_luong.py) — tải mã từ googletagmanager.com, gửi số liệu tới google-analytics.com
+GA_SCRIPT = " https://www.googletagmanager.com"
+GA_CONNECT = " https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com"
+
+
 def _csp(path: str) -> str:
     if path.startswith(("/khong-gian/", "/static/khong-gian/")):
         # Sa bàn 3D: cần WebAssembly (giải nén mô hình meshopt) và blob: (ảnh trong GLB)
-        return ("default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; "
+        return ("default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + GA_SCRIPT + "; "
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; "
-                "font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data:; media-src 'self' blob: data:; "
+                "font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data:" + GA_CONNECT + "; media-src 'self' blob: data:; "
                 "worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")
     if path.startswith("/admin") or path.startswith("/static/admin") or path.startswith("/static/costumes_admin"):
         return ("default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; "
                 "img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self'; frame-src 'self'; "
                 "object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'")
     ads = vs_ads.ads_enabled_live()
-    script = "'self' 'unsafe-inline'" + (" https:" if ads else "")
+    script = "'self' 'unsafe-inline'" + GA_SCRIPT + (" https:" if ads else "")
     # V6.2: bản đồ MapLibre — nền OpenFreeMap, ô độ cao AWS Terrarium; thư viện tạo worker từ blob:.
-    connect = "'self' https://vi.wikipedia.org https://tiles.openfreemap.org https://s3.amazonaws.com" + (" https:" if ads else "")
+    connect = "'self' https://vi.wikipedia.org https://tiles.openfreemap.org https://s3.amazonaws.com" + GA_CONNECT + (" https:" if ads else "")
     frame = "'self' https:" if ads else "'self'"   # V6.5: khung Bộ đề ôn Sử, Bảo tàng quân sự 3D (cùng nguồn)
     up = " upgrade-insecure-requests;" if SITE_URL.startswith("https://") else ""
     return (f"default-src 'self'; script-src {script}; style-src 'self' 'unsafe-inline'; "
@@ -220,6 +226,7 @@ app.include_router(vs_taikhoan.router)  # V6: tài khoản, đăng nhập
 app.include_router(vs_noidung.router)   # V6: sửa nội dung các mục Menu
 app.include_router(vs_tep.router)       # V6: thư viện ảnh
 app.include_router(vs_baiviet.router)   # V6: bài viết, chuyên mục, trang công khai
+app.include_router(vs_do_luong.router)  # V6.8: Google Analytics / Tag Manager, bảng số liệu trong /admin
 
 
 # ============================================================ models

@@ -26,3 +26,6 @@ __pycache__/
 vietsu/data/v47_period_overrides_local.json
 dist_artifact_dbp/
 dist_artifact_btqs/
+# V6.8 đo lường: cấu hình và KHÓA tài khoản dịch vụ Google (bí mật) — chỉ nằm trên máy chủ
+vietsu/data/do_luong.json
+vietsu/data/do_luong_khoa.json

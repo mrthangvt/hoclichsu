@@ -1,5 +1,8 @@
 fastapi>=0.115,<1
 uvicorn>=0.30,<1
 openai>=1.70,<3
+# V6.8: đọc số liệu Google Analytics (Data API) bằng tài khoản dịch vụ
+google-auth>=2.20,<3
+requests>=2.31,<3
 # Chỉ cần khi chạy tools/build_frontend.py (tối ưu ảnh sang WebP)
 pillow>=10
