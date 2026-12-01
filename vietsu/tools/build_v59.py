@@ -78,6 +78,15 @@ XUAT_BAN=[
  ("CHUYÊN ĐỀ SỬ LIỆU · V3.4","CHUYÊN ĐỀ SỬ LIỆU"),
  ('"tag":"cần thẩm định"','"tag":"niên đại còn tranh luận"'),
  ("<h3>Đề cương bài viết cùng chặng</h3><p>Nội dung mẫu theo mục lục giai đoạn, chưa thay cho bài thẩm định chính thức.</p>","<h3>Bài viết cùng chặng</h3>"),
+ # (01/12/2026, chuẩn bị ra mắt) ghi chú nội bộ còn hiện ra trang
+ ("DÒNG THỜI GIAN NHÂN VẬT · 7 CHẶNG THEO TƯ LIỆU ANH GỬI","DÒNG THỜI GIAN CUỘC ĐỜI · 7 CHẶNG"),
+ ('"Lê Trung hưng · cuối bản PDF","Tệp hiện tại kết thúc giữa câu tại năm 1656"',
+  '"Lê Trung hưng · Trịnh – Nguyễn","Vua Lê, chúa Trịnh ở Đàng Ngoài; chúa Nguyễn ở Đàng Trong"'),
+ ("Dữ liệu của Đại Việt Sử Ký Toàn Thư trong bản PDF anh gửi chỉ đến giữa thế kỷ XVII, vì vậy các diễn biến sau đó nên lấy Việt Nam Sử Lược hoặc nguồn khác làm nền, không ghi sai rằng có cả trong tệp Toàn Thư.",
+  "Các diễn biến từ giữa thế kỷ XVII trở đi chủ yếu dựa theo Việt Nam sử lược và các nguồn khác."),
+ ('<div class="eyebrow">Từ thời dựng nước đến hiện đại · Bản minh họa</div>','<div class="eyebrow">Từ thời dựng nước đến hiện đại</div>'),
+ ('"note":"Bản PDF đang có kết thúc giữa một câu vào năm 1656; chưa đủ thời kỳ sau đó."',
+  '"note":"Thời Lê trung hưng kéo dài đến năm 1789; các diễn biến từ giữa thế kỷ XVII trở đi xem thêm Việt Nam sử lược."'),
 ]
 
 # Đổi tên website/app thành "Học Lịch Sử" (25/11/2026). Giữ tên sách "Đại Việt sử ký (toàn thư)".
@@ -104,6 +113,75 @@ def xuat_ban(html):
         html=html.replace(cu,moi)
     return html
 
+# V6.9 (01/12/2026, chuẩn bị ra mắt): ~3 MB ảnh nhúng base64 (avatar, nền trống đồng, ảnh GIF…) làm trang chủ nặng 4,1 MB.
+# Tách thành tệp riêng static/v69/anh/<băm>.<đuôi> (trình duyệt lưu đệm, tải song song, trang còn ~1,2 MB). Đường dẫn tương đối
+# "static/…" đi theo <base> đặt ở đầu trang nên đúng cả trên VPS lẫn GitHub Pages. Giữ nguyên SVG nhúng (nhỏ, và mã cũ
+# nhận diện ảnh giữ chỗ bằng /^data:image\/svg/).
+# V6.9: câu ghi chú cho người biên tập (không phải nội dung cho người đọc) còn nằm trong hồ sơ cũ — bỏ khi dựng.
+XOA_CAU=[
+ "Cần nối các yếu tố chiến lược, địa hình và tổ chức lực lượng, không thu hẹp thành hình ảnh một người tướng đơn độc.",
+ "Chiến thắng Bạch Đằng năm 1288 và tư tưởng quân sự của ông là chủ đề học tập trọng tâm.",
+ "Các yếu tố linh dị cần được đánh dấu là truyện truyền thuyết, trong khi di tích Cổ Loa là đối tượng khảo cổ riêng.",
+ "Hồ sơ nên đặt cạnh Khúc Thừa Dụ để phân biệt giai đoạn giành quyền với giai đoạn xây dựng nền quản trị tự chủ.",
+ "Cần tránh chia thời kỳ 1527–1592 chỉ thành một dải duy nhất, bởi các chính quyền cạnh tranh tồn tại đồng thời trên những vùng khác nhau.",
+ "Những biến cố đời sau của ông cần được đối chiếu thận trọng với phần chú giải và các công trình nghiên cứu.",
+ "Cần liên kết với Lê Lợi, khởi nghĩa Lam Sơn và các bài văn chính luận.",
+ "Nhân vật cần được đặt trong quan hệ giữa yêu cầu giữ nước và những tranh luận về tính chính thống của việc chuyển triều.",
+ "Những khác biệt trong chi tiết mất của hai bà nên được đối chiếu theo các nguồn.",
+ "Những biến động biên giới phía Nam cần được thể hiện bằng bản đồ sử học có chú giải.",
+ "Nội dung về Pháp và chế độ thuộc địa cần được tách thành nhiều chặng, không gộp toàn bộ vào một đoạn nói về triều đại.",
+ "Mọi mô hình thuyền chiến, trang bị và đội hình chưa có chứng cứ cần được đánh dấu là tái hiện dựa trên giả thuyết.",
+ "Để hiểu thắng lợi nên đặt các yếu tố trên cùng một bản đồ: tuyến hành quân của quân Nguyên, các trung tâm quân sự Đại Việt, lưu vực sông Hồng và hoạt động của các cánh quân phối hợp.",
+ "Khi trình bày, cần phân biệt diễn biến được ghi trong sử liệu với các bài thơ và truyền thuyết được gắn với cuộc chiến về sau.",
+ "Sự nghiệp của bà cần được phân biệt giữa tư liệu biên niên và những chi tiết được kể lại ở các tác phẩm, truyền thuyết về sau.",
+ "Các câu chuyện về ông thường được dùng để thảo luận sự liêm chính và trách nhiệm của quan lại, cần được đặt trong ngữ cảnh sử sách.",
+]
+def xoa_cau(html):
+    n=0
+    for c in XOA_CAU:
+        k=html.count(c);n+=k
+        html=html.replace(" "+c,"").replace(c,"")
+    print(f"V6.9: bỏ {n} lần xuất hiện của {len(XOA_CAU)} câu ghi chú biên tập")
+    return html
+
+def tach_anh(html):
+    import base64,hashlib
+    thu=STATIC/"v69"/"anh";thu.mkdir(parents=True,exist_ok=True)
+    duoi={"image/webp":"webp","image/png":"png","image/jpeg":"jpg","image/gif":"gif"}
+    dem=[0,0]
+    def doi(m):
+        b=m.group(2)
+        if len(b)<2048:return m.group(0)
+        ten=hashlib.sha1(b.encode()).hexdigest()[:16]+"."+duoi[m.group(1)]
+        f=thu/ten
+        if not f.exists():f.write_bytes(base64.b64decode(b))
+        dem[0]+=1;dem[1]+=len(b)
+        return "static/v69/anh/"+ten
+    html=_re.sub(r'data:(image/(?:webp|png|jpeg|gif));base64,([A-Za-z0-9+/=]+)',doi,html)
+    print(f"V6.9: tách {dem[0]} ảnh nhúng ({dem[1]/1e6:.1f} MB base64) ra static/v69/anh/")
+    return html
+
+# V6.9: chân trang có liên kết thật (công cụ tìm kiếm đọc được) — v69.js chuyển vào cuối cột nội dung.
+CHAN_TRANG=('<footer class="hls-chan" aria-label="Chân trang"><div class="hls-chan-luoi">'
+ '<div><h2>Học Lịch Sử</h2><p>Dòng thời gian lịch sử Việt Nam và thế giới: triều đại, nhân vật, sự kiện, cuộc đời Chủ tịch '
+ 'Hồ Chí Minh, sách giáo khoa Lịch sử lớp 6–12, bộ đề ôn tập và các sa bàn 3D tái dựng những trận đánh tiêu biểu.</p>'
+ '<p>Nội dung do Ban biên tập Học Lịch Sử biên soạn từ các nguồn sử liệu ghi trong từng bài.</p></div>'
+ '<div><h2>Khám phá</h2><ul>'
+ '<li><a href="dong-thoi-gian-su-viet/" data-app="dong-thoi-gian-su-viet/">Dòng thời gian sử Việt</a></li>'
+ '<li><a href="nhan-vat-lich-su/" data-app="nhan-vat-lich-su/">Nhân vật lịch sử</a></li>'
+ '<li><a href="su-kien/">Sự kiện lịch sử</a></li>'
+ '<li><a href="chu-tich-ho-chi-minh/" data-app="chu-tich-ho-chi-minh/">Chủ tịch Hồ Chí Minh</a></li>'
+ '<li><a href="khong-gian-lich-su/" data-app="khong-gian-lich-su/">Không gian lịch sử 3D</a></li>'
+ '<li><a href="bao-tang-quan-su/" data-app="bao-tang-quan-su/">Bảo tàng quân sự</a></li>'
+ '<li><a href="sach-giao-khoa-lich-su/" data-app="sach-giao-khoa-lich-su/" data-vs-exam-linked="1">Sách giáo khoa Lịch sử</a></li>'
+ '<li><a href="bo-de-on-su/" data-app="bo-de-on-su/">Bộ đề ôn Sử</a></li></ul></div>'
+ '<div><h2>Về chúng tôi</h2><ul>'
+ '<li><a href="gioi-thieu/">Giới thiệu</a></li><li><a href="lien-he/">Liên hệ</a></li>'
+ '<li><a href="chinh-sach-bao-mat/">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung/">Điều khoản sử dụng</a></li>'
+ '<li><button type="button" data-cookie>Cài đặt cookie</button></li></ul></div></div>'
+ '<div class="hls-chan-cuoi"><span>© 2026 Học Lịch Sử · hoclichsu.com</span>'
+ '<span>Hình ảnh, sa bàn ghi “Tái dựng mô phỏng” là minh họa, không phải tư liệu gốc.</span></div></footer>')
+
 def build():
     subprocess.run([sys.executable,str(HERE/"build_v58.py")],check=True)
     # V6.6: kiểm tra bài chuyên đề thời kỳ (static/v66/chuyen-de) và lập mục lục
@@ -111,13 +189,13 @@ def build():
     n=du_lieu()
     source=(STATIC/"Viet_Su_Timeline_V5.8_Offline.html").read_text(encoding="utf-8")
     # V6.8: mã đo lường Google Analytics / Tag Manager (mã nhập trong /admin › Đo lường, xem vs_do_luong.py)
-    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css">'
-    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script>'
+    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css">'
+    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script>'
     if source.count("</head>")!=1 or source.count("</body>")!=1:
         raise AssertionError("Không đúng cấu trúc V5.8")
     if "static/v59" in source:
         raise AssertionError("V5.8 không được chứa mã V5.9")
-    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js"]:
+    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js"]:
         if not (STATIC/f).is_file():
             raise AssertionError("Thiếu tệp "+f)
     result=source.replace("</head>",css+"</head>",1).replace("</body>",js+"</body>",1)
@@ -146,6 +224,9 @@ def build():
          '<link rel="manifest" href="static/favicon/site.webmanifest"><meta name="theme-color" content="#1f2930">')
     assert 'rel="icon"' not in result.split("</head>")[0]
     result=result.replace("</head>",fav+"</head>",1)
+    result=xoa_cau(tach_anh(result))
+    assert result.count("</body>")==1
+    result=result.replace("</body>",CHAN_TRANG+"</body>",1)
     (STATIC/"Viet_Su_Timeline_V5.9_Offline.html").write_text(result,encoding="utf-8")
     print(f"V5.9: nội dung V5.8 bỏ {len(XUAT_BAN)} nhãn kiểm duyệt; thêm v59.css, v59-data.js ({n[0]} nhân vật, {n[1]} sự kiện, {n[2]} mốc Hồ Chí Minh, bài viết 7 chặng), v59.js")
 

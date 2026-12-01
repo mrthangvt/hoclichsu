@@ -29,3 +29,6 @@ dist_artifact_btqs/
 # V6.8 đo lường: cấu hình và KHÓA tài khoản dịch vụ Google (bí mật) — chỉ nằm trên máy chủ
 vietsu/data/do_luong.json
 vietsu/data/do_luong_khoa.json
+
+# V6.9: ảnh tách từ trang chủ, build_v59.py tự sinh lại
+vietsu/static/v69/anh/

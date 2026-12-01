@@ -3,7 +3,10 @@
    Không gọi được máy chủ (GitHub Pages, mở tệp trực tiếp): chỉ dùng mã mặc định khi đang ở hoclichsu.com.
    Trang nằm trong khung của trang cùng nguồn đã có đo lường (Bảo tàng nhúng trên trang chủ) thì không đếm lần nữa.
    Trang đổi địa chỉ bằng history.pushState (v59-duong-dan.js): GA4 tự ghi lượt xem theo "thay đổi lịch sử trình duyệt"
-   (Đo lường nâng cao, bật sẵn trong luồng dữ liệu web). */
+   (Đo lường nâng cao, bật sẵn trong luồng dữ liệu web).
+   V6.9 (01/12/2026): chỉ nạp GA4/GTM khi người xem bấm “Đồng ý” (Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15, hiệu lực
+   1/1/2026). Lựa chọn lưu ở localStorage 'hls_dong_y' = 'co' | 'khong'; chân trang có nút “Cài đặt cookie”
+   (window.HLS_DONG_Y.mo()) để đổi ý. Hộp hỏi nhỏ ở góc dưới trái, không che nội dung. */
 (function () {
   'use strict';
   if (window.HLS_DO_LUONG) return;
@@ -25,9 +28,44 @@
     if (gtm) { window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' }); s('https://www.googletagmanager.com/gtm.js?id=' + gtm); }
     if (ga4) { window.gtag('js', new Date()); window.gtag('config', ga4); s('https://www.googletagmanager.com/gtag/js?id=' + ga4); }
   }
+  /* ---------- Hỏi đồng ý ---------- */
+  const KHOA = 'hls_dong_y';
+  const doc = () => { try { return localStorage.getItem(KHOA); } catch (_) { return null; } };
+  const ghi = (v) => { try { localStorage.setItem(KHOA, v); } catch (_) { /* trình duyệt chặn lưu */ } };
+  let cauHinh = null;
+  function hop() {
+    if (document.getElementById('hlsDongY')) return;
+    const css = document.createElement('style');
+    css.textContent = '#hlsDongY{position:fixed;left:16px;bottom:16px;z-index:2147483000;max-width:440px;background:#17232a;color:#efe6d4;'
+      + 'border:1px solid rgba(214,172,92,.55);border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.45);'
+      + 'font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif}#hlsDongY p{margin:0 0 10px}#hlsDongY a{color:#e8bf6f}'
+      + '#hlsDongY .n{display:flex;gap:8px;justify-content:flex-end}#hlsDongY button{font:inherit;font-weight:600;border-radius:9px;'
+      + 'padding:7px 14px;cursor:pointer;border:1px solid rgba(214,172,92,.6);background:transparent;color:#efe6d4}'
+      + '#hlsDongY button.c{background:#c99a4a;color:#1b1408;border-color:#c99a4a}'
+      + '@media (max-width:760px){#hlsDongY{left:10px;right:10px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}}';
+    const h = document.createElement('div');
+    h.id = 'hlsDongY'; h.setAttribute('role', 'dialog'); h.setAttribute('aria-label', 'Đồng ý cookie đo lường');
+    h.innerHTML = '<p>Học Lịch Sử dùng cookie của Google Analytics để đếm lượt xem và cải thiện nội dung. Bạn có đồng ý không? '
+      + '<a href="' + goc + 'chinh-sach-bao-mat/">Chính sách bảo mật</a></p>'
+      + '<div class="n"><button type="button" class="k">Không</button><button type="button" class="c">Đồng ý</button></div>';
+    const xong = (v) => { const cu = doc(); ghi(v); h.remove(); css.remove();
+      if (v === 'co') { if (cauHinh) nap(cauHinh); else layCauHinh(); }
+      else if (cu === 'co') location.reload();   // đã nạp đo lường trước đó: tải lại để dừng hẳn
+    };
+    h.querySelector('.c').onclick = () => xong('co');
+    h.querySelector('.k').onclick = () => xong('khong');
+    document.head.appendChild(css);
+    (document.body || document.documentElement).appendChild(h);
+  }
+  window.HLS_DONG_Y = { mo: hop, trangThai: doc };
+  function layCauHinh() {
+    fetch(goc + 'api/v6/do-luong', { cache: 'default' })
+      .then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : Promise.reject()))
+      .then((c) => { cauHinh = c; if (doc() === 'co') nap(c); else if (c && c.bat && doc() === null) hienHop(); })
+      .catch(() => { if (!laTrangChinh) return; cauHinh = MAC_DINH; if (doc() === 'co') nap(MAC_DINH); else if (doc() === null) hienHop(); });
+  }
+  function hienHop() { if (document.body) hop(); else document.addEventListener('DOMContentLoaded', hop); }
   if (!/^https?:$/.test(location.protocol)) return;
-  fetch(goc + 'api/v6/do-luong', { cache: 'default' })
-    .then((r) => (r.ok && /json/.test(r.headers.get('content-type') || '') ? r.json() : Promise.reject()))
-    .then(nap)
-    .catch(() => { if (laTrangChinh) nap(MAC_DINH); });
+  if (doc() === 'khong') return;
+  layCauHinh();
 })();
