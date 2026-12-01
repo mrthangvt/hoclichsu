@@ -85,6 +85,10 @@ XUAT_BAN=[
  ("Dữ liệu của Đại Việt Sử Ký Toàn Thư trong bản PDF anh gửi chỉ đến giữa thế kỷ XVII, vì vậy các diễn biến sau đó nên lấy Việt Nam Sử Lược hoặc nguồn khác làm nền, không ghi sai rằng có cả trong tệp Toàn Thư.",
   "Các diễn biến từ giữa thế kỷ XVII trở đi chủ yếu dựa theo Việt Nam sử lược và các nguồn khác."),
  ('<div class="eyebrow">Từ thời dựng nước đến hiện đại · Bản minh họa</div>','<div class="eyebrow">Từ thời dựng nước đến hiện đại</div>'),
+ # V6.9 tải trang: đặt sẵn đúng câu mô tả mà mã (V24_MENU_DEFAULT) sẽ ghi vào — tránh vẽ lại đoạn văn lớn nhất màn hình sau khi
+ # mã chạy (PageSpeed tính “Largest Contentful Paint” chậm 5 giây trên điện thoại vì lần vẽ lại này).
+ ('<p>Cuộn dọc để đối chiếu Việt Nam, Trung Quốc và phương Tây, chạm vào Nhà Trần để xem hồ sơ triều đại chi tiết, sơ đồ nhân vật; khám phá những câu chuyện, trận chiến và kiểm tra kiến thức mà không rời timeline.</p>',
+  '<p>Khám phá các thời kỳ Việt Nam, Trung Quốc và phương Tây trên cùng một trục thời gian; nhấn vào nhân vật để mở câu chuyện và bài học.</p>'),
  ('<div class="footer">VIỆT SỬ · Bản trải nghiệm V4.1 · từ thời dựng nước đến hiện đại</div>',
   '<div class="footer">HỌC LỊCH SỬ · từ thời dựng nước đến hiện đại</div>'),
  ('"note":"Bản PDF đang có kết thúc giữa một câu vào năm 1656; chưa đủ thời kỳ sau đó."',
@@ -153,37 +157,94 @@ def xoa_cau(html):
 # Giữ trong HTML: script nhỏ (< 3 KB), script có document.write, script không phải JavaScript (JSON-LD…).
 # url(...) tương đối trong CSS được đổi theo vị trí tệp mới (static/v69/app/ → gốc trang là ../../../).
 def tach_ma(html):
-    import hashlib
+    """(1) Khối <style> lớn → tệp; font nhúng base64 → static/v69/font/*.woff2 (tải song song, không chặn hiển thị).
+    (2) Mọi khối mã trong <body> → tệp chạy `defer` (đúng thứ tự cũ, sau khi trang đã vẽ — điện thoại hiện nội dung sớm
+        hơn nhiều; trước đây ~800 KB mã chạy đồng bộ giữa trang). Mã trong <head> giữ nguyên.
+    (3) Gộp toàn bộ CSS (khối đã tách + static/v4x–v69.css) theo đúng thứ tự thành MỘT tệp đặt trong <head>: ~30 lượt tải
+        chặn hiển thị còn 1.
+    (4) Giao diện sáng áp ngay đầu <body> (trước đây do mã giữa trang áp — nay mã chạy sau, tránh nháy nền tối)."""
+    import hashlib,base64
     thu=STATIC/"v69"/"app";thu.mkdir(parents=True,exist_ok=True)
-    for f in thu.glob("*"):
+    tf=STATIC/"v69"/"font";tf.mkdir(parents=True,exist_ok=True)
+    for f in list(thu.glob("*"))+list(tf.glob("*")):
         f.unlink()
-    dem={"js":[0,0],"css":[0,0]}
+    dem={"js":[0,0],"css":[0,0],"font":[0,0]}
     def luu(noi,duoi):
         ten=hashlib.sha1(noi.encode()).hexdigest()[:16]+"."+duoi
         (thu/ten).write_text(noi,encoding="utf-8")
         dem[duoi][0]+=1;dem[duoi][1]+=len(noi.encode())
         return "static/v69/app/"+ten
-    def doi_url(m):
+    def font(m):
+        b=base64.b64decode(m.group(2));ten=hashlib.sha1(b).hexdigest()[:16]+".woff2"
+        (tf/ten).write_bytes(b);dem["font"][0]+=1;dem["font"][1]+=len(b)
+        return "url(../font/"+ten+")"
+    def doi_url(m,tien_to):
         u=m.group(2)
         if _re.match(r"(data:|https?:|/|#|about:)",u):return m.group(0)
-        return "url("+m.group(1)+"../../../"+u+m.group(1)+")"
-    def css(m):
-        attr,noi=m.group(1),m.group(2)
-        if len(noi)<3000:return m.group(0)
-        noi=_re.sub(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)",doi_url,noi)
-        idp=_re.search(r'\sid="[^"]+"',attr)
-        return '<link rel="stylesheet" href="'+luu(noi,"css")+'"'+(idp.group(0) if idp else "")+'>'
+        return "url("+m.group(1)+tien_to+u+m.group(1)+")"
+    def lam_css(noi,tien_to):
+        noi=_re.sub(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)",lambda m:doi_url(m,tien_to),noi)
+        return _re.sub(r"url\(\s*(['\"]?)data:font/woff2;base64,([A-Za-z0-9+/=]+)\1\s*\)",font,noi)
+    # (1)+(3): gom CSS theo ĐÚNG thứ tự xuất hiện trong trang (một lượt quét cho cả <style> và <link>)
+    goi=[]
+    def gom(m):
+        if m.group(1) is not None:          # <style …>…</style> — mọi khối, kể cả khối nhỏ
+            goi.append(lam_css(m.group(2),"../../../"));return "\x00CSS\x00"
+        href=m.group(3)
+        f=STATIC/href[len("static/"):]
+        if not href.startswith("static/") or not f.is_file():return m.group(0)
+        goi.append("/* "+href+" */\n"+lam_css(f.read_text(encoding="utf-8"),"../../"+("/".join(href.split("/")[1:-1])+"/" if href.count("/")>1 else "")))
+        return "\x00CSS\x00"
+    html=_re.sub(r'<style([^>]*)>(.*?)</style>|<link rel="stylesheet" href="([^"]+)"[^>]*>',gom,html,flags=_re.S)
+    bo=luu("\n".join(goi),"css")
+    noi_css=(thu/bo.split("/")[-1]).read_text(encoding="utf-8")
+    nap=[]
+    for m in _re.finditer(r"@font-face\s*\{([^}]*)\}",noi_css):
+        k=m.group(1)
+        if "Be Vietnam Pro" in k and "font-weight:400" in k and "font-style:normal" in k:
+            u=_re.search(r"url\(\.\./font/([^)]+)\)",k)
+            if u:nap.append('<link rel="preload" href="static/v69/font/'+u.group(1)+'" as="font" type="font/woff2" crossorigin>')
+    html=html.replace("\x00CSS\x00",'<link rel="stylesheet" href="'+bo+'">'+"".join(nap[:2]),1).replace("\x00CSS\x00","")
+    # (2) mã trong body → defer
+    i=html.find("<body")
+    dau,than=html[:i],html[i:]
     def js(m):
         attr,noi=m.group(1),m.group(2)
-        if "src=" in attr or len(noi)<3000 or "document.write" in noi:return m.group(0)
         tp=_re.search(r'type="([^"]+)"',attr)
         if tp and tp.group(1) not in ("text/javascript","application/javascript"):return m.group(0)
+        if "src=" in attr:
+            return m.group(0) if (" defer" in attr or " async" in attr) else "<script defer"+attr+">"+noi+"</script>"
+        if "document.write" in noi:return m.group(0)
         idp=_re.search(r'\sid="[^"]+"',attr)
-        return '<script src="'+luu(noi,"js")+'"'+(idp.group(0) if idp else "")+'></script>'
-    html=_re.sub(r"<style([^>]*)>(.*?)</style>",css,html,flags=_re.S)
-    html=_re.sub(r"<script([^>]*)>(.*?)</script>",js,html,flags=_re.S)
-    print(f"V6.9: tách {dem['js'][0]} khối mã ({dem['js'][1]/1e3:.0f} KB) và {dem['css'][0]} khối CSS ({dem['css'][1]/1e3:.0f} KB) ra static/v69/app/")
+        return '<script defer src="'+luu(noi,"js")+'"'+(idp.group(0) if idp else "")+'></script>'
+    than=_re.sub(r"<script([^>]*)>(.*?)</script>",js,than,flags=_re.S)
+    # (4) giao diện sáng ngay khi có <body>
+    j=than.find(">")+1
+    than=than[:j]+"<script>try{if(localStorage.getItem('vietsutheme')==='light')document.body.classList.add('theme-light')}catch(e){}</script>"+than[j:]
+    html=dau+than
+    print(f"V6.9: {dem['js'][0]} khối mã ({dem['js'][1]/1e3:.0f} KB, chạy defer), 1 tệp CSS gộp ({dem['css'][1]/1e3:.0f} KB), "
+          f"{dem['font'][0]} font woff2 ({dem['font'][1]/1e3:.0f} KB) ra static/v69/")
     return html
+
+def nen_anh(f):
+    """Trả tên tệp WebP nhẹ hơn (tạo một lần) hoặc None. Linh vật hiển thị tối đa 84×110 px → giữ cao 288 px (≥ 2,5×)."""
+    try:
+        from PIL import Image
+    except ImportError:
+        return None
+    ra=f.with_name(f.stem+"-n.webp")
+    if not ra.exists():
+        im=Image.open(f)
+        if getattr(im,"n_frames",1)>1:
+            fr,du=[],[]
+            for i in range(im.n_frames):
+                im.seek(i);x=im.convert("RGBA")
+                if x.height>288:x=x.resize((round(x.width*288/x.height),288),Image.LANCZOS)
+                fr.append(x);du.append(im.info.get("duration",100))
+            fr[0].save(ra,save_all=True,append_images=fr[1:],duration=du,loop=0,quality=88,method=6)
+        else:
+            im.convert("RGBA").save(ra,quality=82,method=6)
+    return ra.name if ra.stat().st_size<f.stat().st_size*0.8 else None
 
 def tach_anh(html):
     import base64,hashlib
@@ -196,6 +257,9 @@ def tach_anh(html):
         ten=hashlib.sha1(b.encode()).hexdigest()[:16]+"."+duoi[m.group(1)]
         f=thu/ten
         if not f.exists():f.write_bytes(base64.b64decode(b))
+        if len(b)>130000:   # ảnh lớn: GIF động (linh vật trợ lý, 323 KB) → WebP động thu nhỏ; ảnh nền → WebP nén (~3–5 lần nhẹ hơn)
+            ten2=nen_anh(f)
+            if ten2:ten=ten2
         dem[0]+=1;dem[1]+=len(b)
         return "static/v69/anh/"+ten
     html=_re.sub(r'data:(image/(?:webp|png|jpeg|gif));base64,([A-Za-z0-9+/=]+)',doi,html)

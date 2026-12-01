@@ -53,3 +53,7 @@ body.theme-light::before{
 /* Không căn đều những chỗ chỉ có một dòng ngắn hoặc ở giữa */
 #modalbody .chip,#modalbody figcaption,#modalbody td,#modalbody th,.hls-bai figcaption,.hls-bai td,.hls-bai th{text-align:left!important}
 .hls-bai figure,.hls-bai figcaption{text-align:center!important}
+/* V6.9: giữ chỗ cố định cho tiêu đề thư pháp (một dòng, cao 1,2 em) — khi font tải xong không đẩy ô tìm kiếm bên dưới
+   (PageSpeed: dịch chuyển bố cục CLS 0,34 trên máy tính). */
+html body :is(.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1){
+ white-space:nowrap!important;line-height:1.15!important;height:1.15em;box-sizing:content-box}
