@@ -5,18 +5,22 @@
      <script src="<đường tới>/khong-gian/chung/thoat.js" defer></script>
    Tuỳ chọn trên thẻ script:
      data-cho="<bộ chọn CSS>"   chỗ đặt nút khi đang xem (mặc định: cuối thẻ tên .card.title, hoặc đầu .nut-hang của Bảo tàng)
-     data-an="<bộ chọn CSS>"    các nút về trang cũ cần ẩn (mặc định: #back, #veTrang, #veTrangChu, #btTrangChu)
+     data-an="<bộ chọn CSS>"    các nút về trang cũ cần ẩn (mặc định: #back, #veTrang, #veTrangChu, #btTrangChu, #btLui)
+     data-nut="<bộ chọn CSS>"   trang đã có sẵn nút Thoát riêng (Bảo tàng: #nutThoat) → dùng nút đó mở hộp, không thêm nút
+   Sự kiện trên window: 'hls-thoat-mo' khi hộp mở (trang tạm dừng tiếng, hình), 'hls-thoat-dong' khi bấm "Ở lại".
    Khi chưa có chỗ đặt (màn tải, màn chọn nhân vật) nút nổi ở góc trên bên trái.
    Mã sa bàn gọi được: window.HLS_THOAT.mo() mở hộp, window.HLS_THOAT.di('khong-gian'|'trang-chu') đi thẳng.
 
    Địa chỉ: gốc website = phần đường dẫn trước "/khong-gian/" (hoclichsu.com/, GitHub Pages /hoclichsu/, máy anh :8000/).
    Không gian lịch sử mở bằng ?p=khong-gian-lich-su/ (v59-duong-dan.js đọc ?p và mở đúng mục).
-   Nếu sa bàn nằm trong khung (Bảo tàng trên trang chủ, bản chuyển tầng 2.2) thì đổi địa chỉ của trang ngoài cùng. */
+   Nếu sa bàn nằm trong khung trên trang chủ (Bảo tàng, v65.js) thì gọi window.HLS_DONG_KHUNG(dich) của trang ngoài: đóng khung,
+   mở đúng mục, không tải lại trang. Khung khác (bản chuyển tầng 2.2) thì đổi địa chỉ trang ngoài cùng cùng nguồn. */
 (function () {
   'use strict';
   if (window.HLS_THOAT) return;
   const tag = document.currentScript;
   const CHO = (tag && tag.dataset.cho) || '.card.title, .nut-hang';
+  const NUT_SAN = tag && tag.dataset.nut;
   const AN = (tag && tag.dataset.an) || '#back, #veTrang, #veTrangChu, #btTrangChu, #btLui';
 
   const goc = (() => {
@@ -38,28 +42,29 @@
 #hlsThoatHop{position:fixed;inset:0;z-index:2147483600;display:flex;align-items:center;justify-content:center;background:rgba(10,8,6,.62);
  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);font-family:"Be Vietnam Pro",system-ui,sans-serif;padding:16px}
 #hlsThoatHop[hidden]{display:none}
-#hlsThoatHop .hop{width:min(380px,100%);background:#1d1711;color:#f3e9d4;border:1px solid rgba(226,184,102,.45);border-radius:18px;
+#hlsThoatHop .hls-hop{width:min(380px,100%);background:#1d1711;color:#f3e9d4;border:1px solid rgba(226,184,102,.45);border-radius:18px;
  padding:20px 18px 14px;box-shadow:0 18px 50px rgba(0,0,0,.55);text-align:center}
-#hlsThoatHop .mat{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#e2b866;font-weight:700}
+#hlsThoatHop .hls-mat{font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#e2b866;font-weight:700}
 #hlsThoatHop h2{margin:6px 0 4px;font-size:20px;line-height:1.25}
 #hlsThoatHop p{margin:0 0 14px;font-size:13px;color:#cbbd9f;line-height:1.5}
-#hlsThoatHop .chon{display:grid;gap:8px}
-#hlsThoatHop .chon button{font:700 14.5px/1.2 inherit;font-family:inherit;display:flex;align-items:center;gap:10px;text-align:left;
+#hlsThoatHop .hls-chon{display:grid!important;grid-template-columns:1fr!important;gap:8px;margin:0}
+#hlsThoatHop .hls-chon button{font:700 14.5px/1.2 inherit;font-family:inherit;display:flex!important;flex-direction:row!important;width:100%;box-sizing:border-box;align-items:center;gap:10px;text-align:left;
  padding:12px 14px;border-radius:12px;cursor:pointer;border:1px solid rgba(226,184,102,.4);background:rgba(255,255,255,.04);color:#f3e9d4}
-#hlsThoatHop .chon button small{display:block;font-weight:500;font-size:12px;color:#bfb196;margin-top:3px}
-#hlsThoatHop .chon button b{display:block}
-#hlsThoatHop .chon button .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(226,184,102,.14)}
-#hlsThoatHop .chon button.chinh{background:#e2b866;color:#1d1711;border-color:#e2b866}
-#hlsThoatHop .chon button.chinh small{color:#4a3a22}
-#hlsThoatHop .chon button.chinh .ic{background:rgba(29,23,17,.14)}
-#hlsThoatHop .chon button:hover,#hlsThoatHop .chon button:focus-visible{border-color:#f1d08e;outline:none;filter:brightness(1.06)}
-#hlsThoatHop .o-lai{margin-top:10px;font:600 13px inherit;font-family:inherit;color:#cbbd9f;background:none;border:0;cursor:pointer;padding:8px 14px}
-#hlsThoatHop .o-lai:hover{color:#f3e9d4}`;
+#hlsThoatHop .hls-chon button small{display:block;font-weight:500;font-size:12px;color:#bfb196;margin-top:3px}
+#hlsThoatHop .hls-chon button b{display:block}
+#hlsThoatHop .hls-chon button .hls-ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px;background:rgba(226,184,102,.14)}
+#hlsThoatHop .hls-chon button.hls-chinh{background:#e2b866;color:#1d1711;border-color:#e2b866}
+#hlsThoatHop .hls-chon button.hls-chinh small{color:#4a3a22}
+#hlsThoatHop .hls-chon button.hls-chinh .hls-ic{background:rgba(29,23,17,.14)}
+#hlsThoatHop .hls-chon button:hover,#hlsThoatHop .hls-chon button:focus-visible{border-color:#f1d08e;outline:none;filter:brightness(1.06)}
+#hlsThoatHop .hls-olai{margin-top:10px;font:600 13px inherit;font-family:inherit;color:#cbbd9f;background:none;border:0;cursor:pointer;padding:8px 14px}
+#hlsThoatHop .hls-olai:hover{color:#f3e9d4}`;
 
   let nut = null, hop = null, cuoi = null;
 
   function di(dich) {
     const url = DICH[dich] || DICH['trang-chu'];
+    try { if (window.parent !== window && typeof window.parent.HLS_DONG_KHUNG === 'function' && window.parent.HLS_DONG_KHUNG(dich, window)) return; } catch (_) { /* khác nguồn */ }
     let w = window;
     try { while (w.parent && w.parent !== w && w.parent.location.host === location.host) w = w.parent; } catch (_) { /* khung khác nguồn: đổi trang trong khung */ }
     try { w.location.href = url; } catch (_) { location.href = url; }
@@ -69,15 +74,15 @@
     hop = document.createElement('div');
     hop.id = 'hlsThoatHop'; hop.hidden = true;
     hop.setAttribute('role', 'dialog'); hop.setAttribute('aria-modal', 'true'); hop.setAttribute('aria-labelledby', 'hlsThoatTieuDe');
-    hop.innerHTML = '<div class="hop"><div class="mat">Học Lịch Sử</div><h2 id="hlsThoatTieuDe">Thoát sa bàn?</h2>'
-      + '<p>Chọn nơi muốn quay về.</p><div class="chon">'
-      + '<button type="button" class="chinh" data-di="khong-gian"><span class="ic" aria-hidden="true">🗺</span><span><b>Không gian lịch sử</b><small>Bản đồ các sa bàn, di tích 3D</small></span></button>'
-      + '<button type="button" data-di="trang-chu"><span class="ic" aria-hidden="true">⌂</span><span><b>Trang chủ</b><small>Dòng thời gian Học Lịch Sử</small></span></button>'
-      + '</div><button type="button" class="o-lai">Ở lại xem tiếp</button></div>';
+    hop.innerHTML = '<div class="hls-hop"><div class="hls-mat">Học Lịch Sử</div><h2 id="hlsThoatTieuDe">Thoát sa bàn?</h2>'
+      + '<p>Chọn nơi muốn quay về.</p><div class="hls-chon">'
+      + '<button type="button" class="hls-chinh" data-di="khong-gian"><span class="hls-ic" aria-hidden="true">🗺</span><span><b>Không gian lịch sử</b><small>Bản đồ các sa bàn, di tích 3D</small></span></button>'
+      + '<button type="button" data-di="trang-chu"><span class="hls-ic" aria-hidden="true">⌂</span><span><b>Trang chủ</b><small>Dòng thời gian Học Lịch Sử</small></span></button>'
+      + '</div><button type="button" class="hls-olai">Ở lại xem tiếp</button></div>';
     if (/bao-tang-quan-su/.test(location.pathname)) hop.querySelector('h2').textContent = 'Rời bảo tàng?';
     hop.addEventListener('click', e => {
       const b = e.target.closest('button');
-      if (e.target === hop || (b && b.classList.contains('o-lai'))) return dong();
+      if (e.target === hop || (b && b.classList.contains('hls-olai'))) return dong();
       if (b && b.dataset.di) di(b.dataset.di);
     });
     // phím trong hộp không lọt xuống sa bàn (W A S D, Space, mũi tên)
@@ -89,9 +94,11 @@
     cuoi = document.activeElement;
     hop.hidden = false;
     try { document.exitPointerLock && document.pointerLockElement && document.exitPointerLock(); } catch (_) {}
-    hop.querySelector('.chinh').focus();
+    hop.querySelector('.hls-chinh').focus();
+    try { window.dispatchEvent(new CustomEvent('hls-thoat-mo')); } catch (_) {}
   }
-  function dong() { if (hop) hop.hidden = true; try { cuoi && cuoi.focus && cuoi.focus(); } catch (_) {} }
+  function dong() { if (!hop || hop.hidden) return; hop.hidden = true; try { cuoi && cuoi.focus && cuoi.focus(); } catch (_) {}
+    try { window.dispatchEvent(new CustomEvent('hls-thoat-dong')); } catch (_) {} }
 
   function anCu() { try { document.querySelectorAll(AN).forEach(el => { el.hidden = true; el.style.display = 'none'; }); } catch (_) {} }
   // chỗ đặt phải đang thấy được, không bị màn tải / màn chọn nhân vật che
@@ -120,6 +127,11 @@
 
   function khoiDong() {
     const st = document.createElement('style'); st.id = 'hlsThoatCss'; st.textContent = css; document.head.appendChild(st);
+    const san = NUT_SAN && document.querySelector(NUT_SAN);
+    if (san) {   // trang có nút Thoát riêng: chỉ gắn hộp hai lựa chọn vào nút đó
+      san.addEventListener('click', (e) => { e.preventDefault(); e.stopImmediatePropagation(); mo(); }, true);
+      anCu(); setInterval(anCu, 1500); return;
+    }
     nut = document.createElement('button');
     nut.type = 'button'; nut.className = 'hls-thoat noi'; nut.title = 'Thoát sa bàn'; nut.setAttribute('aria-label', 'Thoát sa bàn');
     nut.innerHTML = '<i aria-hidden="true">⏻</i><span>Thoát</span>';

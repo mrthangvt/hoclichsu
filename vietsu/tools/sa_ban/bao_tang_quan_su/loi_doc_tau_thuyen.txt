@@ -1,0 +1,18 @@
+# Lời đọc giới thiệu 4 tàu thuyền Khu 4 (Vbee, giọng "Trường Thắng Documentary", 1x, mp3) — tạo 30/11/2026, tiêu đề trên Vbee: "btqs <mã>"
+# Tải về → nén: ffmpeg -i btqs_<ma>.mp3 -ac 1 -ar 24000 -b:a 56k audio/gioi-thieu/<ma>.mp3
+
+[tau_lien_quan]
+Tàu hơi nước guồng liên quân Pháp, Tây Ban Nha.
+Đây là tàu chiến chạy bằng máy hơi nước, quay hai guồng lớn hai bên mạn, vẫn giữ ba cột buồm để đi biển xa, mang nhiều khẩu pháo nạp đạn đằng nòng. Sáng ngày một tháng chín năm một nghìn tám trăm năm mươi tám, hạm đội liên quân Pháp và Tây Ban Nha, khoảng ba nghìn quân và mười bốn tàu chiến, nổ súng tấn công Đà Nẵng, mở đầu cuộc chiến tranh xâm lược Việt Nam. Quân dân Đà Nẵng dưới sự chỉ huy của các tướng Lê Đình Lý, Đào Trí, rồi Nguyễn Tri Phương, đắp lũy, chặn đánh, cầm chân liên quân hơn mười tám tháng, buộc họ phải rút khỏi Đà Nẵng vào tháng ba năm một nghìn tám trăm sáu mươi. Mô hình dựng theo kích thước kiểu tàu guồng thời đó, không theo một chiếc tàu cụ thể.
+
+[dai_thuyen_ts]
+Đại thuyền chiến Tây Sơn.
+Đây là thuyền chiến lớn đóng bằng gỗ của thủy quân Tây Sơn, đi bằng buồm và chèo, mang pháo và súng hỏa mai, có lầu chỉ huy ở đuôi thuyền. Đầu năm một nghìn bảy trăm tám mươi lăm, Nguyễn Huệ bố trí thủy binh mai phục trên khúc sông Tiền từ Rạch Gầm đến Xoài Mút, nay thuộc Tiền Giang, nhử thủy quân Xiêm vào trận địa rồi đánh úp, tiêu diệt gần hết đạo quân xâm lược. Mô hình là tái dựng mô phỏng, dùng trong sa bàn Rạch Gầm, Xoài Mút.
+
+[thuyen_ts]
+Thuyền chiến nhẹ Tây Sơn.
+Đây là thuyền nhỏ, thân thon, chạy bằng chèo, luồn lách nhanh trong sông rạch. Trong trận Rạch Gầm, Xoài Mút năm một nghìn bảy trăm tám mươi lăm, những thuyền nhẹ nấp trong các rạch và cù lao, khi hiệu lệnh phát ra thì đồng loạt xông ra chặn đầu, đánh khóa đuôi và áp mạn thuyền địch, góp phần làm nên chiến thắng của nghĩa quân Tây Sơn.
+
+[thuyen_xiem]
+Thuyền chiến Xiêm.
+Đây là thuyền chiến lớn của thủy quân Xiêm, buồm vuông đan bằng cót, thân cao. Cuối năm một nghìn bảy trăm tám mươi tư, vua Xiêm sai tướng đem quân thủy bộ, sử cũ chép khoảng năm vạn quân và ba trăm chiến thuyền, theo Nguyễn Ánh sang đánh Tây Sơn ở Gia Định. Khoảng ngày mười chín, hai mươi tháng một năm một nghìn bảy trăm tám mươi lăm, đoàn thuyền Xiêm lọt vào trận địa mai phục Rạch Gầm, Xoài Mút trên sông Tiền và bị tiêu diệt gần hết.

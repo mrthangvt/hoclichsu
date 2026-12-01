@@ -37,7 +37,7 @@ function prepare(){
  const host=$('spacesHistory')||$('schoolHistory');if(!host)return;
  view=document.createElement('section');view.id='vs65Museum';view.hidden=true;
  view.innerHTML='<div class="vs65-head"><div class="eyebrow">KHÔNG GIAN LỊCH SỬ · BẢO TÀNG 3D</div><h1>BẢO TÀNG QUÂN SỰ</h1>'
-  +'<p>Hóa thân thành một người dân đi bộ tham quan khí tài quân sự các thời kỳ: xe tăng, pháo binh, xe vận tải, máy bay, trực thăng. Mỗi hiện vật có thẻ giới thiệu và các chiến dịch đã sử dụng, kèm đường vào sa bàn 3D.</p></div>'
+  +'<p>Hóa thân thành một người dân đi bộ tham quan khí tài quân sự các thời kỳ: xe tăng, pháo binh, xe vận tải, máy bay, trực thăng, tàu thuyền chiến (có lái thử, bay thử, thủy chiến). Mỗi hiện vật có thẻ giới thiệu và các chiến dịch đã sử dụng, kèm đường vào sa bàn 3D.</p></div>'
   +'<div class="vs65-shell" id="vs65Shell"><iframe id="vs65Frame" title="Bảo tàng Quân sự 3D" allow="fullscreen; autoplay"></iframe></div>'
   +'<div class="vs65-bar"><p class="vs65-note">Mô hình tái dựng mô phỏng, đang hoàn thiện; thông tin cần đối chiếu tư liệu. Máy tính: W A S D hoặc phím mũi tên để đi, kéo chuột để nhìn quanh. Điện thoại: cần gạt bên trái.</p>'
   +'<div class="vs65-tools"><button type="button" id="vs65Full">⛶ Toàn màn hình</button><a id="vs65Open" target="_blank" rel="noopener">↗ Mở trang riêng</a></div></div>'
@@ -57,7 +57,7 @@ function catalog(){
    if(k.sap_mo){html+='<div class="vs65-soon">Sắp mở cửa — khu trưng bày đang được chuẩn bị.</div></div>';continue;}
    html+='<div class="vs65-grid">';
    for(const h of d.hien_vat.filter(x=>x.khu===k.id)){
-    const ta=/nhân dân/i.test(h.phe);
+    const ta=/nhân dân|Tây Sơn|Đại Việt|nhà Nguyễn/i.test(h.phe);
     const cds=(h.chien_dich||[]).map(id=>d.chien_dich[id]).filter(Boolean).map(c=>'<span>'+esc(c.ten)+'</span>').join('');
     html+='<button type="button" class="vs65-card" data-ma="'+esc(h.ma)+'"><b>'+esc(h.ten)+'</b><i class="'+(ta?'ta':'ho')+'">'+esc(h.phe)+'</i><small>'+esc(h.loai)+' · '+esc(h.nguon_goc)+'</small><div class="vs65-cd">'+cds+'</div><em>Đến xem trong bảo tàng 3D ›</em></button>';
    }
@@ -98,6 +98,24 @@ function init(){
  new MutationObserver(()=>{if(!$('navMuseum')||!$('mobileMuseum'))addButtons();}).observe(document.body,{childList:true,subtree:true});
  wrap();
  window.hlsMoBaoTang=open;
+ // V1.8: nút "⏻ Thoát" trong bảo tàng 3D → đóng khung bảo tàng (dừng hẳn), về trang chính
+ window.addEventListener('message',e=>{
+  const f=$('vs65Frame');if(!f||e.source!==f.contentWindow||!e.data||e.data.btqs!=='thoat')return;
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(_){}
+  setTimeout(()=>{f.removeAttribute('src');try{f.contentWindow.location.replace('about:blank');}catch(_){}frameReady=false;
+   if(typeof window.showSection==='function')window.showSection('main');else hide();},900);
+ });
+ // 01/12/2026: hộp ⏻ Thoát dùng chung (khong-gian/chung/thoat.js) gọi hàm này khi bảo tàng nằm trong khung:
+ // đóng khung (dừng hẳn 3D, âm thanh) rồi mở đúng mục người xem chọn, không tải lại trang.
+ window.HLS_DONG_KHUNG=(dich,w)=>{
+  const f=$('vs65Frame');if(!f||w!==f.contentWindow)return false;
+  try{if(document.fullscreenElement)document.exitFullscreen();}catch(_){}
+  setTimeout(()=>{f.removeAttribute('src');try{f.contentWindow.location.replace('about:blank');}catch(_){}frameReady=false;
+   if(dich==='khong-gian'&&typeof window.showSpaces==='function')window.showSpaces();
+   else if(typeof window.showSection==='function')window.showSection('main');else hide();
+   window.scrollTo({top:0,behavior:'smooth'});},60);
+  return true;
+ };
  if(window.hlsMoBaoTangCho){window.hlsMoBaoTangCho=false;open();}
  document.documentElement.dataset.vietsuRelease='6.5';
 }

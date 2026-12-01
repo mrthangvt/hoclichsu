@@ -1,4 +1,34 @@
-# Bảo tàng Quân sự 3D (V1.6, 29/11/2026)
+# Bảo tàng Quân sự 3D (V1.9, 30/11/2026)
+
+## V1.9 (30/11/2026 khuya)
+- **Khu 5 · Phòng không – Tên lửa** (khối phía Tây khu 1, lát gạch): tổ hợp tên lửa S-75 (bệ SM-63 + V-750) trong ụ đất vành khuyên (cửa mở về đường x = −40, chỗ đứng xem đặt sẵn `dung_xem`), xe ra-đa P-15 trên ZIL-157 (ăng-ten quay ~6 vòng/phút), xe chở – nạp tên lửa ZIL-131. Lái thử được P-15, ZIL-131.
+- **ZiS-150** thêm vào cuối hàng khu 2.
+- Mẫu lấy từ `_KHO-CHUNG/khi-tai` (`tenlua-S-75`, `Xe RaDa`, `xecho-tenlua-Xe ZIL-131 `, `Xetai-ZiS-150`); giọng giới thiệu Vbee "Trường Thắng Documentary" chủ dự án đã tạo (`gioi-thieu_<mã>.mp3`), nén mono 56 kb/s vào `audio/gioi-thieu/`.
+- Giọng 4 tàu thuyền (cùng giọng, tạo trên Vbee 30/11 với tiêu đề `btqs <mã>`): đặt vào `audio/gioi-thieu/<mã>.mp3` khi có tệp (`tau_lien_quan`, `dai_thuyen_ts`, `thuyen_ts`, `thuyen_xiem`); chưa có tệp thì trang đọc tạm bằng giọng trình duyệt.
+
+## V1.8 (30/11/2026 tối)
+- **Một lớp nền**: cỏ, nền lát gạch, đường nhựa, vạch sơn, sàn cầu tàu, mặt thao trường đều nằm đúng cao độ mặt đất (cách nhau 4–12 mm, phân lớp bằng `polygonOffset`) — bánh xe, chân người không còn bị lấp. Thao trường: mặt đất đúng bằng `hDat`, xe Jeep bám đồi gò, nghiêng theo dốc (`datTrenDat`). Không xuống xe trong thao trường.
+- **Đường đồng cấp**: mọi tuyến rộng 7 m (`W_DUONG`), kẻ vạch mép + vạch tim; ngã ba, ngã tư có vạch qua đường + vạch dừng. Trục z = −140 chạy thẳng từ cổng thao trường (có cổng "THAO TRƯỜNG", `SAN.zp` = −140) qua khuôn viên ra cầu tàu. Khách và xe chung mạng đường (khách đi bên phải).
+- **Nền lát gạch liền khối** (`LAT`, `latNen`): sân cổng + khu 1, 2 từ đường x = −40 tới x = 40; sân máy bay lát kín từ vành đai Tây tới vành đai Đông, chia băng theo đường ngang. Bỏ các ô sân riêng nổi trên cỏ.
+- **Cầu tàu**: ván lát ngang cầu (rộng 25 cm, có khe, đinh).
+- **Bầu trời**: shader mây trôi (fbm) + đĩa mặt trời và quầng nắng, đúng hướng đèn nắng; ánh phản chiếu môi trường lấy từ bầu trời mới.
+- **Âm lượng** (nút 🔊): âm thanh hiệu ứng, lời giới thiệu, tắt hết — nhớ trên máy (`btqs-am`). **⏻ Thoát**: dừng âm thanh, dừng vẽ; khi nhúng trong Học Lịch Sử, trang ngoài (`v65.js`) đóng khung bảo tàng và về trang chính.
+- **Lên xe tại chỗ**: xe Jeep đỗ ngay chỗ người đang đứng (ghế lái trùng chỗ đứng), xuống xe ngay cạnh xe — không còn dịch chuyển ra đường gần nhất.
+- **Điện thoại, máy tính bảng**: bỏ ô tiêu đề / báo vị trí (dải đen trống khi nhúng), sơ đồ và danh mục dời lên.
+- Sửa lỗi V1.7: cột đèn trục chính bị mất (chú thích `//` nuốt mã).
+
+## V1.7 (30/11/2026)
+- **Khí tài dựng lại**: 11 mẫu máy bay/trực thăng (A-37B, AC-119K, B-52D, C-130A, C-47, CH-46, CH-47A, F-4E, MiG-17, MiG-21, UH-1H) chép lại từ `_KHO-CHUNG/khi-tai` bản 30/11 (chi tiết hơn, cùng tên nút). Xe, pháo không đổi so với kho.
+- **Bỏ mái che** khu 1, 2: khí tài bày ngoài trời trên sân bê tông, cột đèn chạy suốt trục chính.
+- **Đường giữa hai hàng khí tài** (z 28 … −92): nhựa rộng 8 m kín tới mép sân (không còn dải cỏ), kẻ vạch mép + vạch tim đứt như đường xe (`DUONG[].son`).
+- **Cổng**: lối nhựa dừng đúng mép ngoài chân cổng (z = 59,1), sân cổng kéo tới mép; người chơi xuất phát ngay trong cổng.
+- **Khách đi bên phải** lối đi (lệch 1,45 m theo chiều đi, `lechPhai`), chừa nửa trái cho xe.
+- **Âm thanh**: trước đây chỉ nạp 5 tệp nên tiếng máy bay, bom rơi, bom nổ không phát. Nay nạp đủ; tiếng máy riêng từng loại (tổng hợp, lặp liền mạch): `phanluc` (phản lực), `canhquat` (cánh quạt pít-tông/tua-bin cánh quạt), `tructhang` (UH-1, 2 lá ~10,8 lần đập/giây), `tructhang2` (CH-46/47 hai quạt). Lên giọng theo ga, ở buồng lái nghe đục (lọc thấp). Bom rơi: còi rít trầm dần đúng thời gian rơi; bom nổ `bomlon` (ghép tiếng nổ thật + tiếng ục trầm + vọng), âm tới trễ theo khoảng cách (340 m/s), xa thì nhỏ và đục, gần thì rung máy quay; có sóng xung kích, bom rơi xuống hồ thành cột nước.
+- **Khu 4 · Tàu thuyền chiến** (hồ phía Tây, x −505 … −128): mặt nước phản chiếu trời, bờ kè đá, cầu tàu gỗ z = −140, phao tiêu đỏ – trắng ở x = −214 (ranh vùng tập trận), cây ven hồ, tiếng sóng khi đứng gần. Hiện vật nổi (`nuoc: true`, `moc` = mớn nước, `buom` = tệp buồm rời):
+  - Tàu guồng liên quân Pháp – Tây Ban Nha 1858 (`tau_lien_quan.glb`, xuất từ `_KHO-CHUNG/khi-tai/Tauhoinuoc-lienquan/tau_lien_quan_buom_mo.blend`, 27 438 tam giác, 213 KB).
+  - Đại thuyền chiến Tây Sơn, thuyền nhẹ Tây Sơn, thuyền chiến Xiêm (mẫu sa bàn Rạch Gầm – Xoài Mút).
+- **Thủy chiến** (nút "⚓ Lái thử · thủy chiến"): W/S ga (tăng giảm dần), A/D bánh lái; quay máy quay sang mạn trái/phải để ngắm (vòng đỏ = điểm rơi, xanh khi trúng), ngẩng lên bắn xa; Space / bấm chuột / 🔥 bắn loạt pháo mạn (mỗi mạn nạp riêng), thuyền nhẹ bắn pháo mũi; H: còi tàu (tàu liên quân). Tàu địch vòng quanh, quay mạn bắn trả; đánh chìm 4 chiếc (mỗi lúc 2) theo 3 độ khó. Đối thủ: Tây Sơn ↔ Xiêm; tàu liên quân tập trận với thuyền chiến (giả định). Thông số trò chơi ở `THUY_TS`.
+- Sơ đồ nhỏ rộng hơn (300 × 172) để có cả hồ; khi thủy chiến hiện vị trí các tàu.
 
 Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; nhúng trong website qua menu **Bảo tàng quân sự** (`static/v65.js`).
 
@@ -13,7 +43,7 @@ Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; n
 - **Đổi nhân vật** ngay trong bảo tàng (nút "👤 Nhân vật"), kể cả khi đang ngồi xe.
 - **Ngắm quanh trên điện thoại** tự ẩn thẻ thông tin, thay bằng dải nút nhỏ (ⓘ Thông tin / ✕).
 - **Nút ⓘ Ghi chú**: mô hình phục dựng theo bản vẽ, tư liệu chia sẻ công khai, có thể thiếu sót chi tiết — mong người học sử góp ý.
-- Bản Artifact: `python3 vietsu/tools/sa_ban/bao_tang_quan_su/dong_goi_artifact.py` → `dist_artifact_btqs/` → publish_files vào artifact `6b442046-c882-4a6d-a380-0ae30bbe2fc6`.
+- Bản Artifact: `python3 vietsu/tools/sa_ban/bao_tang_quan_su/dong_goi_artifact.py` → `dist_artifact_btqs/` → publish_files vào artifact `004418ec-ab7b-4527-bc0f-5bdbd4bc6ba3` (V1.7, https://claude.ai/artifact/12uVwGgAnRvM2rAYjQ3vDx).
 - "Tự tham quan": nhân vật tự đi lần lượt qua từng hiện vật, dừng đọc thẻ. Đường đi theo lối gạch (đồ thị nút, Dijkstra); đường xa hơn 90 m thì chuyển cảnh tới gần rồi đi bộ nốt.
 - 5–10 khách tham quan khác tự đi xem các hiện vật.
 - Nhạc nền: 6 bài trong thư mục "Nhạc vui vẻ đồng quê" (Epidemic Sound) nén mono 64 kbps ở `audio/nhac-1…6.mp3`, phát ngẫu nhiên nối tiếp; nút 🎵 bật/tắt (nhớ lựa chọn), ⏭ đổi bài.
@@ -22,10 +52,10 @@ Trang độc lập three.js 0.160, mở tại `/khong-gian/bao-tang-quan-su/`; n
 ## Khu trưng bày (data/hien-vat.json)
 | Khu | Nội dung |
 |---|---|
-| 1 · Xe tăng – thiết giáp | T-54B, PT-76B, K-63, M48A3, M41A3, M113A1, M24 — nhà trưng bày mái tôn bên Tây |
-| 2 · Pháo binh – xe vận tải | M-46 130 mm, ATS-59, ZIL-157, M35A2, GMC CCKW-353, Jeep Willys MB — nhà bên Đông |
+| 1 · Xe tăng – thiết giáp | T-54B, PT-76B, K-63, M48A3, M41A3, M113A1, M24 — sân bê tông bên Tây (V1.7 bỏ mái che) |
+| 2 · Pháo binh – xe vận tải | M-46 130 mm, ATS-59, ZIL-157, M35A2, GMC CCKW-353, Jeep Willys MB — sân bên Đông |
 | 3 · Máy bay – trực thăng | MiG-17F, MiG-21MF, F-4E, A-37B, UH-1H, CH-46, CH-47A, C-47, AC-119K, C-130A, B-52D — sân ngoài trời |
-| 4 · Tàu thuyền chiến các thời kỳ | nhà đã dựng, biển "Sắp mở cửa" (`sap_mo: true`) |
+| 4 · Tàu thuyền chiến | hồ phía Tây + cầu tàu: tàu guồng liên quân 1858, đại thuyền + thuyền nhẹ Tây Sơn, thuyền chiến Xiêm (1785); lái thử, thủy chiến |
 
 Thêm hiện vật / khu mới: chép GLB (đã nén meshopt + webp, +Y lên, mũi +Z, gốc chạm đất) vào `models/<ma>.glb`, thêm một mục trong `hien_vat` (x, z, yaw độ, `be:false` nếu đặt thẳng trên sân). Thẻ, nhãn, sơ đồ, danh mục, trang mục trên website tự cập nhật.
 
