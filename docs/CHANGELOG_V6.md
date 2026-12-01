@@ -239,7 +239,9 @@ Theo yêu cầu chủ dự án (mở khoá giao diện cho đúng các mục dư
 
 ## V6.9 (01/12/2026, nhánh `claude/seo-ra-mat`) — Chuẩn bị ra mắt: SEO + trợ lý AI, trang nhẹ, cookie, dọn chữ nội bộ
 Theo yêu cầu chủ dự án (ra mắt 22/12/2026). Chi tiết SEO và việc cần làm: `docs/SEO.md`.
-- **Trang tĩnh cho tìm kiếm/AI:** `tools/xuat_noi_dung.py` (Playwright, đi mọi đường dẫn bằng `HLS_DUONG_DAN.dinhTuyen`, đọc `#modalbody`, nhận nội dung CMS qua `--cms`) → `tools/build_seo.py` (thay `build_duong_dan.py` trong pages.yml; vẫn dùng ảnh chia sẻ của nó). Giao diện `static/v69/trang.css`, font Be Vietnam Pro tự lưu `static/v69/font/`.
+- **Trang tĩnh cho tìm kiếm/AI:** `tools/xuat_noi_dung.py` (Playwright, đi mọi đường dẫn bằng `HLS_DUONG_DAN.dinhTuyen`, đọc `#modalbody`, nhận nội dung CMS qua `--cms`) → `tools/build_seo.py` (thay `build_duong_dan.py` trong pages.yml; vẫn dùng ảnh chia sẻ của nó). **Giữ nguyên giao diện** (chủ dự án chốt): mỗi đường dẫn là bản sao của vỏ ứng dụng (index.html V5.9) với `<base>` tĩnh, thẻ SEO riêng, cửa sổ hồ sơ `#overlay.show` điền sẵn nội dung bài; trang mục có `<details class="hls-chan-ds">` danh sách đầy đủ trong chân trang.
+- **Vỏ ứng dụng nhẹ:** `build_v59.py › tach_ma()` tách 14 khối mã (804 KB) và 9 khối CSS (404 KB, gồm font nhúng) ra `static/v69/app/<băm>` — giữ nguyên vị trí, thứ tự, thuộc tính id; script nhỏ/có document.write/không phải JS để nguyên; `url()` trong CSS đổi theo vị trí mới. `v60-cms.js` đọc `v34-studies` qua XHR khi khối mã đã tách. HTML 4,1 MB → 45 KB; ảnh chụp so sánh 9 màn hình không khác pixel nào.
+- **Tiêu đề tab:** `v69.js` giữ og:title của trang khi mở thẳng đường dẫn, đổi theo hồ sơ khi bấm.
 - **Trang chủ nhẹ:** `build_v59.py › tach_anh()` tách ảnh base64 (webp/png/gif ≥ 2 KB) ra `static/v69/anh/<băm>`; giữ SVG nhúng (mã cũ nhận ảnh giữ chỗ bằng `/^data:image\/svg/`). Ảnh chụp so sánh trước/sau giống hệt ngoài các thay đổi có chủ đích.
 - **Đồng ý cookie:** `do-luong.js` — `localStorage.hls_dong_y`, hộp hỏi góc dưới trái, `window.HLS_DONG_Y.mo()`.
 - **Tài khoản:** ẩn `.v61-tk` khi chưa đăng nhập (`:has(#v61TkTen)`).

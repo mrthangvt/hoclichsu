@@ -11,19 +11,22 @@ Perplexity, Copilot…) đọc, trích dẫn khi người dùng hỏi về lịc
   máy tìm kiếm thấy trang gần như rỗng.
 - Trang chủ nặng 4,1 MB (3 MB ảnh nhúng base64).
 
-## 2. Đã làm (tự chạy mỗi lần deploy và mỗi đêm 03:17)
+## 2. Đã làm (tự chạy mỗi lần deploy và mỗi đêm 03:17) — GIỮ NGUYÊN GIAO DIỆN
+
+Chủ dự án chốt (01/12/2026): **không** làm trang kiểu website tin tức; mọi đường dẫn vẫn là giao diện dòng thời gian, đối chiếu
+thời đại như cũ. Cách làm:
 
 | Phần | Tệp |
 |---|---|
+| Trang chủ thành "vỏ" nhẹ: ~800 KB mã + ~400 KB CSS/font nhúng tách ra `static/v69/app/<băm>.js|css` (đúng thứ tự, chạy đồng bộ như cũ, trình duyệt lưu đệm giữa các trang); ảnh base64 ra `static/v69/anh/`. HTML trang chủ 4,1 MB → 45 KB (14 KB khi nén) | `vietsu/tools/build_v59.py › tach_ma(), tach_anh()` |
 | Xuất nội dung từng bài từ chính ứng dụng (Chrome ẩn, kèm nội dung sửa trong CMS) | `vietsu/tools/xuat_noi_dung.py` |
-| Dựng trang tĩnh đủ nội dung cho mọi đường dẫn + trang chuyên mục + Giới thiệu/Liên hệ/Chính sách/Điều khoản | `vietsu/tools/build_seo.py`, giao diện `static/v69/trang.css` |
+| Mỗi đường dẫn (`/nhan-vat-lich-su/tran-hung-dao/`…) = **bản sao của ứng dụng** + thẻ tiêu đề/mô tả/canonical/JSON-LD riêng + **cửa sổ hồ sơ mở sẵn** với đúng nội dung bài trong HTML. Người xem thấy giao diện y như bấm vào bài; ứng dụng chạy xong mở lại chính hồ sơ đó. Bot không chạy JavaScript (ChatGPT, Claude, Perplexity) đọc được toàn văn. Trang mục (`/nhan-vat-lich-su/`…) mở đúng mục, chân trang có "danh sách đầy đủ" thu gọn để máy tìm kiếm đi tới mọi bài. Giới thiệu/Liên hệ/Chính sách/Điều khoản mở trong cửa sổ của ứng dụng. `<base>` tĩnh để tài nguyên tải đúng từ đầu. | `vietsu/tools/build_seo.py` |
+| Tiêu đề tab theo bài đang xem (mã cũ đặt một tiêu đề chung cho mọi trang) | `static/v69.js` |
 | Báo IndexNow (Bing → ChatGPT tìm kiếm, Copilot; Yandex…) các trang đổi | `vietsu/tools/bao_indexnow.py`, bước cuối `pages.yml` |
 | Bản chụp nội dung dự phòng (khi bước Chrome lỗi) | `vietsu/data/noi_dung_seo.json.gz` |
 
-Mỗi trang bài có: `<h1>`, câu mở đầu trả lời thẳng “X là ai/là gì”, thẻ thông tin nhanh (niên đại, vai trò…), toàn văn bài,
-ghi chú nguồn, liên kết nội bộ (liên quan, cùng chuyên mục, đường dẫn phân cấp), ngày cập nhật thật (đổi khi nội dung đổi),
-nút “Xem trên dòng thời gian tương tác” (`/?p=<đường dẫn>`), dữ liệu cấu trúc schema.org: `Article` + `Person`/`Event`/
-`LearningResource`, `BreadcrumbList`, `Organization`, `WebSite`; trang chuyên mục `CollectionPage` + `ItemList`.
+Dữ liệu cấu trúc schema.org mỗi trang: `Article` + `Person`/`Event`/`LearningResource`, `BreadcrumbList`, `Organization`,
+`WebSite`; trang mục `CollectionPage` + `ItemList`.
 
 Các tệp ở gốc trang: `robots.txt` (chào đón Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot,
 Google-Extended…), `sitemap.xml` (có `lastmod`), `llms.txt` + `llms-full.txt` (mục lục và toàn văn cho mô hình ngôn ngữ),

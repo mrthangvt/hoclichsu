@@ -32,3 +32,4 @@ vietsu/data/do_luong_khoa.json
 
 # V6.9: ảnh tách từ trang chủ, build_v59.py tự sinh lại
 vietsu/static/v69/anh/
+vietsu/static/v69/app/

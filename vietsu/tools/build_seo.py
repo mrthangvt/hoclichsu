@@ -16,7 +16,7 @@ Bài quá ngắn (< NGUONG ký tự) vẫn có trang cho người đọc nhưng 
 cả trang xuống trong mắt Google — viết dài thêm là tự vào lại sitemap.
 Bản GitHub Pages (SITE_URL khác hoclichsu.com) gắn noindex toàn bộ và canonical về hoclichsu.com, tránh trùng nội dung.
 """
-import datetime, hashlib, html, json, os, pathlib, re, sys, unicodedata, urllib.request
+import datetime, hashlib, html, json, os, pathlib, re, sys, unicodedata, urllib.parse, urllib.request
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_duong_dan as BD   # ảnh chia sẻ 1200×630 (the, the_web), thẻ meta
@@ -132,65 +132,57 @@ def cat(s, n):
 
 
 # ---------------------------------------------------------------- khung trang
-def ve_goc(duong):
-    return "../" * duong.count("/")
-
-
-def lien_ket_noi(h, ve, co_trang):
-    """href="/a/b/" trong bài → đường dẫn tương đối; bỏ liên kết tới trang không tồn tại."""
-    def doi(m):
-        d = m.group(1)
-        if d in co_trang:
-            return f'<a href="{ve}{d}">'
-        return "<a>"
-    h = re.sub(r'<a href="/([a-z0-9/-]+/)">', doi, h)
-    h = re.sub(r"<a>(.*?)</a>", r"\1", h)
-    return h
-
-
-def dau_trang(ve, muc_hien):
-    hien = ' aria-current="page"'
-    menu = "".join(f'<a href="{ve}{m}"{hien if m == muc_hien else ""}>{MUC[m][1]}</a>' for m in MENU)
-    return (f'<a class="bo-qua" href="#noi-dung">Bỏ qua, tới nội dung</a><header class="dau"><div class="dau-trong">'
-            f'<a class="logo" href="{ve}" aria-label="{TEN} — trang chủ"><img src="{ve}static/v53/logo-chu-toi.webp" alt="{TEN}" width="122" height="40"></a>'
-            f'<nav class="menu" aria-label="Chuyên mục">{menu}</nav>'
-            f'<a class="nut-mo" href="{ve}">Mở bản tương tác</a></div></header>')
-
-
-def chan_trang(ve):
-    kp = "".join(f'<li><a href="{ve}{m}">{MUC[m][0].split(" — ")[0]}</a></li>' for m in MENU)
-    return (f'<footer class="chan"><div class="chan-trong">'
-            f'<div><h2>{TEN}</h2><p>Dòng thời gian lịch sử Việt Nam và thế giới: triều đại, nhân vật, sự kiện, cuộc đời Chủ tịch '
-            f'Hồ Chí Minh, sách giáo khoa Lịch sử lớp 6–12, bộ đề ôn tập và các sa bàn 3D tái dựng những trận đánh tiêu biểu.</p>'
-            f'<p>Nội dung do Ban biên tập {TEN} biên soạn từ các nguồn sử liệu ghi trong từng bài.</p></div>'
-            f'<div><h2>Khám phá</h2><ul>{kp}</ul></div>'
-            f'<div><h2>Về chúng tôi</h2><ul><li><a href="{ve}gioi-thieu/">Giới thiệu</a></li><li><a href="{ve}lien-he/">Liên hệ</a></li>'
-            f'<li><a href="{ve}chinh-sach-bao-mat/">Chính sách bảo mật</a></li><li><a href="{ve}dieu-khoan-su-dung/">Điều khoản sử dụng</a></li>'
-            f'<li><button type="button" onclick="window.HLS_DONG_Y&&HLS_DONG_Y.mo()">Cài đặt cookie</button></li></ul></div></div>'
-            f'<div class="chan-cuoi">© 2026 {TEN} · hoclichsu.com · Hình ảnh, sa bàn ghi “Tái dựng mô phỏng” là minh họa, không phải tư liệu gốc.</div></footer>')
+P = urllib.parse.urlparse(URL).path.rstrip("/") + "/"   # tiền tố đường dẫn: "/" (VPS) hoặc "/hoclichsu/" (Pages)
+VO = ""   # vỏ ứng dụng: index.html (bản V5.9) trước khi gắn thẻ của trang chủ — main() nạp
 
 
 def ld_chuoi(x):
     return json.dumps(x, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
 
 
-def trang(duong, tieu_de, mo_ta, anh, noi_dung, json_ld, muc_hien="", index=True, loai_og="article", chuan=None):
-    ve = ve_goc(duong)
+def lien_ket_noi(h, ve, co_trang):
+    """href="/a/b/" trong bài → đường dẫn tuyệt đối theo tiền tố; bỏ liên kết tới trang không tồn tại."""
+    def doi(m):
+        d = m.group(1)
+        return f'<a href="{ve}{d}">' if d in co_trang else "<a>"
+    h = re.sub(r'<a href="/([a-z0-9/-]+/)">', doi, h)
+    return re.sub(r"<a>(.*?)</a>", r"\1", h)
+
+
+def tuyet_doi(khoi):
+    """Liên kết tương đối (theo <base> do JavaScript đặt) → đường dẫn tuyệt đối, để bot không chạy JavaScript vẫn đi đúng."""
+    return re.sub(r'href="(?!https?:|/|#|mailto:|\?)([^"]*)"', lambda m: f'href="{P}{m.group(1)}"', khoi)
+
+
+def trang(duong, tieu_de, mo_ta, anh, json_ld, index=True, loai_og="article", chuan=None, cua_so=None, ds_lien_ket=None):
+    """Một bản sao của ứng dụng Học Lịch Sử (giao diện giữ nguyên) cho đường dẫn `duong`:
+    thẻ tiêu đề/mô tả/canonical/chia sẻ/JSON-LD riêng; cua_so = (nhãn, tên, dòng phụ, HTML bài) → cửa sổ hồ sơ mở sẵn với
+    đúng nội dung bài (ứng dụng mở lại chính hồ sơ này khi chạy xong); ds_lien_ket → danh sách đầy đủ (thu gọn) ở chân trang."""
     url = f"{CHINH}/{chuan or duong}"
     robots = "index,follow,max-image-preview:large,max-snippet:-1" if (index and LA_CHINH) else "noindex,follow"
     meta = BD.the_meta(tieu_de, mo_ta, url, anh).replace('<meta property="og:type" content="website">',
                                                         f'<meta property="og:type" content="{loai_og}">', 1)
-    return ('<!doctype html><html lang="vi"><head><meta charset="utf-8">'
-            '<meta name="viewport" content="width=device-width, initial-scale=1">' + meta +
-            f'<meta name="robots" content="{robots}"><meta name="theme-color" content="#141c21">'
-            f'<link rel="icon" href="{ve}static/favicon/favicon.ico" sizes="any">'
-            f'<link rel="icon" type="image/png" sizes="32x32" href="{ve}static/favicon/favicon-32.png">'
-            f'<link rel="apple-touch-icon" href="{ve}static/favicon/apple-touch-icon.png">'
-            f'<link rel="preload" href="{ve}static/v69/font/be-vietnam-pro-regular.woff2" as="font" type="font/woff2" crossorigin>'
-            f'<link rel="stylesheet" href="{ve}static/v69/trang.css">'
-            f'<script type="application/ld+json">{ld_chuoi(json_ld)}</script>'
-            f'<script async src="{ve}khong-gian/chung/do-luong.js"></script>'
-            '</head><body>' + dau_trang(ve, muc_hien) + noi_dung + chan_trang(ve) + '</body></html>')
+    s = VO
+    # <base> tĩnh: tài nguyên tương đối (static/…) tải đúng ngay từ đầu, kể cả khi trình duyệt tải trước song song
+    # và với bot không chạy JavaScript (thẻ <base> do script đặt chỉ có sau khi chạy).
+    assert '<head><meta charset="utf-8">' in s
+    s = s.replace('<head><meta charset="utf-8">', f'<head><meta charset="utf-8"><base href="{P}">', 1)
+    s = re.sub(r"<title>.*?</title>", "", s, count=1, flags=re.S)
+    s = re.sub(r'<meta name="(?:description|robots)"[^>]*>', "", s)
+    s = re.sub(r'<link rel="canonical"[^>]*>', "", s)
+    s = s.replace("</head>", meta + f'<meta name="robots" content="{robots}">'
+                  f'<script type="application/ld+json">{ld_chuoi(json_ld)}</script></head>', 1)
+    if cua_so:
+        nhan, ten, phu, than = cua_so
+        s = s.replace('<div class="overlay" id="overlay"', '<div class="overlay show" id="overlay"', 1)
+        s = re.sub(r'<span class="mod-eyebrow" id="modtype">[^<]*</span>', f'<span class="mod-eyebrow" id="modtype">{e(nhan)}</span>', s, count=1)
+        s = s.replace('<h2 id="modtitle"></h2>', f'<h2 id="modtitle">{e(ten)}</h2>', 1)
+        s = s.replace('<div class="modal-intro" id="moddesc"></div>', f'<div class="modal-intro" id="moddesc">{e(phu)}</div>', 1)
+        s = s.replace('<div class="modal-body" id="modalbody"></div>', f'<div class="modal-body" id="modalbody">{than}</div>', 1)
+    if ds_lien_ket:
+        s = s.replace("</footer>", ds_lien_ket + "</footer>", 1)
+    s = re.sub(r'<footer class="hls-chan".*?</footer>', lambda m: tuyet_doi(m.group(0)), s, count=1, flags=re.S)
+    return s
 
 
 # ---------------------------------------------------------------- JSON-LD
@@ -354,71 +346,41 @@ def tieu_de_trang(m):
 
 
 def dung_bai(duong, m, tat_ca, co_trang, anh_og, ngay, chi_muc):
-    ve = ve_goc(duong)
-    loai = m["loai"]
-    ten = m["ten_hien"]
+    """Bản sao ứng dụng mở sẵn cửa sổ hồ sơ của bài — đúng như khi người dùng bấm vào bài trên dòng thời gian."""
+    loai, ten = m["loai"], m["ten_hien"]
     muc = LOAI_MUC.get(loai, "")
-    than, gc, dau = ve_khoi(m.get("khoi"), ve, co_trang, ten)
+    than, gc, _ = ve_khoi(m.get("khoi"), P, co_trang, ten)
     tom = m["tom_tat"]
-    # đường dẫn phân cấp
     bc = [(TEN, ""), (MUC[muc][0].split(" — ")[0], muc)] if muc else [(TEN, "")]
     if loai == "bai-hoc" and m.get("lop"):
         bc.append((f"Lớp {m['lop']}", f"sach-giao-khoa-lich-su/lop-{m['lop']}/"))
     bc.append((ten, duong))
-    bc_html = '<nav class="duong-dan" aria-label="Đường dẫn"><ol>' + "".join(
-        f'<li><a href="{ve}{d}">{e(t)}</a></li>' if i + 1 < len(bc) else f'<li aria-current="page">{e(t)}</li>'
-        for i, (t, d) in enumerate(bc)) + "</ol></nav>"
-    # nút mở bản tương tác
-    nut = [f'<a class="nut chinh" href="{ve}?p={e(duong)}">◉ Xem trên dòng thời gian tương tác</a>']
-    if loai == "khong-gian" and m.get("url3d"):
-        nut = [f'<a class="nut chinh" href="{ve}{e(m["url3d"])}">3D Vào sa bàn 3D</a>',
-               f'<a class="nut" href="{ve}?p={e(duong)}">Xem trên bản đồ Không gian lịch sử</a>']
-    if loai == "bai-hoc":
-        nut = [f'<a class="nut chinh" href="{ve}?p={e(duong)}">▤ Mở bài trong Sách giáo khoa tương tác</a>']
-    # thẻ thông tin nhanh
+    # Nội dung cửa sổ: dùng đúng lớp kiểu chữ bài viết của ứng dụng (.v34-study, .hls-bai, .hls-gc-ds — v64.css/v67.css)
     the = []
-    if m.get("nien_dai"):
-        the.append(("Niên đại", m["nien_dai"]))
-    if m.get("vai_tro"):
-        the.append(("Vai trò", m["vai_tro"]))
-    if loai in ("trieu-dai", "su-kien", "hcm") and m.get("phu_hien") and m.get("phu_hien") != m.get("nien_dai"):
-        the.append(("Thời gian", m["phu_hien"]))
-    if loai == "bai-hoc" and m.get("lop"):
-        the.append(("Lớp", f"{m['lop']} · Kết nối tri thức với cuộc sống"))
-    if m.get("phan_loai") and m["phan_loai"] not in ("sử liệu",):
-        the.append(("Phân loại", m["phan_loai"]))
-    the_html = ('<dl class="su-kien-the">' + "".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a, b in the) + "</dl>") if the else ""
+    if m.get("nien_dai"): the.append(("Niên đại", m["nien_dai"]))
+    if m.get("vai_tro"): the.append(("Vai trò", m["vai_tro"]))
+    if loai == "bai-hoc" and m.get("lop"): the.append(("Lớp", f"{m['lop']} · Kết nối tri thức với cuộc sống"))
+    the_html = "".join(f"<p><strong>{e(a)}:</strong> {e(b)}</p>" for a, b in the)
     gc_html = ""
     if gc:
-        gc_html = '<section class="ghi-chu"><h2>Ghi chú nguồn</h2><ol>' + "".join(f"<li>{e(x)}</li>" for x in gc) + "</ol></section>"
+        gc_html = '<div class="hls-gc-ds"><h4>Ghi chú</h4><ol>' + "".join(f"<li>{e(x)}</li>" for x in gc) + "</ol></div>"
     elif m.get("nguon"):
-        gc_html = f'<section class="ghi-chu"><h2>Nguồn tư liệu</h2><p>{e(sach_nguon(m["nguon"]))}</p></section>'
-    ngay_vn = datetime.date.fromisoformat(ngay).strftime("%d/%m/%Y")
-    cuoi = (f'<p class="cuoi-bai">Biên soạn: Ban biên tập {TEN} · Cập nhật: <time datetime="{ngay}">{ngay_vn}</time> · '
-            f'Thấy sai sót? <a href="{ve}lien-he/">Báo cho chúng tôi</a>.</p>')
-    han = f'<span class="han" lang="zh">{e(m["han"])}</span>' if m.get("han") else ""
-    phu = m.get("phu_hien") if loai not in ("trieu-dai", "su-kien", "hcm", "nhan-vat") else ""
-    bai = (f'<article class="bai" id="noi-dung">{bc_html}<p class="tren">{e(NHAN_LOAI.get(loai, ""))}</p>'
-           f'<h1>{han}{e(ten)}</h1>' + (f'<p class="phu">{e(phu)}</p>' if phu else "") +
-           (f'<p class="tom-tat">{e(tom)}</p>' if tom else "") + f'<div class="nut-hang">{"".join(nut)}</div>' +
-           the_html + than + gc_html + cuoi + "</article>")
-    # cột bên: liên quan + cùng chuyên mục
+        gc_html = f'<p class="v34-source">Nguồn: {e(sach_nguon(m["nguon"]))}</p>'
     lq = [d for d in m.get("lien_quan", []) if d in co_trang and d != duong and d in tat_ca][:14]
-    ben = ""
+    lq_html = ""
     if lq:
-        ben += '<section><h2>Liên quan</h2><ul>' + "".join(
-            f'<li><a href="{ve}{d}">{e(tat_ca[d]["ten_hien"])}</a><small>{e(NHAN_LOAI.get(tat_ca[d]["loai"], ""))}</small></li>' for d in lq) + "</ul></section>"
-    cung = [d for d in chi_muc.get(loai, []) if d != duong]
-    if cung:
-        i = chi_muc[loai].index(duong) if duong in chi_muc[loai] else 0
-        gan = chi_muc[loai][max(0, i - 6):i] + chi_muc[loai][i + 1:i + 7]
-        tieu = {"nhan-vat": "Nhân vật khác", "trieu-dai": "Các thời kỳ kề cận", "su-kien": "Sự kiện cùng giai đoạn",
-                "hcm": "Các mốc kề cận", "bai-hoc": "Bài cùng lớp", "khong-gian": "Sa bàn khác"}.get(loai, "Cùng chuyên mục")
-        ben += f'<section><h2>{tieu}</h2><ul>' + "".join(
-            f'<li><a href="{ve}{d}">{e(tat_ca[d]["ten_hien"])}</a>' +
-            (f'<small>{e(tat_ca[d].get("phu_hien", ""))}</small>' if tat_ca[d].get("phu_hien") else "") + "</li>" for d in gan) + "</ul></section>"
-    ben += '<section><h2>Chuyên mục</h2><ul>' + "".join(f'<li><a href="{ve}{x}">{MUC[x][0].split(" — ")[0]}</a></li>' for x in MENU) + "</ul></section>"
-    noi = f'<div class="khung"><main>{bai}</main><aside class="ben" aria-label="Liên quan">{ben}</aside></div>'
+        lq_html = "<h3>Liên quan</h3><ul>" + "".join(f'<li><a href="{P}{d}">{e(tat_ca[d]["ten_hien"])}</a></li>' for d in lq) + "</ul>"
+    cung = chi_muc.get(loai, [])
+    if duong in cung:
+        i = cung.index(duong)
+        gan = cung[max(0, i - 4):i] + cung[i + 1:i + 5]
+        if gan:
+            lq_html += "<h3>Cùng chuyên mục</h3><ul>" + "".join(f'<li><a href="{P}{d}">{e(tat_ca[d]["ten_hien"])}</a></li>' for d in gan) + "</ul>"
+    ngay_vn = datetime.date.fromisoformat(ngay).strftime("%d/%m/%Y")
+    cua_so_html = (f'<section class="v34-study"><div class="v34-overline">{e(NHAN_LOAI.get(loai, ""))}</div>'
+                   f'<div class="hls-bai">' + (f"<p><strong>{e(tom)}</strong></p>" if tom else "") + the_html + than + lq_html +
+                   gc_html + f'<p class="v34-source">Ban biên tập {TEN} · cập nhật {ngay_vn}</p></div></section>')
+    phu = m.get("phu_hien") or ""
     # JSON-LD
     url = f"{CHINH}/{duong}"
     bai_ld = {"@type": "Article", "@id": url + "#bai", "headline": cat(ten, 110), "description": m["mo_ta_meta"],
@@ -428,15 +390,15 @@ def dung_bai(duong, m, tat_ca, co_trang, anh_og, ngay, chi_muc):
     if gc:
         bai_ld["citation"] = gc[:30]
     if loai == "nhan-vat":
-        p = {"@type": "Person", "name": ten}
+        pp = {"@type": "Person", "name": ten}
         sinh, mat = nien_dai(m.get("nien_dai"))
-        if sinh: p["birthDate"] = sinh
-        if mat: p["deathDate"] = mat
-        if m.get("vai_tro"): p["description"] = m["vai_tro"]
-        if " – " in ten: p["name"], p["alternateName"] = ten.split(" – ", 1)[0], ten.split(" – ", 1)[1]
-        bai_ld["about"] = p
+        if sinh: pp["birthDate"] = sinh
+        if mat: pp["deathDate"] = mat
+        if m.get("vai_tro"): pp["description"] = m["vai_tro"]
+        if " – " in ten: pp["name"], pp["alternateName"] = ten.split(" – ", 1)[0], ten.split(" – ", 1)[1]
+        bai_ld["about"] = pp
     elif loai == "su-kien":
-        ev = {"@type": "Event", "name": ten, "description": cat(tom, 200)}
+        ev = {"@type": "Event", "name": ten, "description": cat(tom or m["mo_ta_meta"], 200)}
         n = nam_dau(m.get("phu_hien"))
         if 0 < n < 3000: ev["startDate"] = str(n)
         bai_ld["about"] = ev
@@ -446,10 +408,10 @@ def dung_bai(duong, m, tat_ca, co_trang, anh_og, ngay, chi_muc):
         bai_ld["about"] = {"@type": "Thing", "name": ten, "description": m.get("phu_hien", "")}
     elif loai == "bai-hoc":
         bai_ld["@type"] = ["Article", "LearningResource"]
-        bai_ld.update({"educationalLevel": f"Lớp {m.get('lop', '')}", "learningResourceType": "Bài học",
-                       "isAccessibleForFree": True})
+        bai_ld.update({"educationalLevel": f"Lớp {m.get('lop', '')}", "learningResourceType": "Bài học", "isAccessibleForFree": True})
     ld = {"@context": "https://schema.org", "@graph": [bai_ld, breadcrumb(bc), ORG, WEB]}
-    return trang(duong, m["tieu_de"], m["mo_ta_meta"], anh_og, noi, ld, muc, chi_muc_ok(m), chuan=m.get("ban_chinh"))
+    return trang(duong, m["tieu_de"], m["mo_ta_meta"], anh_og, ld, chi_muc_ok(m), chuan=m.get("ban_chinh"),
+                 cua_so=(m.get("nhan") or NHAN_LOAI.get(loai, ""), ten, phu, cua_so_html))
 
 
 def chi_muc_ok(m):
@@ -460,27 +422,16 @@ def chi_muc_ok(m):
 
 # ---------------------------------------------------------------- trang chuyên mục
 def dung_muc(duong, tieu, gioi_thieu, nhom, anh, ngay, ve_extra="", thu_phap=True, nut=None):
-    """nhom: [(tiêu đề nhóm | None, [(đường dẫn, tên, ghi chú)])]"""
-    ve = ve_goc(duong)
+    """Bản sao ứng dụng mở đúng mục (ứng dụng tự hiện mục khi chạy); chân trang có danh sách đầy đủ, thu gọn, để máy tìm kiếm
+    đi được tới mọi bài. nhom: [(tiêu đề nhóm | None, [(đường dẫn, tên, ghi chú)])]"""
+    tong = [x for _, ds in nhom for x in ds]
     bc = [(TEN, "")] + ([("Sách giáo khoa Lịch sử", "sach-giao-khoa-lich-su/")] if duong.count("/") > 1 else []) + [(tieu, duong)]
-    bc_html = '<nav class="duong-dan" aria-label="Đường dẫn"><ol>' + "".join(
-        f'<li><a href="{ve}{d}">{e(t)}</a></li>' if i + 1 < len(bc) else f'<li aria-current="page">{e(t)}</li>' for i, (t, d) in enumerate(bc)) + "</ol></nav>"
-    nhay = ""
-    if len(nhom) > 6 and all(g for g, _ in nhom):
-        nhay = '<nav class="chu-cai" aria-label="Nhảy tới">' + "".join(f'<a href="#n-{khong_dau(g)[:12]}">{e(g)}</a>' for g, _ in nhom) + "</nav>"
-    than = ""
-    tong = []
-    for g, ds in nhom:
-        if g:
-            than += f'<h2 class="nhom" id="n-{khong_dau(g)[:12]}">{e(g)}</h2>'
-        than += '<ul class="muc-luc">' + "".join(
-            f'<li><a href="{ve}{d}">{e(t)}</a>' + (f"<small>{e(c)}</small>" if c else "") + "</li>" for d, t, c in ds) + "</ul>"
-        tong.extend(ds)
-    nut_html = '<div class="nut-hang">' + "".join(
-        f'<a class="nut{" chinh" if i == 0 else ""}" href="{ve}{h}">{e(t)}</a>' for i, (t, h) in enumerate(nut or [("◉ Mở bản tương tác", f"?p={duong}")])) + "</div>"
-    h1 = f'<h1 class="thu-phap">{e(tieu.split(" — ")[0])}</h1>' if thu_phap else f"<h1>{e(tieu)}</h1>"
-    noi = (f'<div class="khung mot"><main class="bai" id="noi-dung">{bc_html}<p class="tren">{TEN}</p>{h1}'
-           f'<p class="tom-tat">{e(gioi_thieu)}</p>{nut_html}{ve_extra}{nhay}{than}</main></div>')
+    ds_html = ""
+    if tong:
+        ds_html = (f'<details class="hls-chan-ds"><summary>{e(tieu.split(" — ")[0])}: danh sách đầy đủ {len(tong)} mục</summary>' +
+                   "".join((f"<h3>{e(g)}</h3>" if g else "") + "<ul>" + "".join(
+                       f'<li><a href="{P}{d}">{e(t)}</a>' + (f" <small>{e(c)}</small>" if c else "") + "</li>" for d, t, c in ds) + "</ul>"
+                       for g, ds in nhom) + "</details>")
     url = f"{CHINH}/{duong}"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "CollectionPage", "@id": url + "#trang", "url": url, "name": tieu, "description": gioi_thieu, "inLanguage": "vi",
@@ -488,30 +439,28 @@ def dung_muc(duong, tieu, gioi_thieu, nhom, anh, ngay, ve_extra="", thu_phap=Tru
          "mainEntity": {"@type": "ItemList", "numberOfItems": len(tong), "itemListElement": [
              {"@type": "ListItem", "position": i + 1, "url": f"{CHINH}/{d}", "name": t} for i, (d, t, _) in enumerate(tong[:400])]}},
         breadcrumb(bc), ORG, WEB]}
-    return trang(duong, f"{tieu} | {TEN}", cat(gioi_thieu, 158), anh, noi, ld, duong if duong in MUC else "", True, "website")
+    return trang(duong, f"{tieu} | {TEN}", cat(gioi_thieu, 158), anh, ld, True, "website", ds_lien_ket=ds_html)
 
 
 # ---------------------------------------------------------------- trang thông tin
 def trang_tinh(duong, tieu, mo_ta, than_html, anh, ngay):
-    ve = ve_goc(duong)
+    """Giới thiệu, Liên hệ, Chính sách, Điều khoản: mở trong cửa sổ của ứng dụng, giống các hồ sơ."""
     bc = [(TEN, ""), (tieu, duong)]
-    bc_html = (f'<nav class="duong-dan" aria-label="Đường dẫn"><ol><li><a href="{ve}">{TEN}</a></li>'
-               f'<li aria-current="page">{e(tieu)}</li></ol></nav>')
-    noi = (f'<div class="khung mot"><main class="bai" id="noi-dung">{bc_html}<h1>{e(tieu)}</h1>{than_html}'
-           f'<p class="cuoi-bai">Cập nhật: <time datetime="{ngay}">{datetime.date.fromisoformat(ngay).strftime("%d/%m/%Y")}</time></p></main></div>')
     url = f"{CHINH}/{duong}"
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "AboutPage" if duong == "gioi-thieu/" else ("ContactPage" if duong == "lien-he/" else "WebPage"),
          "@id": url + "#trang", "url": url, "name": tieu, "description": mo_ta, "inLanguage": "vi", "isPartOf": {"@id": CHINH + "/#web"},
          "dateModified": ngay}, breadcrumb(bc), ORG, WEB]}
-    return trang(duong, f"{tieu} | {TEN}", mo_ta, anh, noi, ld, "", True, "website")
+    ngay_vn = datetime.date.fromisoformat(ngay).strftime("%d/%m/%Y")
+    than = f'<section class="v34-study"><div class="hls-bai">{than_html}<p class="v34-source">Cập nhật: {ngay_vn}</p></div></section>'
+    return trang(duong, f"{tieu} | {TEN}", mo_ta, anh, ld, True, "website", cua_so=(TEN.upper(), tieu, "", than))
 
 
 def trang_thong_tin(so):
     em = f'<a href="mailto:{EMAIL}">{EMAIL}</a>'
     return {
         "gioi-thieu/": ("Giới thiệu Học Lịch Sử", "Học Lịch Sử là trang học lịch sử Việt Nam trực quan: dòng thời gian, hồ sơ nhân vật, sự kiện, sách giáo khoa và sa bàn 3D.", f"""
-<p class="tom-tat">{TEN} (hoclichsu.com) là trang học lịch sử Việt Nam trực quan, miễn phí, dành cho học sinh, giáo viên và mọi người yêu lịch sử.
+<p>{TEN} (hoclichsu.com) là trang học lịch sử Việt Nam trực quan, miễn phí, dành cho học sinh, giáo viên và mọi người yêu lịch sử.
 Mục tiêu của chúng tôi: giúp người học thấy lịch sử như một dòng chảy liền mạch — ai, ở đâu, khi nào, vì sao — thay vì những mốc rời rạc.</p>
 <h2>Trên Học Lịch Sử có gì</h2>
 <ul><li><strong>Dòng thời gian sử Việt</strong>: {so['trieu-dai']} triều đại, thời kỳ đặt cạnh Trung Quốc và phương Tây; mỗi thời kỳ có bài chuyên đề với ghi chú nguồn.</li>
@@ -534,15 +483,15 @@ kèm nguồn tham khảo nếu có. Chúng tôi xem xét và sửa trong thời 
 <h2>Thực hiện</h2>
 <p>{TEN} do nhóm làm phim tài liệu lịch sử <strong>Trường Thắng Documentary</strong> xây dựng và phát triển.</p>"""),
         "lien-he/": ("Liên hệ", "Liên hệ Ban biên tập Học Lịch Sử: góp ý nội dung, báo sai sót, hợp tác giáo dục.", f"""
-<p class="tom-tat">Ban biên tập {TEN} luôn cảm ơn mọi góp ý giúp nội dung chính xác và hữu ích hơn.</p>
+<p>Ban biên tập {TEN} luôn cảm ơn mọi góp ý giúp nội dung chính xác và hữu ích hơn.</p>
 <h2>Email</h2><p>{em}</p>
 <h2>Bạn có thể gửi cho chúng tôi</h2>
 <ul><li><strong>Báo sai sót nội dung</strong>: ghi rõ đường dẫn bài, đoạn cần sửa và nguồn tham khảo.</li>
 <li><strong>Góp ý tính năng</strong>: dòng thời gian, sa bàn 3D, bộ đề ôn tập.</li>
 <li><strong>Hợp tác giáo dục</strong>: nhà trường, giáo viên muốn dùng {TEN} trong giờ học.</li>
-<li><strong>Yêu cầu về dữ liệu cá nhân</strong>: xem, sửa, xóa dữ liệu — theo <a href="../chinh-sach-bao-mat/">Chính sách bảo mật</a>.</li></ul>"""),
+<li><strong>Yêu cầu về dữ liệu cá nhân</strong>: xem, sửa, xóa dữ liệu — theo <a href="{P}chinh-sach-bao-mat/">Chính sách bảo mật</a>.</li></ul>"""),
         "chinh-sach-bao-mat/": ("Chính sách bảo mật", "Học Lịch Sử thu thập dữ liệu gì, dùng vào việc gì, cookie đo lường và quyền của bạn theo Luật Bảo vệ dữ liệu cá nhân.", f"""
-<p class="tom-tat">{TEN} tôn trọng quyền riêng tư của người dùng, đặc biệt là học sinh. Trang này cho biết chúng tôi thu thập dữ liệu gì,
+<p>{TEN} tôn trọng quyền riêng tư của người dùng, đặc biệt là học sinh. Trang này cho biết chúng tôi thu thập dữ liệu gì,
 dùng vào việc gì và bạn có những quyền nào, theo Luật Bảo vệ dữ liệu cá nhân (Luật số 91/2025/QH15).</p>
 <h2>1. Bạn dùng trang mà không cần tài khoản</h2>
 <p>Mọi nội dung — dòng thời gian, hồ sơ, bài học, sa bàn 3D, bộ đề — đều xem được mà không cần đăng ký hay cung cấp thông tin cá nhân.</p>
@@ -564,7 +513,7 @@ bằng nút <em>Cài đặt cookie</em> ở chân trang.</li>
 của pháp luật. Gửi yêu cầu tới {em}; chúng tôi trả lời trong thời hạn luật định.</p>
 <h2>6. Thay đổi chính sách</h2><p>Khi chính sách thay đổi, ngày cập nhật ở cuối trang sẽ đổi theo.</p>"""),
         "dieu-khoan-su-dung/": ("Điều khoản sử dụng", "Điều khoản sử dụng nội dung trên Học Lịch Sử: mục đích học tập, trích dẫn có ghi nguồn, tính chất tái dựng mô phỏng.", f"""
-<p class="tom-tat">Khi dùng {TEN}, bạn đồng ý với các điều khoản dưới đây.</p>
+<p>Khi dùng {TEN}, bạn đồng ý với các điều khoản dưới đây.</p>
 <h2>1. Mục đích</h2><p>{TEN} cung cấp nội dung lịch sử phục vụ học tập, giảng dạy và tìm hiểu. Nội dung không thay thế sách giáo khoa
 chính thức hay tài liệu của cơ quan có thẩm quyền.</p>
 <h2>2. Sử dụng và trích dẫn</h2>
@@ -581,6 +530,9 @@ ghi “Tái dựng mô phỏng” là minh họa. Hãy báo cho chúng tôi qua 
 
 # ---------------------------------------------------------------- chạy
 def main():
+    global VO
+    VO = (SITE / "index.html").read_text(encoding="utf-8")
+    assert 'id="overlay"' in VO and 'class="hls-chan"' in VO, "index.html không phải bản ứng dụng V5.9 (thiếu cửa sổ hồ sơ hoặc chân trang)"
     nd = doc_noi_dung()
     dd = {m["duong"]: m for m in json.loads((GOC / "data" / "duong_dan.json").read_text(encoding="utf-8"))["duong_dan"]}
     try:

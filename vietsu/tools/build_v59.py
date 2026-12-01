@@ -85,6 +85,8 @@ XUAT_BAN=[
  ("Dữ liệu của Đại Việt Sử Ký Toàn Thư trong bản PDF anh gửi chỉ đến giữa thế kỷ XVII, vì vậy các diễn biến sau đó nên lấy Việt Nam Sử Lược hoặc nguồn khác làm nền, không ghi sai rằng có cả trong tệp Toàn Thư.",
   "Các diễn biến từ giữa thế kỷ XVII trở đi chủ yếu dựa theo Việt Nam sử lược và các nguồn khác."),
  ('<div class="eyebrow">Từ thời dựng nước đến hiện đại · Bản minh họa</div>','<div class="eyebrow">Từ thời dựng nước đến hiện đại</div>'),
+ ('<div class="footer">VIỆT SỬ · Bản trải nghiệm V4.1 · từ thời dựng nước đến hiện đại</div>',
+  '<div class="footer">HỌC LỊCH SỬ · từ thời dựng nước đến hiện đại</div>'),
  ('"note":"Bản PDF đang có kết thúc giữa một câu vào năm 1656; chưa đủ thời kỳ sau đó."',
   '"note":"Thời Lê trung hưng kéo dài đến năm 1789; các diễn biến từ giữa thế kỷ XVII trở đi xem thêm Việt Nam sử lược."'),
 ]
@@ -142,6 +144,45 @@ def xoa_cau(html):
         k=html.count(c);n+=k
         html=html.replace(" "+c,"").replace(c,"")
     print(f"V6.9: bỏ {n} lần xuất hiện của {len(XOA_CAU)} câu ghi chú biên tập")
+    return html
+
+# V6.9 (theo yêu cầu chủ dự án 01/12/2026 — giữ nguyên giao diện, tối ưu tải trang): ~800 KB mã và ~400 KB CSS (gồm font
+# nhúng) nằm thẳng trong HTML, mỗi lần mở trang lại tải lại. Tách các khối <script>/<style> lớn ra static/v69/app/<băm>.js|css
+# (đúng vị trí, đúng thứ tự, script vẫn chạy đồng bộ như cũ) để trình duyệt lưu đệm giữa các trang; vỏ HTML còn ~60 KB, nhờ đó
+# mỗi đường dẫn (/nhan-vat-lich-su/…/) có thể là một bản sao của ứng dụng kèm sẵn nội dung bài (tools/build_seo.py).
+# Giữ trong HTML: script nhỏ (< 3 KB), script có document.write, script không phải JavaScript (JSON-LD…).
+# url(...) tương đối trong CSS được đổi theo vị trí tệp mới (static/v69/app/ → gốc trang là ../../../).
+def tach_ma(html):
+    import hashlib
+    thu=STATIC/"v69"/"app";thu.mkdir(parents=True,exist_ok=True)
+    for f in thu.glob("*"):
+        f.unlink()
+    dem={"js":[0,0],"css":[0,0]}
+    def luu(noi,duoi):
+        ten=hashlib.sha1(noi.encode()).hexdigest()[:16]+"."+duoi
+        (thu/ten).write_text(noi,encoding="utf-8")
+        dem[duoi][0]+=1;dem[duoi][1]+=len(noi.encode())
+        return "static/v69/app/"+ten
+    def doi_url(m):
+        u=m.group(2)
+        if _re.match(r"(data:|https?:|/|#|about:)",u):return m.group(0)
+        return "url("+m.group(1)+"../../../"+u+m.group(1)+")"
+    def css(m):
+        attr,noi=m.group(1),m.group(2)
+        if len(noi)<3000:return m.group(0)
+        noi=_re.sub(r"url\(\s*(['\"]?)([^'\")]+)\1\s*\)",doi_url,noi)
+        idp=_re.search(r'\sid="[^"]+"',attr)
+        return '<link rel="stylesheet" href="'+luu(noi,"css")+'"'+(idp.group(0) if idp else "")+'>'
+    def js(m):
+        attr,noi=m.group(1),m.group(2)
+        if "src=" in attr or len(noi)<3000 or "document.write" in noi:return m.group(0)
+        tp=_re.search(r'type="([^"]+)"',attr)
+        if tp and tp.group(1) not in ("text/javascript","application/javascript"):return m.group(0)
+        idp=_re.search(r'\sid="[^"]+"',attr)
+        return '<script src="'+luu(noi,"js")+'"'+(idp.group(0) if idp else "")+'></script>'
+    html=_re.sub(r"<style([^>]*)>(.*?)</style>",css,html,flags=_re.S)
+    html=_re.sub(r"<script([^>]*)>(.*?)</script>",js,html,flags=_re.S)
+    print(f"V6.9: tách {dem['js'][0]} khối mã ({dem['js'][1]/1e3:.0f} KB) và {dem['css'][0]} khối CSS ({dem['css'][1]/1e3:.0f} KB) ra static/v69/app/")
     return html
 
 def tach_anh(html):
@@ -204,7 +245,8 @@ def build():
     # Đường dẫn rõ ràng (25/11/2026): đặt <base> theo thư mục gốc của trang để tài nguyên tương đối
     # vẫn đúng khi địa chỉ đổi thành /nhan-vat-lich-su/... (xem static/v59-duong-dan.js).
     goc=('<script>(function(){var p=location.pathname,m=p.match(/^(.*?\\/)(?:dong-thoi-gian-su-viet|chu-tich-ho-chi-minh|'
-         'nhan-vat-lich-su|khong-gian-lich-su|sach-giao-khoa-lich-su|bo-de-on-su|bao-tang-quan-su|su-kien)(?:\\/|$)/);'
+         'nhan-vat-lich-su|khong-gian-lich-su|sach-giao-khoa-lich-su|bo-de-on-su|bao-tang-quan-su|su-kien|'
+         'gioi-thieu|lien-he|chinh-sach-bao-mat|dieu-khoan-su-dung)(?:\\/|$)/);'
          'var b=m?m[1]:p.replace(/[^\\/]*$/,"");window.HLS_GOC=b;'
          'if(/^https?:$/.test(location.protocol))document.write(\'<base href="\'+b+\'">\');})();</script>')
     assert result.find('<head><meta charset="utf-8">')>=0
@@ -227,6 +269,7 @@ def build():
     result=xoa_cau(tach_anh(result))
     assert result.count("</body>")==1
     result=result.replace("</body>",CHAN_TRANG+"</body>",1)
+    result=tach_ma(result)
     (STATIC/"Viet_Su_Timeline_V5.9_Offline.html").write_text(result,encoding="utf-8")
     print(f"V5.9: nội dung V5.8 bỏ {len(XUAT_BAN)} nhãn kiểm duyệt; thêm v59.css, v59-data.js ({n[0]} nhân vật, {n[1]} sự kiện, {n[2]} mốc Hồ Chí Minh, bài viết 7 chặng), v59.js")
 

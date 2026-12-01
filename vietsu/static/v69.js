@@ -22,5 +22,36 @@ function dat(){
  const xem=()=>{const bt=document.getElementById('vs65Museum');chan.hidden=!!(bt&&!bt.hidden&&bt.offsetParent);};
  new MutationObserver(xem).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});xem();
 }
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',dat);else dat();
+/* Tiêu đề tab theo nội dung đang xem. Trang /nhan-vat-lich-su/…/ (tools/build_seo.py) có og:title riêng — giữ đúng tiêu đề đó
+   (mã cũ của trang đặt lại document.title chung cho mọi trang khi tải); bấm sang mục khác thì tiêu đề đổi theo. */
+const TEN='Học Lịch Sử',DUONG0=location.pathname;
+const OG=(document.querySelector('meta[property="og:title"]')||{}).content||'';
+const TEN_MUC={'dong-thoi-gian-su-viet':'Dòng thời gian sử Việt','nhan-vat-lich-su':'Nhân vật lịch sử','su-kien':'Sự kiện lịch sử',
+ 'chu-tich-ho-chi-minh':'Chủ tịch Hồ Chí Minh','khong-gian-lich-su':'Không gian lịch sử 3D','bao-tang-quan-su':'Bảo tàng quân sự',
+ 'sach-giao-khoa-lich-su':'Sách giáo khoa Lịch sử','bo-de-on-su':'Bộ đề ôn Sử'};
+let hen=0;
+function datTieuDe(){
+ hen=0;
+ const goc=(window.HLS_GOC||'/'),p=decodeURIComponent(location.pathname);
+ if(location.pathname===DUONG0&&OG&&p!==goc){if(document.title!==OG)document.title=OG;return;}
+ const ov=document.getElementById('overlay'),t=document.getElementById('modtitle');
+ let ten='';
+ if(ov&&ov.classList.contains('show')&&t){const n=t.querySelector('.v31-modal-name');ten=(n||t).textContent.replace(/\s+/g,' ').trim();}
+ if(!ten){const m=p.slice(goc.length).split('/')[0];ten=TEN_MUC[m]||'';}
+ const moi=ten?ten+' – '+TEN:TEN+' – Dòng thời gian lịch sử Việt Nam và thế giới';
+ if(document.title!==moi)document.title=moi;
+}
+function theoDoi(){
+ const goi=()=>{if(!hen)hen=setTimeout(datTieuDe,60);};
+ const ov=document.getElementById('overlay'),t=document.getElementById('modtitle');
+ if(ov)new MutationObserver(goi).observe(ov,{attributes:true,attributeFilter:['class']});
+ if(t)new MutationObserver(goi).observe(t,{childList:true,subtree:true,characterData:true});
+ new MutationObserver(goi).observe(document.querySelector('title')||document.head,{childList:true,characterData:true,subtree:true});
+ window.addEventListener('popstate',goi);
+ const ps=history.pushState;history.pushState=function(){const r=ps.apply(this,arguments);goi();return r;};
+ const rs=history.replaceState;history.replaceState=function(){const r=rs.apply(this,arguments);goi();return r;};
+ goi();
+}
+function batDau(){dat();theoDoi();}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',batDau);else batDau();
 })();

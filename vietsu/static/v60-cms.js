@@ -255,7 +255,9 @@ window.HLS_NOI_DUNG={trangTri,bangTuKhoa};
 
 /* Dữ liệu chuyên đề v34 (bài triều đại, đoạn hồ sơ nhân vật) nằm trong khối script đóng → đọc lại cho CMS. */
 function layChuyenDe(){
- try{const t=document.getElementById('v34-studies').textContent;const i=t.indexOf('const S=');if(i<0)return null;
+ try{const el=document.getElementById('v34-studies');let t=el.textContent;
+  if(!t.trim()&&el.src){const x=new XMLHttpRequest();x.open('GET',el.src,false);x.send();t=x.responseText;}   // V6.9: mã đã tách ra tệp riêng
+  const i=t.indexOf('const S=');if(i<0)return null;
   const m=/;\s*const esc=/.exec(t.slice(i));const S=JSON.parse(t.slice(i+8,m?i+m.index:undefined).trim().replace(/;$/,''));
   return {topics:S.topics||{},figures:Object.fromEntries(Object.entries(S.figures||{}).map(([k,f])=>[k,{paragraphs:f.paragraphs||[]}])),aliases:S.aliases||{}};}
  catch(e){console.warn('HLS chuyên đề',e);return null;}
