@@ -41,14 +41,13 @@ Quy tắc chất lượng:
 
 ## 3. Việc chủ dự án cần làm (một lần, khoảng 30 phút)
 
-1. **Google Search Console** (search.google.com/search-console) → Thêm thuộc tính *Miền* `hoclichsu.com` → thêm bản ghi TXT
+1. **Google Search Console** (search.google.com/search-console — anh Thắng đã tạo 01/12/2026) → Thêm thuộc tính *Miền* `hoclichsu.com` → thêm bản ghi TXT
    vào DNS tên miền → Xác minh → *Sơ đồ trang web* → gửi `https://hoclichsu.com/sitemap.xml`.
 2. **Bing Webmaster Tools** (bing.com/webmasters) → *Nhập từ Google Search Console* (một nút). ChatGPT tìm kiếm và Copilot
    dùng chỉ mục của Bing nên bước này quan trọng ngang Google.
 3. **aaPanel → Website → hoclichsu.com → Config**: dán lại khối trong `tools/vps/nginx-hoclichsu.conf` (thêm nén gzip,
    lưu đệm ảnh/font, kiểu tệp cho llms.txt) → Save.
-4. **Hộp thư `lienhe@hoclichsu.com`** (aaPanel Mail hoặc chuyển tiếp email của nhà cung cấp tên miền) — địa chỉ này in trên
-   trang Liên hệ, Chính sách bảo mật. Đổi địa chỉ khác: biến `HLS_EMAIL` trong `pages.yml` hoặc hằng `EMAIL` trong `build_seo.py`.
+4. Email liên hệ in trên trang Liên hệ, Chính sách bảo mật: **truongthangadw@gmail.com** (anh Thắng chọn 01/12/2026). Đổi: biến `HLS_EMAIL` trong `pages.yml` hoặc hằng `EMAIL` trong `build_seo.py`.
 5. Sau 1–2 tuần: Search Console → *Trang* (bao nhiêu trang đã lập chỉ mục), *Hiệu suất* (từ khóa, lượt nhấp).
 
 ## 4. Nội dung — phần quyết định thứ hạng

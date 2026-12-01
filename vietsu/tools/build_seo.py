@@ -28,10 +28,11 @@ URL = os.environ.get("SITE_URL", "https://mrthangvt.github.io/hoclichsu").rstrip
 CHINH = "https://hoclichsu.com"
 LA_CHINH = URL == CHINH
 TEN = "Học Lịch Sử"
-EMAIL = os.environ.get("HLS_EMAIL", "lienhe@hoclichsu.com")
+EMAIL = os.environ.get("HLS_EMAIL", "truongthangadw@gmail.com")
 INDEXNOW = "78a356685a73db59c301eabb3f7777f0"
 NGUONG = 600          # ký tự nội dung tối thiểu để Google lập chỉ mục
 HOM_NAY = datetime.date.today().isoformat()
+UA = {"User-Agent": "Mozilla/5.0 (compatible; HocLichSu-build/1.0; +https://hoclichsu.com/gioi-thieu/)"}   # tường lửa của VPS chặn User-Agent mặc định của Python (HTTP 403)
 e = lambda s: html.escape("" if s is None else str(s), quote=True)  # noqa: E731
 
 MUC = {   # chuyên mục: tiêu đề, nhãn ngắn, mô tả
@@ -543,7 +544,7 @@ def main():
     ban_ghi_cu = {}
     for nguon in (f"{CHINH}/static/seo/ban-ghi.json",):
         try:
-            with urllib.request.urlopen(nguon, timeout=15) as r:
+            with urllib.request.urlopen(urllib.request.Request(nguon, headers=UA), timeout=15) as r:
                 ban_ghi_cu = json.loads(r.read())
         except Exception:
             pass
