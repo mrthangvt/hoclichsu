@@ -985,10 +985,10 @@ function warpT(tv) { const A = WARP; if (tv <= A[0][0]) return A[0][1]; for (let
 function unwarpT(t) { const A = WARP; if (t <= A[0][1]) return A[0][0]; for (let i = 1; i < A.length; i++) if (t <= A[i][1]) { const a = A[i - 1], b = A[i]; return b[1] > a[1] ? a[0] + ((t - a[1]) / (b[1] - a[1])) * (b[0] - a[0]) : a[0]; } return A[A.length - 1][0]; }
 const blobCache = {};
 function blobURL(p) { return blobCache[p] || (blobCache[p] = fetch(p).then((r) => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then((b) => URL.createObjectURL(b))); }   // artifact chỉ phát media từ blob:
-const VC = { el: null, ready: false, blocked: false };
+const VC = { el: null, ready: false, blocked: false, real: false, primed: false };
 if (VOICE) {
   VC.el = new Audio(); VC.el.preload = 'auto';
-  blobURL('am/loi-dan.mp3').then((u) => { VC.el.src = u; VC.el.addEventListener('canplay', () => { VC.ready = true; }, { once: true }); }).catch((e) => console.warn('voice', e));
+  blobURL('am/loi-dan.mp3').then((u) => { VC.el.src = u; VC.real = true; VC.el.addEventListener('canplay', () => { VC.ready = true; }, { once: true }); }).catch((e) => console.warn('voice', e));
 }
 //@@ s37
 let TV = 0, ANIMT = 0, T = 0, playing = false, speed = 1, appMode = 'film', povOn = false, userCam = false, tideAuto = true, forcedSky = '';
@@ -1207,7 +1207,7 @@ $('modes').addEventListener('click', (e) => { const b = e.target.closest('button
 function setPlaying(b) { if (b && TV >= DURV - 0.1) { TV = 0; voSeek(); } playing = b; if (!b && VC.el) VC.el.pause(); $('splay').textContent = b ? '⏸' : '▶'; $('splay').setAttribute('aria-label', b ? 'Tạm dừng' : 'Phát'); if (!b) voStop(); else lastLine = ''; }
 function goScene(i) { i = clamp(i, 0, NSC - 1); TV = SCV[i] + 0.01; T = warpT(TV); voSeek(); userCam = false; $('sret').hidden = true; voStop(); lastLine = ''; startBlend(); }
 let blend = null; function startBlend() { blend = { t0: performance.now(), p0: camera.position.clone(), q0: camLook.clone() }; }
-$('splay').onclick = () => { voUnlock(); VC.blocked = false; setPlaying(!playing); };
+$('splay').onclick = () => { voUnlock(); VC.blocked = false; setPlaying(!playing); voPrime(); };
 $('sprev').onclick = () => { const i = sceneIdx(T); goScene(TV - SCV[i] > 4 ? i : i - 1); };
 $('snext').onclick = () => goScene(sceneIdx(T) + 1);
 $('sspeed').onchange = (e) => { speed = parseFloat(e.target.value) || 1; if (VC.el) VC.el.playbackRate = speed; };
@@ -1404,6 +1404,30 @@ function voUnlock() { if (!('speechSynthesis' in window) || voUnlock.done) retur
 $('bvo').onclick = (e) => { voUnlock(); VO.on = !VO.on; e.currentTarget.classList.toggle('on', VO.on); if (VC.el) VC.el.muted = !VO.on; if (!VO.on) voStop(); else lastLine = ''; };
 $('bsnd').onclick = () => { amEnable(!AM.on); };
 $('bsnd').classList.add('hint');
+// 01/12/2026 (anh Thắng: điện thoại không có lời dẫn): iPhone chỉ cho phần tử âm thanh phát khi play() được gọi ngay trong lần chạm.
+// Trước đây play() chỉ gọi trong vòng vẽ → bị chặn, VC.blocked = true, phim chạy câm. Nay mỗi lần chạm/bấm (tới khi phát được) gọi play() ngay:
+// voice chưa tải xong thì phát một đoạn lặng 0,15 s để "mở khoá" phần tử, sau đó đổi src sang lời dẫn vẫn phát được.
+const VO_LANG = 'data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NwwAAAAAAAAAAAAEluZm8AAAAPAAAACAAAA/oAR0dHR0dHR0dHR0dHYmJiYmJiYmJiYmJifHx8fHx8fHx8fHx8fJaWlpaWlpaWlpaWlrGxsbGxsbGxsbGxsbHLy8vLy8vLy8vLy8vl5eXl5eXl5eXl5eXl////////////////AAAAAExhdmM2MC4zMQAAAAAAAAAAAAAAACQC1AAAAAAAAAP6yysejgAAAAAAAAAAAAAAAAD/80DEAAAAA0gAAAAATEFNRTMuMTAwVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsRbAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVUxBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQMSkAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NCxKMAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMuMTAwVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NAxKQAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80LEowAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVMQU1FMy4xMDBVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVX/80DEpAAAA0gAAAAAVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVf/zQsSjAAADSAAAAABVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVQ==';
+function voPrime() {
+  if (!VC.el || (VC.primed && !VC.blocked)) return;
+  try {
+    if (!VC.real && !VC.el.src) VC.el.src = VO_LANG;
+    if (VC.real && VC.ready && Math.abs(VC.el.currentTime - TV) > 0.25) voSeek();
+    VC.el.muted = !VO.on; const p = VC.el.play();
+    const ok = () => { VC.primed = true; VC.blocked = false; if (!VC.real || !playing || appMode !== 'film') VC.el.pause(); };
+    if (p && p.then) p.then(ok).catch(() => {}); else ok();
+  } catch (e) {}
+}
+for (const ev of ['touchend', 'click', 'keydown']) addEventListener(ev, () => voPrime(), true);
+// trình duyệt chặn tự phát tiếng (điện thoại, lần đầu vào trang): dừng phim ở đầu, hiện nút "▶ Xem phim" giữa màn hình — bấm là có lời dẫn ngay từ đầu
+function voCho() {
+  if (voCho.da) return; voCho.da = true; setPlaying(false);
+  const b = document.createElement('button'); b.id = 'voCho'; b.type = 'button'; b.innerHTML = '▶ Xem phim<small>có lời dẫn và âm thanh · nên bật loa</small>';
+  b.style.cssText = 'position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:60;font:800 20px/1.2 "Be Vietnam Pro",system-ui,sans-serif;color:#1d1711;background:#e2b866;border:0;border-radius:999px;padding:16px 30px;box-shadow:0 0 0 6px rgba(226,184,102,.25),0 10px 30px rgba(0,0,0,.45);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px';
+  b.querySelector('small').style.cssText = 'font-size:11.5px;font-weight:500;color:#4a3a22';
+  b.onclick = (e) => { e.stopPropagation(); b.remove(); voUnlock(); VC.blocked = false; TV = 0; voSeek(); setPlaying(true); voPrime(); if (!AM.on) amEnable(true); };
+  document.body.appendChild(b);
+}
 { const first = (e) => { removeEventListener('pointerdown', first, true); removeEventListener('keydown', first, true); voUnlock(); VC.blocked = false; if (e && e.target && e.target.closest && e.target.closest('#bsnd')) return; if (!AM.on) amEnable(true); };
   addEventListener('pointerdown', first, true); addEventListener('keydown', first, true); }
 
@@ -1441,10 +1465,10 @@ function updateC02(t) {
 function update(dt) {
   if (appMode === 'film') {
     if (playing) {
-      if (VC.el && !VC.ready && VC.el.src && VC.el.readyState >= 1) VC.ready = true;
-      const useV = VC.el && VC.ready && !VC.blocked && !VC.el.ended;
+      if (VC.el && !VC.ready && VC.real && VC.el.readyState >= 1) VC.ready = true;
+      const useV = VC.el && VC.ready && VC.real && !VC.blocked && !VC.el.ended;
       if (useV) {
-        if (VC.el.paused) { if (Math.abs(VC.el.currentTime - TV) > 0.25) voSeek(); VC.el.playbackRate = speed; VC.el.play().catch(() => { VC.blocked = true; }); }
+        if (VC.el.paused) { if (Math.abs(VC.el.currentTime - TV) > 0.25) voSeek(); VC.el.playbackRate = speed; VC.el.play().catch(() => { VC.blocked = true; if (!VC.primed) voCho(); }); }
         const pred = TV + dt * speed, cur = VC.el.currentTime;                // đồng hồ theo voice, làm mượt bước nhảy của currentTime
         TV = Math.abs(cur - pred) > 0.3 ? cur : pred + (cur - pred) * 0.15;
       } else TV += dt * speed;
@@ -1542,6 +1566,6 @@ $('load').classList.add('done'); setTimeout(() => $('load').remove(), 700);
 renderList(); connectStore();
 const STILL = location.hash === '#still';
 if (!STILL && !reduceMotion) setPlaying(true);
-window.__sa = { helpCurve, helpArc, routeShips, routeNH, NQ, camera, controls, BOAT_S, AM, MU, NVK, seek: (t) => { T = clamp(t, 0, DUR - 0.01); TV = unwarpT(T); voSeek(); }, get TV() { return TV; }, VC, setPlaying, setAppMode, goView, get T() { return T; }, ships, boats, render: () => { update(0); renderer.render(scene, camera); } };
+window.__sa = { VC, helpCurve, helpArc, routeShips, routeNH, NQ, camera, controls, BOAT_S, AM, MU, NVK, seek: (t) => { T = clamp(t, 0, DUR - 0.01); TV = unwarpT(T); voSeek(); }, get TV() { return TV; }, VC, setPlaying, setAppMode, goView, get T() { return T; }, ships, boats, render: () => { update(0); renderer.render(scene, camera); } };
 if (!STILL) requestAnimationFrame(frame);
 
