@@ -142,6 +142,8 @@
     setInterval(datCho, 800);   // thẻ tên hiện/ẩn theo chế độ (màn tải, phim, khám phá…)
   }
 
+  // V6.8: mã đo lường dùng chung (cùng thư mục) — mọi trang sa bàn đều đã nạp thoat.js nên nạp đo lường tại đây
+  try { if (tag && tag.src && !window.HLS_DO_LUONG) { const d = document.createElement('script'); d.async = true; d.src = tag.src.replace(/thoat\.js(\?.*)?$/, 'do-luong.js'); document.head.appendChild(d); } } catch (_) {}
   window.HLS_THOAT = { mo, dong, di, DICH };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', khoiDong, { once: true }); else khoiDong();
 })();

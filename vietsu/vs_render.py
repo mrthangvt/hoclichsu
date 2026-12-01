@@ -181,6 +181,6 @@ def page_shell(*, title: str, description: str, canonical: str, body: str, ads_h
             f"<meta property=\"og:url\" content=\"{esc(canonical)}\">{og_img}"
             "<link rel=\"preload\" href=\"/static/fonts/be-vietnam-pro-vietnamese-400-normal.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>"
             "<link rel=\"stylesheet\" href=\"/static/fonts/be-vietnam-pro.css\">"
-            f"<style>{PAGE_CSS}</style>{json_ld(schema) if schema else ''}{ads_head}</head><body>"
+            f"<style>{PAGE_CSS}</style>{json_ld(schema) if schema else ''}{ads_head}<script async src=\"/khong-gian/chung/do-luong.js\"></script></head><body>"
             "<div class=\"top\"><a href=\"/\">HỌC LỊCH SỬ</a></div>"
             f"<main class=\"wrap\">{body}</main></body></html>")
