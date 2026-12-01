@@ -123,11 +123,11 @@
     const title = document.createElement('h3'); title.textContent = scene.title;
     const p = document.createElement('p');p.textContent = scene.subtitle;
     const link = document.createElement('a');link.className='v46-3d-button';
-    link.href = scene.href;link.target='_blank';link.rel='noopener noreferrer';
+    link.href = scene.href;   // mở ngay trong thẻ này; trong sa bàn có nút ⏻ Thoát để quay về (01/12/2026)
     const b3 = document.createElement('b'); b3.className = 'v46-3d-badge'; b3.textContent = '3D';
-    link.append(b3, document.createTextNode('Vào trải nghiệm sa bàn 3D'));
+    link.append(b3, document.createTextNode('Vào sa bàn 3D'));
     const small = document.createElement('small');
-    small.textContent = 'Mở trong thẻ mới · Có thể quay lại hồ sơ địa điểm bất cứ lúc nào';
+    small.textContent = 'Trong sa bàn, bấm ⏻ Thoát để về Không gian lịch sử hoặc Trang chủ';
     panel.append(label,title,p,link,small);
     body.prepend(panel);
     const oldNote = body.querySelector('#v2HotspotInfo');

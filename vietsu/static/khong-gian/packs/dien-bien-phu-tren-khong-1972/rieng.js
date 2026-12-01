@@ -1996,7 +1996,7 @@ const HERO_PINS = (HCM && TANG === 'noi-do') ? [['Xe tăng 843 · T-54B', () => 
       addEventListener('keydown', (e) => { if (e.key === 'Escape') the_.hidden = true; }); }
     // hiện ở hồi cuối và khi khám phá; nút vào đi bộ; không đi xuyên bục
     let napXong = false;
-    const ve = document.createElement('button'); ve.id = 'btVe'; ve.hidden = true; ve.textContent = '← Về Trang chủ'; document.body.appendChild(ve); ve.onclick = () => KS.veTrang();
+    const ve = document.createElement('button'); ve.id = 'btVe'; ve.hidden = true; ve.textContent = '⏻ Thoát sa bàn'; document.body.appendChild(ve); ve.onclick = () => KS.veTrang();
     const nut = document.createElement('button'); nut.id = 'btVao'; nut.hidden = true; nut.textContent = '🏛 Vào Bảo tàng khí tài (đi bộ) →'; document.body.appendChild(nut);
     const capBT = () => { const t = T, on = appMode !== 'film' || t >= H('C12').t0 - 1.5; if (appMode !== 'film') for (const e of OV.querySelectorAll('.k.on')) e.classList.remove('on');   /* thẻ phủ của phim không đọng lại khi khám phá */
       if (on !== G.visible) { G.visible = on; if (on && !napXong) { napXong = true; napSan(G); } if (!on) the_.hidden = true; }
@@ -2023,9 +2023,9 @@ const HERO_PINS = (HCM && TANG === 'noi-do') ? [['Xe tăng 843 · T-54B', () => 
       b.classList.toggle('on', !!o); b.setAttribute('aria-selected', !!o); if (o && md) md.querySelectorAll('button[data-m]').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-selected', false); });
       requestAnimationFrame(capNut); }; requestAnimationFrame(capNut); }
   /* anh Thắng 26/11: bỏ chữ "CẦN ĐỐI CHIẾU TƯ LIỆU" ở góc thẻ tên — chỗ đó đặt nút trở về Trang chủ (địa chỉ: pack.json › ui.trangChu, mặc định "/") */
-  KS.veTrang = () => { const u = (PACK.ui && PACK.ui.trangChu) || '/', ngoai = window.parent !== window && window.parent.__doiTang;
+  KS.veTrang = () => { if (window.HLS_THOAT) return window.HLS_THOAT.mo(); /* nút Thoát chung 01/12/2026 */ const u = (PACK.ui && PACK.ui.trangChu) || '/', ngoai = window.parent !== window && window.parent.__doiTang;
     if (ngoai) { if (/^https?:/.test(u)) window.open(u, '_blank', 'noopener'); else window.parent.__doiTang(''); } else location.href = u; };
-  { const tag = document.querySelector('.card.title .tag'); if (tag) { const b = document.createElement('button'); b.id = 'btTrangChu'; b.type = 'button'; b.textContent = '⌂ Trang chủ'; b.title = 'Về Trang chủ'; b.onclick = () => KS.veTrang(); tag.replaceWith(b); } }
+  { const tag = document.querySelector('.card.title .tag'); if (tag) { const b = document.createElement('button'); b.id = 'btTrangChu'; b.type = 'button'; b.textContent = '⌂ Trang chủ'; b.title = 'Về Trang chủ'; b.onclick = () => KS.veTrang(); tag.after(b); } }   /* giữ nhãn Tái dựng mô phỏng; nút ⏻ Thoát chung thay cho nút này */
   /* Khám phá: nhân vật đi bộ bắt đầu trên vỉa hè phố Hàng Bông (đoạn tàu điện chạy), không đứng dưới nước */
   if (HN && PHO.duong[0]) { const q = benPhai(PHO.duong[0], PHO.duong[0].L * 0.45, 7.2, 1); KS.diBo = [q.x, q.z]; }
 }

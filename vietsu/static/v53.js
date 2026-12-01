@@ -68,10 +68,10 @@ function saBanButton(){
  const text=document.createElement('div');text.className='vs53-3d-text';
  const tag=document.createElement('span');tag.className='vs53-3d-tag';tag.textContent='ĐÃ CÓ SA BÀN 3D';
  const name=document.createElement('b');name.textContent=item.title;
- const note=document.createElement('small');note.textContent='Tái dựng mô phỏng · mở trong thẻ mới';
+ const note=document.createElement('small');note.textContent='Tái dựng mô phỏng · bấm ⏻ Thoát trong sa bàn để quay lại';
  text.append(tag,name,note);
  const a=document.createElement('a');a.className='v46-3d-button vs53-3d-button';
- a.href=item.href;a.target='_blank';a.rel='noopener noreferrer';
+ a.href=item.href;
  const b3=document.createElement('b');b3.className='v46-3d-badge';b3.textContent='3D';
  a.append(b3,document.createTextNode('Vào sa bàn 3D'));
  box.append(text,a);

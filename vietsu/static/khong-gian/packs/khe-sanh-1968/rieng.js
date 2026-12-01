@@ -2046,7 +2046,7 @@ const HERO_PINS = (HCM && TANG === 'noi-do') ? [['Xe tăng 843 · T-54B', () => 
     const lapBT = () => { try { capBT(); chanBuc(); } catch (e) {} requestAnimationFrame(lapBT); };
     // nút vào đi bộ tham quan (cuối phim và khi khám phá)
     // V1.7 (anh Thắng): hết phim hiện nút "Vào Bảo tàng" (phải) và nút trở về trang Không gian lịch sử (trái). Địa chỉ trang: pack.json › ui.trangChu (mặc định "/").
-    const ve = document.createElement('button'); ve.id = 'btVe'; ve.hidden = true; ve.textContent = '← Về trang Không gian lịch sử'; document.body.appendChild(ve);
+    const ve = document.createElement('button'); ve.id = 'btVe'; ve.hidden = true; ve.textContent = '⏻ Thoát sa bàn'; document.body.appendChild(ve);
     ve.onclick = () => KS.veTrang();
     const nut = document.createElement('button'); nut.id = 'btVao'; nut.hidden = true; nut.textContent = '🏛 Vào Bảo tàng khí tài (đi bộ) →'; document.body.appendChild(nut);
     requestAnimationFrame(lapBT);
@@ -2075,7 +2075,7 @@ const HERO_PINS = (HCM && TANG === 'noi-do') ? [['Xe tăng 843 · T-54B', () => 
       b.classList.toggle('on', !!o); b.setAttribute('aria-selected', !!o); if (o) md.querySelectorAll('button[data-m]').forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-selected', false); });
       requestAnimationFrame(capNut); }; requestAnimationFrame(capNut); }
   // V1.8 (anh Thắng: thẻ "Không gian lịch sử" ở trên có nút quay lại trang Không gian lịch sử)
-  KS.veTrang = () => { const u = (PACK.ui && PACK.ui.trangChu) || '/', ngoai = window.parent !== window && window.parent.__doiTang;
+  KS.veTrang = () => { if (window.HLS_THOAT) return window.HLS_THOAT.mo(); /* nút Thoát chung 01/12/2026 */ const u = (PACK.ui && PACK.ui.trangChu) || '/', ngoai = window.parent !== window && window.parent.__doiTang;
     if (ngoai) { if (/^https?:/.test(u)) window.open(u, '_blank', 'noopener'); else window.parent.__doiTang(''); } else location.href = u; };
   { const tt = document.querySelector('.card.title .eyebrow'); if (tt) { const b = document.createElement('button'); b.id = 'btLui'; b.title = 'Về trang Không gian lịch sử'; b.setAttribute('aria-label', 'Về trang Không gian lịch sử'); b.textContent = '←'; b.onclick = () => KS.veTrang(); tt.prepend(b); } }
 }

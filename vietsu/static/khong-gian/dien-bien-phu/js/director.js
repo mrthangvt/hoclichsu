@@ -612,7 +612,7 @@ export async function startDirector(A){
   setMode('film');goto(0,0);D.voice=true;$('bvo').classList.add('on');
   // âm thanh + lời dẫn bật sẵn; trình duyệt chỉ cho phát tiếng sau một cú bấm → nút "Bắt đầu xem"
   const sndOn=()=>{if(!audio.on){audio.enable(true);$('bsnd').classList.add('on');$('bsnd').textContent='🔊 Âm thanh'}};
-  const gate=document.createElement('div');gate.id='startgate';gate.innerHTML='<button><span>▶</span> Bắt đầu xem<small>Phim 17 phút · có lời dẫn và âm thanh</small></button>';document.body.appendChild(gate);
+  const gate=document.createElement('div');gate.id='startgate';gate.innerHTML='<button><span>▶</span> Xem phim<small>Phim 17 phút · có lời dẫn và âm thanh</small></button>';document.body.appendChild(gate);
   voUrl(SCN[0]);
   const go=()=>{gate.remove();sndOn();if(!VOX.el){VOX.el=new Audio();VOX.el.preload='auto'}const u=voUrl(SCN[0]);if(u){VOX.el.src=u;VOX.sid=SCN[0].id}VOX.el.play().catch(()=>{});goto(0,0);setPlaying(true)};gate.querySelector('button').onclick=go;
   addEventListener('keydown',function k(e){if(document.getElementById('startgate')&&(e.code==='Space'||e.code==='Enter')){e.preventDefault();e.stopImmediatePropagation();go()}},true);

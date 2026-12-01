@@ -2529,7 +2529,7 @@ window.__vc = () => [VC.ok, VC.unlocked, VC.el ? VC.el.paused : null, VC.el ? +V
 // nên mọi thứ có tiếng (voice, âm nền) được mở ngay trong cú chạm này; phim chờ ở giây 0 tới khi người xem bấm.
 {
   const box = document.createElement("div"); box.id = "batdau";
-  box.innerHTML = '<button id="bbatdau" disabled hidden>▶ Bắt đầu xem</button><div id="bdtai"><span></span><em><i></i></em></div><small>Phim có lời dẫn thu âm và âm thanh – bấm để bắt đầu</small>';
+  box.innerHTML = '<button id="bbatdau" disabled hidden>▶ Xem phim</button><div id="bdtai"><span></span><em><i></i></em></div><small>Phim có lời dẫn thu âm và âm thanh – bấm để bắt đầu</small>';
   document.body.append(box);
   const st_ = document.createElement("style");
   st_.textContent = "#batdau{position:fixed;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:rgba(10,8,6,.45);backdrop-filter:blur(2px)}" +
