@@ -100,5 +100,5 @@ jobs:
         uses: actions/deploy-pages@v4
       - name: Báo IndexNow các trang mới/sửa (Bing → ChatGPT tìm kiếm, Copilot; Yandex…)
         continue-on-error: true
-        timeout-minutes: 12
+        timeout-minutes: 25
         run: python3 vietsu/tools/bao_indexnow.py /tmp/ban-ghi-moi.json --doi 420

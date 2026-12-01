@@ -11,7 +11,7 @@ import json, pathlib, sys, time, urllib.request
 
 CHINH = "https://hoclichsu.com"
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from build_seo import INDEXNOW  # noqa: E402
+from build_seo import INDEXNOW, UA  # noqa: E402
 
 
 def main():
@@ -20,7 +20,7 @@ def main():
     f = nguon if nguon.suffix == ".json" else nguon / "static" / "seo" / "ban-ghi.json"
     moi = json.loads(f.read_text(encoding="utf-8"))
     try:
-        with urllib.request.urlopen(CHINH + "/static/seo/ban-ghi.json", timeout=20) as r:
+        with urllib.request.urlopen(urllib.request.Request(CHINH + "/static/seo/ban-ghi.json", headers=UA), timeout=20) as r:
             cu = json.loads(r.read())
     except Exception:
         cu = {}
@@ -37,13 +37,19 @@ def main():
     time.sleep(doi)
     body = json.dumps({"host": "hoclichsu.com", "key": INDEXNOW, "keyLocation": f"{CHINH}/{INDEXNOW}.txt",
                        "urlList": url}).encode()
-    req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
-                                 headers={"Content-Type": "application/json; charset=utf-8"})
-    try:
-        with urllib.request.urlopen(req, timeout=30) as r:
-            print("IndexNow trả lời:", r.status)
-    except urllib.error.HTTPError as e:
-        print("IndexNow lỗi:", e.code, e.read()[:300])
+    for lan in range(3):     # lần đầu Bing cần đọc được tệp khoá trên trang thật (VPS có thể chưa kịp cập nhật)
+        req = urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                                     headers={"Content-Type": "application/json; charset=utf-8"})
+        try:
+            with urllib.request.urlopen(req, timeout=30) as r:
+                print("IndexNow trả lời:", r.status)
+                return
+        except urllib.error.HTTPError as e:
+            loi = e.read()[:300]
+            print("IndexNow lỗi:", e.code, loi)
+            if b"SiteVerification" not in loi:
+                return
+            time.sleep(240)
 
 
 if __name__ == "__main__":

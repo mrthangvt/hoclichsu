@@ -132,7 +132,8 @@ async def chay(thu_muc, ra, cms):
     ban_va = None
     if cms:
         try:
-            with urllib.request.urlopen(cms.rstrip("/") + "/api/v6/noi-dung", timeout=20) as r:
+            rq = urllib.request.Request(cms.rstrip("/") + "/api/v6/noi-dung", headers={"User-Agent": "Mozilla/5.0 (compatible; HocLichSu-build/1.0; +https://hoclichsu.com/gioi-thieu/)"})   # tường lửa chặn UA mặc định của Python
+            with urllib.request.urlopen(rq, timeout=20) as r:
                 ban_va = r.read()
             print("Đã lấy nội dung CMS:", len(ban_va), "byte")
         except Exception as e:
