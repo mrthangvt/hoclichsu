@@ -1,0 +1,1655 @@
+{
+ "khop": 0.9865,
+ "dai": 882.42,
+ "canh": [
+  {
+   "id": "C01",
+   "ten": "MỞ MÀN: VẠN TƯỜNG TRONG LỬA ĐẠN",
+   "cau": [
+    [
+     0.0,
+     2.49,
+     "Trực thăng Mỹ gầm rú trên bầu trời Quảng Ngãi!",
+     1.0
+    ],
+    [
+     2.97,
+     4.62,
+     "Pháo hạm dội lửa từ ngoài khơi.",
+     0.86
+    ],
+    [
+     5.1,
+     7.07,
+     "Lính thủy đánh bộ tràn lên bãi cát.",
+     1.0
+    ],
+    [
+     7.59,
+     9.92,
+     "Xe lội nước, thiết giáp tiến qua khói bom!",
+     1.0
+    ],
+    [
+     10.36,
+     13.58,
+     "Nhưng mưa bom bão đạn không khuất phục được quân và dân ta.",
+     1.0
+    ],
+    [
+     13.9,
+     18.44,
+     "Ngày 18 tháng Tám năm 1965, trận Vạn Tường bùng nổ!",
+     1.0
+    ],
+    [
+     18.6,
+     23.18,
+     "Hãy quay ngược về năm 1965, chứng kiến cuộc đọ sức lịch sử!",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C01-01",
+     "co": "Đại toàn động",
+     "dien": "Toàn cảnh vịnh ven Vạn Tường, pháo hạm bắn từ ngoài khơi; máy bay xuất hiện phía trên",
+     "moc": "MỞ MÀN",
+     "kt": "Pháo hạm, biển, đại bác, khói thuốc súng"
+    },
+    {
+     "id": "C01-02",
+     "co": "Đặc tả khí tài",
+     "dien": "Cận cánh quạt UH-34D, càng đáp, cửa mở; quân Mỹ chuẩn bị xuống",
+     "moc": "TRỰC THĂNG",
+     "kt": "UH-34D, lính thủy đánh bộ"
+    },
+    {
+     "id": "C01-03",
+     "co": "Góc thấp cận",
+     "dien": "Xích LVT lội nước nghiền lên cát, nước bắn ở mạn; xe bọc thép theo sau",
+     "moc": "XE LỘI NƯỚC",
+     "kt": "LVT, xích, chi tiết thân xe"
+    },
+    {
+     "id": "C01-04",
+     "co": "Trung cận",
+     "dien": "Lính Mỹ rời xuồng; cắt sang bộ đội ta trong giao thông hào bám trận địa",
+     "moc": "GIÁP MẶT",
+     "kt": "Bộ binh Mỹ, QGP, hào"
+    },
+    {
+     "id": "C01-05",
+     "co": "Toàn nhanh",
+     "dien": "Các luồng đạn, những cột khói ở phía xa, không mô tả sát thương cụ thể",
+     "moc": "LỬA ĐẠN",
+     "kt": "Hiệu ứng pháo, bụi, môi trường"
+    },
+    {
+     "id": "C01-06",
+     "co": "Đại toàn bản đồ",
+     "dien": "Đột ngột đóng băng khung hình; sa bàn Vạn Tường năm 1965 xoay trở về trạng thái trước trận",
+     "moc": "QUAY NGƯỢC THỜI GIAN",
+     "kt": "Bản đồ Bình Sơn, Chu Lai"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "ten": "MIỀN NAM NĂM 1965 – BƯỚC LEO THANG",
+   "cau": [
+    [
+     23.74,
+     25.59,
+     "Năm 1965.",
+     1.0
+    ],
+    [
+     25.83,
+     33.9,
+     "Sau những thất bại của chiến lược Chiến tranh đặc biệt, Mỹ chuyển sang chiến lược Chiến tranh cục bộ, trực tiếp đưa quân viễn chinh vào miền Nam Việt Nam.",
+     0.97
+    ],
+    [
+     34.06,
+     38.6,
+     "Tháng Ba năm ấy, những đơn vị lính thủy đánh bộ Mỹ đầu tiên đổ bộ lên Đà Nẵng.",
+     1.0
+    ],
+    [
+     39.04,
+     45.56,
+     "Không lâu sau, một căn cứ quân sự lớn được xây dựng tại Chu Lai, ở phía nam Quảng Nam, sát vùng bắc Quảng Ngãi.",
+     0.96
+    ],
+    [
+     46.12,
+     50.3,
+     "Từ sân bay, trực thăng và những đoàn quân cơ giới có thể nhanh chóng tỏa đi.",
+     1.0
+    ],
+    [
+     50.5,
+     54.68,
+     "Ngoài biển, tàu chiến Mỹ sẵn sàng chi viện hỏa lực cho các cuộc hành quân.",
+     1.0
+    ],
+    [
+     55.0,
+     65.76,
+     "Với vũ khí hiện đại và khả năng cơ động vượt trội, quân Mỹ đặt nhiều kỳ vọng vào chiến thuật tìm diệt: phát hiện lực lượng chủ lực quân Giải phóng, đưa quân bao vây, rồi tập trung hỏa lực tiêu diệt.",
+     1.0
+    ],
+    [
+     65.92,
+     70.14,
+     "Nhưng đất Quảng Ngãi không phải một chiến trường xa lạ với quân và dân ta.",
+     1.0
+    ],
+    [
+     70.51,
+     80.04,
+     "Sau những năm kháng chiến, phong trào cách mạng đã xây dựng được cơ sở ở các làng xã; bộ đội địa phương và dân quân du kích hiểu rõ từng con đường, bờ ruộng, lũy tre.",
+     0.95
+    ],
+    [
+     80.32,
+     86.11,
+     "Ở nơi hai lực lượng sắp đối đầu, cuộc chiến không chỉ là sự so sánh giữa súng đạn và quân số.",
+     1.0
+    ],
+    [
+     86.51,
+     91.5,
+     "Đó còn là cuộc đấu giữa hai cách đánh, hai khả năng làm chủ địa hình và tổ chức chiến đấu.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C02-01",
+     "co": "Đại toàn bản đồ",
+     "dien": "Bản đồ miền Nam 1965 – Đà Nẵng – Chu Lai – Quảng Ngãi, không kéo biên giới hiện đại lên bản đồ",
+     "moc": "MỞ BỐI CẢNH",
+     "kt": "Atlas"
+    },
+    {
+     "id": "C02-02",
+     "co": "Toàn",
+     "dien": "Tàu đổ bộ Mỹ ở Đà Nẵng tháng 3/1965; minh họa sự kiện, không tái sử dụng bãi Vạn Tường",
+     "moc": "LÍNH MỸ ĐỔ BỘ",
+     "kt": "Tàu, thủy quân lục chiến"
+    },
+    {
+     "id": "C02-03",
+     "co": "Trung cận",
+     "dien": "Công binh Mỹ làm sân bay Chu Lai, xe tải và máy bay di chuyển",
+     "moc": "CHU LAI",
+     "kt": "Căn cứ không quân, máy bay"
+    },
+    {
+     "id": "C02-04",
+     "co": "Đặc tả",
+     "dien": "Bánh xích, động cơ xe và ống nhòm sĩ quan Mỹ trên bản đồ",
+     "moc": "ƯU THẾ CƠ GIỚI",
+     "kt": "Thiết giáp, đạo cụ"
+    },
+    {
+     "id": "C02-05",
+     "co": "Toàn",
+     "dien": "Làng ven biển, ruộng, đồi thấp, hàng tre, dân quân và nông dân",
+     "moc": "ĐỊA HÌNH LÀNG XÃ",
+     "kt": "Làng Vạn Tường"
+    },
+    {
+     "id": "C02-06",
+     "co": "Đại toàn chuyển bản đồ",
+     "dien": "Zoom từ Chu Lai về cụm Vạn Tường – Bình Hải/Bình Hòa",
+     "moc": "TRỌNG ĐIỂM",
+     "kt": "Terrain"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "ten": "TRUNG ĐOÀN BA GIA Ở VẠN TƯỜNG",
+   "cau": [
+    [
+     91.98,
+     105.09,
+     "Mùa hè năm 1965, sau chiến thắng Ba Gia, Trung đoàn 1 chủ lực Quân khu 5, còn được gọi là Trung đoàn Ba Gia, chuyển về khu vực Vạn Tường để củng cố lực lượng và chuẩn bị cho những nhiệm vụ tiếp theo.",
+     0.96
+    ],
+    [
+     105.57,
+     110.4,
+     "Vạn Tường thuộc vùng ven biển huyện Bình Sơn, Quảng Ngãi, cách căn cứ Chu Lai không xa.",
+     1.0
+    ],
+    [
+     110.6,
+     116.88,
+     "Những xóm làng nằm xen giữa đồng ruộng, bờ cát, các gò đồi thấp và nhiều lối đi quen thuộc với người dân địa phương.",
+     1.0
+    ],
+    [
+     117.28,
+     124.4,
+     "Cùng với Trung đoàn 1 còn có bộ đội địa phương và dân quân du kích ở các xã Bình Hải, Bình Hòa, Bình Phú, Bình Trị.",
+     0.96
+    ],
+    [
+     124.6,
+     129.71,
+     "Bộ đội đào công sự, sửa giao thông hào, chuẩn bị đường cơ động và các vị trí chiến đấu.",
+     1.0
+    ],
+    [
+     130.19,
+     135.38,
+     "Người dân tham gia đưa tin, tải lương thực, chăm sóc thương binh, bảo vệ những cơ sở bí mật.",
+     1.0
+    ],
+    [
+     135.94,
+     139.0,
+     "Trên mặt đất, những lối đi nhỏ có thể dẫn đến một trận địa.",
+     1.0
+    ],
+    [
+     139.2,
+     141.98,
+     "Một hàng cây có thể che khuất đường cơ động.",
+     1.0
+    ],
+    [
+     142.3,
+     147.45,
+     "Một thôn xóm tưởng chừng yên ả có thể trở thành điểm tựa của cả một đơn vị chiến đấu.",
+     1.0
+    ],
+    [
+     147.81,
+     153.08,
+     "Và chính tại vùng đất này, một cuộc tiến công lớn của lính thủy đánh bộ Mỹ đang được chuẩn bị.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C03-01",
+     "co": "Đại toàn",
+     "dien": "Bán đảo ven Vạn Tường mô phỏng lớp địa hình 1965",
+     "moc": "VẠN TƯỜNG",
+     "kt": "Địa hình"
+    },
+    {
+     "id": "C03-02",
+     "co": "Toàn",
+     "dien": "Trung đoàn 1 hành quân và tổ chức nghỉ quân, không gắn danh tướng cụ thể thiếu tư liệu",
+     "moc": "TRUNG ĐOÀN 1",
+     "kt": "Bộ binh QGP"
+    },
+    {
+     "id": "C03-03",
+     "co": "Cận khí tài",
+     "dien": "Súng bộ binh 1965, dây đạn, túi cứu thương, bi đông, xẻng công binh",
+     "moc": "TRANG BỊ QUÂN TA",
+     "kt": "Vũ khí ta"
+    },
+    {
+     "id": "C03-04",
+     "co": "Trung",
+     "dien": "Dân quân đào giao thông hào, tải vật tư",
+     "moc": "CHUẨN BỊ",
+     "kt": "Dân quân"
+    },
+    {
+     "id": "C03-05",
+     "co": "Góc thấp",
+     "dien": "Camera đi theo giao thông hào qua các bờ tre và ụ đất",
+     "moc": "BÁM ĐỊA HÌNH",
+     "kt": "Hào, tre"
+    },
+    {
+     "id": "C03-06",
+     "co": "Đại toàn sơ đồ",
+     "dien": "Hiện cụm An Cường – Nam Yên – Lộc Tự – Ngọc Hương bằng chấm địa danh tham chiếu",
+     "moc": "ĐỊA DANH",
+     "kt": "Map overlay"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "ten": "KẾ HOẠCH ÁNH SÁNG SAO",
+   "cau": [
+    [
+     153.2,
+     160.32,
+     "Từ căn cứ Chu Lai, các đơn vị trinh sát Mỹ nhận định có lực lượng chủ lực quân Giải phóng đang đứng chân ở Vạn Tường.",
+     1.0
+    ],
+    [
+     160.84,
+     167.0,
+     "Bộ chỉ huy lính thủy đánh bộ Mỹ lập kế hoạch mở cuộc hành quân mang mật danh Starlite, nghĩa là Ánh sáng sao.",
+     0.92
+    ],
+    [
+     167.2,
+     171.94,
+     "Mũi thứ nhất được đưa từ biển vào, chiếm bãi đổ bộ rồi đánh sâu trên đất liền.",
+     1.0
+    ],
+    [
+     172.43,
+     177.69,
+     "Mũi thứ hai sử dụng trực thăng vận, đưa bộ binh xuống những khu vực phía trong để khóa đường cơ động.",
+     1.0
+    ],
+    [
+     177.97,
+     182.72,
+     "Từ phía Chu Lai, các đơn vị khác tiến xuống, kết hợp thiết giáp và hỏa lực pháo binh.",
+     1.0
+    ],
+    [
+     182.92,
+     189.42,
+     "Pháo hạm ngoài khơi, máy bay chiến đấu trên không và pháo binh từ những trận địa hậu phương được bố trí để chi viện.",
+     1.0
+    ],
+    [
+     189.74,
+     201.5,
+     "Theo nhiều tài liệu tổng kết của phía Việt Nam, lực lượng huy động cho cuộc hành quân, bao gồm các đơn vị tham gia và chi viện, lên tới khoảng chín nghìn quân, cùng nhiều xe tăng, xe lội nước, trực thăng và tàu chiến.",
+     1.0
+    ],
+    [
+     201.74,
+     210.33,
+     "Các hồ sơ tác chiến Mỹ ghi rõ ba tiểu đoàn lính thủy đánh bộ chủ yếu trực tiếp tham gia đòn tiến công ban đầu, với lực lượng chi viện và dự bị.",
+     1.0
+    ],
+    [
+     210.65,
+     214.98,
+     "Họ hy vọng vòng vây từ biển, trên không và trên bộ sẽ khép lại thật nhanh.",
+     1.0
+    ],
+    [
+     215.38,
+     221.72,
+     "Nhưng giữa những mũi tên trên bản đồ và thực tế một chiến trường đầy công sự, làng xóm, còn có khoảng cách rất lớn.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C04-01",
+     "co": "Trung",
+     "dien": "Sĩ quan Mỹ nghiên cứu hải đồ Vạn Tường, chỉ thể hiện không gian chỉ huy tái dựng",
+     "moc": "KẾ HOẠCH",
+     "kt": "Bàn bản đồ, trang phục Mỹ"
+    },
+    {
+     "id": "C04-02",
+     "co": "Cận khí tài",
+     "dien": "Ống ngắm pháo hạm, khóa nòng, vỏ đạn, radio quân sự",
+     "moc": "HỎA LỰC YỂM TRỢ",
+     "kt": "Pháo hạm"
+    },
+    {
+     "id": "C04-03",
+     "co": "Đại toàn bản đồ",
+     "dien": "Vẽ ba trục chức năng từ biển / trực thăng / Chu Lai, không biến thành tọa độ chính xác nếu chưa có bản đồ gốc",
+     "moc": "BA HƯỚNG",
+     "kt": "Sa bàn"
+    },
+    {
+     "id": "C04-04",
+     "co": "Đặc tả",
+     "dien": "Rotor UH-34D khi khởi động, thùng nhiên liệu, cabin, lính xếp hàng",
+     "moc": "TRỰC THĂNG VẬN",
+     "kt": "UH-34D"
+    },
+    {
+     "id": "C04-05",
+     "co": "Cận khí tài",
+     "dien": "M48/LVT/xe cơ giới phù hợp đơn vị từng ảnh, không thay đổi loại vô căn cứ",
+     "moc": "THIẾT GIÁP",
+     "kt": "M48, LVT"
+    },
+    {
+     "id": "C04-06",
+     "co": "Toàn chuyển động",
+     "dien": "Các chiến hạm cơ động ban đêm, đèn tắt dần",
+     "moc": "TRƯỚC GIỜ NỔ SÚNG",
+     "kt": "Tàu"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "ten": "ĐÊM 17 THÁNG TÁM – VÒNG VÂY ĐƯỢC DỰNG LÊN",
+   "cau": [
+    [
+     221.88,
+     225.25,
+     "Ngày 17 tháng Tám năm 1965.",
+     1.0
+    ],
+    [
+     225.49,
+     229.98,
+     "Trên vùng biển phía đông Quảng Ngãi, các chiến hạm Mỹ đã tiến vào khu vực tập kết.",
+     1.0
+    ],
+    [
+     230.38,
+     234.8,
+     "Những tàu đổ bộ chuẩn bị phương tiện, quân trang và xe lội nước cho cuộc tiến công.",
+     1.0
+    ],
+    [
+     235.12,
+     242.9,
+     "Một số đơn vị bắt đầu di chuyển đến vị trí chốt chặn ngay từ chiều và đêm, nhằm ngăn lực lượng quân ta rút khỏi khu vực dự kiến bao vây.",
+     1.0
+    ],
+    [
+     243.1,
+     247.52,
+     "Trong bóng tối, binh sĩ Mỹ lên tàu, kiểm tra vũ khí và chờ hiệu lệnh.",
+     1.0
+    ],
+    [
+     247.84,
+     252.22,
+     "Tại Chu Lai, những chiếc trực thăng được tiếp nhiên liệu, các đội bay hoàn tất chuẩn bị.",
+     1.0
+    ],
+    [
+     252.63,
+     259.34,
+     "Bên kia những gò đất và rặng tre, quân và dân ta vẫn bám địa bàn, nắm tình hình và sẵn sàng ứng phó.",
+     0.96
+    ],
+    [
+     259.58,
+     260.9,
+     "Phía đông là biển lớn.",
+     1.0
+    ],
+    [
+     261.31,
+     263.23,
+     "Phía tây là những cánh đồng và đường làng.",
+     1.0
+    ],
+    [
+     263.67,
+     267.52,
+     "Giữa những thôn xóm, chiến hào và công sự nằm lặng im dưới màn đêm.",
+     0.93
+    ],
+    [
+     267.93,
+     269.65,
+     "Tất cả đang tiến đến một thời điểm.",
+     1.0
+    ],
+    [
+     269.97,
+     278.88,
+     "Rạng sáng ngày 18 tháng Tám, cuộc hành quân Ánh sáng sao sẽ bắt đầu bằng một đòn tiến công hiệp đồng hải, lục, không quân với sức mạnh hỏa lực rất lớn.",
+     0.94
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C05-01",
+     "co": "Đại toàn",
+     "dien": "Đêm trên biển, tàu chỉ huy, tàu đổ bộ bố trí vị trí",
+     "moc": "17/8/1965",
+     "kt": "Tàu"
+    },
+    {
+     "id": "C05-02",
+     "co": "Đặc tả",
+     "dien": "Khóa hãm cửa đổ bộ, thân xuồng, dây neo, bảng dụng cụ",
+     "moc": "CHUẨN BỊ ĐỔ BỘ",
+     "kt": "Tàu, xuồng"
+    },
+    {
+     "id": "C05-03",
+     "co": "Cận",
+     "dien": "Binh sĩ Mỹ kiểm tra mũ, áo giáp, M14 và thiết bị liên lạc",
+     "moc": "TRƯỚC GIỜ G",
+     "kt": "Mỹ 1965"
+    },
+    {
+     "id": "C05-04",
+     "co": "Đặc tả khí tài",
+     "dien": "UH-34D khởi động ban đêm, bầu cánh, rotor, ống xả",
+     "moc": "CHUẨN BỊ TRỰC THĂNG",
+     "kt": "UH-34D"
+    },
+    {
+     "id": "C05-05",
+     "co": "Trung cận",
+     "dien": "Bộ đội ta quan sát bờ biển từ công sự, cảnh không thêm thoại",
+     "moc": "CANH GIỮ",
+     "kt": "QGP"
+    },
+    {
+     "id": "C05-06",
+     "co": "Đại toàn",
+     "dien": "Sa bàn tối với các vị trí Mỹ tiến vào trong đêm, rạng đông xuất hiện",
+     "moc": "RẠNG SÁNG 18/8",
+     "kt": "Terrain"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "ten": "RẠNG SÁNG 18/8 – TỪ BIỂN, TỪ TRỜI, TỪ ĐẤT LIỀN",
+   "cau": [
+    [
+     279.08,
+     282.94,
+     "Rạng sáng ngày 18 tháng Tám năm 1965.",
+     1.0
+    ],
+    [
+     283.18,
+     287.2,
+     "Trên bầu trời Vạn Tường, tiếng động cơ máy bay Mỹ mỗi lúc một gần.",
+     1.0
+    ],
+    [
+     287.77,
+     291.26,
+     "Pháo từ các chiến hạm ngoài khơi mở những loạt bắn chi viện.",
+     1.0
+    ],
+    [
+     291.63,
+     294.08,
+     "Không quân tiến công các vị trí đã lựa chọn.",
+     1.0
+    ],
+    [
+     294.24,
+     298.38,
+     "Khói đất bốc lên giữa những vùng ruộng đồng, gò đồi và ven biển.",
+     1.0
+    ],
+    [
+     298.78,
+     300.87,
+     "Rồi những chiếc tàu đổ bộ tiến vào bãi.",
+     1.0
+    ],
+    [
+     301.35,
+     302.48,
+     "Cửa đổ bộ mở xuống.",
+     1.0
+    ],
+    [
+     302.88,
+     306.06,
+     "Lính thủy đánh bộ Mỹ cùng phương tiện chiến đấu lần lượt lên bờ.",
+     1.0
+    ],
+    [
+     306.5,
+     311.2,
+     "Phía trong đất liền, từng tốp trực thăng vận tải UH-34 đưa quân xuống các bãi đáp.",
+     0.9
+    ],
+    [
+     311.36,
+     313.61,
+     "Những máy bay hộ tống theo dõi xung quanh.",
+     1.0
+    ],
+    [
+     314.05,
+     317.75,
+     "Bộ binh Mỹ tản ra, tìm vị trí liên kết với các mũi cơ giới.",
+     1.0
+    ],
+    [
+     318.15,
+     322.09,
+     "Từ phía Chu Lai, thêm lực lượng di chuyển xuống, tạo sức ép khép vòng vây.",
+     0.94
+    ],
+    [
+     322.41,
+     327.68,
+     "Theo hồ sơ di tích lịch sử Vạn Tường, trận đánh bùng lên từ khoảng sáu giờ mười lăm phút sáng.",
+     1.0
+    ],
+    [
+     327.88,
+     333.22,
+     "Chỉ trong một buổi sớm, vùng đất ven biển vốn yên bình đã trở thành chiến trường rộng lớn.",
+     1.0
+    ],
+    [
+     333.54,
+     337.28,
+     "Nhưng ở những vị trí đổ bộ, quân Mỹ không chỉ gặp những cánh đồng trống.",
+     1.0
+    ],
+    [
+     337.68,
+     343.42,
+     "Ẩn sau những bờ đất, công sự và lũy tre là những đơn vị quân Giải phóng đã sẵn sàng đánh trả.",
+     1.0
+    ],
+    [
+     343.62,
+     349.61,
+     "Cuộc đọ sức lớn đầu tiên giữa chủ lực quân ta và lực lượng viễn chinh Mỹ tại Vạn Tường đã bắt đầu!",
+     0.91
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C06-01",
+     "co": "Đại toàn",
+     "dien": "Pháo hạm bắn từ xa vào các mục tiêu quân sự xác minh, không biến làng dân sự thành mục tiêu chung",
+     "moc": "PHÁO HẠM",
+     "kt": "Tàu"
+    },
+    {
+     "id": "C06-02",
+     "co": "Đặc tả khí tài",
+     "dien": "Nòng pháo hạm giật lùi, khói, kíp pháo thao tác",
+     "moc": "CẬN PHÁO HẠM",
+     "kt": "Pháo tàu"
+    },
+    {
+     "id": "C06-03",
+     "co": "Toàn động",
+     "dien": "Tàu đổ bộ tiếp cận An Cường, ramp mở, LVT tiến qua sóng",
+     "moc": "ĐỔ BỘ ĐƯỜNG BIỂN",
+     "kt": "LVT, bãi biển"
+    },
+    {
+     "id": "C06-04",
+     "co": "Đặc tả khí tài",
+     "dien": "Bánh xích LVT, cửa đổ bộ, khoang lính, nước văng, M14 trên tay",
+     "moc": "CẬN XE LỘI NƯỚC",
+     "kt": "LVT"
+    },
+    {
+     "id": "C06-05",
+     "co": "Toàn động",
+     "dien": "UH-34D nối hàng trên bầu trời, đáp lần lượt, binh sĩ xuống theo dây/qua cửa đúng loại",
+     "moc": "TRỰC THĂNG VẬN",
+     "kt": "UH-34D"
+    },
+    {
+     "id": "C06-06",
+     "co": "Cận động",
+     "dien": "Cánh quạt, rotor hub, cửa cabin, chân lính chạm đất, cửa bãi đáp",
+     "moc": "CẬN TRỰC THĂNG",
+     "kt": "UH-34D"
+    },
+    {
+     "id": "C06-07",
+     "co": "Đại toàn sơ đồ",
+     "dien": "Gộp biển + trực thăng + hướng Chu Lai, mốc 06:15 theo nguồn địa phương",
+     "moc": "VÒNG VÂY",
+     "kt": "Map"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "ten": "NHỮNG TRẬN ĐÁNH Ở BÃI ĐÁP",
+   "cau": [
+    [
+     349.85,
+     353.3,
+     "Các cánh quân vừa đặt chân xuống đất đã vấp phải sự chống trả.",
+     1.0
+    ],
+    [
+     353.62,
+     362.26,
+     "Ở những khu vực bãi đáp và đường cơ động, các đơn vị quân ta nhanh chóng sử dụng hỏa lực bộ binh, súng máy và súng cối để đánh vào đội hình đối phương.",
+     0.97
+    ],
+    [
+     362.46,
+     365.36,
+     "Tiếng đạn vang lên giữa những thửa ruộng và gò đất.",
+     1.0
+    ],
+    [
+     365.72,
+     368.77,
+     "Binh sĩ Mỹ tìm nơi ẩn nấp, liên lạc yêu cầu chi viện.",
+     1.0
+    ],
+    [
+     369.26,
+     373.2,
+     "Trực thăng vừa đưa quân xuống lại phải tiếp tục bay trong điều kiện nguy hiểm.",
+     1.0
+    ],
+    [
+     373.56,
+     387.62,
+     "Theo một bài nghiên cứu quân sự của Báo Quân đội nhân dân, ngay sau khi quân Mỹ đổ xuống cánh đồng Lộc An, các khẩu đội cối sáu mươi và tám mươi hai ly của Trung đoàn 1 đã tập trung hỏa lực đánh vào khu vực bãi đổ quân, gây thiệt hại cho đối phương.",
+     0.96
+    ],
+    [
+     387.98,
+     394.4,
+     "Trên sa bàn chiến trường, một bãi đất vốn tưởng là điểm đặt chân thuận lợi bỗng biến thành nơi giao tranh dữ dội.",
+     1.0
+    ],
+    [
+     394.44,
+     401.99,
+     "Với quân ta, thời cơ là lúc đội hình địch chưa kịp ổn định, những tốp quân còn phân tán và chưa liên lạc chặt chẽ được với nhau.",
+     1.0
+    ],
+    [
+     402.31,
+     407.61,
+     "Với quân Mỹ, điều cần thiết là giữ bãi đáp, đưa thêm lực lượng đến và mở đường tiến sâu.",
+     0.95
+    ],
+    [
+     408.01,
+     411.78,
+     "Hai bên lao vào cuộc giành giật từng vị trí ngay trong những giờ đầu tiên.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C07-01",
+     "co": "Toàn",
+     "dien": "Địa hình ruộng và bãi đáp Lộc An – chú thích địa danh nguồn Việt Nam",
+     "moc": "LỘC AN",
+     "kt": "Terrain"
+    },
+    {
+     "id": "C07-02",
+     "co": "Cận",
+     "dien": "Súng cối 60mm của quân ta đặt bệ trên đất; kíp chiến đấu thao tác tái dựng",
+     "moc": "CẬN CỐI 60",
+     "kt": "Cối"
+    },
+    {
+     "id": "C07-03",
+     "co": "Cận",
+     "dien": "Cối 82mm, đạn cối và thao tác bắn theo nguyên lý phù hợp",
+     "moc": "CẬN CỐI 82",
+     "kt": "Cối"
+    },
+    {
+     "id": "C07-04",
+     "co": "Trung",
+     "dien": "Lính Mỹ rời UH-34D, bố trí phòng ngự ở rìa bãi đáp",
+     "moc": "GIỮ BÃI ĐÁP",
+     "kt": "Mỹ"
+    },
+    {
+     "id": "C07-05",
+     "co": "Đặc tả khí tài",
+     "dien": "UH-34D cất cánh trong khói bụi, thân và cánh quay đúng cơ cấu",
+     "moc": "MÁY BAY THOÁT LY",
+     "kt": "UH-34D"
+    },
+    {
+     "id": "C07-06",
+     "co": "Toàn bản đồ",
+     "dien": "Mũi đổ quân tách ra, chấm giao tranh xuất hiện, không tự đặt vị trí hư cấu",
+     "moc": "GIẰNG CO",
+     "kt": "Map"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "ten": "NGỌC HƯƠNG – NAM YÊN: TRẬN ĐÁNH GIỮA GÒ ĐỒI",
+   "cau": [
+    [
+     411.98,
+     418.81,
+     "Khoảng chín giờ ba mươi phút sáng, giao tranh trở nên đặc biệt quyết liệt ở khu vực cánh đồng phía nam đồi Ngọc Hương.",
+     0.96
+    ],
+    [
+     419.33,
+     426.76,
+     "Trên những gò thấp, bờ ruộng và đường làng, bộ đội ta tổ chức phản kích vào các lực lượng Mỹ đang tìm cách nối liền đội hình.",
+     1.0
+    ],
+    [
+     427.0,
+     430.38,
+     "Quân Mỹ có pháo binh, máy bay và thiết giáp chi viện.",
+     1.0
+    ],
+    [
+     430.74,
+     435.88,
+     "Nhưng giữa địa hình chia cắt, những phương tiện ấy không thể cùng lúc phát huy hết sức mạnh ở mọi hướng.",
+     1.0
+    ],
+    [
+     436.33,
+     442.88,
+     "Các đơn vị quân Giải phóng bám công sự, tận dụng những khoảng che khuất và chủ động xuất kích khi có thời cơ.",
+     0.96
+    ],
+    [
+     443.08,
+     446.13,
+     "Mỗi bờ đất, mỗi lối rẽ lại trở thành nơi giành giật.",
+     0.92
+    ],
+    [
+     446.62,
+     449.15,
+     "Ở Nam Yên, các cuộc chiến diễn ra căng thẳng.",
+     1.0
+    ],
+    [
+     449.59,
+     456.58,
+     "Những đợt tiến quân có lúc bị chặn lại; việc đưa thương binh, đạn dược và lực lượng tiếp viện phải thực hiện dưới hỏa lực.",
+     1.0
+    ],
+    [
+     456.94,
+     460.56,
+     "Những người lính của cả hai phía chiến đấu trong khoảng cách ngày càng gần.",
+     1.0
+    ],
+    [
+     460.84,
+     465.3,
+     "Tiếng súng bộ binh lẫn với tiếng động cơ, tiếng pháo và tiếng trực thăng trên cao.",
+     1.0
+    ],
+    [
+     465.74,
+     470.55,
+     "Với quân ta, việc không để đối phương dễ dàng khép chặt vòng vây có ý nghĩa sống còn.",
+     1.0
+    ],
+    [
+     470.95,
+     478.3,
+     "Và chính sự linh hoạt trên địa hình quen thuộc đã giúp nhiều đơn vị giữ được khả năng cơ động giữa một chiến trường bị đánh phá dữ dội.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C08-01",
+     "co": "Đại toàn",
+     "dien": "Đồi Ngọc Hương và cánh đồng nam đồi; camera cho thấy cao thấp địa hình",
+     "moc": "NGỌC HƯƠNG",
+     "kt": "Terrain"
+    },
+    {
+     "id": "C08-02",
+     "co": "Trung",
+     "dien": "QGP bám rìa công sự, tổ chức đánh ra, không gán đội hình chính xác nếu thiếu sơ đồ",
+     "moc": "PHẢN KÍCH",
+     "kt": "Bộ binh"
+    },
+    {
+     "id": "C08-03",
+     "co": "Cận khí tài",
+     "dien": "Súng máy của quân ta, hộp tiếp đạn, vỏ đạn, cận nòng và bộ phận ngắm",
+     "moc": "HỎA LỰC QUÂN TA",
+     "kt": "Súng máy"
+    },
+    {
+     "id": "C08-04",
+     "co": "Góc thấp",
+     "dien": "Camera men sau bờ ruộng nhìn thiết giáp Mỹ tiến xa phía trước",
+     "moc": "ĐỊA HÌNH CHIA CẮT",
+     "kt": "M113/M48 nếu được xác minh"
+    },
+    {
+     "id": "C08-05",
+     "co": "Đặc tả Mỹ",
+     "dien": "Bộ đàm, mũ sắt, súng M14/M60, kíp liên lạc",
+     "moc": "LIÊN LẠC",
+     "kt": "Thiết bị Mỹ"
+    },
+    {
+     "id": "C08-06",
+     "co": "Toàn",
+     "dien": "Thể hiện Nam Yên trong mạch giao tranh, không nhập nó vào đồi Ngọc Hương",
+     "moc": "NAM YÊN",
+     "kt": "Terrain"
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "ten": "AN CƯỜNG – CHIẾN ĐẤU SÁT BÃI BIỂN",
+   "cau": [
+    [
+     478.34,
+     482.32,
+     "Ở khu vực An Cường, mũi đổ bộ từ biển tiếp tục tiến sâu vào đất liền.",
+     1.0
+    ],
+    [
+     482.68,
+     488.71,
+     "Những chiếc xe lội nước chở lính Mỹ vượt khỏi bãi cát, tiến vào những lối đi và ruộng đồng gần khu dân cư.",
+     0.96
+    ],
+    [
+     489.16,
+     493.22,
+     "Trên đường, đội hình cơ giới gặp những vị trí chống trả của quân Giải phóng.",
+     1.0
+    ],
+    [
+     493.46,
+     497.11,
+     "Bộ binh phải dừng lại, tìm cách phối hợp với các phương tiện bọc thép.",
+     1.0
+    ],
+    [
+     497.6,
+     505.99,
+     "Nhưng khi tiến khỏi khu vực trống trải, lợi thế cơ động của xe chiến đấu bị hạn chế bởi bờ ruộng, đường nhỏ, công sự và những điểm khuất tầm nhìn.",
+     1.0
+    ],
+    [
+     506.39,
+     513.18,
+     "Từ phía những hào lũy, quân ta kiên trì đánh chặn, đồng thời cơ động qua các đường làng để tránh hỏa lực tập trung.",
+     0.96
+    ],
+    [
+     513.38,
+     515.55,
+     "Từng tốp quân Mỹ được đưa đến hỗ trợ.",
+     1.0
+    ],
+    [
+     515.99,
+     518.12,
+     "Pháo hạm và máy bay yểm trợ từ xa.",
+     0.89
+    ],
+    [
+     518.44,
+     521.21,
+     "Những loạt đạn lại làm rung chuyển vùng đất ven biển.",
+     1.0
+    ],
+    [
+     521.57,
+     525.7,
+     "Tại Vạn Tường, trận đánh không diễn ra trên một bãi cát phẳng và trống không.",
+     1.0
+    ],
+    [
+     526.06,
+     531.8,
+     "Đó là một mạng lưới phức tạp của thôn xóm, ruộng đồng, rừng cây và những công sự được xây dựng từ trước.",
+     1.0
+    ],
+    [
+     531.96,
+     537.58,
+     "Và càng tiến vào sâu, các mũi quân Mỹ càng phải đối mặt với những cuộc giao tranh ở cự ly ngắn.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C09-01",
+     "co": "Đại toàn",
+     "dien": "Từ bờ biển An Cường qua dải cát đến khu vực làng, có chiều sâu địa hình",
+     "moc": "AN CƯỜNG",
+     "kt": "Bãi biển"
+    },
+    {
+     "id": "C09-02",
+     "co": "Đặc tả khí tài",
+     "dien": "Cận ramp LVT khi mở, bề mặt vỏ xe, biển số và vũ khí tùy đúng loại",
+     "moc": "LVT LÊN BỜ",
+     "kt": "LVT"
+    },
+    {
+     "id": "C09-03",
+     "co": "Góc thấp động",
+     "dien": "Camera ngang xích xe trên nền cát ướt chuyển sang bờ ruộng",
+     "moc": "ĐỊA HÌNH THAY ĐỔI",
+     "kt": "LVT"
+    },
+    {
+     "id": "C09-04",
+     "co": "Cận bộ binh",
+     "dien": "Lính Mỹ phối hợp bộ binh và xe, súng M14/M60, liên lạc",
+     "moc": "HIỆP ĐỒNG",
+     "kt": "Lính Mỹ"
+    },
+    {
+     "id": "C09-05",
+     "co": "Trung",
+     "dien": "Bộ đội ta ở giao thông hào bắn trả; hiệu ứng tương ứng với khoảng cách",
+     "moc": "ĐÁNH CHẶN",
+     "kt": "QGP, hào"
+    },
+    {
+     "id": "C09-06",
+     "co": "Đại toàn",
+     "dien": "Camera lên cao thể hiện khó khăn khi cơ giới rời bãi biển vào khu ruộng",
+     "moc": "VƯỢT QUA VÒNG VÂY",
+     "kt": "Terrain"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "ten": "LỘC TỰ – ĐÒN ĐÁNH VÀO XE BỌC THÉP",
+   "cau": [
+    [
+     538.06,
+     544.96,
+     "Tại Lộc Tự, những đoạn giao thông hào và công sự đất trở thành điểm tựa quan trọng cho cuộc chiến đấu chống các mũi quân Mỹ.",
+     1.0
+    ],
+    [
+     545.44,
+     550.02,
+     "Trên những con đường hẹp, xe tăng và xe bọc thép tìm cách yểm trợ bộ binh tiến lên.",
+     0.95
+    ],
+    [
+     550.22,
+     553.23,
+     "Từ các vị trí phòng thủ, quân ta đánh trả quyết liệt.",
+     1.0
+    ],
+    [
+     553.59,
+     558.25,
+     "Tiếng súng bộ binh, tiếng vũ khí chống tăng và những loạt pháo chi viện vang lên liên tiếp.",
+     1.0
+    ],
+    [
+     558.58,
+     568.46,
+     "Những phương tiện bọc thép vốn có ưu thế bảo vệ và hỏa lực, nhưng khi đi giữa địa hình hẹp lại phải phụ thuộc vào khả năng quan sát, đường cơ động và sự phối hợp của lính đi cùng.",
+     1.0
+    ],
+    [
+     568.62,
+     578.1,
+     "Theo hồ sơ di tích chiến thắng Vạn Tường, khu vực chiến hào thép Lộc Tự hiện còn lưu giữ xác hai chiếc xe tăng từ trận chiến năm 1965.",
+     0.94
+    ],
+    [
+     578.43,
+     585.58,
+     "Đó là dấu tích vật chất của một cuộc đối đầu giữa vũ khí hiện đại và thế trận phòng thủ được tổ chức từ chính địa hình làng quê.",
+     1.0
+    ],
+    [
+     585.86,
+     588.51,
+     "Trên chiến trường, không có chỗ cho sự chủ quan.",
+     1.0
+    ],
+    [
+     588.83,
+     592.2,
+     "Một đoạn đường ngắn có thể phải đánh đổi bằng nhiều giờ giao tranh.",
+     1.0
+    ],
+    [
+     592.52,
+     596.46,
+     "Một chiếc xe bị hư hỏng có thể khiến cả đội hình phía sau phải dừng lại.",
+     1.0
+    ],
+    [
+     596.74,
+     603.4,
+     "Từ Lộc Tự đến An Cường, những cuộc chiến đấu liên tiếp làm chậm nỗ lực tiến sâu và khép kín đội hình của quân Mỹ.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C10-01",
+     "co": "Đại toàn",
+     "dien": "Lộc Tự: mạng hào lũy và tuyến cơ giới, tham chiếu di tích",
+     "moc": "LỘC TỰ",
+     "kt": "Hào"
+    },
+    {
+     "id": "C10-02",
+     "co": "Đặc tả khí tài",
+     "dien": "Cận giáp M48 hoặc loại xe thực sự tương ứng tài liệu, bệ pháo, kính quan sát",
+     "moc": "THIẾT GIÁP",
+     "kt": "M48 xác minh"
+    },
+    {
+     "id": "C10-03",
+     "co": "Cận khí tài",
+     "dien": "Xích xe, bánh dẫn động, bùn, chuyển động ở lối hẹp",
+     "moc": "XÍCH XE",
+     "kt": "Xe"
+    },
+    {
+     "id": "C10-04",
+     "co": "Trung",
+     "dien": "Bộ đội ta bám công sự và đánh chặn, không minh họa bằng kỹ thuật chế tạo vũ khí",
+     "moc": "HỎA LỰC CHỐNG TĂNG",
+     "kt": "QGP"
+    },
+    {
+     "id": "C10-05",
+     "co": "Toàn",
+     "dien": "Xe bị đánh hỏng chắn đường, xe phía sau chuyển hướng, không gắn với nhân vật có tên",
+     "moc": "ĐỘI HÌNH BỊ CHẶN",
+     "kt": "Xe"
+    },
+    {
+     "id": "C10-06",
+     "co": "Cận tĩnh",
+     "dien": "Hai xác xe tăng tại khu di tích hiện nay, chuyển giữa sa bàn và tư liệu nếu có",
+     "moc": "DẤU TÍCH",
+     "kt": "Di tích"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "ten": "CHIẾN SỰ TIẾP DIỄN SUỐT NGÀY 18/8",
+   "cau": [
+    [
+     603.6,
+     608.79,
+     "Càng về trưa và chiều ngày 18 tháng Tám, chiến trường Vạn Tường càng trở nên ác liệt.",
+     1.0
+    ],
+    [
+     609.11,
+     613.66,
+     "Các đơn vị Mỹ tìm cách đưa thêm quân và hỏa lực tới những khu vực gặp kháng cự.",
+     1.0
+    ],
+    [
+     614.1,
+     615.55,
+     "Trực thăng tiếp tục cơ động.",
+     1.0
+    ],
+    [
+     615.95,
+     617.28,
+     "Xe thiết giáp mở đường.",
+     1.0
+    ],
+    [
+     617.6,
+     623.3,
+     "Pháo binh và không quân phối hợp đánh vào những vị trí được xác định là nơi quân Giải phóng chiến đấu.",
+     1.0
+    ],
+    [
+     623.62,
+     627.47,
+     "Nhưng khi một mũi quân tiến lên, nơi khác lại xuất hiện những trận đánh mới.",
+     1.0
+    ],
+    [
+     627.91,
+     637.26,
+     "Quân ta lợi dụng các khe hở giữa những cánh quân, phân tán đội hình, tập trung hỏa lực vào mục tiêu có điều kiện và tìm cách duy trì liên lạc với các đơn vị bạn.",
+     1.0
+    ],
+    [
+     637.42,
+     644.7,
+     "Ở những làng ven biển, nhân dân cùng lực lượng địa phương tham gia dẫn đường, cứu thương, bảo đảm hậu cần trong điều kiện nguy hiểm.",
+     1.0
+    ],
+    [
+     645.14,
+     650.41,
+     "Mỗi bên đều phải tính đến thương vong, đạn dược, đường tiếp viện và khả năng giữ vững vị trí.",
+     0.95
+    ],
+    [
+     650.93,
+     652.74,
+     "Phía trên, tiếng động cơ không dứt.",
+     1.0
+    ],
+    [
+     652.94,
+     658.17,
+     "Dưới mặt đất, nhiều trận đánh diễn ra chỉ cách nhau những cánh đồng, con đường hoặc rặng cây.",
+     0.95
+    ],
+    [
+     658.73,
+     668.26,
+     "Cuộc tiến công mà phía Mỹ dự kiến sẽ nhanh chóng tiêu diệt lực lượng quân ta đã biến thành một ngày giao tranh vô cùng quyết liệt, với những tổn thất đáng kể cho các bên.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C11-01",
+     "co": "Đại toàn bản đồ",
+     "dien": "Tổng hợp các điểm giao tranh phân lớp theo địa danh, không trộn thời điểm",
+     "moc": "CẢ NGÀY 18/8",
+     "kt": "Map"
+    },
+    {
+     "id": "C11-02",
+     "co": "Đặc tả",
+     "dien": "Pháo 105mm Mỹ, cơ cấu khóa nòng, đạn, kíp pháo",
+     "moc": "PHÁO 105MM",
+     "kt": "Pháo Mỹ"
+    },
+    {
+     "id": "C11-03",
+     "co": "Trung cận",
+     "dien": "UH-34D tiếp tế và vận chuyển thương binh theo tư liệu phù hợp",
+     "moc": "TIẾP TẾ",
+     "kt": "UH-34D"
+    },
+    {
+     "id": "C11-04",
+     "co": "Cận",
+     "dien": "Súng trường, radio và quân trang Mỹ; cắt sang khí tài bộ binh ta",
+     "moc": "CỰ LY GẦN",
+     "kt": "Hai phe"
+    },
+    {
+     "id": "C11-05",
+     "co": "Trung",
+     "dien": "Dân quân hỗ trợ cáng thương và vận chuyển đạn, không đồ họa thương tích cực đoan",
+     "moc": "HẬU CẦN",
+     "kt": "Dân quân"
+    },
+    {
+     "id": "C11-06",
+     "co": "Toàn hoàng hôn",
+     "dien": "Chiến trường giảm sáng, khói còn trên bờ ruộng",
+     "moc": "CHUYỂN ĐÊM",
+     "kt": "Terrain"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "ten": "ĐÊM 18 RẠNG 19/8 – MỞ ĐƯỜNG RA KHỎI VÒNG VÂY",
+   "cau": [
+    [
+     668.42,
+     671.15,
+     "Khi đêm xuống, Vạn Tường vẫn chưa yên tiếng súng.",
+     1.0
+    ],
+    [
+     671.51,
+     674.93,
+     "Một ngày giao tranh dữ dội đã làm nhiều vị trí thay đổi.",
+     1.0
+    ],
+    [
+     675.25,
+     681.28,
+     "Các cánh quân Mỹ đứng chân tại những khu vực chiếm được, tổ chức canh giữ và chuẩn bị hoạt động tiếp theo.",
+     1.0
+    ],
+    [
+     681.68,
+     691.56,
+     "Trong khi đó, đối với Trung đoàn 1, nhiệm vụ quan trọng là bảo toàn lực lượng, đưa thương binh và các đơn vị chủ lực rời khỏi khu vực mà đối phương đang tìm cách khép chặt vòng vây.",
+     1.0
+    ],
+    [
+     692.04,
+     698.98,
+     "Bộ đội địa phương và dân quân du kích nắm rõ từng lối đi, đoạn bờ ruộng và những khoảng trống giữa các đơn vị Mỹ.",
+     1.0
+    ],
+    [
+     699.42,
+     704.04,
+     "Dưới bóng tối, họ hỗ trợ dẫn đường, tổ chức đưa thương binh qua những tuyến nguy hiểm.",
+     1.0
+    ],
+    [
+     704.24,
+     707.37,
+     "Không có tiếng trực thăng gầm rú trong đội hình quân ta.",
+     1.0
+    ],
+    [
+     707.77,
+     709.98,
+     "Không có chiến hạm chiếu sáng đường tiến quân.",
+     1.0
+    ],
+    [
+     710.34,
+     716.32,
+     "Chỉ có những bước chân thận trọng, những người lính dìu đồng đội, và sự phối hợp âm thầm của quân dân địa phương.",
+     0.96
+    ],
+    [
+     716.81,
+     725.92,
+     "Lợi dụng những khoảng hở của vòng vây, trong đêm 18 rạng ngày 19 tháng Tám, lực lượng chủ lực quân Giải phóng đã cơ động ra khỏi khu vực bị vây ép.",
+     0.97
+    ],
+    [
+     725.92,
+     732.75,
+     "Đối phương tiếp tục hoạt động trên địa bàn, nhưng mục tiêu tiêu diệt gọn trung đoàn chủ lực quân ta đã không thực hiện được.",
+     0.96
+    ],
+    [
+     733.2,
+     742.12,
+     "Vạn Tường đã chứng kiến không chỉ sự kiên cường trong giao chiến, mà còn cả bản lĩnh lựa chọn thời điểm để bảo toàn và giữ gìn lực lượng cho những trận đánh tiếp theo.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C12-01",
+     "co": "Đại toàn đêm",
+     "dien": "Sa bàn tối: vị trí Mỹ và các khoảng hở ghi nhận giữa cánh bắc/cánh nam",
+     "moc": "ĐÊM 18/8",
+     "kt": "Map"
+    },
+    {
+     "id": "C12-02",
+     "co": "Trung",
+     "dien": "Bộ đội địa phương chỉ đường cho chủ lực qua bờ ruộng",
+     "moc": "DẪN ĐƯỜNG",
+     "kt": "QGP, dân quân"
+    },
+    {
+     "id": "C12-03",
+     "co": "Cận",
+     "dien": "Đôi chân qua đất ướt, người lính dìu đồng đội, cáng thương",
+     "moc": "RÚT QUÂN",
+     "kt": "Props"
+    },
+    {
+     "id": "C12-04",
+     "co": "Toàn",
+     "dien": "Tốp quân chủ lực rời vùng bị vây trong đêm, không vẽ một tuyến GPS chắc chắn",
+     "moc": "CƠ ĐỘNG",
+     "kt": "Terrain"
+    },
+    {
+     "id": "C12-05",
+     "co": "Cận",
+     "dien": "Bộ đàm lính Mỹ và đèn gác từ vị trí xa",
+     "moc": "ĐỐI PHƯƠNG CANH GIỮ",
+     "kt": "Mỹ"
+    },
+    {
+     "id": "C12-06",
+     "co": "Đại toàn bình minh",
+     "dien": "Đêm chuyển sáng 19/8, bản đồ cho thấy chủ lực thoát vòng vây",
+     "moc": "RẠNG 19/8",
+     "kt": "Terrain"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "ten": "KẾT QUẢ TRẬN ĐÁNH – NHỮNG CON SỐ VÀ MẤT MÁT",
+   "cau": [
+    [
+     742.32,
+     747.14,
+     "Sau trận Vạn Tường, những bản tổng kết từ hai phía ghi lại các kết quả rất khác nhau.",
+     1.0
+    ],
+    [
+     747.42,
+     758.46,
+     "Theo số liệu tổng kết của phía Việt Nam, quân và dân ta đã loại khỏi vòng chiến đấu chín trăm mười chín lính Mỹ, bắn cháy hoặc bắn hỏng hai mươi hai xe tăng, xe bọc thép, bắn rơi mười ba máy bay.",
+     1.0
+    ],
+    [
+     758.62,
+     765.49,
+     "Các tài liệu quân sử Mỹ đưa ra con số thương vong khác, đồng thời ghi nhận tổn thất nặng của lực lượng quân Giải phóng.",
+     0.96
+    ],
+    [
+     765.93,
+     771.15,
+     "Những số liệu ấy phản ánh cách thống kê và cách nhìn nhận trận đánh không giống nhau của hai bên.",
+     1.0
+    ],
+    [
+     771.55,
+     785.59,
+     "Nhưng có một điều hiện lên rõ ràng qua diễn biến: sau những đợt đổ bộ bằng đường biển và đường không, sau hàng loạt trận pháo kích cùng các cuộc tiến quân cơ giới, quân Mỹ đã không tiêu diệt gọn được lực lượng chủ lực mà họ dự định bao vây ở Vạn Tường.",
+     0.98
+    ],
+    [
+     786.07,
+     791.3,
+     "Trên vùng đất Quảng Ngãi, nhiều chiến sĩ và người dân đã phải trả giá bằng máu và sự hy sinh.",
+     1.0
+    ],
+    [
+     791.46,
+     797.56,
+     "Những chiến hào, những cánh đồng, những xóm làng còn lưu giữ dấu tích của một ngày chiến đấu dữ dội.",
+     1.0
+    ],
+    [
+     797.88,
+     808.32,
+     "Chiến thắng Vạn Tường đã trở thành một dấu mốc trong lịch sử cuộc kháng chiến chống Mỹ, cứu nước, khẳng định khả năng chiến đấu của quân Giải phóng trước lực lượng viễn chinh Mỹ được trang bị hiện đại.",
+     0.95
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C13-01",
+     "co": "Đại toàn",
+     "dien": "Địa hình Vạn Tường sau trận đánh, khói tản dần",
+     "moc": "SAU TRẬN ĐÁNH",
+     "kt": "Terrain"
+    },
+    {
+     "id": "C13-02",
+     "co": "Cận tĩnh",
+     "dien": "Vũ khí, mũ, dấu tích ở bờ hào không giật gân",
+     "moc": "DẤU TÍCH",
+     "kt": "Props"
+    },
+    {
+     "id": "C13-03",
+     "co": "Trung",
+     "dien": "Bộ đội và dân quân cứu thương, tôn trọng mất mát",
+     "moc": "HY SINH",
+     "kt": "Nhân vật"
+    },
+    {
+     "id": "C13-04",
+     "co": "Đồ họa",
+     "dien": "Bảng riêng ghi rõ “Theo tổng kết phía Việt Nam: 919 – 22 – 13”",
+     "moc": "THỐNG KÊ PHÍA VIỆT NAM",
+     "kt": "Overlay"
+    },
+    {
+     "id": "C13-05",
+     "co": "Đồ họa",
+     "dien": "Thẻ ghi chú số liệu Mỹ khác biệt, không đặt chung như một phép cộng",
+     "moc": "NGUỒN KHÁC NHAU",
+     "kt": "Overlay"
+    },
+    {
+     "id": "C13-06",
+     "co": "Đại toàn",
+     "dien": "Camera từ xác xe trong di tích lên toàn cảnh làng Vạn Tường",
+     "moc": "DẤU ẤN",
+     "kt": "Di tích"
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "ten": "TỪ VẠN TƯỜNG – NIỀM TIN ĐÁNH MỸ",
+   "cau": [
+    [
+     808.48,
+     811.05,
+     "Tháng Tám năm 1965.",
+     1.0
+    ],
+    [
+     811.37,
+     814.62,
+     "Bên bờ biển Quảng Ngãi, một trận đánh đã đi vào lịch sử.",
+     1.0
+    ],
+    [
+     815.1,
+     817.83,
+     "Vạn Tường không phải trận cuối cùng của cuộc kháng chiến.",
+     1.0
+    ],
+    [
+     818.23,
+     821.48,
+     "Những năm tháng chiến đấu gian khổ vẫn còn ở phía trước.",
+     1.0
+    ],
+    [
+     821.88,
+     832.95,
+     "Nhưng từ đây, một kinh nghiệm quan trọng được khẳng định: quân Giải phóng có thể đánh trả lực lượng lính thủy đánh bộ Mỹ trong một cuộc hành quân hiệp đồng có không quân, pháo binh, xe tăng và tàu chiến chi viện.",
+     0.98
+    ],
+    [
+     833.39,
+     845.48,
+     "Điều làm nên dấu ấn ấy không chỉ là lòng dũng cảm, mà còn là cách vận dụng địa hình, sự cơ động của bộ đội chủ lực, khả năng phối hợp với lực lượng địa phương và sự bền bỉ của nhân dân trên vùng đất bị tiến công.",
+     1.0
+    ],
+    [
+     845.68,
+     849.05,
+     "Hơn nửa thế kỷ trôi qua, bờ biển An Cường vẫn đón sóng.",
+     1.0
+    ],
+    [
+     849.37,
+     855.15,
+     "Những cánh đồng Ngọc Hương, Nam Yên và dấu tích chiến hào Lộc Tự còn gợi lại một ngày tháng Tám khói lửa.",
+     0.96
+    ],
+    [
+     855.63,
+     863.5,
+     "Trên sa bàn lịch sử, mỗi đường làng, mỗi trận địa, mỗi chiếc xe và mỗi cánh bay đều giúp chúng ta hình dung rõ hơn cuộc đọ sức ấy.",
+     1.0
+    ],
+    [
+     863.74,
+     866.47,
+     "Vạn Tường năm 1965.",
+     1.0
+    ],
+    [
+     866.75,
+     871.73,
+     "Từ những đợt đổ bộ dữ dội của quân Mỹ đến sự chống trả kiên cường của quân dân ta.",
+     1.0
+    ],
+    [
+     872.09,
+     878.92,
+     "Một trận đánh mở đầu cho những cuộc đối đầu quy mô lớn giữa quân Giải phóng và quân viễn chinh Mỹ trên chiến trường miền Nam!",
+     0.96
+    ],
+    [
+     879.24,
+     882.09,
+     "Một dấu son trong cuộc kháng chiến chống Mỹ, cứu nước!",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C14-01",
+     "co": "Đại toàn",
+     "dien": "Vịnh Vạn Tường và các điểm chiến sự hiện lên bằng tên",
+     "moc": "DI TÍCH",
+     "kt": "Terrain"
+    },
+    {
+     "id": "C14-02",
+     "co": "Cận khí tài",
+     "dien": "Lướt qua chi tiết UH-34D/LVT/pháo 105/súng quân ta như một hồi tưởng",
+     "moc": "KHÍ TÀI",
+     "kt": "Assets"
+    },
+    {
+     "id": "C14-03",
+     "co": "Toàn",
+     "dien": "Cảnh bình minh bờ biển An Cường hiện nay, tái dựng không trộn nguyên trạng lịch sử",
+     "moc": "HÔM NAY",
+     "kt": "Terrain"
+    },
+    {
+     "id": "C14-04",
+     "co": "Trung cận",
+     "dien": "Di tích chiến hào Lộc Tự và tưởng niệm",
+     "moc": "LỘC TỰ",
+     "kt": "Di tích"
+    },
+    {
+     "id": "C14-05",
+     "co": "Đại toàn",
+     "dien": "Camera bay cao, sa bàn 1965 chuyển hóa thành bản đồ Quảng Ngãi",
+     "moc": "TOÀN CẢNH",
+     "kt": "Map"
+    },
+    {
+     "id": "C14-06",
+     "co": "Kết tĩnh",
+     "dien": "Logo Sử Việt, tên “VẠN TƯỜNG 1965 – ĐÒN ĐỔ BỘ BỊ CHẶN ĐỨNG”",
+     "moc": "KẾT PHIM",
+     "kt": "Logo"
+    }
+   ]
+  }
+ ]
+}

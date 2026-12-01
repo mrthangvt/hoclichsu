@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Tải dữ liệu địa hình — Miền Bắc 1965–1968</title>
+<style>
+body{font:15px/1.5 system-ui,sans-serif;max-width:760px;margin:30px auto;padding:0 16px;color:#222}
+button{font-size:17px;padding:10px 22px;border-radius:8px;border:0;background:#b3261e;color:#fff;cursor:pointer}
+button:disabled{background:#999}
+#log{background:#111;color:#cfc;font:12px/1.45 monospace;padding:10px;height:340px;overflow:auto;border-radius:6px;white-space:pre-wrap}
+.bar{height:8px;background:#ddd;border-radius:4px;margin:10px 0}.bar i{display:block;height:8px;background:#b3261e;border-radius:4px;width:0}
+</style></head><body>
+<h2>Tải dữ liệu địa hình cho sa bàn “Miền Bắc 1965–1968 – Bầu trời rực lửa”</h2>
+<p>Bấm nút dưới. Trang tự tải độ cao (AWS Terrain Tiles – Terrarium) và sông, đường, địa danh (OpenStreetMap – Overpass) cho 3 tầng sa bàn, rồi lưu tệp <b>banpha1965_du-lieu.json</b> (~12–18 MB) vào thư mục Tải về. Mất khoảng 2–5 phút.</p>
+<p>Xong thì anh chép tệp đó vào thư mục <b>Hoc-lich-su/BanPhaMienBac1965/</b> (hoặc kéo thả vào khung chat) và báo em.</p>
+<button id="go">▶ Tải dữ liệu</button>
+<div class="bar"><i id="pg"></i></div>
+<div id="log"></div>
+<script>
+const TANG = [
+  // tên, tâm (vĩ, kinh), nửa cạnh (m), lưới N, zoom Terrarium, có OSM
+  {name:'mien-bac',   lat0:19.20,  lon0:105.90,  half:470000, N:1024, z:8,  osm:'rong'},
+  {name:'quang-binh', lat0:17.40,  lon0:106.45,  half:85000,  N:1024, z:11, osm:'vua'},
+  {name:'ham-rong',   lat0:19.93,  lon0:105.785, half:14000,  N:1024, z:13, osm:'chi-tiet'},
+];
+const OVERPASS = ['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter','https://overpass.private.coffee/api/interpreter'];
+const $ = s => document.querySelector(s);
+const log = m => { const L = $('#log'); L.textContent += m + '\n'; L.scrollTop = 1e9; };
+let done = 0, total = 1; const prog = () => $('#pg').style.width = (100 * done / total).toFixed(1) + '%';
+const KY = 110574.0, kxOf = lat => 111320.0 * Math.cos(lat * Math.PI / 180);
+const tx = (lon, z) => (lon + 180) / 360 * 2 ** z;
+const ty = (lat, z) => (1 - Math.asinh(Math.tan(lat * Math.PI / 180)) / Math.PI) / 2 * 2 ** z;
+function bbox(T) { const dla = T.half / KY, dlo = T.half / kxOf(T.lat0); return {s:T.lat0 - dla, n:T.lat0 + dla, w:T.lon0 - dlo, e:T.lon0 + dlo}; }
+
+async function tile(z, x, y) {
+  const url = `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
+  for (let k = 0; k < 4; k++) {
+    try {
+      const r = await fetch(url); if (!r.ok) throw new Error(r.status);
+      const bm = await createImageBitmap(await r.blob());
+      const c = new OffscreenCanvas(256, 256), g = c.getContext('2d'); g.drawImage(bm, 0, 0);
+      const d = g.getImageData(0, 0, 256, 256).data, h = new Float32Array(65536);
+      for (let i = 0; i < 65536; i++) h[i] = d[4*i] * 256 + d[4*i+1] + d[4*i+2] / 256 - 32768;
+      return h;
+    } catch (e) { await new Promise(r => setTimeout(r, 800 * (k + 1))); }
+  }
+  throw new Error('không tải được ô ' + url);
+}
+
+async function dem(T) {
+  const b = bbox(T), z = T.z;
+  const x0 = Math.floor(tx(b.w, z)), x1 = Math.floor(tx(b.e, z)), y0 = Math.floor(ty(b.n, z)), y1 = Math.floor(ty(b.s, z));
+  const W = (x1 - x0 + 1) * 256, H = (y1 - y0 + 1) * 256, M = new Float32Array(W * H);
+  log(`${T.name}: Terrarium z${z}, ${x1-x0+1}×${y1-y0+1} ô`);
+  const jobs = [];
+  for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) jobs.push([x, y]);
+  let i = 0;
+  async function worker() {
+    while (i < jobs.length) {
+      const [x, y] = jobs[i++]; const h = await tile(z, x, y);
+      const ox = (x - x0) * 256, oy = (y - y0) * 256;
+      for (let r = 0; r < 256; r++) M.set(h.subarray(r * 256, r * 256 + 256), (oy + r) * W + ox);
+      done++; prog();
+    }
+  }
+  await Promise.all(Array.from({length: 8}, worker));
+  const N = T.N, out = new Int16Array(N * N), kx = kxOf(T.lat0);
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) {
+    const X = ((c + 0.5) / N * 2 - 1) * T.half, Y = -((r + 0.5) / N * 2 - 1) * T.half;
+    const lat = T.lat0 + Y / KY, lon = T.lon0 + X / kx;
+    let px = (tx(lon, z) - x0) * 256 - 0.5, py = (ty(lat, z) - y0) * 256 - 0.5;
+    px = Math.min(Math.max(px, 0), W - 1.001); py = Math.min(Math.max(py, 0), H - 1.001);
+    const ix = Math.floor(px), iy = Math.floor(py), fx = px - ix, fy = py - iy, p = iy * W + ix;
+    const v = (M[p] * (1 - fx) + M[p + 1] * fx) * (1 - fy) + (M[p + W] * (1 - fx) + M[p + W + 1] * fx) * fy;
+    out[r * N + c] = Math.max(-16000, Math.min(16000, Math.round(v * 2)));
+  }
+  let s = ''; const u8 = new Uint8Array(out.buffer);
+  for (let k = 0; k < u8.length; k += 32768) s += String.fromCharCode.apply(null, u8.subarray(k, k + 32768));
+  return {name:T.name, lat0:T.lat0, lon0:T.lon0, half:T.half, N, z, donVi:0.5, i16:btoa(s)};
+}
+
+function qOsm(T) {
+  const b = bbox(T), bb = `(${b.s.toFixed(4)},${b.w.toFixed(4)},${b.n.toFixed(4)},${b.e.toFixed(4)})`;
+  if (T.osm === 'vua') return `[out:json][timeout:180];(
+    way["waterway"~"^(river|canal)$"]${bb}; way["natural"="water"]${bb}; relation["natural"="water"]${bb};
+    way["highway"~"^(trunk|primary|secondary|tertiary)$"]${bb}; way["railway"="rail"]${bb};
+    way["natural"="coastline"]${bb}; way["bridge"="yes"]["name"]${bb};
+    node["place"~"^(city|town|village)$"]${bb}; node["natural"="peak"]["name"]${bb};
+    node["mountain_pass"="yes"]${bb}; node["historic"]${bb}; node["tourism"~"museum|attraction"]["name"]${bb};
+    way["aeroway"~"aerodrome|runway"]${bb}; node["harbour"]${bb}; node["seamark:type"="harbour"]${bb};
+  ); out geom qt;`;
+  return `[out:json][timeout:180];(
+    way["waterway"]${bb}; way["natural"="water"]${bb}; relation["natural"="water"]${bb};
+    way["highway"~"^(trunk|primary|secondary|tertiary|unclassified|residential|track)$"]${bb}; way["railway"]${bb};
+    way["bridge"="yes"]${bb}; way["landuse"~"residential|farmland|forest"]${bb}; way["natural"~"wood|scrub"]${bb};
+    node["place"]${bb}; node["natural"="peak"]${bb}; node["historic"]${bb}; way["historic"]${bb};
+    node["tourism"~"museum|attraction|viewpoint"]${bb}; way["aeroway"]${bb}; way["leisure"="park"]${bb};
+  ); out geom qt;`;
+}
+// Douglas–Peucker trên (kinh, vĩ), dung sai theo mét
+function dp(g, tolM, kx) {
+  if (g.length < 3) return g;
+  const keep = new Uint8Array(g.length); keep[0] = keep[g.length - 1] = 1; const st = [[0, g.length - 1]];
+  while (st.length) { const [a, b] = st.pop(); let mx = -1, mi = -1;
+    const ax = g[a][0] * kx, ay = g[a][1] * KY, bx = g[b][0] * kx, by = g[b][1] * KY, dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy || 1e-9;
+    for (let i = a + 1; i < b; i++) { const px = g[i][0] * kx, py = g[i][1] * KY;
+      let t = ((px - ax) * dx + (py - ay) * dy) / L2; t = Math.max(0, Math.min(1, t));
+      const d = Math.hypot(px - ax - t * dx, py - ay - t * dy); if (d > mx) { mx = d; mi = i; } }
+    if (mx > tolM) { keep[mi] = 1; st.push([a, mi], [mi, b]); } }
+  return g.filter((_, i) => keep[i]);
+}
+const TAGS = ['name','name:vi','name:en','waterway','natural','water','highway','railway','bridge','place','historic','tourism','aeroway','landuse','leisure','ele','mountain_pass','harbour','seamark:type','layer','start_date','opening_date','ref','population'];
+async function osm(T) {
+  if (!T.osm || T.osm === 'rong') return [];
+  const q = qOsm(T); let j = null;
+  for (const u of OVERPASS) {
+    try { log(`${T.name}: Overpass ${u.split('/')[2]} …`);
+      const r = await fetch(u, {method:'POST', body:'data=' + encodeURIComponent(q), headers:{'Content-Type':'application/x-www-form-urlencoded'}});
+      if (!r.ok) throw new Error(r.status); j = await r.json(); break;
+    } catch (e) { log('  lỗi ' + e.message + ', thử máy khác'); }
+  }
+  if (!j) { log(`${T.name}: KHÔNG tải được OSM — vẫn lưu độ cao`); return []; }
+  const kx = kxOf(T.lat0), tol = 2 * T.half / T.N / 3, R = v => Math.round(v * 1e6) / 1e6;
+  const conv = g => dp(g.filter(Boolean).map(p => [p.lon, p.lat]), tol, kx).map(p => [R(p[0]), R(p[1])]);
+  const out = [];
+  for (const e of j.elements) {
+    const tags = {}; for (const k of TAGS) if (e.tags && e.tags[k] != null) tags[k] = e.tags[k];
+    if (e.type === 'node') out.push({t:'n', id:e.id, tags, g:[[R(e.lon), R(e.lat)]]});
+    else if (e.type === 'way' && e.geometry) out.push({t:'w', id:e.id, tags, g:conv(e.geometry)});
+    else if (e.type === 'relation' && e.members) out.push({t:'r', id:e.id, tags, m:e.members.filter(m => m.geometry).map(m => ({role:m.role, g:conv(m.geometry)}))});
+  }
+  log(`${T.name}: ${out.length} phần tử OSM`); return out;
+}
+$('#go').onclick = async () => {
+  $('#go').disabled = true; done = 0; total = 0;
+  for (const T of TANG) { const b = bbox(T), z = T.z;
+    total += (Math.floor(tx(b.e, z)) - Math.floor(tx(b.w, z)) + 1) * (Math.floor(ty(b.s, z)) - Math.floor(ty(b.n, z)) + 1); }
+  const F = {tao: new Date().toISOString(), nguon:'DEM: AWS Terrain Tiles (Terrarium); sông, đường, địa danh: © OpenStreetMap contributors (ODbL), Overpass', dem:[], osm:{}};
+  try {
+    for (const T of TANG) { F.dem.push(await dem(T)); F.osm[T.name] = await osm(T); }
+    const blob = new Blob([JSON.stringify(F)], {type:'application/json'});
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'banpha1965_du-lieu.json'; a.click();
+    log(`XONG: banpha1965_du-lieu.json, ${(blob.size / 1e6).toFixed(1)} MB. Anh chép tệp vào BanPhaMienBac1965/ rồi báo em.`);
+  } catch (e) { log('LỖI: ' + e.message); $('#go').disabled = false; }
+};
+</script></body></html>

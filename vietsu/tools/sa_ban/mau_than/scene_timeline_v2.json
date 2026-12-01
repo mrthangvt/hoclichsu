@@ -1,0 +1,753 @@
+{
+  "project": "Mau Than 1968 - Mua xuan lam rung chuyen nuoc My",
+  "target_duration_s": 780,
+  "timeline_is_provisional": true,
+  "scenes": [
+    {
+      "scene_id": "C01",
+      "title": "Mùa xuân trước cơn bão lớn",
+      "planned_start_s": 0,
+      "planned_end_s": 55,
+      "planned_duration_s": 55,
+      "voice_file": "voice_tung_canh/C01_VOICE_TTS.txt",
+      "shot_ids": [
+        "C01-01",
+        "C01-02",
+        "C01-03",
+        "C01-04",
+        "C01-05"
+      ],
+      "word_count": 188,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C02",
+      "title": "Quyết tâm chuyển hướng chiến lược",
+      "planned_start_s": 55,
+      "planned_end_s": 115,
+      "planned_duration_s": 60,
+      "voice_file": "voice_tung_canh/C02_VOICE_TTS.txt",
+      "shot_ids": [
+        "C02-01",
+        "C02-02",
+        "C02-03",
+        "C02-04",
+        "C02-05"
+      ],
+      "word_count": 199,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C03",
+      "title": "Khe Sanh – Đòn đánh thu hút quân Mỹ",
+      "planned_start_s": 115,
+      "planned_end_s": 170,
+      "planned_duration_s": 55,
+      "voice_file": "voice_tung_canh/C03_VOICE_TTS.txt",
+      "shot_ids": [
+        "C03-01",
+        "C03-02",
+        "C03-03",
+        "C03-04",
+        "C03-05"
+      ],
+      "word_count": 178,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C04",
+      "title": "Đêm giao thừa – Tiếng súng đồng loạt vang lên",
+      "planned_start_s": 170,
+      "planned_end_s": 245,
+      "planned_duration_s": 75,
+      "voice_file": "voice_tung_canh/C04_VOICE_TTS.txt",
+      "shot_ids": [
+        "C04-01",
+        "C04-02",
+        "C04-03",
+        "C04-04",
+        "C04-05"
+      ],
+      "word_count": 220,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C05",
+      "title": "Sài Gòn – Những mũi tiến công vào đầu não",
+      "planned_start_s": 245,
+      "planned_end_s": 315,
+      "planned_duration_s": 70,
+      "voice_file": "voice_tung_canh/C05_VOICE_TTS.txt",
+      "shot_ids": [
+        "C05-01",
+        "C05-02",
+        "C05-03",
+        "C05-04",
+        "C05-05"
+      ],
+      "word_count": 218,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C06",
+      "title": "Biệt động Sài Gòn – Trận đánh gây chấn động",
+      "planned_start_s": 315,
+      "planned_end_s": 385,
+      "planned_duration_s": 70,
+      "voice_file": "voice_tung_canh/C06_VOICE_TTS.txt",
+      "shot_ids": [
+        "C06-01",
+        "C06-02",
+        "C06-03",
+        "C06-04",
+        "C06-05"
+      ],
+      "word_count": 236,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C07",
+      "title": "Huế – Những ngày đêm quyết liệt",
+      "planned_start_s": 385,
+      "planned_end_s": 455,
+      "planned_duration_s": 70,
+      "voice_file": "voice_tung_canh/C07_VOICE_TTS.txt",
+      "shot_ids": [
+        "C07-01",
+        "C07-02",
+        "C07-03",
+        "C07-04",
+        "C07-05"
+      ],
+      "word_count": 235,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C08",
+      "title": "Cả miền Nam vùng lên",
+      "planned_start_s": 455,
+      "planned_end_s": 510,
+      "planned_duration_s": 55,
+      "voice_file": "voice_tung_canh/C08_VOICE_TTS.txt",
+      "shot_ids": [
+        "C08-01",
+        "C08-02",
+        "C08-03",
+        "C08-04",
+        "C08-05"
+      ],
+      "word_count": 183,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C09",
+      "title": "Cuộc chiến đấu tiếp diễn",
+      "planned_start_s": 510,
+      "planned_end_s": 570,
+      "planned_duration_s": 60,
+      "voice_file": "voice_tung_canh/C09_VOICE_TTS.txt",
+      "shot_ids": [
+        "C09-01",
+        "C09-02",
+        "C09-03",
+        "C09-04",
+        "C09-05"
+      ],
+      "word_count": 196,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C10",
+      "title": "Những đợt tiến công tháng Năm và tháng Tám",
+      "planned_start_s": 570,
+      "planned_end_s": 635,
+      "planned_duration_s": 65,
+      "voice_file": "voice_tung_canh/C10_VOICE_TTS.txt",
+      "shot_ids": [
+        "C10-01",
+        "C10-02",
+        "C10-03",
+        "C10-04",
+        "C10-05"
+      ],
+      "word_count": 180,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C11",
+      "title": "Chấn động nước Mỹ",
+      "planned_start_s": 635,
+      "planned_end_s": 705,
+      "planned_duration_s": 70,
+      "voice_file": "voice_tung_canh/C11_VOICE_TTS.txt",
+      "shot_ids": [
+        "C11-01",
+        "C11-02",
+        "C11-03",
+        "C11-04",
+        "C11-05"
+      ],
+      "word_count": 209,
+      "timing": "provisional_retime_to_audio"
+    },
+    {
+      "scene_id": "C12",
+      "title": "Mậu Thân 1968 – Bước ngoặt lịch sử",
+      "planned_start_s": 705,
+      "planned_end_s": 780,
+      "planned_duration_s": 75,
+      "voice_file": "voice_tung_canh/C12_VOICE_TTS.txt",
+      "shot_ids": [
+        "C12-01",
+        "C12-02",
+        "C12-03",
+        "C12-04",
+        "C12-05"
+      ],
+      "word_count": 256,
+      "timing": "provisional_retime_to_audio"
+    }
+  ],
+  "shots": [
+    {
+      "scene_id": "C01",
+      "shot_id": "C01-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 0,
+      "planned_end_s": 11,
+      "shot_description": "Bản đồ Đông Dương và miền Nam năm 1968, giới tuyến tạm thời và các khu vực chiến lược hiện dần",
+      "research_note": "bản đồ miền Nam 1968; không vẽ biên giới sai"
+    },
+    {
+      "scene_id": "C01",
+      "shot_id": "C01-02",
+      "shot_type": "Toàn",
+      "planned_start_s": 11,
+      "planned_end_s": 22,
+      "shot_description": "Đoàn quân hành quân giữa rừng Trường Sơn, chuyển tiếp tới đồng bằng Nam Bộ",
+      "research_note": "đội hình chủ lực, đường mòn"
+    },
+    {
+      "scene_id": "C01",
+      "shot_id": "C01-03",
+      "shot_type": "Trung",
+      "planned_start_s": 22,
+      "planned_end_s": 33,
+      "shot_description": "Binh sĩ Mỹ tại căn cứ, sân bay quân sự, kho tiếp vận",
+      "research_note": "quân phục Mỹ 1968, xe vận tải, trực thăng đúng niên đại"
+    },
+    {
+      "scene_id": "C01",
+      "shot_id": "C01-04",
+      "shot_type": "Cận",
+      "planned_start_s": 33,
+      "planned_end_s": 44,
+      "shot_description": "Bàn tay trải bản đồ, đường tiến công được đánh dấu",
+      "research_note": "sở chỉ huy tái dựng"
+    },
+    {
+      "scene_id": "C01",
+      "shot_id": "C01-05",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 44,
+      "planned_end_s": 55,
+      "shot_description": "Các đô thị Sài Gòn, Huế, Đà Nẵng nổi bật trên bản đồ",
+      "research_note": "tạo cảm giác báo trước biến cố"
+    },
+    {
+      "scene_id": "C02",
+      "shot_id": "C02-01",
+      "shot_type": "Toàn",
+      "planned_start_s": 55,
+      "planned_end_s": 67,
+      "shot_description": "Sở chỉ huy và nhóm chỉ huy thảo luận trên bản đồ cuối 1967",
+      "research_note": "không mô phỏng họp thật nếu thiếu chứng cứ"
+    },
+    {
+      "scene_id": "C02",
+      "shot_id": "C02-02",
+      "shot_type": "Cận",
+      "planned_start_s": 67,
+      "planned_end_s": 79,
+      "shot_description": "Tờ bản đồ chiến trường, ký hiệu các trung tâm đô thị",
+      "research_note": "không bịa tọa độ đơn vị"
+    },
+    {
+      "scene_id": "C02",
+      "shot_id": "C02-03",
+      "shot_type": "Trung",
+      "planned_start_s": 79,
+      "planned_end_s": 91,
+      "shot_description": "Bộ đội chủ lực, đặc công và biệt động chuẩn bị trang bị",
+      "research_note": "quân phục và súng tương ứng"
+    },
+    {
+      "scene_id": "C02",
+      "shot_id": "C02-04",
+      "shot_type": "Cận",
+      "planned_start_s": 91,
+      "planned_end_s": 103,
+      "shot_description": "Vũ khí được cất giấu và liên lạc bí mật trong đô thị",
+      "research_note": "đạo cụ phù hợp thời kỳ"
+    },
+    {
+      "scene_id": "C02",
+      "shot_id": "C02-05",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 103,
+      "planned_end_s": 115,
+      "shot_description": "Các tuyến tiếp cận từ vùng ven hướng vào đô thị",
+      "research_note": "đường đi minh họa không khẳng định lộ trình chính xác"
+    },
+    {
+      "scene_id": "C03",
+      "shot_id": "C03-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 115,
+      "planned_end_s": 126,
+      "shot_description": "Địa hình Đường 9 – Khe Sanh, Tà Cơn và các cao điểm",
+      "research_note": "bản đồ địa danh chuẩn"
+    },
+    {
+      "scene_id": "C03",
+      "shot_id": "C03-02",
+      "shot_type": "Toàn",
+      "planned_start_s": 126,
+      "planned_end_s": 137,
+      "shot_description": "Pháo binh quân Giải phóng đánh vào cứ điểm từ xa",
+      "research_note": "không bịa vị trí trận địa"
+    },
+    {
+      "scene_id": "C03",
+      "shot_id": "C03-03",
+      "shot_type": "Trung",
+      "planned_start_s": 137,
+      "planned_end_s": 148,
+      "shot_description": "Bộ binh tiến vào chiến hào vây lấn",
+      "research_note": "mô hình chiến hào phù hợp"
+    },
+    {
+      "scene_id": "C03",
+      "shot_id": "C03-04",
+      "shot_type": "Toàn",
+      "planned_start_s": 148,
+      "planned_end_s": 159,
+      "shot_description": "B-52 ném bom ở vùng núi, máy bay vận tải tiếp tế Khe Sanh",
+      "research_note": "phân biệt B-52 và máy bay vận tải"
+    },
+    {
+      "scene_id": "C03",
+      "shot_id": "C03-05",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 159,
+      "planned_end_s": 170,
+      "shot_description": "Rời Khe Sanh bay lên bản đồ, nối sang Sài Gòn – Huế – Đà Nẵng – Cần Thơ",
+      "research_note": "chuyển cảnh chiến lược"
+    },
+    {
+      "scene_id": "C04",
+      "shot_id": "C04-01",
+      "shot_type": "Toàn",
+      "planned_start_s": 170,
+      "planned_end_s": 185,
+      "shot_description": "Không khí Tết trong một khu phố Sài Gòn, chuyển vào điểm tập kết biệt động",
+      "research_note": "đêm 30/1, tránh đồ hiện đại"
+    },
+    {
+      "scene_id": "C04",
+      "shot_id": "C04-02",
+      "shot_type": "Cận",
+      "planned_start_s": 185,
+      "planned_end_s": 200,
+      "shot_description": "Đồng hồ, thao tác mở vũ khí và bàn tay trao hiệu lệnh",
+      "research_note": "mệnh lệnh mô phỏng không có thoại bịa"
+    },
+    {
+      "scene_id": "C04",
+      "shot_id": "C04-03",
+      "shot_type": "Trung",
+      "planned_start_s": 200,
+      "planned_end_s": 215,
+      "shot_description": "Biệt động xuất phát, lực lượng vùng ven tiến về vị trí",
+      "research_note": "phân biệt hai nhóm"
+    },
+    {
+      "scene_id": "C04",
+      "shot_id": "C04-04",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 215,
+      "planned_end_s": 230,
+      "shot_description": "Bản đồ nhiều đô thị đánh dấu các hướng tiến công gần đồng thời",
+      "research_note": "thời điểm nổ súng khác nhau theo địa phương; không áp cùng một giờ"
+    },
+    {
+      "scene_id": "C04",
+      "shot_id": "C04-05",
+      "shot_type": "Toàn",
+      "planned_start_s": 230,
+      "planned_end_s": 245,
+      "shot_description": "Các cảnh chiến đấu ngắn tại đô thị, pháo binh và bộ binh khai hỏa",
+      "research_note": "dựng nhiều địa hình khác nhau"
+    },
+    {
+      "scene_id": "C05",
+      "shot_id": "C05-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 245,
+      "planned_end_s": 259,
+      "shot_description": "Bản đồ Sài Gòn – Gia Định 1968, định vị các mục tiêu",
+      "research_note": "tách từng khu vực"
+    },
+    {
+      "scene_id": "C05",
+      "shot_id": "C05-02",
+      "shot_type": "Toàn",
+      "planned_start_s": 259,
+      "planned_end_s": 273,
+      "shot_description": "Dinh Độc Lập và trục đường vào mục tiêu năm 1968",
+      "research_note": "không dùng cảnh quan hiện đại"
+    },
+    {
+      "scene_id": "C05",
+      "shot_id": "C05-03",
+      "shot_type": "Trung",
+      "planned_start_s": 273,
+      "planned_end_s": 287,
+      "shot_description": "Nhóm biệt động trong giao tranh đường phố, bảo vệ trụ sở",
+      "research_note": "không phóng đại quân số"
+    },
+    {
+      "scene_id": "C05",
+      "shot_id": "C05-04",
+      "shot_type": "Toàn",
+      "planned_start_s": 287,
+      "planned_end_s": 301,
+      "shot_description": "Sân bay Tân Sơn Nhất và Bộ Tổng tham mưu, các hoạt động tiến công và phản kích ở khu vực riêng",
+      "research_note": "không gộp thành một vị trí"
+    },
+    {
+      "scene_id": "C05",
+      "shot_id": "C05-05",
+      "shot_type": "Cận",
+      "planned_start_s": 301,
+      "planned_end_s": 315,
+      "shot_description": "Xe thiết giáp đối phương tiến vào khu phố, chiến sĩ ẩn sau vật che",
+      "research_note": "kiểm tra kiểu xe"
+    },
+    {
+      "scene_id": "C06",
+      "shot_id": "C06-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 315,
+      "planned_end_s": 329,
+      "shot_description": "Tòa Đại sứ Mỹ Sài Gòn 1968, hàng rào và khuôn viên từ trên cao",
+      "research_note": "phục dựng kiến trúc đúng năm 1968"
+    },
+    {
+      "scene_id": "C06",
+      "shot_id": "C06-02",
+      "shot_type": "Trung",
+      "planned_start_s": 329,
+      "planned_end_s": 343,
+      "shot_description": "Đội biệt động tiếp cận và phá tường rào khuôn viên",
+      "research_note": "không dựng chiếm tòa nhà chính"
+    },
+    {
+      "scene_id": "C06",
+      "shot_id": "C06-03",
+      "shot_type": "Cận",
+      "planned_start_s": 343,
+      "planned_end_s": 357,
+      "shot_description": "Giao tranh gần tường rào, góc sau vật che",
+      "research_note": "không dựng vũ khí sai"
+    },
+    {
+      "scene_id": "C06",
+      "shot_id": "C06-04",
+      "shot_type": "Toàn",
+      "planned_start_s": 357,
+      "planned_end_s": 371,
+      "shot_description": "Lực lượng Mỹ tăng viện, giữ tòa nhà chính và phản kích trong khuôn viên",
+      "research_note": "thể hiện vị trí tòa chính rõ"
+    },
+    {
+      "scene_id": "C06",
+      "shot_id": "C06-05",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 371,
+      "planned_end_s": 385,
+      "shot_description": "Đài phát thanh Sài Gòn và khu vực giao tranh riêng, chuyển sang tin tức quốc tế",
+      "research_note": "không trộn hai trận tại một điểm"
+    },
+    {
+      "scene_id": "C07",
+      "shot_id": "C07-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 385,
+      "planned_end_s": 399,
+      "shot_description": "Kinh thành Huế và sông Hương, các cửa ngõ tiếp cận năm 1968",
+      "research_note": "địa hình lịch sử"
+    },
+    {
+      "scene_id": "C07",
+      "shot_id": "C07-02",
+      "shot_type": "Toàn",
+      "planned_start_s": 399,
+      "planned_end_s": 413,
+      "shot_description": "Các đơn vị tiến vào và chốt giữ khu vực thành phố",
+      "research_note": "tách hai bờ sông"
+    },
+    {
+      "scene_id": "C07",
+      "shot_id": "C07-03",
+      "shot_type": "Trung",
+      "planned_start_s": 413,
+      "planned_end_s": 427,
+      "shot_description": "Kỳ đài Huế với lá cờ Mặt trận Dân tộc Giải phóng",
+      "research_note": "cờ đúng thời điểm"
+    },
+    {
+      "scene_id": "C07",
+      "shot_id": "C07-04",
+      "shot_type": "Toàn",
+      "planned_start_s": 427,
+      "planned_end_s": 441,
+      "shot_description": "Phản kích của quân Mỹ và quân đội Sài Gòn với xe thiết giáp, chiến sự đường phố",
+      "research_note": "không tô hồng thiệt hại"
+    },
+    {
+      "scene_id": "C07",
+      "shot_id": "C07-05",
+      "shot_type": "Cận",
+      "planned_start_s": 441,
+      "planned_end_s": 455,
+      "shot_description": "Công trình hư hỏng, người dân sơ tán, khoảng lặng bi tráng",
+      "research_note": "không mô tả bạo lực giật gân"
+    },
+    {
+      "scene_id": "C08",
+      "shot_id": "C08-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 455,
+      "planned_end_s": 466,
+      "shot_description": "Bản đồ miền Nam đánh dấu đô thị và thị xã có chiến sự",
+      "research_note": "thống kê toàn ba đợt không gán riêng đợt đầu"
+    },
+    {
+      "scene_id": "C08",
+      "shot_id": "C08-02",
+      "shot_type": "Toàn",
+      "planned_start_s": 466,
+      "planned_end_s": 477,
+      "shot_description": "Cảnh giao tranh ở một đô thị miền Trung",
+      "research_note": "mẫu địa hình riêng"
+    },
+    {
+      "scene_id": "C08",
+      "shot_id": "C08-03",
+      "shot_type": "Trung",
+      "planned_start_s": 477,
+      "planned_end_s": 488,
+      "shot_description": "Lực lượng vũ trang phối hợp cơ sở cách mạng tại vùng nông thôn",
+      "research_note": "không giả định mọi nơi đều nổi dậy"
+    },
+    {
+      "scene_id": "C08",
+      "shot_id": "C08-04",
+      "shot_type": "Toàn",
+      "planned_start_s": 488,
+      "planned_end_s": 499,
+      "shot_description": "Cảnh tại đồng bằng sông Cửu Long, sông rạch và đường phố nhỏ",
+      "research_note": "địa hình đồng bằng"
+    },
+    {
+      "scene_id": "C08",
+      "shot_id": "C08-05",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 499,
+      "planned_end_s": 510,
+      "shot_description": "Máy quay trở lên bản đồ hiện số liệu 4/6, 37/44 theo nguồn Việt Nam",
+      "research_note": "dán nhãn phạm vi ba đợt"
+    },
+    {
+      "scene_id": "C09",
+      "shot_id": "C09-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 510,
+      "planned_end_s": 522,
+      "shot_description": "Bản đồ các vị trí phản công đầu tháng 2",
+      "research_note": "mốc thời gian"
+    },
+    {
+      "scene_id": "C09",
+      "shot_id": "C09-02",
+      "shot_type": "Toàn",
+      "planned_start_s": 522,
+      "planned_end_s": 534,
+      "shot_description": "Xe thiết giáp và lực lượng Mỹ – quân đội Sài Gòn phản kích trong đô thị",
+      "research_note": "không dùng kiểu xe thế hệ sau"
+    },
+    {
+      "scene_id": "C09",
+      "shot_id": "C09-03",
+      "shot_type": "Trung",
+      "planned_start_s": 534,
+      "planned_end_s": 546,
+      "shot_description": "Đơn vị quân Giải phóng bảo vệ vị trí và tìm đường rút về tập kết",
+      "research_note": "chỉ thể hiện tổng hợp có nhãn mô phỏng"
+    },
+    {
+      "scene_id": "C09",
+      "shot_id": "C09-04",
+      "shot_type": "Cận",
+      "planned_start_s": 546,
+      "planned_end_s": 558,
+      "shot_description": "Bộ đội đưa thương binh rời công sự, nét mặt mệt mỏi",
+      "research_note": "không sa vào cảnh máu me"
+    },
+    {
+      "scene_id": "C09",
+      "shot_id": "C09-05",
+      "shot_type": "Toàn",
+      "planned_start_s": 558,
+      "planned_end_s": 570,
+      "shot_description": "Nhà cửa đổ nát, người dân sơ tán, khói dần lắng",
+      "research_note": "không gắn cảnh hư cấu với sự kiện cụ thể"
+    },
+    {
+      "scene_id": "C10",
+      "shot_id": "C10-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 570,
+      "planned_end_s": 583,
+      "shot_description": "Bản đồ miền Nam chuyển mốc từ tháng Giêng sang tháng Năm",
+      "research_note": "phân kỳ rõ"
+    },
+    {
+      "scene_id": "C10",
+      "shot_id": "C10-02",
+      "shot_type": "Toàn",
+      "planned_start_s": 583,
+      "planned_end_s": 596,
+      "shot_description": "Các đơn vị tiến công những vị trí ở vùng ven Sài Gòn – Gia Định",
+      "research_note": "không tái sử dụng nguyên cảnh C04"
+    },
+    {
+      "scene_id": "C10",
+      "shot_id": "C10-03",
+      "shot_type": "Trung",
+      "planned_start_s": 596,
+      "planned_end_s": 609,
+      "shot_description": "Bộ binh, đặc công, pháo binh tác chiến phù hợp địa bàn",
+      "research_note": "phối hợp nhiều vũ khí"
+    },
+    {
+      "scene_id": "C10",
+      "shot_id": "C10-04",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 609,
+      "planned_end_s": 622,
+      "shot_description": "Bản đồ chuyển sang tháng Tám – tháng Chín, thể hiện phạm vi đợt ba",
+      "research_note": "nhãn riêng cho từng đợt"
+    },
+    {
+      "scene_id": "C10",
+      "shot_id": "C10-05",
+      "shot_type": "Toàn",
+      "planned_start_s": 622,
+      "planned_end_s": 635,
+      "shot_description": "Cảnh đánh trả và tái bố trí lực lượng tại nhiều địa bàn",
+      "research_note": "nhấn kéo dài"
+    },
+    {
+      "scene_id": "C11",
+      "shot_id": "C11-01",
+      "shot_type": "Toàn",
+      "planned_start_s": 635,
+      "planned_end_s": 649,
+      "shot_description": "Máy truyền hình và báo chí Mỹ đưa tin từ Sài Gòn – Huế",
+      "research_note": "không giả văn bản báo thật"
+    },
+    {
+      "scene_id": "C11",
+      "shot_id": "C11-02",
+      "shot_type": "Cận",
+      "planned_start_s": 649,
+      "planned_end_s": 663,
+      "shot_description": "Các mẩu tin có niên đại và nguồn được xác minh",
+      "research_note": "không tạo tiêu đề báo hư cấu giống thật"
+    },
+    {
+      "scene_id": "C11",
+      "shot_id": "C11-03",
+      "shot_type": "Trung",
+      "planned_start_s": 663,
+      "planned_end_s": 677,
+      "shot_description": "Người dân Mỹ xem TV, biểu tình phản chiến bên ngoài",
+      "research_note": "cảnh minh họa có nhãn"
+    },
+    {
+      "scene_id": "C11",
+      "shot_id": "C11-04",
+      "shot_type": "Toàn",
+      "planned_start_s": 677,
+      "planned_end_s": 691,
+      "shot_description": "Lyndon B. Johnson phát biểu tối 31/3/1968",
+      "research_note": "ưu tiên ảnh tư liệu được cấp phép"
+    },
+    {
+      "scene_id": "C11",
+      "shot_id": "C11-05",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 691,
+      "planned_end_s": 705,
+      "shot_description": "Chuyển từ Nhà Trắng lên bản đồ và tuyến ngoại giao",
+      "research_note": "phục vụ cao trào chính trị"
+    },
+    {
+      "scene_id": "C12",
+      "shot_id": "C12-01",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 705,
+      "planned_end_s": 720,
+      "shot_description": "Bản đồ miền Nam nhấn Sài Gòn – Huế – các đô thị có chiến sự",
+      "research_note": "hồi cố"
+    },
+    {
+      "scene_id": "C12",
+      "shot_id": "C12-02",
+      "shot_type": "Trung",
+      "planned_start_s": 720,
+      "planned_end_s": 735,
+      "shot_description": "Chiến sĩ và người dân giữa những công trình đã hư hại",
+      "research_note": "không xóa bỏ tổn thất"
+    },
+    {
+      "scene_id": "C12",
+      "shot_id": "C12-03",
+      "shot_type": "Toàn",
+      "planned_start_s": 735,
+      "planned_end_s": 750,
+      "shot_description": "Paris, cuộc đàm phán Việt Nam Dân chủ Cộng hòa – Hoa Kỳ ngày 13/5/1968",
+      "research_note": "đối chiếu tài liệu"
+    },
+    {
+      "scene_id": "C12",
+      "shot_id": "C12-04",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 750,
+      "planned_end_s": 765,
+      "shot_description": "Bản đồ thời gian 1968 → 1975, liên kết với mùa Xuân 1975",
+      "research_note": "không ngầm nói Mậu Thân trực tiếp quyết định kết quả 1975"
+    },
+    {
+      "scene_id": "C12",
+      "shot_id": "C12-05",
+      "shot_type": "Đại toàn",
+      "planned_start_s": 765,
+      "planned_end_s": 780,
+      "shot_description": "Bản đồ Việt Nam, fade-in dòng MẬU THÂN 1968 – MÙA XUÂN LÀM RUNG CHUYỂN NƯỚC MỸ",
+      "research_note": "kết phim"
+    }
+  ]
+}
