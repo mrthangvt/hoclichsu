@@ -287,3 +287,9 @@ Chủ dự án báo: trên điện thoại vào menu Bảo tàng là treo. Nguy�
 `chan.hidden = …` trong bộ theo dõi thuộc tính `hidden` của cả trang; gán `hidden = true` lần nữa vẫn sinh bản ghi thay đổi → bộ theo dõi
 tự gọi lại không dừng, trang đứng (cả máy tính). Sửa: chỉ gán khi giá trị đổi. Kèm: `v63.js` chỉ bỏ lớp `v63-mo` khi đang có (tránh vòng lặp mỗi khung hình).
 Đã thử: Chrome giả lập điện thoại và máy tính — bấm Bảo tàng mở bình thường, trang vẫn phản hồi, bảo tàng 3D chạy.
+
+### V7.0b (02/12/2026, nhánh `claude/xoa-cache-cu`) — Dấu phiên bản cho tệp mã (người đã vào trang vẫn bị treo Bảo tàng)
+Sau khi V7.0a lên, máy đã vào hoclichsu.com trước đó vẫn treo ở Bảo tàng: Cloudflare + trình duyệt lưu đệm `.js` 24 giờ
+(`cache-control: max-age=86400`), nên vẫn chạy `v69.js` cũ. Kiểm tra trên Chrome: tải lại `v69.js` mới vào bộ đệm → trang Bảo tàng
+mở bình thường, bảo tàng 3D tải xong. Sửa: `build_v59.py` (`tach_ma` bước 5) gắn `?v=<băm 10 ký tự nội dung>` vào mọi
+`static/*.js|css` và `khong-gian/chung/*.js` không có băm trong tên → đổi nội dung là đổi địa chỉ, trình duyệt và Cloudflare tải bản mới ngay.

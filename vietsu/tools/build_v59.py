@@ -222,6 +222,15 @@ def tach_ma(html):
     j=than.find(">")+1
     than=than[:j]+"<script>try{if(localStorage.getItem('vietsutheme')==='light')document.body.classList.add('theme-light')}catch(e){}</script>"+than[j:]
     html=dau+than
+    # (5) V7.0b: dấu phiên bản cho tệp tĩnh không có băm trong tên (static/v*.js, khong-gian/chung/*.js).
+    # Máy chủ cho trình duyệt lưu đệm .js 24 giờ: thiếu dấu này, người đã vào trang vẫn chạy mã cũ (lỗi treo Bảo tàng 02/12/2026
+    # đã sửa nhưng trình duyệt còn giữ v69.js cũ). Nội dung tệp đổi → ?v= đổi → trình duyệt tải bản mới ngay.
+    def dau_pb(m):
+        duong=m.group(2)
+        f=(STATIC/duong[len("static/"):]) if duong.startswith("static/") else (STATIC/duong)
+        if not f.is_file():return m.group(0)
+        return m.group(1)+duong+"?v="+hashlib.sha1(f.read_bytes()).hexdigest()[:10]+'"'
+    html=_re.sub(r'((?:src|href)=")((?:static/(?!v69/app/|v69/font/|v69/anh/)|khong-gian/chung/)[^"?#]+\.(?:js|css))"',dau_pb,html)
     print(f"V6.9: {dem['js'][0]} khối mã ({dem['js'][1]/1e3:.0f} KB, chạy defer), 1 tệp CSS gộp ({dem['css'][1]/1e3:.0f} KB), "
           f"{dem['font'][0]} font woff2 ({dem['font'][1]/1e3:.0f} KB) ra static/v69/")
     return html
