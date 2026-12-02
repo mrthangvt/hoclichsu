@@ -392,3 +392,19 @@ nguồn trích dẫn có số trang là SGK chương trình 2006 (Lịch sử 9;
 - Bài 15 nhắc sa bàn Điện Biên Phủ (nút đã có trong `sgk_kntt_lop9.json`). Không đổi giao diện, không đổi dữ liệu JSON;
   `tools/build_sgk_bai.py` → `muc-luc.json` 65 bài (lớp 6, 8, 9).
 - Đã thử bản dựng: bài mở đúng từ menu và từ đường dẫn `/sach-giao-khoa-lich-su/lop-9/…`, ghi chú đánh số, không lỗi JavaScript.
+
+## V7.9 (03/12/2026, nhánh `claude/sgk-lop-11`) — Sách giáo khoa lớp 11: bài đầy đủ cho 13 bài
+Tiếp yêu cầu chủ dự án (02/12): “bổ sung lại các lớp 8-9-11-12, biên tập nội dung vào”. 23:55 02/12 anh Thắng chốt thêm:
+**mỗi bài chắt lọc 1.500–2.000 chữ là được** → `tools/build_sgk_bai.py` hạ mức kiểm tra từ 2.500 xuống **1.500 chữ**, ghi chú nguồn từ 8 xuống **6**
+(các bài lớp 6, 8, 9 đã viết dài hơn vẫn giữ nguyên).
+
+- **Bài viết**: `vietsu/static/v71/sgk/lop11/bai-01.html` … `bai-13.html`. Bài 1–3 viết trước khi đổi yêu cầu (2.500–2.650 chữ);
+  bài 4–13 là 1.500–1.650 chữ. Mỗi bài có 6–9 ghi chú nguồn kèm số trang, viết lại bằng lời văn riêng theo mục lục KNTT.
+- **Nguồn**:
+  - *Thế giới (bài 1–6)*: Lịch sử 11 Nâng cao (Bài 1–9, 15, 18, 23–24, 30–31, 37), Lịch sử 12 Nâng cao (Bài 2–4, 6–9, 11, 31), Lịch sử 8 (Bài 11).
+  - *Việt Nam (bài 7–11)*: Lịch sử 7 (Bài 9, 11, 14–16, 18–20, 25, 27), *Lịch sử Việt Nam* tập 1, 3, 5.
+  - *Biển Đông (bài 12–13)*: *Lịch sử Việt Nam* tập 4 tr.160–163, tập 5 tr.612–616 (đo đạc, cắm mốc Hoàng Sa thời Gia Long, Minh Mạng),
+    tập 13–15, Công ước Luật Biển 1982, Luật Biển Việt Nam 2012.
+- Bỏ các chi tiết không tìm thấy trong nguồn (vd. vụ Lệ Chi viên, lệ hồi tị, Hòa ước Véc-xai 1783 → ghi đúng “Hiệp ước Vécxai” theo LS11NC tr.19).
+- Bài 7, 8 nhắc nút sa bàn Như Nguyệt 1077, Bạch Đằng 938 đã có trong `sgk_kntt_lop11.json`. Không đổi giao diện, không đổi JSON.
+- `muc-luc.json` 78 bài (lớp 6, 8, 9, 11). Đã thử mở bài từ menu: bài đầy đủ hiện đúng, ghi chú đánh số, không lỗi JavaScript.
