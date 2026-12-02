@@ -139,7 +139,7 @@ function veNutTk(){
   khung.innerHTML='<button type="button" id="v61TkTen" aria-haspopup="true">👤 '+esc(TOI.ten.split(' ').slice(-2).join(' '))+' ▾</button>';
   khung.querySelector('#v61TkTen').onclick=e=>{e.stopPropagation();const m=khung.querySelector('.v61-tk-menu');if(m){m.remove();return;}
    const d=document.createElement('div');d.className='v61-tk-menu';
-   d.innerHTML='<small>'+esc(TOI.ten)+'<br>'+esc(TOI.email)+'</small>'+(['quan-tri','bien-tap'].includes(TOI.vai_tro)?'<a href="/admin">✎ Trang quản trị</a>':'')+'<a href="/bai-viet/">Bài viết</a><button type="button" id="v61Ra">Đăng xuất</button>';
+   d.innerHTML='<small>'+esc(TOI.ten)+'<br>'+esc(TOI.email)+'</small>'+'<a href="#ho-so-hoc-tap" data-v70-ho-so>🎓 Hồ sơ học tập</a>'+(['quan-tri','bien-tap'].includes(TOI.vai_tro)?'<a href="/admin">✎ Trang quản trị</a>':'')+'<a href="/bai-viet/">Bài viết</a><button type="button" id="v61Ra">Đăng xuất</button>';
    khung.appendChild(d);d.querySelector('#v61Ra').onclick=async()=>{try{await goi('/api/v6/dang-xuat',{});}catch(_){}TOI=null;location.reload();};
    setTimeout(()=>document.addEventListener('click',function t(ev){if(!khung.contains(ev.target)){d.remove();document.removeEventListener('click',t);}}),0);};
  }else{
@@ -152,7 +152,7 @@ function veNutTk(){
   const h=document.createElement('div');h.className='v61-hop';
   h.innerHTML='<form><button type="button" class="dong" aria-label="Đóng">✕</button><h3>'+esc(TOI.ten)+'</h3><p class="phu">'+esc(TOI.email)+'</p>'+
    (['quan-tri','bien-tap'].includes(TOI.vai_tro)?'<a class="gui" style="text-align:center;text-decoration:none" href="/admin">✎ Trang quản trị</a>':'')+
-   '<a class="gui" style="text-align:center;text-decoration:none;background:#efe5d3;color:#2b241c" href="/bai-viet/">Bài viết</a><button type="button" class="gui" id="v61Ra2" style="background:#b3412e">Đăng xuất</button></form>';
+   '<a class="gui" style="text-align:center;text-decoration:none" href="#ho-so-hoc-tap" data-v70-ho-so>🎓 Hồ sơ học tập</a>'+'<a class="gui" style="text-align:center;text-decoration:none;background:#efe5d3;color:#2b241c" href="/bai-viet/">Bài viết</a><button type="button" class="gui" id="v61Ra2" style="background:#b3412e">Đăng xuất</button></form>';
   document.body.appendChild(h);h.querySelector('.dong').onclick=()=>h.remove();h.onclick=e=>{if(e.target===h)h.remove();};
   h.querySelector('#v61Ra2').onclick=async()=>{try{await goi('/api/v6/dang-xuat',{});}catch(_){}location.reload();};};
 }
@@ -188,11 +188,14 @@ function moHop(che){
     TOI=(await goi('/api/v6/dang-ky',{ten:d.ten,email:d.email,mat_khau:d.mat_khau,web:d.web})).tai_khoan;
    }else TOI=(await goi('/api/v6/dang-nhap',{email:d.email,mat_khau:d.mat_khau})).tai_khoan;
    dong();veNutTk();
+   try{window.dispatchEvent(new CustomEvent('hls:tai-khoan',{detail:TOI}));}catch(_){}   // V7.0: gộp tiến độ học tập khách vào tài khoản
    const t=document.createElement('div');t.className='v61-goi-y hien';t.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:130';
    t.textContent=(che==='dang-ky'?'Chào mừng ':'Xin chào ')+TOI.ten+'!';document.body.appendChild(t);setTimeout(()=>t.remove(),2500);
   }catch(err){loi.textContent=err.message;}};
  dat(che);
 }
+// V7.0: mã khác (static/v70.js) mở hộp đăng nhập / đăng ký, biết ai đang đăng nhập.
+window.HLS_TK={toi:()=>TOI,mo:c=>moHop(c||'dang-nhap')};
 async function caiTaiKhoan(){
  veNutTk();
  if(!WEB)return;

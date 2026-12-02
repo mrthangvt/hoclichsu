@@ -151,6 +151,8 @@
     const total=current.items.length,wrong=count-correct,blank=total-count;
     const score=Math.round((correct/total)*1000)/100;
     complete={correct,total,wrong,blank,score};
+    // V7.0: EXP cho câu trả lời đúng (lần đầu) — khong-gian/chung/tien-do.js
+    try{window.dispatchEvent(new CustomEvent('hls:bai-thi',{detail:{dung:current.items.filter(q=>current.answers[q.id]===q.answer).map(q=>q.id)}}));}catch(_){}
     elapsed=Math.round((Date.now()-startedAt)/1000);
     $('quiz').classList.add('hidden');$('results').classList.remove('hidden');
     $('scoreValue').textContent=score.toLocaleString('vi-VN',{minimumFractionDigits:1,maximumFractionDigits:2});

@@ -887,13 +887,14 @@ function chonHV(h, diToiXem) {
     cd.appendChild(el);
   }
   $('#theHv').hidden = false; $('#ganDay').hidden = true; document.body.classList.add('co-the'); if (DOC.h !== h) docGioiThieu(h);
+  try { window.dispatchEvent(new CustomEvent('hls:hien-vat', { detail: h.ma })); } catch (_) {}   // V7.0: EXP khí tài (khong-gian/chung/tien-do.js)
   document.querySelectorAll('.dm-hv').forEach((b) => b.classList.toggle('on', +b.dataset.i === h.i));
   if (diToiXem && h.xem) diXem(h);
 }
 function diXem(h, sau) {
   diToi(h.xem, () => { if (!XE.on) { NV.nhin = Math.atan2(h.wx - NV.pos.x, h.wz - NV.pos.z); NV.chiT = 2.4; } if (sau) sau(); });
 }
-function dongThe() { dungDoc(); $('#theHv').hidden = true; document.body.classList.remove('co-the'); hvMo = null; tatNgam(); document.querySelectorAll('.dm-hv.on').forEach((b) => b.classList.remove('on')); }
+function dongThe() { try { window.dispatchEvent(new CustomEvent('hls:hien-vat', { detail: null })); } catch (_) {} dungDoc(); $('#theHv').hidden = true; document.body.classList.remove('co-the'); hvMo = null; tatNgam(); document.querySelectorAll('.dm-hv.on').forEach((b) => b.classList.remove('on')); }
 $('#dongThe').onclick = dongThe;
 $('#hvDen').onclick = () => { if (hvMo) { dungTuDong(); diXem(hvMo); } };
 $('#hvNgam').onclick = () => { if (!hvMo || !hvMo.san) return; if (NGAM.on) tatNgam(); else batNgam(hvMo); };

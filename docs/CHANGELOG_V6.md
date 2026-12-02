@@ -257,3 +257,27 @@ Không đổi giao diện: ảnh chụp so sánh 9 màn hình không khác pixel
 - **Chống nhảy bố cục (CLS):** chỗ giữ sẵn cho `#yearNav:empty`, `#timeline:empty`; tiêu đề thư pháp cố định cao 1,15em; trang bài dựng sẵn có lớp `view-full` (cỡ mặc định của app) — desktop CLS trang bài 0,374 → 0,034.
 - **Đo tại máy (Lighthouse 12, gzip):** trang chủ mobile 0,37 → 0,66 (FCP 4,2 → 1,8 s; LCP 6,6 → 4,3 s; TBT 2.270 → 790 ms; 30 → 1 tệp chặn hiển thị), desktop 0,94 → 0,96. Trang bài (Hồ Chí Minh): desktop 0,98, mobile ~0,5, SEO/A11y 100.
 - **Còn lại (giới hạn của app khoá giao diện):** ~800 KB JS + ~7.700 nút DOM của V4.1 (TBT mobile); trên trang bài, app vẽ lại cửa sổ hồ sơ sau khi chạy xong JS nên LCP mobile tính theo lần vẽ lại (~5 s trên máy chậm). Muốn hạ tiếp phải để app dùng lại nội dung dựng sẵn thay vì vẽ lại — đụng mã giao diện, chờ chủ dự án đồng ý.
+
+## V7.0 (02/12/2026, nhánh `claude/exp-khoa-cu`) — Tiến độ học tập: EXP và cấp bậc khoa cử
+Theo yêu cầu chủ dự án (“điểm” đổi thành EXP, lên cấp như khoa cử xưa). Mở khoá giao diện cho đúng các phần dưới đây.
+
+**Nhận EXP** (mỗi việc chỉ tính một lần; bảng `static/v70/bang-exp.json`, tạo bằng `tools/xuat_bang_exp.py`):
+| Việc | EXP | Điều kiện |
+|---|---|---|
+| Hồ sơ nhân vật, sự kiện, mốc Hồ Chí Minh, bài SGK | 5 (< 300 chữ) / 10 | cuộn ≥ 90 % bài và ở lại ≥ số chữ ÷ 12 giây (8–240 giây) |
+| Hồ sơ triều đại | 10 / 30 (có chuyên đề ≥ 1.500 chữ) / 50 (≥ 10.000 chữ) | như trên |
+| Thông thạo triều đại | +50 | đã đọc hồ sơ triều đại + mọi nhân vật, sự kiện của nó (`details[*].people/events`), 27 triều đại |
+| Sa bàn 3D | 50 | thời gian xem thật (tab đang hiện) ≥ 70 % độ dài phim ghi trong `v46.js` SCENES (Quảng Trị chưa có phim: 5 phút); cộng dồn qua các lần mở |
+| Khí tài Bảo tàng quân sự | 5 | thẻ hiện vật mở ≥ 10 giây (`bao-tang-quan-su/js/app.js` phát `hls:hien-vat`) |
+| Câu hỏi Bộ đề ôn Sử | 2 | trả lời đúng lần đầu (`on-thi/app.js` phát `hls:bai-thi` khi nộp bài) |
+
+Tổng hiện có 8.586 EXP (617 bài sau khi gộp 6 bài trùng tên, 12 sa bàn, 42 khí tài, 93 câu). **10 cấp**: Học trò 0 · Đồng sinh 30 · Tú tài 170 · Cử nhân 500 · Phó bảng 1.100 · Đồng tiến sĩ 1.900 · Hoàng giáp 2.900 · Thám hoa 4.100 · Bảng nhãn 5.500 · Trạng nguyên 7.300. Ngưỡng giữ cố định khi chạy lại công cụ (thêm bài không làm người học tụt cấp); `--tinh-lai-cap` để tính lại.
+
+**Mã:**
+- `static/khong-gian/chung/tien-do.js` — kho tiến độ (localStorage `hls_tien_do`), tính EXP + thưởng triều đại, gửi máy chủ, thông báo “+10 EXP” / “🎓 Đỗ Tú tài!”, đo thời gian xem sa bàn (`hls_tien_do_xem`), nghe sự kiện Bảo tàng + Bộ đề. Nạp ở trang chủ (`build_v59.py`), mọi sa bàn + Bảo tàng (qua `thoat.js`), Bộ đề (`on-thi/index.html`). Trong khung cùng nguồn dùng chung kho của trang cha.
+- `static/v70.js` + `v70.css` — huy hiệu cấp (`#v70Cap`, trước nút giao diện sáng/tối), thẻ tiến độ đọc dưới tiêu đề cửa sổ (`#v70Chip`), dấu ✓ trên thẻ/nút đã học (`.v70-da`, quét `onclick` openItem / v22OpenLesson), **Hồ sơ học tập** (`v21OpenCustomModal`): cấp hiện tại, thang 10 cấp, tiến độ theo loại, theo triều đại (bấm để mở), cách nhận EXP, nút Đăng ký/Đăng nhập cho khách.
+- `v61.js` — `window.HLS_TK` (ai đang đăng nhập, mở hộp đăng nhập), sự kiện `hls:tai-khoan` sau khi đăng nhập/đăng ký, mục “🎓 Hồ sơ học tập” trong menu tài khoản.
+- `vs_tien_do.py` — bảng `tien_do (tai_khoan_id, khoa, exp, luc)`; `GET /api/v6/tien-do` (khách: `{tai_khoan:null}`), `POST /api/v6/tien-do {khoa:[…]}` (đăng nhập + X-HLS; EXP do máy chủ tính theo bảng, tự cộng thưởng triều đại; tối đa 1.000 khóa/lần, 2.000 khóa mới/ngày), `GET /api/v6/tien-do/thong-ke` (quản trị/biên tập: phân bố cấp, bài đọc nhiều). Bài mới thêm sau khi chạy công cụ vẫn nhận theo tiền tố đường dẫn (10 EXP).
+- Khách → đăng nhập: tiến độ trên máy gửi gộp vào tài khoản; đăng xuất: xoá tiến độ của tài khoản khỏi máy.
+
+**Ảnh cấp bậc:** đặt `static/v70/cap/<mã>.webp|png|jpg` rồi chạy lại `tools/xuat_bang_exp.py`; chưa có ảnh thì hiện huy hiệu tròn vàng ghi số bậc.
