@@ -63,10 +63,12 @@ function nutChuyen(id){
 }
 function moBai(id){
  const x=BAI[id];if(!x)return false;const {g,b,sach}=x;
- let h='<div class="vs58-doc">'+nutChuyen(id);
+ let h='<div class="vs58-doc" data-ma="'+esc(id)+'">'+nutChuyen(id);
  h+='<p class="vs58-tom">'+esc(b.tom)+'</p>';
  if(b.muc){
+  h+='<div class="vs58-muc">';
   for(const [tieuDe,y] of b.muc){h+='<section><h3>'+esc(tieuDe)+'</h3><ul>'+y.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section>';}
+  h+='</div>';
   h+='<section class="vs58-nho"><h3>Ghi nhớ</h3><ul>'+b.nho.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ul></section>';
   h+='<section class="vs58-hoi"><h3>Câu hỏi ôn tập</h3><ol>'+b.hoi.map(t=>'<li>'+esc(t)+'</li>').join('')+'</ol></section>';
  }else{

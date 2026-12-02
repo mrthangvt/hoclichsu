@@ -82,15 +82,14 @@
    "hoi": ["Trình bày chế độ đẳng cấp Vác-na của Ấn Độ cổ đại.", "Nêu các thành tựu văn hoá tiêu biểu của Ấn Độ cổ đại.", "Thành tựu nào của Ấn Độ cổ đại có ảnh hưởng đến Việt Nam?"]},
 
   {"so": 9, "chuong": "Chương 3. Xã hội cổ đại", "ten": "Trung Quốc cổ đại", "trang": [39, 43], "nam": -221,
-   "tom": "Văn minh Trung Quốc hình thành ở lưu vực Hoàng Hà và Trường Giang. Năm 221 TCN, Tần Thuỷ Hoàng thống nhất Trung Quốc; các triều đại tiếp theo để lại nhiều thành tựu lớn.",
+   "tom": "Văn minh Trung Quốc hình thành ở lưu vực Hoàng Hà rồi mở rộng xuống Trường Giang; trải qua các thời Hạ, Thương, Chu, Xuân Thu – Chiến Quốc, đến năm 221 TCN nhà Tần thống nhất Trung Quốc. Người Trung Quốc cổ đại để lại nhiều thành tựu: chữ giáp cốt, Kinh Thi, Nho gia, Đạo gia, lịch âm – dương, y học, đồ đồng.",
    "muc": [
-    ["1. Điều kiện tự nhiên", ["Hoàng Hà và Trường Giang bồi đắp những đồng bằng rộng lớn, màu mỡ, thuận lợi cho trồng trọt.", "Lũ lụt thường xuyên khiến cư dân phải đắp đê, làm thuỷ lợi."]],
-    ["2. Quá trình thống nhất và xác lập chế độ phong kiến", ["Từ thời Hạ, Thương, Chu, rồi đến thời Xuân Thu – Chiến Quốc với nhiều nước nhỏ đánh chiếm lẫn nhau.", "Năm 221 TCN, nhà Tần thống nhất Trung Quốc; Tần Thuỷ Hoàng thống nhất đo lường, tiền tệ, chữ viết, xây dựng chế độ quân chủ chuyên chế.", "Xã hội hình thành hai giai cấp chính: địa chủ và nông dân lĩnh canh; chế độ phong kiến được xác lập."]],
-    ["3. Từ đế chế Hán đến Tuỳ", ["Nhà Hán (206 TCN – 220) mở rộng lãnh thổ, kinh tế phát triển.", "Sau đó là thời kì chia cắt Tam quốc, Tấn, Nam – Bắc triều; năm 589 nhà Tuỳ thống nhất lại đất nước."]],
-    ["4. Những thành tựu văn hoá tiêu biểu", ["Tư tưởng: Nho giáo (Khổng Tử), Đạo giáo (Lão Tử).", "Chữ viết: từ chữ giáp cốt đến chữ Hán; sử học có Sử kí của Tư Mã Thiên.", "Kĩ thuật: giấy, la bàn, thuốc súng, kĩ thuật in.", "Công trình: Vạn Lí Trường Thành."]]
+    ["1. Điều kiện tự nhiên của Trung Quốc thời cổ đại", ["Văn minh hình thành ở lưu vực Hoàng Hà, sau mở rộng đến Trường Giang; phù sa tạo nên đồng bằng Hoa Bắc, Hoa Trung, Hoa Nam rộng lớn, phì nhiêu.", "Lũ lụt của hai con sông gây nhiều khó khăn; thượng nguồn có nhiều đồng cỏ nên chăn nuôi phát triển sớm."]],
+    ["2. Tiến trình lịch sử của Trung Quốc thời cổ đại", ["Nhà Hạ (thế kỉ XXI – XVI TCN): nhà nước sơ khai đầu tiên.", "Nhà Thương (thế kỉ XVI – XI TCN): biết luyện kim, đúc đồng, có chữ viết.", "Nhà Chu (thế kỉ XI – III TCN): triều đại dài nhất; từ năm 771 TCN bước vào thời Xuân Thu – Chiến Quốc, chư hầu tranh giành.", "Năm 221 TCN, nước Tần tiêu diệt các đối thủ, thống nhất Trung Quốc."]],
+    ["3. Một số thành tựu nổi bật của văn minh Trung Quốc thời cổ đại", ["Chữ viết: chữ giáp cốt khắc trên mai rùa, xương thú – cơ sở của chữ Hán.", "Văn học: Kinh Thi, Sở Từ (Khuất Nguyên); tư tưởng: Nho gia (Khổng Tử), Đạo gia.", "Sử học: Xuân Thu, Tả truyện, Chiến Quốc sách; thiên văn: lịch âm – dương, Cam thạch tinh kinh.", "Y học: bắt mạch, châm cứu (Hoàng Đế nội kinh, Thần Nông bản thảo kinh); kĩ thuật đúc đồng, kiến trúc cung điện, di chỉ Ân Khư."]]
    ],
-   "nho": ["Văn minh Trung Quốc gắn với Hoàng Hà, Trường Giang.", "221 TCN: nhà Tần thống nhất Trung Quốc.", "Thành tựu: Nho giáo, chữ Hán, Sử kí, giấy, la bàn, thuốc súng, Vạn Lí Trường Thành."],
-   "hoi": ["Tần Thuỷ Hoàng đã làm gì để củng cố sự thống nhất Trung Quốc?", "Xã hội Trung Quốc thời phong kiến có những giai cấp nào?", "Kể tên bốn phát minh kĩ thuật nổi tiếng của người Trung Quốc."]},
+   "nho": ["Văn minh Trung Quốc gắn với Hoàng Hà, Trường Giang.", "Các giai đoạn: Hạ – Thương – Chu – Xuân Thu, Chiến Quốc – nhà Tần thống nhất (221 TCN).", "Thành tựu: chữ giáp cốt, Kinh Thi, Nho gia và Đạo gia, sử học, lịch âm – dương, y học, đồ đồng."],
+   "hoi": ["Điều kiện tự nhiên đã tác động như thế nào đến sự hình thành văn minh Trung Quốc cổ đại?", "Vẽ trục thời gian các giai đoạn phát triển của Trung Quốc thời cổ đại.", "Em ấn tượng nhất với thành tựu nào của văn minh Trung Quốc cổ đại? Vì sao?"]},
 
   {"so": 10, "chuong": "Chương 3. Xã hội cổ đại", "ten": "Hy Lạp và La Mã cổ đại", "trang": [44, 49], "nam": null,
    "tom": "Hy Lạp và La Mã hình thành bên bờ Địa Trung Hải, phát triển mạnh thương nghiệp, hàng hải và để lại tổ chức nhà nước dân chủ chủ nô, đế chế cùng nhiều thành tựu văn hoá rực rỡ.",
@@ -123,8 +122,9 @@
   {"so": 13, "chuong": "Chương 4. Đông Nam Á từ những thế kỉ tiếp giáp đầu Công nguyên đến thế kỉ X", "ten": "Giao lưu văn hoá ở Đông Nam Á từ đầu Công nguyên đến thế kỉ X", "trang": [56, 58], "nam": null,
    "tom": "Qua buôn bán và truyền giáo, cư dân Đông Nam Á tiếp thu văn hoá Ấn Độ, Trung Quốc một cách chọn lọc, kết hợp với văn hoá bản địa để tạo nên bản sắc riêng.",
    "muc": [
-    ["1. Tiếp thu văn hoá Ấn Độ", ["Tôn giáo: Phật giáo, Hin-đu giáo theo các thương nhân, tăng lữ vào Đông Nam Á.", "Chữ viết: nhiều dân tộc dựa vào chữ Phạn để sáng tạo chữ viết riêng.", "Văn học, kiến trúc: sử thi Ra-ma-y-a-na lan rộng; đền tháp mang phong cách Ấn Độ."]],
-    ["2. Tiếp thu văn hoá Trung Quốc", ["Ảnh hưởng rõ nhất ở Việt Nam: chữ Hán, Nho giáo, Đạo giáo, cách tổ chức nhà nước.", "Cư dân Đông Nam Á tiếp thu có chọn lọc, giữ những yếu tố phù hợp và giữ gìn văn hoá bản địa."]]
+    ["1. Tín ngưỡng, tôn giáo", ["Cư dân Đông Nam Á có tín ngưỡng phồn thực, thờ cúng tổ tiên, tục cầu mưa…", "Tín ngưỡng bản địa dung hợp với Ấn Độ giáo, Phật giáo; các nước chịu ảnh hưởng Ấn Độ có tín ngưỡng Thần – Vua."]],
+    ["2. Chữ viết – văn học", ["Nhiều dân tộc sáng tạo chữ viết riêng dựa trên chữ cổ Ấn Độ (Khơ-me cổ, Môn cổ, Mã Lai cổ, Chăm cổ); người Việt kế thừa chữ Hán.", "Tiếp thu sử thi Ra-ma-y-a-na, Ma-ha-bha-ra-ta để sáng tạo sử thi riêng: Phạ Lắc Phạ Lam, Ra-ma-kiên, Riêm-kê…"]],
+    ["3. Kiến trúc – điêu khắc", ["Kiến trúc đền – núi theo Ấn Độ giáo (La-ra Giông-grang, Mỹ Sơn); kiến trúc Phật giáo (Bô-rô-bu-đua, thế kỉ VIII).", "Điêu khắc: phù điêu, chạm nổi, tượng thần, tượng Phật mang ảnh hưởng Ấn Độ."]]
    ],
    "nho": ["Đông Nam Á tiếp thu văn hoá Ấn Độ và Trung Quốc qua buôn bán, truyền giáo.", "Tiếp thu có chọn lọc, kết hợp với văn hoá bản địa."],
    "hoi": ["Văn hoá Ấn Độ ảnh hưởng đến Đông Nam Á ở những lĩnh vực nào?", "Vì sao nói cư dân Đông Nam Á tiếp thu văn hoá bên ngoài có chọn lọc?"]},
@@ -172,12 +172,13 @@
   {"so": 18, "chuong": "Chương 5. Việt Nam từ khoảng thế kỉ VII trước Công nguyên đến đầu thế kỉ X", "ten": "Bước ngoặt lịch sử đầu thế kỉ X", "trang": [80, 85], "nam": 938,
    "tom": "Đầu thế kỉ X, họ Khúc giành quyền tự chủ; Dương Đình Nghệ đánh bại quân Nam Hán lần thứ nhất. Năm 938, Ngô Quyền lãnh đạo chiến thắng Bạch Đằng, chấm dứt hơn một nghìn năm Bắc thuộc.",
    "muc": [
-    ["1. Họ Khúc dựng quyền tự chủ", ["Năm 905, nhân nhà Đường suy yếu, Khúc Thừa Dụ chiếm thành Đại La, tự xưng Tiết độ sứ, dựng quyền tự chủ.", "Khúc Hạo tiến hành nhiều cải cách: định lại thuế, đặt lại các đơn vị hành chính, chăm lo đời sống nhân dân."]],
-    ["2. Dương Đình Nghệ chống quân Nam Hán", ["Năm 930, quân Nam Hán chiếm nước ta. Năm 931, Dương Đình Nghệ đem quân từ Ái Châu đánh tan quân Nam Hán, giữ vững quyền tự chủ.", "Năm 937, Dương Đình Nghệ bị Kiều Công Tiễn giết hại; Kiều Công Tiễn cầu cứu nhà Nam Hán."]],
-    ["3. Ngô Quyền và chiến thắng Bạch Đằng năm 938", ["Ngô Quyền tiến quân ra Bắc, giết Kiều Công Tiễn, chuẩn bị đánh quân Nam Hán.", "Ông cho đóng cọc gỗ đầu bịt sắt ở cửa sông Bạch Đằng, lợi dụng thuỷ triều nhử địch vào trận địa cọc.", "Khi nước triều rút, quân ta đánh mạnh; thuyền giặc va vào cọc, đắm vỡ; Lưu Hoằng Tháo tử trận.", "Ý nghĩa: chấm dứt hơn một nghìn năm Bắc thuộc, mở ra thời kì độc lập lâu dài của dân tộc."]]
+    ["1. Họ Khúc và họ Dương dựng quyền tự chủ", ["Năm 905, nhân nhà Đường suy yếu, Khúc Thừa Dụ chiếm thành Đại La, tự xưng Tiết độ sứ, dựng quyền tự chủ.", "Khúc Hạo tiến hành nhiều cải cách: định lại thuế, đặt lại các đơn vị hành chính, chăm lo đời sống nhân dân."]],
+    ["1b. Dương Đình Nghệ chống quân Nam Hán", ["Năm 930, quân Nam Hán chiếm nước ta. Năm 931, Dương Đình Nghệ đem quân từ Ái Châu đánh tan quân Nam Hán, giữ vững quyền tự chủ.", "Năm 937, Dương Đình Nghệ bị Kiều Công Tiễn giết hại; Kiều Công Tiễn cầu cứu nhà Nam Hán."]],
+    ["2. Ngô Quyền và chiến thắng Bạch Đằng năm 938", ["Ngô Quyền tiến quân ra Bắc, giết Kiều Công Tiễn, chuẩn bị đánh quân Nam Hán.", "Ông cho đóng cọc gỗ đầu bịt sắt ở cửa sông Bạch Đằng, lợi dụng thuỷ triều nhử địch vào trận địa cọc.", "Khi nước triều rút, quân ta đánh mạnh; thuyền giặc va vào cọc, đắm vỡ; Lưu Hoằng Tháo tử trận.", "Ý nghĩa: chấm dứt hơn một nghìn năm Bắc thuộc, mở ra thời kì độc lập lâu dài của dân tộc."]]
    ],
    "nho": ["905: Khúc Thừa Dụ dựng quyền tự chủ.", "931: Dương Đình Nghệ đánh đuổi quân Nam Hán.", "938: Ngô Quyền chiến thắng Bạch Đằng, kết thúc thời Bắc thuộc."],
-   "hoi": ["Vì sao nói họ Khúc đặt nền móng cho nền độc lập?", "Trình bày kế hoạch đánh giặc độc đáo của Ngô Quyền trên sông Bạch Đằng.", "Chiến thắng Bạch Đằng năm 938 có ý nghĩa như thế nào?"]},
+   "hoi": ["Vì sao nói họ Khúc đặt nền móng cho nền độc lập?", "Trình bày kế hoạch đánh giặc độc đáo của Ngô Quyền trên sông Bạch Đằng.", "Chiến thắng Bạch Đằng năm 938 có ý nghĩa như thế nào?"],
+   "sa_ban": {"ten": "Sa bàn 3D Bạch Đằng 938", "url": "khong-gian/engine/2.1.1/sa-ban.html?goi=bach-dang-938"}},
 
   {"so": 19, "chuong": "Chương 5. Việt Nam từ khoảng thế kỉ VII trước Công nguyên đến đầu thế kỉ X", "ten": "Vương quốc Chăm-pa từ thế kỉ II đến thế kỉ X", "trang": [86, 90], "nam": 192,
    "tom": "Cuối thế kỉ II, Khu Liên lập nước Lâm Ấp ở vùng Tượng Lâm, về sau gọi là Chăm-pa. Vương quốc này có nền kinh tế biển phát triển và văn hoá đặc sắc với những đền tháp Chăm.",
