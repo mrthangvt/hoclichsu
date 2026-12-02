@@ -201,6 +201,216 @@
    "so_chu": 2519,
    "so_ghi_chu": 16,
    "so_muc": 6
+  },
+  "g8-sgk-1": {
+   "tep": "lop8/bai-01.html",
+   "lop": 8,
+   "so": 1,
+   "ten": "Cách mạng tư sản Anh và Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ",
+   "v": "a979e1f2a4",
+   "so_chu": 2811,
+   "so_ghi_chu": 15,
+   "so_muc": 5
+  },
+  "g8-sgk-2": {
+   "tep": "lop8/bai-02.html",
+   "lop": 8,
+   "so": 2,
+   "ten": "Cách mạng tư sản Pháp cuối thế kỉ XVIII",
+   "v": "beb586e11e",
+   "so_chu": 2564,
+   "so_ghi_chu": 12,
+   "so_muc": 5
+  },
+  "g8-sgk-3": {
+   "tep": "lop8/bai-03.html",
+   "lop": 8,
+   "so": 3,
+   "ten": "Cách mạng công nghiệp (nửa sau thế kỉ XVIII – giữa thế kỉ XIX)",
+   "v": "80fb90a065",
+   "so_chu": 2754,
+   "so_ghi_chu": 11,
+   "so_muc": 6
+  },
+  "g8-sgk-4": {
+   "tep": "lop8/bai-04.html",
+   "lop": 8,
+   "so": 4,
+   "ten": "Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX",
+   "v": "a97d49084a",
+   "so_chu": 2621,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g8-sgk-5": {
+   "tep": "lop8/bai-05.html",
+   "lop": 8,
+   "so": 5,
+   "ten": "Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn",
+   "v": "7cc683918d",
+   "so_chu": 2539,
+   "so_ghi_chu": 14,
+   "so_muc": 5
+  },
+  "g8-sgk-6": {
+   "tep": "lop8/bai-06.html",
+   "lop": 8,
+   "so": 6,
+   "ten": "Công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII",
+   "v": "c657bedb9c",
+   "so_chu": 2632,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g8-sgk-7": {
+   "tep": "lop8/bai-07.html",
+   "lop": 8,
+   "so": 7,
+   "ten": "Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII",
+   "v": "556729f4cc",
+   "so_chu": 2591,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g8-sgk-8": {
+   "tep": "lop8/bai-08.html",
+   "lop": 8,
+   "so": 8,
+   "ten": "Phong trào Tây Sơn",
+   "v": "864da9b373",
+   "so_chu": 2588,
+   "so_ghi_chu": 14,
+   "so_muc": 6
+  },
+  "g8-sgk-9": {
+   "tep": "lop8/bai-09.html",
+   "lop": 8,
+   "so": 9,
+   "ten": "Tình hình kinh tế, văn hoá, tôn giáo trong các thế kỉ XVI – XVIII",
+   "v": "1e18dddee7",
+   "so_chu": 2576,
+   "so_ghi_chu": 10,
+   "so_muc": 5
+  },
+  "g8-sgk-10": {
+   "tep": "lop8/bai-10.html",
+   "lop": 8,
+   "so": 10,
+   "ten": "Sự hình thành chủ nghĩa đế quốc ở các nước Âu – Mỹ (cuối thế kỉ XIX – đầu thế kỉ XX)",
+   "v": "2f3dc9b357",
+   "so_chu": 2546,
+   "so_ghi_chu": 10,
+   "so_muc": 5
+  },
+  "g8-sgk-11": {
+   "tep": "lop8/bai-11.html",
+   "lop": 8,
+   "so": 11,
+   "ten": "Phong trào công nhân từ cuối thế kỉ XVIII đến đầu thế kỉ XX và sự ra đời của chủ nghĩa xã hội khoa học",
+   "v": "7c731dc7b1",
+   "so_chu": 2522,
+   "so_ghi_chu": 14,
+   "so_muc": 5
+  },
+  "g8-sgk-12": {
+   "tep": "lop8/bai-12.html",
+   "lop": 8,
+   "so": 12,
+   "ten": "Chiến tranh thế giới thứ nhất (1914 – 1918) và Cách mạng tháng Mười Nga năm 1917",
+   "v": "5bcbb8e411",
+   "so_chu": 2570,
+   "so_ghi_chu": 12,
+   "so_muc": 4
+  },
+  "g8-sgk-13": {
+   "tep": "lop8/bai-13.html",
+   "lop": 8,
+   "so": 13,
+   "ten": "Sự phát triển của khoa học, kĩ thuật, văn học, nghệ thuật trong các thế kỉ XVIII – XIX",
+   "v": "46cb556c47",
+   "so_chu": 2583,
+   "so_ghi_chu": 10,
+   "so_muc": 6
+  },
+  "g8-sgk-14": {
+   "tep": "lop8/bai-14.html",
+   "lop": 8,
+   "so": 14,
+   "ten": "Trung Quốc và Nhật Bản từ nửa sau thế kỉ XIX đến đầu thế kỉ XX",
+   "v": "3ad3171a9c",
+   "so_chu": 2759,
+   "so_ghi_chu": 11,
+   "so_muc": 5
+  },
+  "g8-sgk-15": {
+   "tep": "lop8/bai-15.html",
+   "lop": 8,
+   "so": 15,
+   "ten": "Ấn Độ và Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX",
+   "v": "79f1a63286",
+   "so_chu": 2578,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g8-sgk-16": {
+   "tep": "lop8/bai-16.html",
+   "lop": 8,
+   "so": 16,
+   "ten": "Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX)",
+   "v": "5c2f608b1e",
+   "so_chu": 2568,
+   "so_ghi_chu": 10,
+   "so_muc": 7
+  },
+  "g8-sgk-17": {
+   "tep": "lop8/bai-17.html",
+   "lop": 8,
+   "so": 17,
+   "ten": "Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884",
+   "v": "61278b3fd5",
+   "so_chu": 2940,
+   "so_ghi_chu": 10,
+   "so_muc": 6
+  },
+  "g8-sgk-18": {
+   "tep": "lop8/bai-18.html",
+   "lop": 8,
+   "so": 18,
+   "ten": "Phong trào chống Pháp trong những năm 1885 – 1896",
+   "v": "e90aa6fd3c",
+   "so_chu": 2669,
+   "so_ghi_chu": 9,
+   "so_muc": 7
+  },
+  "g8-sgk-19": {
+   "tep": "lop8/bai-19.html",
+   "lop": 8,
+   "so": 19,
+   "ten": "Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917",
+   "v": "3041817608",
+   "so_chu": 2656,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g8-sgk-cd1": {
+   "tep": "lop8/bai-cd1.html",
+   "lop": 8,
+   "so": "CĐ1",
+   "ten": "Văn minh châu thổ sông Hồng và sông Cửu Long",
+   "v": "f9a2ea990b",
+   "so_chu": 2591,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g8-sgk-cd2": {
+   "tep": "lop8/bai-cd2.html",
+   "lop": 8,
+   "so": "CĐ2",
+   "ten": "Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+   "v": "03eee6df56",
+   "so_chu": 2650,
+   "so_ghi_chu": 8,
+   "so_muc": 5
   }
  }
 }
