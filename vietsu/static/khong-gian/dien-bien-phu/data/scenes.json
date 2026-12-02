@@ -500,14 +500,14 @@
      ],
      "tz": 1.2,
      "az": 200,
-     "el": 10,
-     "dist": 30,
+     "el": 12,
+     "dist": 26,
      "daz": 20,
      "high": false,
      "blend": 0,
      "cut": true,
      "fov": 45,
-     "dist2": 18,
+     "dist2": 14,
      "v2": "C03_S01"
     },
     {
@@ -523,8 +523,8 @@
      "dist": 2.8,
      "daz": -15,
      "high": false,
-     "blend": 3,
-     "cut": false,
+     "blend": 0,
+     "cut": true,
      "fov": 45,
      "dist2": 1.8,
      "v2": "C03_S02"
@@ -1021,7 +1021,7 @@
     },
     {
      "id": "xung_phong_him_lam",
-     "dur": 10.58,
+     "dur": 5.29,
      "target": "nhom:0",
      "tz": 0,
      "az": 200,
@@ -1032,6 +1032,23 @@
      "blend": 0,
      "cut": true,
      "fov": 45,
+     "v2": "C05_S03"
+    },
+    {
+     "id": "thu_him_lam_phia_phap",
+     "dur": 5.29,
+     "target": "thu:0",
+     "dist": 5.5,
+     "dist2": 3.6,
+     "tz": 0.5,
+     "side": 2.0,
+     "daz": 0,
+     "el": 0,
+     "az": 0,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 50,
      "v2": "C05_S03"
     },
     {
@@ -1371,7 +1388,7 @@
     },
     {
      "id": "xung_phong_C1",
-     "dur": 11.29,
+     "dur": 5.64,
      "target": "nhom:2",
      "tz": 0,
      "az": 200,
@@ -1382,6 +1399,23 @@
      "blend": 0,
      "cut": true,
      "fov": 48,
+     "v2": "C06_S05"
+    },
+    {
+     "id": "thu_C1_phia_phap",
+     "dur": 5.65,
+     "target": "thu:2",
+     "dist": 5.5,
+     "dist2": 3.6,
+     "tz": 0.5,
+     "side": 2.0,
+     "daz": 0,
+     "el": 0,
+     "az": 0,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 50,
      "v2": "C06_S05"
     },
     {
@@ -2008,7 +2042,7 @@
     },
     {
      "id": "xung_phong_A1",
-     "dur": 18.89,
+     "dur": 9.45,
      "target": "nhom:0",
      "tz": 0,
      "az": 200,
@@ -2019,6 +2053,23 @@
      "blend": 0,
      "cut": true,
      "fov": 45,
+     "v2": "C08_S06"
+    },
+    {
+     "id": "thu_A1_phia_phap",
+     "dur": 9.44,
+     "target": "thu:0",
+     "dist": 6,
+     "dist2": 4,
+     "tz": 0.5,
+     "side": 2.0,
+     "daz": 0,
+     "el": 0,
+     "az": 0,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 50,
      "v2": "C08_S06"
     },
     {

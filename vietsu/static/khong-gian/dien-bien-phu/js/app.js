@@ -50,11 +50,11 @@ const sun=new THREE.DirectionalLight(0xfff1dc,2.6);scene.add(sun,sun.target);
 const flashLight=new THREE.PointLight(0xffa050,0,6000,1.1);scene.add(flashLight);
 
 /* ---------------- tải tài nguyên ---------------- */
-const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_mau.glb',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
+const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_mau.glb',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
   cay:'data/cay.bin',dat:'tex/dat.webp',datn:'tex/dat_n.webp',chim:'audio/chim-buoi-sang.mp3',xuan:'audio/nhac-xuan-ve-tren-ban-mong.mp3',gp:'audio/nhac-giai-phong-dien-bien.mp3',caymeta:'data/cay.json',matdat:MOBILE?'tex/matdat_2k.jpg':'tex/matdat_4k.jpg',draco:'vendor/three/addons/libs/draco/',dracoType:'wasm'},window.ASSETS||{});
 const draco=new DRACOLoader();draco.setDecoderPath(ASSETS.draco);draco.setDecoderConfig({type:ASSETS.dracoType});
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);loader.setMeshoptDecoder(MeshoptDecoder);   /* mẫu kho khí tài: meshopt + ảnh webp */
-const W8={static:.34,mau:.1,nhanvat:.1,linh:.1,phap:.03,giap:.02,caymau:.02,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
+const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
 function setProg(k,v){prog[k]=v;let s=0;for(const q in W8)s+=(prog[q]||0)*W8[q];$('fill').style.width=(s*100).toFixed(0)+'%'}
 function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpRequest();const b64=url.endsWith('.txt');x.open('GET',url);x.responseType=b64?'text':'arraybuffer';
   x.onprogress=e=>{if(e.total)setProg(key,e.loaded/e.total)};x.onerror=()=>rej(new Error('Không tải được '+url));
@@ -63,11 +63,11 @@ function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpReq
 const parse=buf=>new Promise((res,rej)=>loader.parse(buf,'',res,rej));
 const json=u=>fetch(u).then(r=>r.json());
 const imgTex=(buf,type='image/jpeg')=>new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([buf],{type}));new THREE.TextureLoader().load(url,t=>{URL.revokeObjectURL(url);res(t)},undefined,rej)});
-const [gS,gM,gN,gL,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,kM24,kGMC,kJEEP,kC47]=await Promise.all([
+const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47]=await Promise.all([
   fetchBuf(ASSETS.static,'static').then(parse),fetchBuf(ASSETS.mau,'mau').then(parse),fetchBuf(ASSETS.nhanvat,'nhanvat').then(parse),fetchBuf(ASSETS.linh,'linh').then(parse),fetchBuf(ASSETS.phap,'phap').then(parse),fetchBuf(ASSETS.giap,'giap').then(parse),fetchBuf(ASSETS.xucdat,'xucdat').then(parse),fetchBuf(ASSETS.caymau,'caymau').then(parse),fetchBuf(ASSETS.hq,'hq').then(parse),
   fetchBuf(ASSETS.matdat,'matdat').then(imgTex),fetchBuf(ASSETS.dat,'dat').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.datn,'datn').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.cay,'cay').then(b=>new Int16Array(b)),json(ASSETS.caymeta),
   json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json'),
-  fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),json('data/clips_ngoi.json').catch(()=>[]),
+  fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),json('data/clips_ngoi.json').catch(()=>[]),fetchBuf(ASSETS.linhmoi,'linhmoi').then(parse),
   ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null}))
 ]).catch(e=>{$('loadtxt').textContent=e.message;throw e});
 $('loadtxt').textContent='Đang dựng sa bàn…';
@@ -115,8 +115,8 @@ const inValley=(x,z)=>x>HG.X0-200&&x<HG.X0+HG.S*HG.NX+200&&-z>HG.Y0-200&&-z<HG.Y
 /* camera an toàn: không chui vào núi, không bị núi che tầm nhìn; góc cao luôn trên đỉnh núi cao nhất */
 const _p=new THREE.Vector3();
 function safeEye(eye,tgt,high){if(!inValley(eye.x,eye.z))return eye;
-  let r=0;for(const [dx,dz] of [[0,0],[40,0],[-40,0],[0,40],[0,-40]])r=Math.max(r,hT(eye.x+dx,eye.z+dz));
-  const dist=eye.distanceTo(tgt);eye.y=Math.max(eye.y,r+Math.max(1.6,Math.min(60,dist*.04)));
+  // 03/12/2026: vùng dò mặt đất co theo khoảng cách máy quay — cảnh cận trên sườn dốc không còn bị đẩy lên cao nhìn từ trên xuống
+  const dist=eye.distanceTo(tgt),rr=Math.min(40,Math.max(1.5,dist*.6));let r=0;for(const [dx,dz] of [[0,0],[1,0],[-1,0],[0,1],[0,-1]])r=Math.max(r,hT(eye.x+dx*rr,eye.z+dz*rr));eye.y=Math.max(eye.y,r+Math.max(1.6,Math.min(60,dist*.04)));
   if(high)eye.y=Math.max(eye.y,PEAK+220);
   for(let it=0;it<3;it++){let need=0;for(let k=1;k<24;k++){const f=k/24;_p.lerpVectors(eye,tgt,f);const dT=dist*(1-f);if(dT<8)continue;const g=hT(_p.x,_p.z)+Math.min(6,dT*.08);if(g>_p.y)need=Math.max(need,(g-_p.y)/(1-f))}
     if(need<=0)break;eye.y+=need+2}
@@ -129,8 +129,26 @@ for(const o of [...world.children]){const n=o.name;
   if(n==='Hao_QDND_BaoVay')CAT.trench_vn=o;else if(/^Hao_Phap/.test(n))CAT.trench_fr=o;else if(/^DayThepGai/.test(n))CAT.wire=o;
   else if(/^Co_Phap/.test(n))CAT.coPhap=o;else if(/^Rung_Cay/.test(n))world.remove(o);
   else for(const k in RX)if(RX[k].test(n)){CAT[k].push(o);break}}
+// 03/12/2026: nước sông Nậm Rốm theo màu nước sông Bạch Đằng (khung 2.2): xanh rêu ngả lam (pha màu nước sâu/nông), gợn sóng trôi,
+// mặt nước phản chiếu trời (Fresnel) và lấp lánh nắng
+const NUOC_TROI=new THREE.Color(0xa9bdc8);const NUOC_U={uT:{value:0},uDeep:{value:new THREE.Color(0x1d3a3c)},uShallow:{value:new THREE.Color(0x5d7a6c)},uSky:{value:new THREE.Color(0x9fb4c0)}};
+const NUOC=(()=>{const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.14,metalness:0,transparent:true,opacity:.94});m.name='M_NuocSong_BachDang';
+  m.onBeforeCompile=sh=>{Object.assign(sh.uniforms,NUOC_U);
+    sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nvarying vec3 vWp;').replace('#include <worldpos_vertex>','#include <worldpos_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;');
+    sh.fragmentShader=sh.fragmentShader.replace('#include <common>',`#include <common>
+uniform float uT;uniform vec3 uDeep,uShallow,uSky;varying vec3 vWp;
+float hN(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}
+float vN(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hN(i),hN(i+vec2(1,0)),f.x),mix(hN(i+vec2(0,1)),hN(i+vec2(1,1)),f.x),f.y);}
+float wav(vec2 q){return vN(q*.07+vec2(uT*.22,uT*.15))*.6+vN(q*.29-vec2(uT*.37,-uT*.28))*.3+vN(q*1.2+uT*.8)*.1;}`)
+      .replace('#include <color_fragment>',`#include <color_fragment>
+diffuseColor.rgb=mix(uShallow,uDeep,.62+.25*(vN(vWp.xz*.02)-.5));`)
+      .replace('#include <normal_fragment_maps>',`#include <normal_fragment_maps>
+{float dist=length(cameraPosition-vWp);float amp=1.4/(1.+dist*.0015);vec2 p=vWp.xz;float hx=wav(p+vec2(.6,0.))-wav(p-vec2(.6,0.)),hz=wav(p+vec2(0.,.6))-wav(p-vec2(0.,.6));
+ vec3 nW=normalize(vec3(-hx*amp,1.,-hz*amp));normal=normalize((viewMatrix*vec4(nW,0.)).xyz);}`)
+      .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
+{vec3 V=normalize(cameraPosition-vWp);float fr=.02+.98*pow(1.-max(dot(normalize((inverse(viewMatrix)*vec4(normal,0.)).xyz),V),0.),5.);totalEmissiveRadiance+=uSky*min(fr,.6)*.4;}`)};return m})();
 world.traverse(o=>{if(!o.isMesh)return;const ms=Array.isArray(o.material)?o.material:[o.material];
-  for(const m of ms){if(!m)continue;if(m.name==='M_NuocSong'){m.color.set(0x3a4630);m.roughness=.2;m.metalness=.05}else{m.roughness=Math.max(m.roughness??.9,.75);m.metalness=Math.min(m.metalness??0,.2)}}});
+  for(const m of ms){if(!m)continue;if(m.name==='M_NuocSong'){o.material=NUOC;}else{m.roughness=Math.max(m.roughness??.9,.75);m.metalness=Math.min(m.metalness??0,.2)}}});
 // đường băng sân bay Mường Thanh (toạ độ Blender): mở rộng 1,6 lần; hành lang đường băng không có hào/hầm
 const RW={s:[-1376,-678],u:(()=>{const x=-566,y=2332,l=Math.hypot(x,y);return[x/l,y/l]})(),L:1150,half:80};
 const inRunway=(x,y,pad=0)=>{const dx=x-RW.s[0],dy=y-RW.s[1];const a=dx*RW.u[0]+dy*RW.u[1],b=-dx*RW.u[1]+dy*RW.u[0];return a>-90-pad&&a<RW.L+90+pad&&Math.abs(b)<RW.half+pad};
@@ -227,7 +245,8 @@ groundMat.customProgramCacheKey=()=>'ground';
 ground.material=groundMat;ground.renderOrder=-3;   // mặt đất vẽ trước để miệng hào khoét đúng chỗ
 
 /* ---------------- rừng cây (từ data/cay.bin) ---------------- */
-const TREES=[],TPER=[];(function(){const step=MOBILE?6:2,N=CAY.length/5,types=CAYM.loai,dims=CAYM.kich_thuoc;
+// 03/12/2026: data/cay.bin đã lọc còn ≈44 nghìn cây (bỏ cây khuất sau núi, thưa dần ra xa lòng chảo, cây xa tán to hơn) — máy tính vẽ đủ, điện thoại 1/3
+const TREES=[],TPER=[];(function(){const step=MOBILE?3:1,N=CAY.length/5,types=CAYM.loai,dims=CAYM.kich_thuoc;
   const cols=[0x2f4a1f,0x3a5524,0x284219,0x46602a,0x324d20,0x3d5a26,0x2b461c];const per=types.map(()=>[]);
   for(let i=0;i<N;i+=step){const t=Math.floor(CAY[i*5+4]/100);if(per[t])per[t].push(i)}
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),sc=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);const bark=new THREE.MeshLambertMaterial({color:0x3a2a1c});
@@ -275,6 +294,7 @@ const mapCard=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
 const MAU={};for(const o of gM.scene.children)MAU[o.name]=o;
 // pháo kéo lên dốc: dùng model M2A1 mới (cùng quy ước hướng) thay mẫu M101 cũ; thêm các mẫu khí tài vào thư viện mẫu
 for(const n in KT)MAU[n]=KT[n];if(kGMC){const w=new THREE.Group();w.name='XeGMC_Kho';w.add(kGMC.scene.clone(true));MAU.XeGMC_Kho=w}   /* GMC kho mũi +Z: dùng cho đoàn quân trở về (C10) */
+if(kJEEP){const w=new THREE.Group();w.name='XeJeep_Kho';w.add(kJEEP.scene.clone(true));MAU.XeJeep_Kho=w}   /* jeep Willys kho: mũi +Z, bánh xe là các nút banh_* quay được */
 if(kC47){const c=kC47.scene;c.name='MayBay_C47_Kho';c.rotation.set(0,Math.PI/2,0);const w=new THREE.Group();w.name='MayBay_C47_Kho';w.add(c);MAU.MayBay_C47_Kho=w;}   /* C-47 kho: mũi +X như mẫu máy bay cũ */
 if(KT.KT_Phao_M2A1_105)MAU.Phao_M101_105=KT.KT_Phao_M2A1_105;
 function mau(name){const o=MAU[name];if(!o)return new THREE.Group();const c=o.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);return c}
@@ -282,12 +302,15 @@ const CLIPS={};for(const c of gN.animations)CLIPS[c.name]=c;
 const CLIPS_L={};for(const c of gL.animations)CLIPS_L[c.name]=c;
 // 02/12/2026: bộ đội mới (Tripo, hình tượng ĐBP 1954) gắn vào khung xương Thành cổ đã khớp lại theo người mới — hông thấp hơn khung cũ
 // (0,923 lần): động tác lấy từ nguồn khung cũ (đào đất, ngồi kiểu Thành cổ) phải hạ độ cao hông theo tỉ lệ này
-const HIP_K=0.923;function hipScale(c){for(const tr of c.tracks)if(/Hips\.position$/.test(tr.name))for(let i=0;i<tr.values.length;i++)tr.values[i]*=HIP_K;return c}
-for(const j of (CLIPS_NGOI||[]))CLIPS_L[j.name]=hipScale(THREE.AnimationClip.parse(j));
+const HIP_K=0.923;function hipScale(c,k=HIP_K){for(const tr of c.tracks)if(/Hips\.position$/.test(tr.name))for(let i=0;i<tr.values.length;i++)tr.values[i]*=k;return c}
+// 03/12/2026: bộ đội đeo ba lô (mẫu cũ, khung xương gốc) — dùng cho cảnh chiến đấu, đi hành quân, trải nghiệm; mẫu mới (không ba lô) chỉ cho đào hầm, kéo pháo, họp lán
+const CLIPS_L0={};for(const c of gL0.animations)CLIPS_L0[c.name]=c;
+for(const j of (CLIPS_NGOI||[])){CLIPS_L0[j.name]=THREE.AnimationClip.parse(j);CLIPS_L[j.name]=hipScale(THREE.AnimationClip.parse(j))}
 const CLIPS_P={};for(const c of gP.animations)CLIPS_P[c.name]=c;
+for(const j of (CLIPS_NGOI||[]))if(j.name==='NgoiGheSung')CLIPS_P.P_NgoiLai=THREE.AnimationClip.parse(j);   // lính Pháp ngồi lái xe jeep (dáng ngồi ghế kiểu Thành cổ)
 // Đại tướng (model mới) + động tác chỉ sa bàn / đứng nghe; dùng chung khung xương với bộ đội
-for(const c of gX.animations)CLIPS_L[c.name]=hipScale(c);   // động tác xúc đất (Mixamo → khung xương bộ đội)
-const CLIPS_G={};for(const c of gG.animations){CLIPS_G[c.name]=c;if(!CLIPS_L[c.name])CLIPS_L[c.name]=c}
+for(const c of gX.animations){CLIPS_L0[c.name]=c.clone();CLIPS_L[c.name]=hipScale(c)}   // động tác xúc đất (Mixamo → khung xương bộ đội)
+const CLIPS_G={};for(const c of gG.animations){CLIPS_G[c.name]=c;if(!CLIPS_L[c.name])CLIPS_L[c.name]=c;if(!CLIPS_L0[c.name])CLIPS_L0[c.name]=hipScale(c.clone(),1/HIP_K)}
 // súng trường mới (model anh gửi) thay cho súng cũ của bộ đội: cùng hệ trục (nòng -Y), dùng chung lưới với súng lính Pháp
 (()=>{let gp=null;gP.scene.traverse(o=>{if(!gp&&o.isMesh&&/Sung/.test(o.name+(o.parent?o.parent.name:'')))gp=o});const gb=gL.scene.getObjectByName('SungTruong_1954');if(!gp||!gb)return;
   if(gb.isMesh){gb.geometry=gp.geometry;gb.material=gp.material}else{for(const c of [...gb.children])if(c.isMesh)gb.remove(c);const m=new THREE.Mesh(gp.geometry,gp.material);m.name='SungTruong_1954_moi';gb.add(m)}})();
@@ -296,7 +319,7 @@ const CLIPS_G={};for(const c of gG.animations){CLIPS_G[c.name]=c;if(!CLIPS_L[c.n
 const MAPP={ngoi:'P_NgoiNghi',gac:'NupQuanSat',tu_binh:'DiKhom_TaiCho',chay:'P_ChayToi',ChayToi_TaiCho:'P_ChayToi',di_bo:'P_DiCamSung',DiCamSung_TaiCho:'P_DiCamSung',dung:'P_DungNgam',NgoiNghi:'QuyNghi',VuonLay:'DungNgam',KeoVat:'DiKhom_TaiCho',DungNapDan:'DungNgam',NamNapDan:'NupQuanSat',keo_nang:'DiKhom_TaiCho',day:'DiKhom_TaiCho'};
 const MAPL={chay:'ChayToi_TaiCho',di_bo:'DiCamSung_TaiCho',dung:'DungNgam',keo_nang:'KeoVat',day:'DiKhom_TaiCho',keo_day:'KeoVat',day_xe:'DiCamSung_TaiCho'};
 const SRC={dancong:{g:gN,clips:CLIPS,show:['DanCong_Mesh'],s:1.66/1.81},daituong:{g:gG,clips:CLIPS_G,show:['DaiTuong_V2'],s:1.64/1.70,map:{dung:'ChiTaySaBan',VuonLay:'ChiTaySaBan'},own:true},
-  bodoi:{g:gL,clips:CLIPS_L,show:['QDND_V2_Nguoi','SungTruong_1954'],s:1.64/1.70,map:MAPL},linhphap:{g:gP,clips:CLIPS_P,show:['VNCH_V2_Nguoi','Sung_M16_Phap'],s:1.72/1.74,map:MAPP,own:true}};
+  bodoi:{g:gL0,clips:CLIPS_L0,show:['QDND_V2_Nguoi','SungTruong_1954'],s:1.64/1.70,map:MAPL},bodoimoi:{g:gL,clips:CLIPS_L,show:['QDND_V2_Nguoi','SungTruong_1954'],s:1.64/1.70,map:MAPL},linhphap:{g:gP,clips:CLIPS_P,show:['VNCH_V2_Nguoi','Sung_M16_Phap'],s:1.72/1.74,map:MAPP,own:true}};
 const XCLIP={};function xclip(n){if(XCLIP[n])return XCLIP[n];const c=CLIPS_L[n]||CLIPS[n];if(!c)return null;const k=c.clone();k.tracks=k.tracks.filter(t=>!/\.position$/.test(t.name));XCLIP[n]=k;return k}
 // hiệu chỉnh súng theo từng động tác (tính trong Blender): nòng hướng về tay trái khi cầm 2 tay, áp vai khi quỳ/đứng bắn,
 // không lật nghiêng; xoay và thu nhỏ quanh điểm tay cầm. GUN_S: tỷ lệ súng so với model gốc (0,5 = bằng một nửa)
@@ -304,15 +327,79 @@ const GUN_S=.5;
 const GUNFIX={bodoi:{node:'SungTruong_1954',grip:[-0.025, 0.051, -0.492],q:{"ChayToi_TaiCho":[0.1847,0.207,-0.6927,0.6657],"DiCamSung_TaiCho":[0.0762,-0.0486,-0.8849,0.457],"QuyBan":[-0.411,0.1537,-0.7864,0.4348],"DungBan":[0.0348,-0.0828,-0.8128,0.5756],"DungNapDan":[0.7445,-0.3002,-0.4364,0.4065],"NamNapDan":[0.3414,-0.1014,-0.8926,0.2764],"QuyNghi":[0.1685,-0.0451,-0.7307,0.66],"NgoiNghi":[0.0575,0.8653,-0.3436,0.3603],"DungNgam":[0.0311,-0.0871,-0.8134,0.5743],"KeoVat":[0.2579,-0.1335,-0.8901,0.3513],"NgaXuong_TaiCho":[-0.754,-0.008,-0.6565,0.0221],"VuonLay":[0.1533,-0.405,-0.1942,0.8802],"NhatDo":[-0.0943,0.5989,-0.442,0.6611],"DiKhom_TaiCho":[0.2726,-0.1555,-0.7549,0.5758],"ChayLonNhao_TaiCho":[0.6728,0.1682,0.6833,0.2285],"ChayBan_TaiCho":[-0.4913,-0.0766,-0.7521,0.4326],"DiNgamBan_TaiCho":[-0.5298,-0.0232,-0.7499,0.3955],"BoThap_TaiCho":[-0.003,-0.0004,-0.3111,0.9504],"TruonToi_TaiCho":[0.0804,-0.002,-0.5732,0.8155],"NhaoRaTruoc_TaiCho":[-0.4365,0.8281,-0.1604,0.3129],"DiNgangBan_TaiCho":[-0.4599,-0.0377,-0.7723,0.4365],"TrungDan_TaiCho":[-0.5388,0.0721,-0.7132,0.4425],"TrungDanNhe":[-0.0114,-0.0748,-0.8243,0.5611]}},
   // lính Pháp (M16 của lính VNCH Thành cổ): chỉnh hướng súng cho các động tác chuyển từ bộ đội; giữ cỡ súng gốc
   linhphap:{node:'Sung_M16_Phap',s:1,grip:[-0.001,-0.015,-0.456],q:{"P_DungNgam":[0.7175,0.6441,0.2101,0.1617],"P_DiCamSung":[0.1312,0.9336,0.3274,0.0634],"P_ChayToi":[-0.5475,-0.5553,-0.6138,0.123],"P_NgoiNghi":[0.2857,0.5419,-0.3876,0.6888]}}};
-for(const k in GUNFIX){const F=GUNFIX[k];F.Q={};for(const c in F.q)F.Q[c]=new THREE.Quaternion(...F.q[c]).normalize();F.g=new THREE.Vector3(...F.grip)}
+GUNFIX.bodoimoi=GUNFIX.bodoi;for(const k in GUNFIX){const F=GUNFIX[k];F.Q={};for(const c in F.q)F.Q[c]=new THREE.Quaternion(...F.q[c]).normalize();F.g=new THREE.Vector3(...F.grip)}
+// 03/12/2026: tiểu liên MAT-49 bộ đội cải tiến (ảnh hiện vật BTQĐ anh Thắng gửi): nòng dài thò khỏi ốp tản nhiệt đục lỗ, hộp khoá nòng vuông,
+// hộp tiếp đạn dựng đứng có rãnh dọc, tay cầm chéo ra sau, báng dây thép thu gọn ôm hai bên thân. Hệ trục súng: +X mũi súng, +Y nóc súng,
+// gốc ở giữa tay cầm (chỗ tay phải nắm); đơn vị mét, đo theo ảnh (≈ 0,5 mm/điểm ảnh, dài toàn súng ≈ 0,58 m).
+const MAT49=(()=>{const mm=v=>v/1000,parts=[];
+  const box=(x0,x1,y0,y1,z0,z1,rz=0)=>{const b=new THREE.BoxGeometry(mm(x1-x0),mm(y1-y0),mm(z1-z0));if(rz)b.rotateZ(rz);b.translate(mm(x0+x1)/2,mm(y0+y1)/2,mm(z0+z1)/2);parts.push(b)};
+  const cyl=(x0,x1,y,r,seg=10)=>{const c=new THREE.CylinderGeometry(mm(r),mm(r),mm(x1-x0),seg);c.rotateZ(-Math.PI/2);c.translate(mm(x0+x1)/2,mm(y),0);return c};
+  box(-25,182,60,112,-15,15);                       // hộp khoá nòng
+  box(-25,4,60,104,-15.5,15.5);                     // nắp sau
+  box(182,192,68,110,-12,12);                       // khối đầu thân
+  box(70,110,86,95,15,19);                          // tay kéo khoá nòng
+  {const sh=new THREE.Shape();sh.moveTo(mm(-25),mm(19));sh.lineTo(mm(128),mm(19));sh.lineTo(mm(128),mm(60));sh.lineTo(mm(-25),mm(60));sh.closePath();   // khung cò + vòng cò
+   const h=new THREE.Path();h.moveTo(mm(40),mm(24));h.lineTo(mm(94),mm(24));h.quadraticCurveTo(mm(100),mm(24),mm(100),mm(32));h.lineTo(mm(100),mm(50));h.lineTo(mm(40),mm(50));h.closePath();sh.holes.push(h);
+   const e=new THREE.ExtrudeGeometry(sh,{depth:mm(22),bevelEnabled:false});e.translate(0,0,mm(-11));parts.push(e)}
+  box(64,70,30,50,-2.5,2.5,.25);                    // cò súng
+  box(124,176,-72,60,-15,15);                       // hộp tiếp đạn
+  for(const x of[134,150,166])for(const z of[-1,1])box(x-1.5,x+1.5,-62,44,z*15,z*16.4);   // rãnh dọc hộp tiếp đạn
+  box(121,179,-80,-70,-16,16);                      // đế hộp tiếp đạn
+  box(-15,15,-40,36,-14,14,-.245);                  // tay cầm chéo ra sau
+  box(-28,6,-44,-36,-14.5,14.5,-.245);              // đế tay cầm
+  parts.push(cyl(327,420,99,7.5,12));               // nòng thò khỏi ốp
+  parts.push(cyl(412,420,99,8.6,12));               // miệng nòng
+  for(const z of[-17,17]){const r=cyl(-148,236,62,2.3,6);r.translate(0,0,mm(z));parts.push(r);   // hai cần báng thép
+    const pts=[[-147,62],[-158,42],[-127,-39],[-108,-35],[-106,-15],[-140,40],[-147,62]].map(([x,y])=>new THREE.Vector3(mm(x),mm(y),mm(z)));
+    parts.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts,false,'catmullrom',.05),40,mm(2.3),5,false))}
+  {const c=new THREE.CylinderGeometry(mm(2.6),mm(2.6),mm(36),6);c.rotateX(Math.PI/2);c.translate(mm(-118),mm(-37),0);parts.push(c);const c2=c.clone();c2.translate(mm(-36),mm(78),0);parts.push(c2)}  // thanh ngang đế báng
+  const geo=mergeGeometries(parts.map(p=>{const q=p.index?p.toNonIndexed():p;for(const k of Object.keys(q.attributes))if(!['position','normal','uv'].includes(k))q.deleteAttribute(k);return q}));
+  // ốp tản nhiệt đục lỗ: ống thép có lỗ tròn (vẽ lên vân), hai hàng lỗ so le
+  const cv=document.createElement('canvas');cv.width=256;cv.height=128;const x=cv.getContext('2d');x.fillStyle='#7a7a72';x.fillRect(0,0,256,128);
+  for(let r=0;r<8;r++)for(let k=0;k<6;k++){const u=(r+.5)*32,v=(k+.5+(r%2?.5:0))*(128/6.5);x.fillStyle='#060606';x.beginPath();x.arc(u,v,8.5,0,6.283);x.fill();x.strokeStyle='#b0b0a6';x.lineWidth=1.2;x.stroke()}
+  const tj=new THREE.CanvasTexture(cv);tj.colorSpace=THREE.SRGBColorSpace;
+  const geoJ=cyl(182,328,97.5,15,16);
+  const mat=new THREE.MeshStandardMaterial({color:0x4a4b46,metalness:.35,roughness:.48});
+  const matJ=new THREE.MeshStandardMaterial({map:tj,color:0xa8a8a0,metalness:.35,roughness:.5});
+  return{geo,geoJ,mat,matJ,MAG:new THREE.Vector3(.150,.03,0)}})();
+function sungMAT(){const g=new THREE.Group();g.name='TieuLien_MAT49';const a=new THREE.Mesh(MAT49.geo,MAT49.mat),b=new THREE.Mesh(MAT49.geoJ,MAT49.matJ);a.frustumCulled=b.frustumCulled=false;a.castShadow=b.castShadow=true;g.add(a,b);return g}
+// cầm súng: tay phải nắm tay cầm, nòng hướng về tay trái (theo động tác gốc); tay trái kéo về ôm hộp tiếp đạn (IK hai đoạn tay)
+const _H={r:new THREE.Vector3(),ri:new THREE.Vector3(),l:new THREE.Vector3(),li:new THREE.Vector3(),g:new THREE.Vector3(),f:new THREE.Vector3(),u:new THREE.Vector3(),z:new THREE.Vector3(),
+  m:new THREE.Matrix4(),gi:new THREE.Matrix4(),qw:new THREE.Quaternion(),qg:new THREE.Quaternion(),p0:new THREE.Vector3(),s0:new THREE.Vector3(),t:new THREE.Vector3(),
+  a:new THREE.Vector3(),b:new THREE.Vector3(),c:new THREE.Vector3(),d:new THREE.Vector3(),pp:new THREE.Vector3(),nb:new THREE.Vector3(),v1:new THREE.Vector3(),v2:new THREE.Vector3(),
+  dq:new THREE.Quaternion(),wq:new THREE.Quaternion(),pq:new THREE.Quaternion()};
+function rotBone(bone,from,to){_H.dq.setFromUnitVectors(from,to);bone.getWorldQuaternion(_H.wq);_H.wq.premultiply(_H.dq);bone.parent.getWorldQuaternion(_H.pq);bone.quaternion.copy(_H.pq.invert().multiply(_H.wq))}
+function ik2(UA,FA,HA,T){const H=_H;const A=H.a.setFromMatrixPosition(UA.matrixWorld),Bv=H.b.setFromMatrixPosition(FA.matrixWorld),C=H.c.setFromMatrixPosition(HA.matrixWorld);
+  const a=A.distanceTo(Bv),b=Bv.distanceTo(C);H.d.subVectors(T,A);let d=H.d.length();if(d<1e-4)return;d=Math.min(a+b-1e-3,Math.max(Math.abs(a-b)+1e-3,d));H.d.normalize();
+  const ca=(a*a+d*d-b*b)/(2*a*d),sa=Math.sqrt(Math.max(0,1-ca*ca));H.pp.subVectors(Bv,A);H.pp.addScaledVector(H.d,-H.pp.dot(H.d));if(H.pp.lengthSq()<1e-8)H.pp.set(0,-1,0);H.pp.normalize();
+  H.nb.copy(A).addScaledVector(H.d,a*ca).addScaledVector(H.pp,a*sa);
+  rotBone(UA,H.v1.subVectors(Bv,A).normalize(),H.v2.subVectors(H.nb,A).normalize());UA.updateMatrixWorld(true);
+  const B2=H.b.setFromMatrixPosition(FA.matrixWorld),C2=H.c.setFromMatrixPosition(HA.matrixWorld);rotBone(FA,H.v1.subVectors(C2,B2).normalize(),H.v2.subVectors(T,B2).normalize());FA.updateMatrixWorld(true)}
+function holdMAT(g,HD){const H=_H;g.updateMatrixWorld(true);
+  H.r.setFromMatrixPosition(HD.R.matrixWorld);H.ri.setFromMatrixPosition(HD.RI.matrixWorld);H.l.setFromMatrixPosition(HD.L.matrixWorld);H.li.setFromMatrixPosition(HD.LI.matrixWorld);
+  g.matrixWorld.decompose(H.p0,H.qg,H.s0);
+  H.g.copy(H.r).lerp(H.ri,.6);H.f.subVectors(H.l,H.g);const dl=H.f.length();const two=dl>.1&&dl<.78;
+  // hướng nòng: theo tay trái của động tác gốc, nghiêng thêm về phía trước người (tiểu liên ngắn: cầm trước ngực/hông, không vắt ngang như súng trường)
+  H.z.set(0,0,1).applyQuaternion(H.qg);H.z.y=0;H.z.normalize();
+  if(two){H.f.divideScalar(dl).addScaledVector(H.z,.7).normalize()}else if(dl<=.1)H.f.copy(H.z).setY(-.12).normalize();else H.f.copy(H.z).setY(-.6).normalize();
+  H.u.set(0,1,0).addScaledVector(H.f,-H.f.y);if(H.u.lengthSq()<.03)H.u.set(0,0,1).applyQuaternion(H.qg).addScaledVector(H.f,-H.f.dot(H.u));H.u.normalize();H.z.crossVectors(H.f,H.u);
+  H.m.makeBasis(H.f,H.u,H.z);H.qw.setFromRotationMatrix(H.m);
+  H.gi.copy(g.matrixWorld).invert();HD.gun.position.copy(H.g).applyMatrix4(H.gi);HD.gun.quaternion.copy(H.qg).invert().multiply(H.qw);
+  if(!two)return;HD.qa.copy(HD.LA.quaternion);HD.qf.copy(HD.LF.quaternion);HD.ik=true;H.t.copy(MAT49.MAG).applyQuaternion(H.qw).add(H.g);H.t.addScaledVector(H.v1.subVectors(H.li,H.l),-.55);ik2(HD.LA,HD.LF,HD.L,H.t)}
 function makeChar(kind,clip,opt={}){const S=SRC[kind];const root=SkeletonUtils.clone(S.g.scene);root.traverse(o=>{if(o.isMesh){o.visible=(S.show.includes(o.name)||S.show.includes(o.parent&&o.parent.name))&&!(opt.noGun&&/Sung/i.test(o.name+(o.parent?o.parent.name:'')));o.frustumCulled=false}});
   const GF=GUNFIX[kind];const gunN=GF?root.getObjectByName(GF.node):null;const g0=gunN?{p:gunN.position.clone(),q:gunN.quaternion.clone(),s:gunN.scale.clone()}:null;const _v=new THREE.Vector3(),_w=new THREE.Vector3();
   const fixGun=c=>{if(!gunN)return;const C=GF.Q[c]||(kind==='bodoi'?GF.Q.DungBan:null);gunN.quaternion.copy(g0.q);if(C)gunN.quaternion.multiply(C);gunN.scale.copy(g0.s).multiplyScalar(GF.s??GUN_S);
     _v.copy(GF.g).multiply(g0.s).applyQuaternion(g0.q);_w.copy(GF.g).multiply(gunN.scale).applyQuaternion(gunN.quaternion);gunN.position.copy(g0.p).add(_v).sub(_w)};
-  const g=new THREE.Group();g.userData.kind=kind;g.add(root);root.scale.setScalar(S.s);const mixer=new THREE.AnimationMixer(root);const nm=n=>S.clips[n]?n:(S.map&&S.map[n])||n;
+  const g=new THREE.Group();g.userData.kind=kind;g.add(root);root.scale.setScalar(S.s);
+  let HD=null;if(/^bodoi/.test(kind)&&!opt.noGun){const bn=n=>root.getObjectByName('mixamorig'+n);HD={R:bn('RightHand'),RI:bn('RightHandIndex1'),L:bn('LeftHand'),LI:bn('LeftHandIndex1'),LA:bn('LeftArm'),LF:bn('LeftForeArm'),gun:sungMAT()};
+    if(Object.values(HD).some(v=>!v))HD=null;else{g.add(HD.gun);if(gunN)gunN.traverse(o=>{if(o.isMesh)o.visible=false})}}
+  if(HD){HD.qa=new THREE.Quaternion();HD.qf=new THREE.Quaternion();HD.ik=false}
+  // mixer chỉ ghi lại xương khi giá trị động tác đổi → trả tay trái về dáng gốc trước khi tính động tác, tránh IK cộng dồn qua các khung hình
+  const pre=()=>{if(HD&&HD.ik){HD.LA.quaternion.copy(HD.qa);HD.LF.quaternion.copy(HD.qf);HD.ik=false}};
+  const post=()=>{if(HD)holdMAT(g,HD)};const mixer=new THREE.AnimationMixer(root);const nm=n=>S.clips[n]?n:(S.map&&S.map[n])||n;
   let cur=mixer.clipAction(S.clips[nm(clip)]||Object.values(S.clips)[0]);cur.play();fixGun(nm(clip));
   const act=n=>{const c=S.clips[nm(n)]||(S.own?S.clips[S.map.dung]:xclip(n));return c?mixer.clipAction(c):null};
-  return{obj:g,mixer,set(t){mixer.setTime(t)},pose(n,tt,once){const a=act(n);if(!a)return;if(a!==cur){cur.stop();a.play();cur=a;fixGun(a.getClip().name)}const d=a.getClip().duration;a.time=once?Math.min(Math.max(0,tt),d-.01):((tt%d)+d)%d;mixer.update(0)},play(n){const c=S.clips[nm(n)];if(!c)return;const a=mixer.clipAction(c);if(a===cur)return;a.reset().play();cur.crossFadeTo(a,.25,false);cur=a;fixGun(c.name)},has:n=>!!S.clips[nm(n)]}}
+  return{obj:g,mixer,set(t){pre();mixer.setTime(t);post()},pose(n,tt,once){const a=act(n);if(!a)return;if(a!==cur){cur.stop();a.play();cur=a;fixGun(a.getClip().name)}const d=a.getClip().duration;a.time=once?Math.min(Math.max(0,tt),d-.01):((tt%d)+d)%d;pre();mixer.update(0);post()},play(n){const c=S.clips[nm(n)];if(!c)return;const a=mixer.clipAction(c);if(a===cur)return;a.reset().play();cur.crossFadeTo(a,.25,false);cur=a;fixGun(c.name)},post,has:n=>!!S.clips[nm(n)]}}
 
 /* ---------------- hiệu ứng: nổ, khói, chớp, mưa ---------------- */
 function spriteTex(stops){const cv=document.createElement('canvas');cv.width=cv.height=64;const x=cv.getContext('2d');const g=x.createRadialGradient(32,32,0,32,32,32);for(const[a,c]of stops)g.addColorStop(a,c);x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(cv)}
@@ -357,7 +444,7 @@ const rain=(()=>{const N=MOBILE?6000:16000,g=new THREE.BufferGeometry(),p=new Fl
   g2.setAttribute('position',new THREE.BufferAttribute(p2,3));g2.setAttribute('e',new THREE.BufferAttribute(o2,1));
   const m2=new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:RAIN_U,
     vertexShader:RAIN_GLSL+`attribute float e;uniform float uT,uW;uniform vec3 uCam;varying float vA;void main(){vec3 p=position;float y=mod(p.y-uT*24.,55.);
-      vec3 w=vec3(uCam.x+p.x+uW*y*.3,uCam.y-25.+y,uCam.z+p.z);float g=hgt(w.xz);w+=vec3(uW*.4,1.3,0.)*e;vA=(.3+.7*e)*step(g,w.y);gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
+      vec3 w=vec3(uCam.x+p.x+uW*y*.3,uCam.y-25.+y,uCam.z+p.z);float g=hgt(w.xz);w+=vec3(uW*.4,1.3,0.)*e;vA=(.3+.7*e)*step(g,w.y);if(abs(w.x-30000.)<4.9&&abs(w.z)<3.5&&w.y<4.4)vA=0.;gl_Position=projectionMatrix*viewMatrix*vec4(w,1.);}`,
     fragmentShader:`uniform float uA;varying float vA;void main(){if(vA<.01)discard;gl_FragColor=vec4(.75,.8,.88,uA*vA*.45);}`});
   const l2=new THREE.LineSegments(g2,m2);l2.frustumCulled=false;scene.add(l2);
   // bọt nước bắn trên mặt đất
@@ -432,10 +519,10 @@ const treeLOD=(()=>{const NEAR=MOBILE?260:520,CAP=MOBILE?350:1400;const src={};g
       for(const im of T.parts){im.count=k;im.visible=T.mC.visible;im.instanceMatrix.needsUpdate=true}if(k||hadHid){T.mC.instanceMatrix.needsUpdate=T.mT.instanceMatrix.needsUpdate=true}}}})();
 const API={THREE,scene,camera,controls,renderer,B,hAt,hT,PEAK,safeEye,world,ground,groundMat,GU,CAT,REV_FR,REV_VN,KC_MAX,TREES,hq,mapCard,mini,HAO,KT,MAU,earthify,
   mau,makeChar,FIRE,SMOKE,T_DOT,rain,SKY,hemi,sun,flashLight,SC,PLACES,PL,EV,EVENTS,SCENES,SOURCES,STATE_COL,STATE_VI,stateAt,setPlaceVis,labels,LAY,SECT,
-  updLabels,audio,MOBILE,ts,RAINSCR,ASSETS,CLOUDS,inRunway,RW,onHotspot:()=>{},tick:[]};
+  updLabels,audio,MOBILE,ts,RAINSCR,ASSETS,CLOUDS,inRunway,RW,HAOJ,onHotspot:()=>{},tick:[]};
 window.__DBP=API;
 await startDirector(API);
 const clock=new THREE.Clock();let fN=0,fT=0;
-renderer.setAnimationLoop(()=>{const dt=Math.min(.1,clock.getDelta());treeLOD(camera.position);HAO.tick(camera.position);for(const f of API.tick)f(dt);
+renderer.setAnimationLoop(()=>{const dt=Math.min(.1,clock.getDelta());NUOC_U.uT.value+=dt;if(scene.fog&&scene.fog.color)NUOC_U.uSky.value.copy(scene.fog.color).lerp(NUOC_TROI,.5);treeLOD(camera.position);HAO.tick(camera.position);for(const f of API.tick)f(dt);
   fN++;fT+=dt;if(fT>1){$('fps').textContent=fN+' fps';fN=0;fT=0}});
 $('load').classList.add('done');
