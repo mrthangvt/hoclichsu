@@ -49,7 +49,7 @@ function hoSoHCM(){
 function capNhatHCM(){
  if(typeof hcmEvents==='undefined'||!Array.isArray(hcmEvents)||!D.hcm)return;
  D.hcm.forEach(m=>{
-  const detail=m.doan.map(esc).join('</p><p>')+'</p><p class="vs59-nguon">Nguồn: '+esc(D.hcm_nguon)+(m.trang?', tr. '+esc(m.trang):'')+'.';
+  const detail=m.doan.map(esc).join('</p><p>')+'</p><p class="vs59-nguon">'+(m.trang||!m.nguon_them?'Nguồn: '+esc(D.hcm_nguon)+(m.trang?', tr. '+esc(m.trang):'')+'.':'Nguồn: '+esc(m.nguon_them)+'.')+(m.trang&&m.nguon_them?' Tư liệu thêm: '+esc(m.nguon_them)+'.':'');
   const e=hcmEvents.find(x=>x.year===m.nam);
   if(e){e.date=m.ngay;e.title=m.ten;e.detail=detail;}
   else hcmEvents.push({year:m.nam,date:m.ngay,title:m.ten,detail});
@@ -76,7 +76,7 @@ function baiChang(){
   let h='<div class="panel vs59-bai"><span class="chip">BÀI VIẾT THEO CHẶNG · '+(i+1)+'/'+BV.length+'</span><h3>'+esc(bv.ten)+'</h3>';
   h+=bv.doan.map(t=>'<p>'+esc(t)+'</p>').join('');
   if(moc.length)h+='<div class="vs59-moc"><b>Các mốc trong chặng</b><div class="vs59-nut">'+moc.map(e=>'<button type="button" class="secondary'+(e.year===year?' vs59-dang':'')+'" onclick="openHCM('+e.year+')">'+esc(e.date)+' · '+esc(e.title)+'</button>').join('')+'</div></div>';
-  h+='<p class="vs59-nguon">Nguồn: '+esc(D.hcm_nguon)+', tr. '+esc(bv.trang)+'. Tóm lược bằng lời mới.</p></div>';
+  h+='<p class="vs59-nguon">Nguồn: '+esc(D.hcm_nguon)+', tr. '+esc(bv.trang)+'.'+(bv.nguon_them?' Tư liệu thêm: '+esc(bv.nguon_them)+'.':'')+' Tóm lược bằng lời mới.</p></div>';
   try{if(typeof V2_SOURCES!=='undefined'&&V2_SOURCES.hcm)h=h.replace(/<\/div>$/,'<p><a style="color:#f1d7a0" href="'+esc(V2_SOURCES.hcm)+'" target="_blank" rel="noopener">Tư liệu tiểu sử của Bảo tàng Hồ Chí Minh ↗</a></p></div>');}catch(err){}
   let canh='';try{if(year<=1901&&typeof v2SceneHtml==='function'&&typeof V2_EXPERIENCES!=='undefined')canh=v2SceneHtml(V2_EXPERIENCES[0]);}catch(err){}
   return h+canh;
