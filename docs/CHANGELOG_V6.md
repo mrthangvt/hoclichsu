@@ -423,3 +423,20 @@ Tiếp yêu cầu chủ dự án (02/12): “bổ sung lại các lớp 8-9-11-1
 - Bài 7, 8 nhắc sa bàn Điện Biên Phủ, Thành cổ Quảng Trị (nút đã có trong JSON lớp 12). Không đổi giao diện.
 - `tools/build_sgk_bai.py` → `muc-luc.json` 95 bài (lớp 6, 8, 9, 11, 12). Còn lớp 7, 10.
 - Đã thử bản dựng: bài 1, 8, 15, 16, 17 mở đúng từ đường dẫn `/sach-giao-khoa-lich-su/lop-12/…`.
+
+## V8.1 (03/12/2026, nhánh `claude/menu-chu-tich-hcm`) — Menu Chủ tịch Hồ Chí Minh: bổ sung từ 3 cuốn sách mới
+Yêu cầu chủ dự án (02/12): “Trong thư mục anh cũng đã thêm 3 cuốn sách về Chủ tịch Hồ Chí Minh, e hãy biên nội dung cho Menu của Bác”.
+Ba cuốn: Kỷ yếu hội thảo *Chủ tịch Hồ Chí Minh – Hành trình tìm đường cứu nước* (NXB Tổng hợp TP.HCM, 2011, 2 tập — `CTHCM-DuongCuuNuoc*.pdf`,
+bản OCR ở `Tai-Lieu-Su/_van-ban/`), Vũ Kỳ *Truyện kể về Bác Hồ – Những chặng đường trường kỳ kháng chiến* (NXB CTQG Sự thật, 2015 — `CauChuyen-Ve-CTHCM.pdf`).
+
+- `vietsu/data/v59_hcm.json`:
+  - **3 mốc mới** (37 → 40): 1947 *Từ chùa Một Mái lên Việt Bắc*, 1948 *Ở chiến khu Việt Bắc*, 2006 *Học tập và làm theo tấm gương Hồ Chí Minh*.
+  - **8 mốc viết thêm**: 1890 (câu nói của cụ Phó bảng về quan trường), 1910 (Trường Dục Thanh), 1911 (lương 45 phrăng, câu nói trước khi đi),
+    1942 (Ngục trung nhật kí), 1945 (48 Hàng Ngang, soạn Tuyên ngôn, “Đồng bào nghe rõ tiếng tôi không?”), 1946 (Tổng tuyển cử, Tết Bính Tuất,
+    thư Nam Bộ 31/5), 1975 (Lăng Bác, Thành phố Hồ Chí Minh 2/7/1976), 1987 (Nghị quyết 24C/18.65 của UNESCO).
+  - **7 bài viết theo chặng** mỗi bài thêm 1–3 đoạn.
+  - Trường mới tùy chọn `nguon_them` (mốc, bài viết chặng): ghi sách + số trang của tư liệu bổ sung, tách khỏi nguồn chính (Tiểu sử của Bảo tàng Hồ Chí Minh)
+    để không ghi nhầm nguồn. Mốc không có `trang` thì chỉ hiện `nguon_them`.
+- `vietsu/static/v59.js`: dòng nguồn ở popup mốc và bài viết chặng hiện thêm “Tư liệu thêm: …” khi có `nguon_them` (cùng kiểu chữ dòng nguồn cũ, không đổi giao diện khác).
+- Số trang Vũ Kỳ là trang in của sách; số trang kỷ yếu là trang in ghi ở chân trang (đã đối chiếu từng chỗ trích).
+- Đã thử bản dựng: mở mốc 1946, 1947, 2006 từ `/?p=chu-tich-ho-chi-minh/`, nguồn hiện đúng, không lỗi JS.
