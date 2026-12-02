@@ -47,7 +47,7 @@ body.theme-light .v70-chip.xong span{color:#2f7a3d}
 
 /* 4. Hồ sơ học tập */
 .v70-hs{display:grid;gap:14px;text-align:left}
-.v70-hs p,.v70-hs li{text-align:left!important}
+html body #modalbody .v70-hs p,html body #modalbody .v70-hs li{text-align:left!important;text-align-last:auto!important}
 .v70-hs h4{margin:10px 0 0;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:#e8bf6f}
 .v70-hs h4 small{display:block;margin-top:3px;text-transform:none;letter-spacing:0;font-weight:400;font-size:12.5px;opacity:.75;color:inherit}
 .v70-hs-dau{display:grid;grid-template-columns:120px 1fr;gap:20px;align-items:center;padding:18px;border:1px solid rgba(217,180,110,.4);border-radius:14px;
@@ -103,3 +103,9 @@ body.theme-light .v70-td li.xong b{color:#2f7a3d}
  .v70-thang{grid-template-columns:repeat(2,1fr)}
  .v70-cach b{display:block}
 }
+
+/* V7.4: ảnh cấp bậc (static/v70/cap/<mã>.webp, 256×256) — ở cỡ nhỏ phóng to quanh khuôn mặt cho dễ nhận */
+.v70-cap-anh img{transform:scale(1.45);transform-origin:50% 36%}
+.v70-thang-anh{width:64px!important;height:64px!important}
+.v70-thang-anh img{transform:scale(1.25);transform-origin:50% 36%}
+.v70-cap-anh,.v70-thang-anh,.v70-hs-anh{background-color:#3a2a12}
