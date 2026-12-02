@@ -248,3 +248,12 @@ Theo yêu cầu chủ dự án (ra mắt 22/12/2026). Chi tiết SEO và việc 
 - **Chân trang** `footer.hls-chan` chèn ở build, `v69.js` chuyển vào `.main`; liên kết mục ứng dụng mở trong trang (`data-app`). Thuộc tính `data-vs-exam-linked` chặn v411.js nhân bản mục “Sách giáo khoa”.
 - **Chữ nội bộ:** thêm vào `XUAT_BAN`; `XOA_CAU` bỏ 16 câu ghi chú biên tập; v59.js bỏ “Viết lại bằng lời mới”.
 - **Máy chủ CMS:** `/nhan-vat/{slug}` → 301 `/nhan-vat-lich-su/{slug}/`. **Nginx** (`tools/vps/nginx-hoclichsu.conf`): gzip, lưu đệm `static/v69/`, kiểu tệp llms.txt — cần dán lại vào aaPanel.
+
+### V6.9b (01/12/2026, nhánh `claude/email-lien-he`) — Tốc độ tải trang (theo PageSpeed của chủ dự án: mobile 53, desktop 73)
+Không đổi giao diện: ảnh chụp so sánh 9 màn hình không khác pixel nào, không lỗi JS.
+- **Mã chạy `defer`:** `tach_ma()` đổi mọi khối JS (nhúng hoặc `src`) trong `<body>` thành `<script defer>` theo đúng thứ tự; script chỉnh giao diện sáng/tối chạy ngay sau `<body>` để không nháy màu.
+- **Một tệp CSS gộp** (208 KB, đúng thứ tự `<style>`/`<link>` của tài liệu, `url()` viết lại theo vị trí mới); **12 font** base64 tách ra `static/v69/font/*.woff2`; nạp sớm (`preload`) Be Vietnam Pro 400 (tiếng Việt + Latin).
+- **Ảnh lớn → WebP:** `nen_anh()` — GIF linh vật trợ lý 323 KB → WebP động 67 KB (cao 288 px, hiển thị tối đa 110 px); 4 ảnh nền PNG/WebP lớn nén lại 83–126 KB. Cần Pillow (pages.yml cài trước bước dựng).
+- **Chống nhảy bố cục (CLS):** chỗ giữ sẵn cho `#yearNav:empty`, `#timeline:empty`; tiêu đề thư pháp cố định cao 1,15em; trang bài dựng sẵn có lớp `view-full` (cỡ mặc định của app) — desktop CLS trang bài 0,374 → 0,034.
+- **Đo tại máy (Lighthouse 12, gzip):** trang chủ mobile 0,37 → 0,66 (FCP 4,2 → 1,8 s; LCP 6,6 → 4,3 s; TBT 2.270 → 790 ms; 30 → 1 tệp chặn hiển thị), desktop 0,94 → 0,96. Trang bài (Hồ Chí Minh): desktop 0,98, mobile ~0,5, SEO/A11y 100.
+- **Còn lại (giới hạn của app khoá giao diện):** ~800 KB JS + ~7.700 nút DOM của V4.1 (TBT mobile); trên trang bài, app vẽ lại cửa sổ hồ sơ sau khi chạy xong JS nên LCP mobile tính theo lần vẽ lại (~5 s trên máy chậm). Muốn hạ tiếp phải để app dùng lại nội dung dựng sẵn thay vì vẽ lại — đụng mã giao diện, chờ chủ dự án đồng ý.
