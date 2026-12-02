@@ -181,3 +181,29 @@ html body #modalbody .v70-xh th:first-child,html body #modalbody .v70-xh td.stt{
 .v70-xh-c{display:flex;align-items:center;gap:8px;line-height:1.2}
 .v70-xh-c .v70-xh-anh{margin-right:0;flex:0 0 auto}
 @media (max-width:760px){.v70-xh-c{gap:5px}}
+
+/* V8.2: huy hiệu Tam khôi cho ba hạng đầu + biệt danh */
+.v70-xh td.stt img.v70-xh-khoi{display:block;width:46px;height:58px;margin:-6px auto;filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+.v70-xh td.ten em{display:block;font-style:normal;font-weight:600;font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-top:2px}
+.v70-xh tr.h1 td.ten em{color:#b8861f}.v70-xh tr.h2 td.ten em{color:#7d8790}.v70-xh tr.h3 td.ten em{color:#a5602f}
+.v70-xh tr.h1 td{background:rgba(226,181,74,.16)}
+.v70-xh tr.h2 td{background:rgba(176,186,196,.16)}
+.v70-xh tr.h3 td{background:rgba(194,122,67,.13)}
+.v70-xh tr.h1 td.stt{box-shadow:inset 4px 0 0 #d9a93e}.v70-xh tr.h2 td.stt{box-shadow:inset 4px 0 0 #a9b2bb}.v70-xh tr.h3 td.stt{box-shadow:inset 4px 0 0 #b8733f}
+.v70-xh tr.h1 td.ten{font-size:15.5px}
+body:not(.theme-light) .v70-xh tr.h1 td.ten em{color:#f0cd7e}body:not(.theme-light) .v70-xh tr.h2 td.ten em{color:#c9d0d6}body:not(.theme-light) .v70-xh tr.h3 td.ten em{color:#e0a274}
+.v70-xh-bd{display:grid;gap:6px;max-width:920px;padding:12px 14px;border-radius:10px;border:1px solid rgba(217,180,110,.35);box-sizing:border-box}
+.v70-xh-bd label{font-weight:600;font-size:13.5px}
+.v70-xh-bd div{display:flex;gap:8px;flex-wrap:wrap}
+.v70-xh-bd input{flex:1 1 200px;min-width:0;font:inherit;font-size:14px;padding:8px 12px;border-radius:9px;border:1px solid rgba(217,180,110,.55);background:rgba(255,255,255,.06);color:inherit}
+.v70-xh-bd input:focus{outline:2px solid #e8bf6f;outline-offset:1px}
+.v70-xh-bd button{font:inherit;font-weight:600;padding:8px 18px;border-radius:9px;border:1px solid #c99a4a;background:#c99a4a;color:#1b1408;cursor:pointer}
+.v70-xh-bd button:disabled{opacity:.6;cursor:default}
+.v70-xh-bd small{font-size:12.5px;opacity:.75}
+.v70-xh-bd small.loi{opacity:1;color:#e0705a}
+body.theme-light .v70-xh-bd input{background:#fff}
+body.theme-light .v70-xh-bd small.loi{color:#b3412e}
+@media (max-width:760px){.v70-xh td.stt img.v70-xh-khoi{width:32px;height:40px}}
+.v70-xh th:first-child,.v70-xh td.stt{width:60px;padding-left:6px!important;padding-right:6px!important}
+.v70-xh td.stt img.v70-xh-khoi{max-width:none}
+@media (max-width:760px){.v70-xh th:first-child,.v70-xh td.stt{width:42px;padding-left:3px!important;padding-right:3px!important}}

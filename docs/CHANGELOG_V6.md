@@ -466,10 +466,18 @@ trong Hồ sơ học tập thêm thẻ xem bảng xếp hạng top 50 (STT, Tên
 - `GET /api/v6/tien-do/xep-hang`: top 50 (hạng, tên hiển thị, cấp bậc + ảnh, EXP), số người đang học, vị trí của mình (nếu đăng nhập).
   Cùng EXP: ai đạt trước xếp trên. Chỉ tài khoản Thành viên đang hoạt động (quản trị, biên tập không tính — tài khoản thử nghiệm).
   Tên trông như email chỉ hiện phần trước @. Kết quả giữ 30 giây trong bộ nhớ.
-- `POST /api/v6/tien-do/xep-hang {an: true|false}`: thành viên tự ẩn/hiện tên (bảng `xep_hang_an`). Chính sách riêng tư cập nhật.
-- Giao diện (`static/v70.js|css`): Hồ sơ học tập có hai thẻ **📜 Hồ sơ của tôi** / **🏆 Bảng xếp hạng**; ba hạng đầu huy chương vàng, bạc, đồng;
+- `POST /api/v6/tien-do/xep-hang {an?: bool, biet_danh?: str}`: thành viên tự ẩn/hiện tên, đặt biệt danh. Chính sách riêng tư cập nhật.
+- Giao diện (`static/v70.js|css`): Hồ sơ học tập có hai thẻ **📜 Hồ sơ của tôi** / **🏆 Bảng xếp hạng**; ba hạng đầu huy hiệu Tam khôi (dưới);
   dòng của mình tô sáng; ngoài top 50 hiện “Bạn đang đứng thứ N”; khách thấy nút Đăng ký / Đăng nhập. Mở thẳng: `#bang-xep-hang`.
 - “Cách nhận EXP” trong hồ sơ viết lại theo quy tắc mới.
+
+**Biệt danh + huy hiệu Tam khôi (bổ sung theo yêu cầu chủ dự án cùng ngày)**
+- Thành viên tự đặt **biệt danh** hiện trên bảng (ô dưới bảng xếp hạng; để trống = tên tài khoản). 2–24 ký tự (chữ, số, khoảng trắng, . ' - _),
+  phải có chữ cái; không trùng biệt danh người khác (không phân biệt hoa thường); chặn từ thô tục, email, địa chỉ web, tên mạo danh Ban biên tập;
+  đổi tối đa 5 lần / ngày. Bảng `xep_hang_cai_dat` (an, biet_danh) thay cho `xep_hang_an`.
+- Ba hạng đầu mang **huy hiệu Tam khôi** thay số thứ tự: đài hoa văn mây vàng / bạc / đồng, dải lụa đỏ, lòng sơn son chữ số Hán trang trọng
+  壹 · 貳 · 參, hạng nhất thêm hỏa châu; dưới tên ghi “Đệ nhất / nhị / tam danh”, dòng tô màu kim loại tương ứng.
+  Ảnh `static/v70/hang/hang-1..3.svg` vẽ bằng `tools/ve_huy_hieu_top.py` (chữ chuyển thành nét từ Noto Serif CJK Bold — SIL OFL, không cần phông Hán trên máy người xem).
 
 **Giao diện khác**
 - Ảnh cấp bậc (huy hiệu, hồ sơ, thang khoa cử, bảng xếp hạng) có viền vàng + quầng sáng; cấp chưa đạt chỉ xám ảnh, viền vẫn vàng.

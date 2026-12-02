@@ -8,7 +8,8 @@
    4. Hồ sơ học tập (cửa sổ hồ sơ của app): cấp bậc, thang 10 cấp, tiến độ theo loại và theo triều đại, cách nhận EXP,
       đăng ký / đăng nhập để lưu lâu dài. Mở bằng liên kết bất kỳ có data-v70-ho-so hoặc #ho-so-hoc-tap.
    5. V8.2 (03/12/2026): thẻ “Bảng xếp hạng” trong Hồ sơ học tập — top 50 người học (STT, tên, cấp bậc, EXP) từ
-      /api/v6/tien-do/xep-hang, vị trí của mình, tuỳ chọn ẩn tên. Mở thẳng bằng #bang-xep-hang hoặc data-v70-xep-hang. */
+      /api/v6/tien-do/xep-hang, vị trí của mình, tự đặt biệt danh, tuỳ chọn ẩn tên. Ba hạng đầu mang huy hiệu Tam khôi
+      (static/v70/hang/hang-1..3.svg, vẽ bằng tools/ve_huy_hieu_top.py). Mở thẳng bằng #bang-xep-hang hoặc data-v70-xep-hang. */
 (function () {
   'use strict';
   const T = () => window.HLS_TIEN_DO;
@@ -21,6 +22,7 @@
     ['hcm', 'chu-tich-ho-chi-minh/', 'Cuộc đời Chủ tịch Hồ Chí Minh'],
     ['bai-hoc', 'sach-giao-khoa-lich-su/', 'Bài học Sách giáo khoa'],
   ];
+  const DANH = ['', 'Đệ nhất danh', 'Đệ nhị danh', 'Đệ tam danh'];
   const anhCap = (c) => (c && c.anh ? '<img src="' + esc(c.anh) + '" alt="" loading="lazy">' : '<span class="v70-an">' + (c ? c.bac || '' : '') + '</span>');
 
   /* ---------- 1. Huy hiệu cấp bậc ---------- */
@@ -148,6 +150,7 @@
         else chonThe(goc, x.dataset.v70Tab);
       });
       goc.addEventListener('change', (ev) => { if (ev.target.matches('[data-v70-an]')) doiAn(goc, !ev.target.checked, ev.target); });
+      goc.addEventListener('submit', (ev) => { if (ev.target.matches('[data-v70-bd]')) { ev.preventDefault(); luuBietDanh(goc, ev.target); } });
       if (the === 'xep-hang') chonThe(goc, 'xep-hang');
     });
   }
@@ -176,18 +179,33 @@
     let h = '<p class="v70-xh-dau">Top ' + (top.length || 50) + ' người học nhiều nhất · ' + so(j.so_nguoi || 0) + ' thành viên đang học. Cùng EXP thì ai đạt trước xếp trên.</p>';
     if (!top.length) h += '<p class="v70-xh-chu">Bảng vàng còn trống — hãy là người đầu tiên ghi danh!</p>';
     else h += '<div class="v70-xh-khung"><table class="v70-xh"><thead><tr><th scope="col">STT</th><th scope="col">Tên</th><th scope="col">Cấp bậc</th><th scope="col">EXP</th></tr></thead><tbody>'
-      + top.map((x) => '<tr class="' + (x.hang <= 3 ? 'h' + x.hang : '') + (x.toi ? ' toi' : '') + '"><td class="stt"><span>' + x.hang + '</span></td><td class="ten">' + esc(x.ten) + (x.toi ? ' <small>(bạn)</small>' : '') + '</td>'
+      + top.map((x) => '<tr class="' + (x.hang <= 3 ? 'h' + x.hang : '') + (x.toi ? ' toi' : '') + '"><td class="stt">'
+        + (x.hang <= 3 ? '<img class="v70-xh-khoi" src="static/v70/hang/hang-' + x.hang + '.svg" alt="Hạng ' + x.hang + ' · ' + DANH[x.hang] + '" title="' + DANH[x.hang] + '" width="44" height="55">' : '<span>' + x.hang + '</span>')
+        + '</td><td class="ten">' + esc(x.ten) + (x.toi ? ' <small>(bạn)</small>' : '') + (x.hang <= 3 ? '<em>' + DANH[x.hang] + '</em>' : '') + '</td>'
         + '<td class="cap"><span class="v70-xh-c"><span class="v70-xh-anh">' + anhCap(x.cap) + '</span><span>' + esc(x.cap.ten) + '</span></span></td><td class="exp">' + so(x.exp) + '</td></tr>').join('')
       + '</tbody></table></div>';
     if (toi && toi.tinh) {
       if (toi.an) h += '<p class="v70-xh-toi">Tên bạn đang ẩn khỏi bảng xếp hạng · ' + so(toi.exp) + ' EXP.</p>';
       else if (!toi.hang) h += '<p class="v70-xh-toi">Bạn chưa có EXP — đọc một bài, xem một sa bàn để ghi danh lên bảng.</p>';
       else if (toi.hang > top.length) h += '<p class="v70-xh-toi">Bạn đang đứng thứ <b>' + so(toi.hang) + '</b> với <b>' + so(toi.exp) + ' EXP</b> — học thêm để vào top ' + top.length + '!</p>';
-      h += '<label class="v70-xh-an"><input type="checkbox" data-v70-an' + (toi.an ? '' : ' checked') + '> Hiện tên tôi trên bảng xếp hạng</label>';
+      h += '<form class="v70-xh-bd" data-v70-bd><label for="v70BietDanh">Biệt danh trên bảng xếp hạng</label>'
+        + '<div><input id="v70BietDanh" name="bd" maxlength="24" autocomplete="nickname" value="' + esc(toi.biet_danh || '') + '" placeholder="' + esc(toi.ten || 'Tên tài khoản') + '">'
+        + '<button type="submit">Lưu</button></div><small data-v70-bd-tb>' + (toi.biet_danh ? 'Bảng đang hiện biệt danh của bạn. Xoá trống rồi Lưu để dùng lại tên tài khoản.' : 'Chưa đặt: bảng hiện tên tài khoản. 2–24 ký tự, ví dụ “Sĩ tử Lam Sơn”.') + '</small></form>'
+        + '<label class="v70-xh-an"><input type="checkbox" data-v70-an' + (toi.an ? '' : ' checked') + '> Hiện tên tôi trên bảng xếp hạng</label>';
     } else if (toi) h += '<p class="v70-xh-toi">Tài khoản quản trị, biên tập không tính vào bảng xếp hạng.</p>';
     else h += '<div class="v70-hs-tk khach"><p><b>Đăng ký thành viên</b> để ghi tên lên bảng vàng cùng mọi người.</p>'
       + (window.HLS_TK ? '<div><button type="button" data-v70-tk="dang-ky">Đăng ký</button><button type="button" data-v70-tk="dang-nhap" class="phu">Đăng nhập</button></div>' : '') + '</div>';
     return h;
+  }
+  async function luuBietDanh(goc, f) {
+    const o = f.querySelector('input'), nut = f.querySelector('button'), tb = f.querySelector('[data-v70-bd-tb]');
+    nut.disabled = true; tb.className = '';
+    try {
+      const r = await fetch(T().goc + 'api/v6/tien-do/xep-hang', { method: 'POST', credentials: 'same-origin', headers: { 'x-hls': '1', 'content-type': 'application/json' }, body: JSON.stringify({ biet_danh: o.value.trim() }) });
+      const j = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(j.detail || 'Chưa lưu được, bạn thử lại sau nhé.');
+      taiXepHang(goc.querySelector('[data-v70-the="xep-hang"]'));
+    } catch (e) { tb.textContent = e.message; tb.className = 'loi'; nut.disabled = false; }
   }
   async function doiAn(goc, an, o) {
     o.disabled = true;

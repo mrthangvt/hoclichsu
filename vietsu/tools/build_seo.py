@@ -508,8 +508,8 @@ bằng nút <em>Cài đặt cookie</em> ở chân trang.</li>
 và tiến độ học tập (bài đã đọc, EXP, cấp bậc) để bạn học tiếp trên nhiều thiết bị. Nếu bạn chọn <em>Tiếp tục với Google</em>, chúng tôi chỉ nhận
 họ tên, email và mã định danh tài khoản Google — không nhận mật khẩu Google. Email chỉ dùng để đăng nhập và gửi thư đặt lại mật khẩu khi bạn yêu cầu.
 Học sinh nhỏ tuổi nên đăng ký khi có sự đồng ý của cha mẹ hoặc người giám hộ.</li>
-<li><strong>Bảng xếp hạng</strong>: thành viên có EXP được ghi <em>tên hiển thị</em>, cấp bậc và số EXP trên bảng xếp hạng top 50
-(không hiện email). Bạn có thể ẩn tên mình bất cứ lúc nào: Hồ sơ học tập → Bảng xếp hạng → bỏ chọn “Hiện tên tôi trên bảng xếp hạng”.</li>
+<li><strong>Bảng xếp hạng</strong>: thành viên có EXP được ghi <em>biệt danh</em> (nếu bạn đặt) hoặc tên tài khoản, cấp bậc và số EXP
+trên bảng xếp hạng top 50 (không hiện email). Bạn có thể đặt biệt danh hoặc ẩn tên mình bất cứ lúc nào: Hồ sơ học tập → Bảng xếp hạng.</li>
 <li><strong>Tài khoản biên tập viên</strong>: email, tên và mật khẩu đã băm của thành viên Ban biên tập, dùng để đăng nhập trang quản trị.</li></ul>
 <h2>3. Chúng tôi không làm</h2>
 <ul><li>Không bán, không cho thuê, không trao đổi dữ liệu cá nhân.</li>

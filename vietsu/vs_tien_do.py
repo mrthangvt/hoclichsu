@@ -14,13 +14,15 @@ V8.2 (03/12/2026):
   - Chỉ nhận khóa có trong bảng EXP (bỏ EXP mặc định cho đường dẫn lạ — bảng xếp hạng công khai, không để tự chế khóa
     lấy điểm). Thêm bài mới → chạy lại tools/xuat_bang_exp.py.
   - Tối đa TOI_DA_EXP_MOI_NGAY EXP / tài khoản / ngày; phần vượt trả về "hoan" để trình duyệt gửi lại hôm sau.
-  - Bảng xếp hạng top 50 (GET /api/v6/tien-do/xep-hang); thành viên có thể ẩn tên mình khỏi bảng.
+  - Bảng xếp hạng top 50 (GET /api/v6/tien-do/xep-hang); thành viên tự đặt BIỆT DANH hiện trên bảng (không đặt: tên
+    tài khoản) hoặc ẩn hẳn khỏi bảng (POST, bảng xep_hang_cai_dat).
 """
 from __future__ import annotations
 
 import json
 import re
 import threading
+import unicodedata
 import time
 from datetime import datetime, timezone
 
@@ -28,7 +30,7 @@ from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
-from vs_core import STATIC, db, now
+from vs_core import STATIC, RateLimiter, db, now
 from vs_taikhoan import can_vai_tro, tai_khoan_hien_tai
 
 router = APIRouter()
@@ -101,10 +103,13 @@ def init_tien_do() -> None:
             PRIMARY KEY (tai_khoan_id, khoa)
         );
         CREATE INDEX IF NOT EXISTS tien_do_luc ON tien_do(tai_khoan_id, luc);
-        CREATE TABLE IF NOT EXISTS xep_hang_an (
+        CREATE TABLE IF NOT EXISTS xep_hang_cai_dat (
             tai_khoan_id INTEGER PRIMARY KEY REFERENCES tai_khoan(id) ON DELETE CASCADE,
+            an INTEGER NOT NULL DEFAULT 0,
+            biet_danh TEXT,
             luc TEXT NOT NULL
         );
+        CREATE UNIQUE INDEX IF NOT EXISTS xep_hang_biet_danh ON xep_hang_cai_dat(biet_danh COLLATE NOCASE) WHERE biet_danh IS NOT NULL;
         """)
     _bang["mtime"] = None
     bang()                              # đọc bảng + tính lại EXP đã lưu nếu bảng đổi khi máy chủ tắt
@@ -223,11 +228,12 @@ def _xep_hang() -> dict:
             return _xh
         with db() as con:
             rows = con.execute("""
-                SELECT t.id, t.ten, SUM(d.exp) s, MAX(d.luc) l FROM tien_do d JOIN tai_khoan t ON t.id = d.tai_khoan_id
-                WHERE t.trang_thai = 'hoat-dong' AND t.vai_tro = 'thanh-vien'
-                  AND t.id NOT IN (SELECT tai_khoan_id FROM xep_hang_an)
+                SELECT t.id, COALESCE(c.biet_danh, t.ten) ten, c.biet_danh IS NOT NULL bd, SUM(d.exp) s, MAX(d.luc) l
+                FROM tien_do d JOIN tai_khoan t ON t.id = d.tai_khoan_id
+                LEFT JOIN xep_hang_cai_dat c ON c.tai_khoan_id = t.id
+                WHERE t.trang_thai = 'hoat-dong' AND t.vai_tro = 'thanh-vien' AND COALESCE(c.an, 0) = 0
                 GROUP BY t.id HAVING s > 0 ORDER BY s DESC, l ASC, t.id ASC""").fetchall()
-        ds = [(r["id"], r["ten"], r["s"]) for r in rows]
+        ds = [(r["id"], r["ten"] if r["bd"] else _ten_cong_khai(r["ten"]), r["s"]) for r in rows]
         _xh.update(luc=time.time(), ds=ds, vi_tri={r[0]: i + 1 for i, r in enumerate(ds)})
         return _xh
 
@@ -244,38 +250,74 @@ def xep_hang(request: Request):
     """Top 50 người học: hạng, tên hiển thị, cấp bậc, EXP. Kèm vị trí của chính mình nếu đã đăng nhập."""
     B = bang()
     xh = _xep_hang()
-    top = [{"hang": i + 1, "ten": _ten_cong_khai(ten), "exp": s, "cap": cap_cua(s, B), "toi": False}
+    top = [{"hang": i + 1, "ten": ten, "exp": s, "cap": cap_cua(s, B), "toi": False}
            for i, (_, ten, s) in enumerate(xh["ds"][:XEP_HANG_SO])]
     body = {"top": top, "so_nguoi": len(xh["ds"]), "toi": None}
     tk = tai_khoan_hien_tai(request)
     if tk:
         with db() as con:
-            an = con.execute("SELECT 1 FROM xep_hang_an WHERE tai_khoan_id=?", (tk["id"],)).fetchone() is not None
+            cd = con.execute("SELECT an, biet_danh FROM xep_hang_cai_dat WHERE tai_khoan_id=?", (tk["id"],)).fetchone()
+            an, biet_danh = bool(cd and cd["an"]), (cd["biet_danh"] if cd else None)
             tong = con.execute("SELECT COALESCE(SUM(exp), 0) FROM tien_do WHERE tai_khoan_id=?", (tk["id"],)).fetchone()[0]
         hang = xh["vi_tri"].get(tk["id"])
         if not hang and not an and tong > 0 and tk["vai_tro"] == "thanh-vien":
             hang = 1 + sum(1 for _, _, s in xh["ds"] if s > tong)     # vừa có EXP, bảng giữ trong bộ nhớ chưa kịp làm mới
         if hang and hang <= XEP_HANG_SO:
             top[hang - 1]["toi"] = True
-        body["toi"] = {"hang": hang, "exp": tong, "an": an, "tinh": tk["vai_tro"] == "thanh-vien"}
+        body["toi"] = {"hang": hang, "exp": tong, "an": an, "tinh": tk["vai_tro"] == "thanh-vien",
+                       "biet_danh": biet_danh, "ten": _ten_cong_khai(tk["ten"])}
     return JSONResponse(body, headers={"Cache-Control": "no-store"})
 
 
-class AnIn(BaseModel):
-    an: bool
+class CaiDatIn(BaseModel):
+    an: bool | None = None
+    biet_danh: str | None = Field(default=None, max_length=100)    # "" = bỏ biệt danh, dùng lại tên tài khoản
+
+
+BIET_DANH_RE = re.compile(r"^[\w .'\-]{2,24}$")
+# Từ thô tục / mạo danh hay gặp (so khớp trên chữ thường; viết tắt so theo từng từ). Quản trị khóa tài khoản nếu lọt.
+TU_CAM = ("địt", "lồn", "cặc", "buồi", "đéo", "fuck", "shit", "porn")            # cấm cả khi nằm trong từ khác
+TU_TAT_CAM = {"đụ", "đĩ", "đm", "đcm", "dm", "dmm", "dcm", "vcl", "vl", "clgt", "cl", "cc", "loz", "sex"}  # chỉ khi đứng riêng (“đụng”, “đĩa” vẫn được)
+TEN_GIU = ("admin", "quản trị", "quan tri", "ban biên tập", "ban bien tap", "học lịch sử", "hoc lich su", "hoclichsu", "moderator")
+doi_biet_danh = RateLimiter(5, 86400)          # 5 lần đổi / ngày / tài khoản
+
+
+def kiem_biet_danh(s: str) -> str:
+    s = unicodedata.normalize("NFC", " ".join(str(s).split()))
+    if not BIET_DANH_RE.match(s) or not re.search(r"[^\W\d_]", s):      # phải có ít nhất một chữ cái
+        raise HTTPException(400, "Biệt danh dài 2–24 ký tự, gồm chữ, số, khoảng trắng và . ' - _")
+    thuong = s.lower()
+    if any(x in thuong for x in TU_CAM) or set(re.split(r"[\s.'\-_]+", thuong)) & TU_TAT_CAM:
+        raise HTTPException(400, "Biệt danh có từ không phù hợp. Bạn chọn biệt danh khác nhé.")
+    if any(x in thuong for x in TEN_GIU):
+        raise HTTPException(400, "Biệt danh này dành cho Ban biên tập. Bạn chọn biệt danh khác nhé.")
+    if "@" in s or re.search(r"https?|www\.|\.(com|vn|net)\b", thuong):
+        raise HTTPException(400, "Biệt danh không được chứa email hay địa chỉ trang web.")
+    return s
 
 
 @router.post("/api/v6/tien-do/xep-hang")
-def an_xep_hang(item: AnIn, request: Request):
-    """Thành viên tự ẩn / hiện tên mình trên bảng xếp hạng."""
+def cai_dat_xep_hang(item: CaiDatIn, request: Request):
+    """Thành viên tự đặt biệt danh hiện trên bảng xếp hạng, hoặc ẩn / hiện tên mình."""
     tk = can_vai_tro(request)
     with db() as con:
-        if item.an:
-            con.execute("INSERT OR IGNORE INTO xep_hang_an (tai_khoan_id, luc) VALUES (?, ?)", (tk["id"], now()))
-        else:
-            con.execute("DELETE FROM xep_hang_an WHERE tai_khoan_id=?", (tk["id"],))
+        cd = con.execute("SELECT an, biet_danh FROM xep_hang_cai_dat WHERE tai_khoan_id=?", (tk["id"],)).fetchone()
+        an = bool(cd and cd["an"]) if item.an is None else item.an
+        biet_danh = cd["biet_danh"] if cd else None
+        if item.biet_danh is not None:
+            moi = kiem_biet_danh(item.biet_danh) if item.biet_danh.strip() else None
+            if moi != biet_danh:
+                if not doi_biet_danh.hit("bd:%d" % tk["id"]):
+                    raise HTTPException(429, "Bạn đã đổi biệt danh nhiều lần hôm nay. Mai thử lại nhé.")
+                if moi and con.execute("SELECT 1 FROM xep_hang_cai_dat WHERE biet_danh = ? COLLATE NOCASE AND tai_khoan_id != ?",
+                                       (moi, tk["id"])).fetchone():
+                    raise HTTPException(409, "Biệt danh này đã có người dùng. Bạn chọn biệt danh khác nhé.")
+                biet_danh = moi
+        con.execute("""INSERT INTO xep_hang_cai_dat (tai_khoan_id, an, biet_danh, luc) VALUES (?, ?, ?, ?)
+                       ON CONFLICT(tai_khoan_id) DO UPDATE SET an=excluded.an, biet_danh=excluded.biet_danh, luc=excluded.luc""",
+                    (tk["id"], int(an), biet_danh, now()))
     _xh["luc"] = 0
-    return {"ok": True, "an": item.an}
+    return {"ok": True, "an": an, "biet_danh": biet_danh}
 
 
 @router.get("/api/v6/tien-do/thong-ke")
