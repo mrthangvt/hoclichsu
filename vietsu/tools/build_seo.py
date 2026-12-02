@@ -504,13 +504,19 @@ loại thiết bị, khu vực truy cập ở mức tổng hợp — giúp chún
 bằng nút <em>Cài đặt cookie</em> ở chân trang.</li>
 <li><strong>Nhật ký máy chủ</strong>: địa chỉ IP, thời điểm, trang được yêu cầu — lưu ngắn hạn để vận hành và chống tấn công.</li>
 <li><strong>Bộ nhớ trên trình duyệt của bạn</strong> (localStorage): giao diện sáng/tối, lựa chọn cookie, tiến độ làm bài — chỉ nằm trên máy bạn.</li>
+<li><strong>Tài khoản thành viên</strong> (không bắt buộc, chỉ khi bạn đăng ký): họ tên, email, mật khẩu đã băm (không ai đọc được, kể cả chúng tôi)
+và tiến độ học tập (bài đã đọc, EXP, cấp bậc) để bạn học tiếp trên nhiều thiết bị. Nếu bạn chọn <em>Tiếp tục với Google</em>, chúng tôi chỉ nhận
+họ tên, email và mã định danh tài khoản Google — không nhận mật khẩu Google. Email chỉ dùng để đăng nhập và gửi thư đặt lại mật khẩu khi bạn yêu cầu.
+Học sinh nhỏ tuổi nên đăng ký khi có sự đồng ý của cha mẹ hoặc người giám hộ.</li>
 <li><strong>Tài khoản biên tập viên</strong>: email, tên và mật khẩu đã băm của thành viên Ban biên tập, dùng để đăng nhập trang quản trị.</li></ul>
 <h2>3. Chúng tôi không làm</h2>
 <ul><li>Không bán, không cho thuê, không trao đổi dữ liệu cá nhân.</li>
-<li>Không cố ý thu thập dữ liệu cá nhân của trẻ em. Học sinh dùng trang không cần cung cấp bất kỳ thông tin nào.</li>
+<li>Không bắt buộc cung cấp dữ liệu cá nhân: học sinh dùng toàn bộ nội dung mà không cần tài khoản; tài khoản chỉ để lưu tiến độ học.</li>
 <li>Không dùng dữ liệu để quảng cáo nhắm mục tiêu.</li></ul>
 <h2>4. Bên thứ ba</h2>
-<p>Google Analytics (Google LLC) xử lý dữ liệu đo lường khi bạn đồng ý, theo chính sách của Google. Máy chủ của {TEN} đặt tại Việt Nam.</p>
+<p>Google Analytics (Google LLC) xử lý dữ liệu đo lường khi bạn đồng ý, theo chính sách của Google. Đăng nhập bằng Google và thư đặt lại
+mật khẩu (gửi qua Gmail) cũng do Google xử lý theo chính sách của Google. Máy chủ của {TEN} đặt tại Việt Nam.</p>
+<p>Muốn xóa tài khoản và toàn bộ tiến độ học tập, gửi yêu cầu từ email đã đăng ký tới {em}.</p>
 <h2>5. Quyền của bạn</h2>
 <p>Bạn có quyền được biết, đồng ý hoặc rút lại sự đồng ý, truy cập, chỉnh sửa, xóa dữ liệu cá nhân của mình và khiếu nại theo quy định
 của pháp luật. Gửi yêu cầu tới {em}; chúng tôi trả lời trong thời hạn luật định.</p>

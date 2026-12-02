@@ -91,3 +91,22 @@ body.theme-light .v61-tk-menu a,body.theme-light .v61-tk-menu button{color:#3d31
 /* ---------- Mã QR thật trỏ tới hoclichsu.com ---------- */
 .v25-qr-placeholder.v61-qr{padding:4px!important;background:#fff!important;border:0!important}
 .v25-qr-placeholder.v61-qr img{width:100%;height:auto;display:block;border-radius:4px}
+/* V7.2: Quên mật khẩu, Đặt mật khẩu mới, Tiếp tục với Google */
+.v61-hop .gt{margin:0;font-size:14px;color:#5a4630;line-height:1.5}
+.v61-hop .gg{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px;border:1px solid #d6bea0;border-radius:10px;background:#fff;
+ color:#2b241c;font:inherit;font-weight:600;font-size:15px;cursor:pointer}
+.v61-hop .gg:hover{background:#f7efe2}
+.v61-hop .hoac{display:flex;align-items:center;gap:10px;margin-top:12px;color:#8b7a66;font-size:12px}
+.v61-hop .hoac::before,.v61-hop .hoac::after{content:"";flex:1;height:1px;background:#e2d3bd}
+.v61-hop .o-quen{margin:-4px 0 0;text-align:right;font-size:13px}
+.v61-hop .o-quen a{color:#8a5a12;font-weight:600;text-decoration:none}
+.v61-hop .o-quen a:hover{text-decoration:underline}
+.v61-hop p.o-quen[data-o="quen"]{text-align:center;margin:0}
+.v61-hop .ok{color:#2f7a3d;font-size:14px;margin:0;line-height:1.45}.v61-hop .ok:empty{display:none}
+.v61-hop .gui:disabled{opacity:.6;cursor:default}
+/* V7.2: điện thoại — khách chỉ thấy “Đăng nhập” (hộp có sẵn thẻ Đăng ký) để thanh trên cùng không chèn mất logo */
+@media (max-width:760px){
+ .v61-tk #v61DangKy,.v61-tk #v61DangKy+.ngan{display:none}
+ .v61-tk{padding:0 2px}
+ .v61-tk a,.v61-tk button{padding:6px 7px;font-size:12.5px}
+}

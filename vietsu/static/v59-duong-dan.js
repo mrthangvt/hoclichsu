@@ -6,6 +6,8 @@
    - Mở thẳng một địa chỉ: trang trung gian (do tools/build_duong_dan.py tạo, có ảnh chia sẻ riêng)
      chuyển về trang chủ kèm ?p=<đường dẫn>; tệp này đọc ?p, đặt lại địa chỉ và mở đúng mục.
    - window.HLS_DUONG_DAN.tatCa() liệt kê mọi đường dẫn để công cụ dựng trang chia sẻ dùng. */
+// V7.2: giữ phần # lúc mở trang (liên kết đặt lại mật khẩu, kết quả đăng nhập Google) trước khi định tuyến đổi địa chỉ — v61.js đọc.
+try{window.HLS_HASH0=location.hash;}catch(_){}
 (function(){
 'use strict';
 const WEB=['http:','https:'].includes(location.protocol);

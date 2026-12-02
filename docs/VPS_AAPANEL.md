@@ -74,3 +74,40 @@ Kiểm tra trước khi giao (27/11/2026): chạy máy chủ đúng lệnh và b
 aaPanel: `/admin`, `/admin/avatar`, giao diện admin, `/api/…` 200; Host lạ bị chặn (400); sửa logo/slogan ghi vào `data/` bền,
 không đụng file trong mã nguồn; tải ảnh nhân vật lên → trang chính hiện ảnh mới qua `/static/uploads/…`; trang tĩnh, đường dẫn rõ ràng,
 ảnh chia sẻ không đổi.
+
+## Gửi thư (quên mật khẩu) và đăng nhập bằng Google — V7.2 (02/12/2026)
+Mã đã có sẵn (`vietsu/vs_thu.py`, `vietsu/vs_dang_nhap_them.py`); **chưa cấu hình thì giao diện tự ẩn** nút Google và liên kết “Quên mật khẩu?”.
+Cấu hình bằng cách thêm dòng vào `/www/hoclichsu-du-lieu/.env` rồi chạy trong aaPanel → Terminal:
+`cd /www/hoclichsu-api && docker compose up -d` (tạo lại container với biến mới, dữ liệu giữ nguyên).
+Kiểm tra: `curl -s https://hoclichsu.com/api/v6/tk-cau-hinh` → `{"google":true,"quen_mat_khau":true}`.
+
+### A. Gửi thư bằng Gmail (mật khẩu ứng dụng)
+1. Đăng nhập Gmail `truongthangadw@gmail.com` → https://myaccount.google.com/security → bật **Xác minh 2 bước** (nếu chưa).
+2. Mở https://myaccount.google.com/apppasswords → tên ứng dụng `Hoc Lich Su` → **Tạo** → chép mã 16 ký tự (chỉ hiện một lần).
+3. Thêm vào `.env`:
+   ```
+   HLS_SMTP_HOST=smtp.gmail.com
+   HLS_SMTP_PORT=465
+   HLS_SMTP_USER=truongthangadw@gmail.com
+   HLS_SMTP_PASS=mã-16-ký-tự
+   HLS_SMTP_FROM=Học Lịch Sử <truongthangadw@gmail.com>
+   ```
+   Gmail cá nhân gửi được khoảng 500 thư/ngày — đủ cho thư đặt lại mật khẩu. Sau này muốn gửi từ `@hoclichsu.com` thì đổi sang dịch vụ
+   gửi thư (Brevo, Amazon SES, Zoho…) — chỉ đổi 5 dòng trên.
+
+### B. Đăng nhập bằng Google
+1. https://console.cloud.google.com → tạo dự án `Hoc Lich Su`.
+2. **Google Auth Platform → Branding** (màn hình đồng ý): tên ứng dụng *Học Lịch Sử*, email hỗ trợ, logo, trang chủ `https://hoclichsu.com`,
+   chính sách bảo mật `https://hoclichsu.com/chinh-sach-bao-mat/`, điều khoản `https://hoclichsu.com/dieu-khoan-su-dung/`,
+   miền được phép `hoclichsu.com`. **Audience**: External → **Publish app** (In production). Chỉ dùng quyền `openid email profile`
+   (không nhạy cảm) nên không phải chờ Google duyệt bảo mật.
+3. **Clients → Create client** → loại *Web application*:
+   - Authorized JavaScript origins: `https://hoclichsu.com`
+   - Authorized redirect URIs: `https://hoclichsu.com/api/v6/google/ve`
+4. Chép **Client ID** và **Client secret** vào `.env`:
+   ```
+   HLS_GOOGLE_CLIENT_ID=….apps.googleusercontent.com
+   HLS_GOOGLE_CLIENT_SECRET=GOCSPX-…
+   ```
+Cách chạy: nút “Tiếp tục với Google” → trang chọn tài khoản của Google → quay về đúng trang đang xem, đã đăng nhập. Email chưa có tài khoản
+→ tạo Thành viên mới; email đã đăng ký bằng mật khẩu → đăng nhập vào chính tài khoản đó. Tiến độ học (EXP) của khách được gộp vào tài khoản.
