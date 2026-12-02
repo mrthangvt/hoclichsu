@@ -378,3 +378,17 @@ Lịch sử 12 Nâng cao (Lịch sử 9 mã TCVN3 → chuyển Unicode). Giữ m
 - Không đổi giao diện, không đổi dữ liệu JSON; `tools/build_sgk_bai.py` → `muc-luc.json` 41 bài (lớp 6 + lớp 8).
 - Đã thử: Chrome 1280 px và 420 px — bài mở đúng, ghi chú đánh số, không lỗi JavaScript.
 
+
+## V7.8 (02/12/2026, nhánh `claude/sgk-lop-9`) — Sách giáo khoa lớp 9: bài đầy đủ cho 21 bài + 3 chủ đề chung
+Tiếp yêu cầu chủ dự án (02/12): “bổ sung lại các lớp 8-9-11-12, biên tập nội dung vào”. Cách làm như V7.7: giữ mục lục **Kết nối tri thức**,
+nguồn trích dẫn có số trang là SGK chương trình 2006 (Lịch sử 9; Lịch sử 11, 12 Nâng cao; NXB GDVN tái bản 2014) và *Lịch sử Việt Nam* 15 tập (Viện Sử học, 2017).
+
+- **Bài viết**: `vietsu/static/v71/sgk/lop9/bai-01.html` … `bai-21.html`, `bai-cd1.html` (Đô thị, phần 2), `bai-cd2.html` (Văn minh châu thổ, phần 2),
+  `bai-cd3.html` (Biển Đông, phần 2) — 2.508–2.895 chữ/bài, 8–11 ghi chú nguồn/bài, viết lại bằng lời văn riêng; địa danh theo đơn vị hành chính sau sáp nhập 2025.
+- Ba chủ đề chung không lặp lại lớp 8: CĐ1 đô thị thế kỉ XVII – XVIII → thời Pháp thuộc → Đổi mới (LSVN t4 tr.221–230, t7 tr.142–147, t13 tr.153–154);
+  CĐ2 trị thủy, khẩn hoang thời Nguyễn, Nam Kỳ thời Pháp thuộc, thủy lợi sau 1975 (LSVN t5 tr.267–293, t7 tr.103, t8 tr.135, t14 tr.387, t15 tr.255);
+  CĐ3 giải phóng Trường Sa 1975, đấu tranh ngoại giao – pháp lí, các vùng biển theo Công ước Luật Biển 1982 và Luật Biển Việt Nam 2012 (LSVN t13 tr.536–540, t14 tr.355–357, t15 tr.363).
+- Bỏ các số liệu không kiểm chứng được trong nguồn (vd. lạm phát 1986 chỉ ghi “20%/tháng” theo Lịch sử 12 NC tr.280–281).
+- Bài 15 nhắc sa bàn Điện Biên Phủ (nút đã có trong `sgk_kntt_lop9.json`). Không đổi giao diện, không đổi dữ liệu JSON;
+  `tools/build_sgk_bai.py` → `muc-luc.json` 65 bài (lớp 6, 8, 9).
+- Đã thử bản dựng: bài mở đúng từ menu và từ đường dẫn `/sach-giao-khoa-lich-su/lop-9/…`, ghi chú đánh số, không lỗi JavaScript.
