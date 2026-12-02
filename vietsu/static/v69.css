@@ -4,7 +4,8 @@
    2) Chân trang: liên kết các mục, Giới thiệu, Liên hệ, Chính sách bảo mật, Điều khoản, Cài đặt cookie (v69.js đặt vào cuối cột nội dung). */
 
 /* ---------- 1. Tài khoản ---------- */
-#v26AuthButton,.v61-tk:not(:has(#v61TkTen)){display:none!important}
+/* V7.2 (02/12/2026): khách thấy lại nút Đăng ký | Đăng nhập (đã có EXP, quên mật khẩu, đăng nhập Google). Chỉ ẩn nút cũ V2.6 trước khi v61.js thay. */
+#v26AuthButton{display:none!important}
 
 /* ---------- 2. Chân trang ---------- */
 .hls-chan{margin:56px 0 0;padding:28px 4px 96px;border-top:1px solid rgba(214,172,92,.28);color:#b9c3c4;font-size:14px;line-height:1.7}

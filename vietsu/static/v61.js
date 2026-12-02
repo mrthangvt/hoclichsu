@@ -156,43 +156,71 @@ function veNutTk(){
   document.body.appendChild(h);h.querySelector('.dong').onclick=()=>h.remove();h.onclick=e=>{if(e.target===h)h.remove();};
   h.querySelector('#v61Ra2').onclick=async()=>{try{await goi('/api/v6/dang-xuat',{});}catch(_){}location.reload();};};
 }
-function moHop(che){
+// V7.2: thêm Quên mật khẩu (thư đặt lại), Đặt mật khẩu mới (liên kết #dat-lai=…), Tiếp tục với Google.
+// Nút Google và liên kết Quên mật khẩu chỉ hiện khi máy chủ đã cấu hình (GET /api/v6/tk-cau-hinh, vs_dang_nhap_them.py).
+let CH=null;
+async function cauHinh(){if(CH)return CH;try{CH=await goi('/api/v6/tk-cau-hinh');}catch(_){CH={};}return CH;}
+const LOI_GG={huy:'Bạn đã hủy đăng nhập bằng Google.',phien:'Phiên đăng nhập Google đã hết hạn — hãy thử lại.',email:'Tài khoản Google này chưa xác minh email.',
+ khoa:'Tài khoản đang bị khóa.',nhieu:'Đăng ký quá nhiều lần — thử lại sau một giờ.',google:'Không đăng nhập được bằng Google — hãy thử lại.'};
+const G_SVG='<svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.3l7.9 6.1C12.4 13.7 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.1 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.4c-.5 2.9-2.2 5.3-4.6 6.9l7.4 5.7c4.3-4 6.9-9.9 6.9-17.1z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.1C1 16.6 0 20.2 0 24s1 7.4 2.6 10.7l7.9-6.1z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.4-5.7c-2.1 1.4-4.8 2.3-8.5 2.3-6.3 0-11.6-4.2-13.5-10l-7.9 6.1C6.6 42.6 14.6 48 24 48z"/></svg>';
+function chao(ten,moi){const t=document.createElement('div');t.className='v61-goi-y hien';t.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:130';
+ t.textContent=(moi?'Chào mừng ':'Xin chào ')+ten+'!';document.body.appendChild(t);setTimeout(()=>t.remove(),2500);}
+function boHash(){try{history.replaceState(history.state,'',location.pathname+location.search);}catch(_){}}
+function moHop(che,maDatLai,loiDau){
  if(!WEB){alert('Đăng ký và đăng nhập dùng trên hoclichsu.com.');return;}
  document.querySelector('.v61-hop')?.remove();
  const h=document.createElement('div');h.className='v61-hop';h.setAttribute('role','dialog');h.setAttribute('aria-modal','true');
  h.innerHTML='<form novalidate><button type="button" class="dong" aria-label="Đóng">✕</button><h3>Tài khoản Học Lịch Sử</h3>'+
-  '<div class="tab"><button type="button" data-c="dang-nhap">Đăng nhập</button><button type="button" data-c="dang-ky">Đăng ký</button></div>'+
-  '<label class="o-ten">Họ tên<input name="ten" autocomplete="name"></label>'+
-  '<label>Email<input name="email" type="email" autocomplete="email" required></label>'+
-  '<label>Mật khẩu<input name="mat_khau" type="password" required></label>'+
-  '<label class="o-ten">Nhập lại mật khẩu<input name="mat_khau_2" type="password" autocomplete="new-password"></label>'+
-  '<p class="phu o-ten">Mật khẩu ít nhất 10 ký tự, có chữ hoa, chữ thường và số.</p>'+
+  '<div class="tab" data-o="dang-nhap dang-ky"><button type="button" data-c="dang-nhap">Đăng nhập</button><button type="button" data-c="dang-ky">Đăng ký</button></div>'+
+  '<p class="gt" data-o="quen">Nhập email đã đăng ký. Chúng tôi sẽ gửi liên kết để bạn đặt mật khẩu mới.</p>'+
+  '<p class="gt" data-o="dat-lai">Đặt mật khẩu mới cho tài khoản của bạn. Sau khi đổi, các thiết bị khác sẽ được đăng xuất.</p>'+
+  '<div class="o-gg" data-o="dang-nhap dang-ky" data-can="google"><button type="button" class="gg">'+G_SVG+'<span>Tiếp tục với Google</span></button><div class="hoac"><span>hoặc dùng email</span></div></div>'+
+  '<label data-o="dang-ky">Họ tên<input name="ten" autocomplete="name"></label>'+
+  '<label data-o="dang-nhap dang-ky quen">Email<input name="email" type="email" autocomplete="email" required></label>'+
+  '<label data-o="dang-nhap dang-ky dat-lai"><span class="nhan-mk">Mật khẩu</span><input name="mat_khau" type="password" required></label>'+
+  '<p class="o-quen" data-o="dang-nhap" data-can="quen_mat_khau"><a href="#" class="quen">Quên mật khẩu?</a></p>'+
+  '<label data-o="dang-ky dat-lai">Nhập lại mật khẩu<input name="mat_khau_2" type="password" autocomplete="new-password"></label>'+
+  '<p class="phu" data-o="dang-ky dat-lai">Mật khẩu ít nhất 10 ký tự, có chữ hoa, chữ thường và số.</p>'+
   '<input class="bay" name="web" tabindex="-1" autocomplete="off" aria-hidden="true">'+
-  '<p class="loi" role="alert"></p><button class="gui" type="submit"></button>'+
-  '<p class="phu" style="text-align:center">Thành viên sẽ gửi được bài viết về Học Lịch Sử (sắp có).</p></form>';
+  '<p class="loi" role="alert"></p><p class="ok" role="status"></p><button class="gui" type="submit"></button>'+
+  '<p class="o-quen" data-o="quen"><a href="#" class="ve">← Quay lại đăng nhập</a></p>'+
+  '<p class="phu" data-o="dang-nhap dang-ky" style="text-align:center">Thành viên được lưu EXP, cấp bậc và tiến độ học trên mọi thiết bị.</p></form>';
  document.body.appendChild(h);
- const f=h.querySelector('form');
+ const f=h.querySelector('form'),loi=f.querySelector('.loi'),ok=f.querySelector('.ok'),gui=f.querySelector('.gui');
+ const NUT={'dang-nhap':'Đăng nhập','dang-ky':'Tạo tài khoản','quen':'Gửi thư đặt lại mật khẩu','dat-lai':'Đổi mật khẩu và đăng nhập'};
  const dat=c=>{che=c;h.querySelectorAll('.tab button').forEach(b=>b.classList.toggle('dang',b.dataset.c===c));
-  h.querySelectorAll('.o-ten').forEach(x=>x.hidden=c!=='dang-ky');f.mat_khau.autocomplete=c==='dang-ky'?'new-password':'current-password';
-  f.querySelector('.gui').textContent=c==='dang-ky'?'Tạo tài khoản':'Đăng nhập';f.querySelector('.loi').textContent='';
-  (c==='dang-ky'?f.ten:f.email).focus();};
+  h.querySelectorAll('[data-o]').forEach(x=>{x.hidden=!x.dataset.o.split(' ').includes(c)||!!(x.dataset.can&&!(CH&&CH[x.dataset.can]));});
+  f.mat_khau.autocomplete=c==='dang-nhap'?'current-password':'new-password';
+  f.querySelector('.nhan-mk').textContent=c==='dat-lai'?'Mật khẩu mới':'Mật khẩu';
+  gui.textContent=NUT[c];gui.disabled=false;loi.textContent='';ok.textContent='';
+  const o=c==='dang-ky'?f.ten:c==='dat-lai'?f.mat_khau:f.email;try{o.focus();}catch(_){}};
  h.querySelectorAll('.tab button').forEach(b=>b.onclick=()=>dat(b.dataset.c));
+ f.querySelector('.quen').onclick=e=>{e.preventDefault();dat('quen');};
+ f.querySelector('.ve').onclick=e=>{e.preventDefault();dat('dang-nhap');};
+ f.querySelector('.gg').onclick=()=>{location.href=(window.HLS_GOC||'/')+'api/v6/google?ve='+encodeURIComponent(location.pathname);};
  const dong=()=>{h.remove();document.removeEventListener('keydown',phim);};
  const phim=e=>{if(e.key==='Escape')dong();};document.addEventListener('keydown',phim);
  h.querySelector('.dong').onclick=dong;h.onclick=e=>{if(e.target===h)dong();};
- f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));const loi=f.querySelector('.loi');loi.textContent='';
+ const vao=(tk,moi)=>{TOI=tk;dong();veNutTk();
+  try{window.dispatchEvent(new CustomEvent('hls:tai-khoan',{detail:TOI}));}catch(_){}   // V7.0: gộp tiến độ học tập khách vào tài khoản
+  chao(TOI.ten,moi);};
+ f.onsubmit=async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(f));loi.textContent='';ok.textContent='';
   try{
    if(che==='dang-ky'){
     if(!d.ten.trim())throw new Error('Nhập họ tên.');
     if(d.mat_khau!==d.mat_khau_2)throw new Error('Hai lần nhập mật khẩu không khớp.');
-    TOI=(await goi('/api/v6/dang-ky',{ten:d.ten,email:d.email,mat_khau:d.mat_khau,web:d.web})).tai_khoan;
-   }else TOI=(await goi('/api/v6/dang-nhap',{email:d.email,mat_khau:d.mat_khau})).tai_khoan;
-   dong();veNutTk();
-   try{window.dispatchEvent(new CustomEvent('hls:tai-khoan',{detail:TOI}));}catch(_){}   // V7.0: gộp tiến độ học tập khách vào tài khoản
-   const t=document.createElement('div');t.className='v61-goi-y hien';t.style.cssText='position:fixed;top:20px;left:50%;transform:translateX(-50%);z-index:130';
-   t.textContent=(che==='dang-ky'?'Chào mừng ':'Xin chào ')+TOI.ten+'!';document.body.appendChild(t);setTimeout(()=>t.remove(),2500);
-  }catch(err){loi.textContent=err.message;}};
+    vao((await goi('/api/v6/dang-ky',{ten:d.ten,email:d.email,mat_khau:d.mat_khau,web:d.web})).tai_khoan,true);
+   }else if(che==='quen'){
+    if(!d.email.trim())throw new Error('Nhập email đã đăng ký.');
+    gui.disabled=true;const j=await goi('/api/v6/quen-mat-khau',{email:d.email});ok.textContent=j.thong_bao||'Đã gửi thư.';gui.textContent='Đã gửi';
+   }else if(che==='dat-lai'){
+    if(d.mat_khau!==d.mat_khau_2)throw new Error('Hai lần nhập mật khẩu không khớp.');
+    const j=await goi('/api/v6/dat-lai-mat-khau',{ma:maDatLai,mat_khau:d.mat_khau});boHash();vao(j.tai_khoan,false);
+   }else vao((await goi('/api/v6/dang-nhap',{email:d.email,mat_khau:d.mat_khau})).tai_khoan,false);
+  }catch(err){gui.disabled=false;loi.textContent=err.message;}};
  dat(che);
+ if(loiDau)loi.textContent=loiDau;
+ cauHinh().then(()=>{if(document.body.contains(h)){const l=loi.textContent;dat(che);loi.textContent=l;}});
 }
 // V7.0: mã khác (static/v70.js) mở hộp đăng nhập / đăng ký, biết ai đang đăng nhập.
 window.HLS_TK={toi:()=>TOI,mo:c=>moHop(c||'dang-nhap')};
@@ -200,7 +228,11 @@ async function caiTaiKhoan(){
  veNutTk();
  if(!WEB)return;
  try{const j=await goi('/api/v6/toi');if(j&&j.tai_khoan){TOI=j.tai_khoan;veNutTk();}}catch(_){}
- if(location.hash==='#dang-ky'||location.hash==='#dang-nhap')moHop(location.hash.slice(1));
+ const hs=location.hash||window.HLS_HASH0||'';
+ if(hs==='#dang-ky'||hs==='#dang-nhap')moHop(hs.slice(1));
+ else if(hs.startsWith('#dat-lai=')){const ma=hs.slice(9);boHash();moHop('dat-lai',ma);}            // liên kết trong thư quên mật khẩu
+ else if(hs.startsWith('#dang-nhap-loi=')){const m=hs.slice(15);boHash();moHop('dang-nhap',null,LOI_GG[m]||LOI_GG.google);}
+ else if((hs==='#chao'||hs==='#chao-moi')&&TOI){boHash();chao(TOI.ten,hs==='#chao-moi');}   // vừa đăng nhập bằng Google
 }
 
 /* ================= 5. QR + hướng dẫn cài đặt ================= */

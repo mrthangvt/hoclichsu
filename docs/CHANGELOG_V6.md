@@ -312,3 +312,19 @@ viết **bài dài 2.500–4.000 chữ có ghi nguồn**, làm theo từng lớp
 - **Tư liệu**: các PDF SGK lớp 8, 9, 11, 12 mới cập nhật trên ổ là **bộ Chân trời sáng tạo, bản mẫu một phần** (lớp 8 hết tr. 51, lớp 9 hết tr. 74,
   lớp 11, 12 vài bài đầu) → chỉ dùng đối chiếu; lớp 7 (KNTT, đủ sách) làm đợt sau, rồi 8–12.
 - Đã thử: Chrome 1280 px và 390 px — 20 bài mở đúng, ghi chú, liên kết, nút sa bàn; không lỗi JavaScript.
+
+## V7.2 (02/12/2026, nhánh `claude/tai-khoan-quen-mk`) — Đăng ký mở lại, quên mật khẩu, đăng nhập bằng Google
+Theo yêu cầu chủ dự án.
+- **Nút Đăng ký | Đăng nhập** hiện lại cho khách (bỏ quy tắc ẩn của V6.9 trong `v69.css`); điện thoại chỉ hiện “Đăng nhập” (hộp có thẻ Đăng ký) để không chèn logo.
+- **Quên mật khẩu** (`vs_dang_nhap_them.py`, `vs_thu.py`): `POST /api/v6/quen-mat-khau` gửi thư có liên kết `https://hoclichsu.com/#dat-lai=<mã>`
+  (60 phút, dùng 1 lần, chỉ lưu băm SHA-256; trả cùng một câu dù email có hay không; 5 yêu cầu/giờ/IP, 3 thư/giờ/email);
+  `POST /api/v6/dat-lai-mat-khau` đổi mật khẩu, đăng xuất mọi thiết bị, đăng nhập luôn. Gửi bằng SMTP (Gmail + mật khẩu ứng dụng).
+- **Tiếp tục với Google** (OAuth 2.0 luồng mã): `GET /api/v6/google?ve=` → Google → `GET /api/v6/google/ve` (state + nonce trong cookie 10 phút,
+  kiểm aud/iss/exp/email_verified; quay lại chỉ đường dẫn trong trang). Email mới → tạo Thành viên; email đã có → đăng nhập tài khoản đó; bảng `tai_khoan_google`.
+  Lỗi quay về `#dang-nhap-loi=<mã>` (hộp đăng nhập báo lỗi tiếng Việt), thành công `#chao` / `#chao-moi` (lời chào).
+- `GET /api/v6/tk-cau-hinh` → giao diện chỉ hiện nút Google / “Quên mật khẩu?” khi máy chủ đã cấu hình.
+- `v61.js` hộp tài khoản 4 chế độ (đăng nhập, đăng ký, quên, đặt lại); `v59-duong-dan.js` giữ `#…` lúc mở trang (`HLS_HASH0`) trước khi định tuyến.
+- Chính sách bảo mật: thêm tài khoản thành viên, tiến độ học, đăng nhập Google, thư đặt lại mật khẩu, yêu cầu xóa tài khoản.
+- **Cấu hình trên VPS**: `docs/VPS_AAPANEL.md` › “Gửi thư … và đăng nhập bằng Google”.
+- Đã thử: đăng ký → đăng xuất → quên mật khẩu → mở liên kết trong thư → đặt mật khẩu mới → đăng nhập; dùng lại liên kết → 410;
+  Google (giả lập Google): tạo mới, đăng nhập lần 2, gộp email đã đăng ký, state sai, aud sai, email chưa xác minh, chống chuyển hướng ra ngoài.
