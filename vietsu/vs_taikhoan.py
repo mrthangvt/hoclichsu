@@ -31,6 +31,7 @@ VAI_TRO_SUA = ("quan-tri", "bien-tap")
 EMAIL_RE = re.compile(r"^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,24}$")
 SECURE = SITE_URL.startswith("https://")
 dang_ky_limiter = RateLimiter(5, 3600)   # 5 tài khoản mới / giờ / IP
+sai_theo_email = RateLimiter(10, 900)   # V7.6: 10 lần sai mật khẩu / 15 phút / email
 
 
 def init_tai_khoan() -> None:
@@ -284,11 +285,16 @@ def dang_nhap(item: DangNhapIn, request: Request):
     ip = client_ip(request)
     if auth_fail_limiter.count(ip) >= auth_fail_limiter.limit:
         raise HTTPException(429, "Đăng nhập sai quá nhiều lần. Thử lại sau 15 phút.")
+    email = item.email.strip().lower()
+    # V7.6: chặn dò mật khẩu một tài khoản từ nhiều IP (mạng botnet): 10 lần sai / 15 phút / email.
+    if sai_theo_email.count("e:" + email) >= sai_theo_email.limit:
+        raise HTTPException(429, "Tài khoản này nhập sai mật khẩu quá nhiều lần. Thử lại sau 15 phút hoặc dùng “Quên mật khẩu?”.")
     with db() as con:
-        r = con.execute("SELECT * FROM tai_khoan WHERE email=?", (item.email.strip().lower(),)).fetchone()
+        r = con.execute("SELECT * FROM tai_khoan WHERE email=?", (email,)).fetchone()
         ok = bool(r) and dung_mat_khau(item.mat_khau, r["mat_khau"])
         if not ok:
             auth_fail_limiter.hit(ip)
+            sai_theo_email.hit("e:" + email)
             raise HTTPException(403, "Email hoặc mật khẩu không đúng.")
         if r["trang_thai"] != "hoat-dong":
             raise HTTPException(403, "Tài khoản đang bị khóa.")
@@ -380,6 +386,8 @@ def sua_tai_khoan(tk_id: int, item: SuaTaiKhoanIn, request: Request):
         if item.mat_khau:
             kiem_mat_khau(item.mat_khau)
             con.execute("UPDATE tai_khoan SET mat_khau=? WHERE id=?", (bam_mat_khau(item.mat_khau), tk_id))
+            if tk_id != tk["id"]:   # V7.6: quản trị đặt mật khẩu mới cho người khác → đăng xuất mọi thiết bị của người đó
+                con.execute("DELETE FROM phien WHERE tai_khoan_id=?", (tk_id,))
             con.execute("DELETE FROM phien WHERE tai_khoan_id=?", (tk_id,)); doi.append("đặt lại mật khẩu")
         ghi_nhat_ky(con, tk, "sua-tai-khoan", f"{r['email']}: {', '.join(doi)}", request)
     return {"ok": True}
