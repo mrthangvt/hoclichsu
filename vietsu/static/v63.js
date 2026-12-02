@@ -67,7 +67,7 @@ function capNhat(){
  if(bat&&!dangBat)window.scrollTo(0,0);
  dangBat=bat;
  document.body.classList.toggle('v63-kg',bat);
- if(!bat)document.body.classList.remove('v63-mo');
+ if(!bat&&document.body.classList.contains('v63-mo'))document.body.classList.remove('v63-mo');
  if(bat){taoThanh();doKichThuoc();capNhatChu();}
  const m=banDo();
  // Chỉ đụng tới bản đồ khi thật sự đổi chế độ (hoặc bản đồ vừa nạp xong). Gọi map.resize() mỗi lần

@@ -281,3 +281,9 @@ Tổng hiện có 8.586 EXP (617 bài sau khi gộp 6 bài trùng tên, 12 sa b�
 - Khách → đăng nhập: tiến độ trên máy gửi gộp vào tài khoản; đăng xuất: xoá tiến độ của tài khoản khỏi máy.
 
 **Ảnh cấp bậc:** đặt `static/v70/cap/<mã>.webp|png|jpg` rồi chạy lại `tools/xuat_bang_exp.py`; chưa có ảnh thì hiện huy hiệu tròn vàng ghi số bậc.
+
+### V7.0a (02/12/2026, nhánh `claude/sua-treo-bao-tang`) — Sửa treo trang khi vào Bảo tàng quân sự
+Chủ dự án báo: trên điện thoại vào menu Bảo tàng là treo. Nguyên nhân (từ V6.9): `v69.js` ẩn chân trang khi Bảo tàng hiện bằng
+`chan.hidden = …` trong bộ theo dõi thuộc tính `hidden` của cả trang; gán `hidden = true` lần nữa vẫn sinh bản ghi thay đổi → bộ theo dõi
+tự gọi lại không dừng, trang đứng (cả máy tính). Sửa: chỉ gán khi giá trị đổi. Kèm: `v63.js` chỉ bỏ lớp `v63-mo` khi đang có (tránh vòng lặp mỗi khung hình).
+Đã thử: Chrome giả lập điện thoại và máy tính — bấm Bảo tàng mở bình thường, trang vẫn phản hồi, bảo tàng 3D chạy.
