@@ -38,7 +38,8 @@ export function createAudio(){
     fileSrc:null,
     get on(){return on},
     enable(v){on=v;if(v&&!AC)build();if(AC){if(v)AC.resume();else AC.suspend()}},
-    music(k,pos,vol,gen=0){if(!AC)return;const m=musLoad(k);if(!m.buf)return;if(!m.g){m.g=AC.createGain();m.g.gain.value=0;m.g.connect(master)}
+    music(k,pos,vol,gen=0){if(!AC)return;if(pos===undefined){const m=MUS[k];if(m){musStop(m);if(m.buf&&!m.src){m.buf=null;delete MUS[k]}}return}   // undefined: giải phóng bộ nhớ bài đã qua
+      const m=musLoad(k);if(!m.buf)return;if(!m.g){m.g=AC.createGain();m.g.gain.value=0;m.g.connect(master)}
       if(!on||pos==null||pos<0||pos>=m.buf.duration-.2||vol<=.001){musStop(m);return}
       const cur=m.src?AC.currentTime-m.t0:-99;if(!m.src||m.gen!==gen||Math.abs(cur-pos)>6){m.gen=gen;if(m.src){try{m.src.stop()}catch(e){}}const s=AC.createBufferSource();s.buffer=m.buf;s.connect(m.g);s.start(0,pos);m.src=s;m.t0=AC.currentTime-pos}
       m.g.gain.setTargetAtTime(vol,AC.currentTime,.3)},

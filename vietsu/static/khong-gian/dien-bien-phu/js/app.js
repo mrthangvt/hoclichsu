@@ -63,11 +63,11 @@ function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpReq
 const parse=buf=>new Promise((res,rej)=>loader.parse(buf,'',res,rej));
 const json=u=>fetch(u).then(r=>r.json());
 const imgTex=(buf,type='image/jpeg')=>new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([buf],{type}));new THREE.TextureLoader().load(url,t=>{URL.revokeObjectURL(url);res(t)},undefined,rej)});
-const [gS,gM,gN,gL,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,kM24,kGMC,kJEEP,kC47]=await Promise.all([
+const [gS,gM,gN,gL,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,kM24,kGMC,kJEEP,kC47]=await Promise.all([
   fetchBuf(ASSETS.static,'static').then(parse),fetchBuf(ASSETS.mau,'mau').then(parse),fetchBuf(ASSETS.nhanvat,'nhanvat').then(parse),fetchBuf(ASSETS.linh,'linh').then(parse),fetchBuf(ASSETS.phap,'phap').then(parse),fetchBuf(ASSETS.giap,'giap').then(parse),fetchBuf(ASSETS.xucdat,'xucdat').then(parse),fetchBuf(ASSETS.caymau,'caymau').then(parse),fetchBuf(ASSETS.hq,'hq').then(parse),
   fetchBuf(ASSETS.matdat,'matdat').then(imgTex),fetchBuf(ASSETS.dat,'dat').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.datn,'datn').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.cay,'cay').then(b=>new Int16Array(b)),json(ASSETS.caymeta),
   json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json'),
-  fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),
+  fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),json('data/clips_ngoi.json').catch(()=>[]),
   ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null}))
 ]).catch(e=>{$('loadtxt').textContent=e.message;throw e});
 $('loadtxt').textContent='Đang dựng sa bàn…';
@@ -194,7 +194,9 @@ function patch(mat,kind){const m=mat.clone();const prev=mat.onBeforeCompile&&(ma
       .replace('void main() {','void main() {\n{vec2 d=vWp.xz-uRw.xy;float a=dot(d,uRw.zw),b=abs(d.x*uRw.w-d.y*uRw.z);if(a>-90.&&a<'+(RW.L+90).toFixed(1)+'&&b<'+RW.half.toFixed(1)+')discard;}\n'+(kind==='kc'?'if(vKc<uT)discard;':'if(distance(vWp.xz,uC)>uR)discard;'))};
   m.customProgramCacheKey=()=>'p'+kind+(prev?'e':'')+(mat.userData.khoa||'');return m}
 function patchObj(o,kind){if(!o)return null;const U=[];o.traverse(c=>{if(c.isMesh){if(Array.isArray(c.material))c.material=c.material.map(x=>{const p=patch(x,kind);U.push(p.userData.u);return p});else{c.material=patch(c.material,kind);U.push(c.material.userData.u)}}});return U}
-const REV_FR=[...(patchObj(CAT.wire,'r')||[])],REV_VN=[];let KC_MAX=0;const SITES=SC.cu_diem;
+const REV_FR=[...(patchObj(CAT.wire,'r')||[])],REV_VN=[];
+// dây thép gai: lưới là các dải tam giác dẹt — đứng gần trông như mảng đen; cho mảnh, xám kim loại và hơi trong để đọc như cuộn dây
+if(CAT.wire)CAT.wire.traverse(o=>{if(o.isMesh&&o.material){o.material.color&&o.material.color.set(0x77706a);o.material.transparent=true;o.material.opacity=.45;o.material.depthWrite=false}});let KC_MAX=0;const SITES=SC.cu_diem;
 // hào cũ xuất từ Blender (Hao_Phap: gờ bao cát nổi trên mặt đất; Hao_QDND_BaoVay) bỏ đi, dựng lại trong js/hao.js theo ảnh hiện vật
 if(CAT.trench_fr)world.remove(CAT.trench_fr);if(CAT.trench_vn)world.remove(CAT.trench_vn);CAT.trench_fr=CAT.trench_vn=null;
 // hầm hào chi tiết các cứ điểm: ẩn bao cát, cọc chống, ván lót cũ (đã thay), giữ biển báo bãi mìn
@@ -272,14 +274,19 @@ const mapCard=(()=>{const cv=document.createElement('canvas');cv.width=1024;cv.h
 /* ---------------- mô hình mẫu + nhân vật có hoạt hình ---------------- */
 const MAU={};for(const o of gM.scene.children)MAU[o.name]=o;
 // pháo kéo lên dốc: dùng model M2A1 mới (cùng quy ước hướng) thay mẫu M101 cũ; thêm các mẫu khí tài vào thư viện mẫu
-for(const n in KT)MAU[n]=KT[n];if(kC47){const c=kC47.scene;c.name='MayBay_C47_Kho';c.rotation.set(0,Math.PI/2,0);const w=new THREE.Group();w.name='MayBay_C47_Kho';w.add(c);MAU.MayBay_C47_Kho=w;}   /* C-47 kho: mũi +X như mẫu máy bay cũ */
+for(const n in KT)MAU[n]=KT[n];if(kGMC){const w=new THREE.Group();w.name='XeGMC_Kho';w.add(kGMC.scene.clone(true));MAU.XeGMC_Kho=w}   /* GMC kho mũi +Z: dùng cho đoàn quân trở về (C10) */
+if(kC47){const c=kC47.scene;c.name='MayBay_C47_Kho';c.rotation.set(0,Math.PI/2,0);const w=new THREE.Group();w.name='MayBay_C47_Kho';w.add(c);MAU.MayBay_C47_Kho=w;}   /* C-47 kho: mũi +X như mẫu máy bay cũ */
 if(KT.KT_Phao_M2A1_105)MAU.Phao_M101_105=KT.KT_Phao_M2A1_105;
 function mau(name){const o=MAU[name];if(!o)return new THREE.Group();const c=o.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);return c}
 const CLIPS={};for(const c of gN.animations)CLIPS[c.name]=c;
 const CLIPS_L={};for(const c of gL.animations)CLIPS_L[c.name]=c;
+// 02/12/2026: bộ đội mới (Tripo, hình tượng ĐBP 1954) gắn vào khung xương Thành cổ đã khớp lại theo người mới — hông thấp hơn khung cũ
+// (0,923 lần): động tác lấy từ nguồn khung cũ (đào đất, ngồi kiểu Thành cổ) phải hạ độ cao hông theo tỉ lệ này
+const HIP_K=0.923;function hipScale(c){for(const tr of c.tracks)if(/Hips\.position$/.test(tr.name))for(let i=0;i<tr.values.length;i++)tr.values[i]*=HIP_K;return c}
+for(const j of (CLIPS_NGOI||[]))CLIPS_L[j.name]=hipScale(THREE.AnimationClip.parse(j));
 const CLIPS_P={};for(const c of gP.animations)CLIPS_P[c.name]=c;
 // Đại tướng (model mới) + động tác chỉ sa bàn / đứng nghe; dùng chung khung xương với bộ đội
-for(const c of gX.animations)CLIPS_L[c.name]=c;   // động tác xúc đất (Mixamo → khung xương bộ đội)
+for(const c of gX.animations)CLIPS_L[c.name]=hipScale(c);   // động tác xúc đất (Mixamo → khung xương bộ đội)
 const CLIPS_G={};for(const c of gG.animations){CLIPS_G[c.name]=c;if(!CLIPS_L[c.name])CLIPS_L[c.name]=c}
 // súng trường mới (model anh gửi) thay cho súng cũ của bộ đội: cùng hệ trục (nòng -Y), dùng chung lưới với súng lính Pháp
 (()=>{let gp=null;gP.scene.traverse(o=>{if(!gp&&o.isMesh&&/Sung/.test(o.name+(o.parent?o.parent.name:'')))gp=o});const gb=gL.scene.getObjectByName('SungTruong_1954');if(!gp||!gb)return;
@@ -288,7 +295,7 @@ const CLIPS_G={};for(const c of gG.animations){CLIPS_G[c.name]=c;if(!CLIPS_L[c.n
 // lính Pháp: rig riêng (người lính Thành cổ), chỉ dùng động tác của chính rig này
 const MAPP={ngoi:'P_NgoiNghi',gac:'NupQuanSat',tu_binh:'DiKhom_TaiCho',chay:'P_ChayToi',ChayToi_TaiCho:'P_ChayToi',di_bo:'P_DiCamSung',DiCamSung_TaiCho:'P_DiCamSung',dung:'P_DungNgam',NgoiNghi:'QuyNghi',VuonLay:'DungNgam',KeoVat:'DiKhom_TaiCho',DungNapDan:'DungNgam',NamNapDan:'NupQuanSat',keo_nang:'DiKhom_TaiCho',day:'DiKhom_TaiCho'};
 const MAPL={chay:'ChayToi_TaiCho',di_bo:'DiCamSung_TaiCho',dung:'DungNgam',keo_nang:'KeoVat',day:'DiKhom_TaiCho',keo_day:'KeoVat',day_xe:'DiCamSung_TaiCho'};
-const SRC={dancong:{g:gN,clips:CLIPS,show:['DanCong_Mesh'],s:1.66/1.81},daituong:{g:gG,clips:CLIPS_G,show:['DaiTuong_V2'],s:1.68/1.75,map:{dung:'ChiTaySaBan',VuonLay:'ChiTaySaBan'},own:true},
+const SRC={dancong:{g:gN,clips:CLIPS,show:['DanCong_Mesh'],s:1.66/1.81},daituong:{g:gG,clips:CLIPS_G,show:['DaiTuong_V2'],s:1.64/1.70,map:{dung:'ChiTaySaBan',VuonLay:'ChiTaySaBan'},own:true},
   bodoi:{g:gL,clips:CLIPS_L,show:['QDND_V2_Nguoi','SungTruong_1954'],s:1.64/1.70,map:MAPL},linhphap:{g:gP,clips:CLIPS_P,show:['VNCH_V2_Nguoi','Sung_M16_Phap'],s:1.72/1.74,map:MAPP,own:true}};
 const XCLIP={};function xclip(n){if(XCLIP[n])return XCLIP[n];const c=CLIPS_L[n]||CLIPS[n];if(!c)return null;const k=c.clone();k.tracks=k.tracks.filter(t=>!/\.position$/.test(t.name));XCLIP[n]=k;return k}
 // hiệu chỉnh súng theo từng động tác (tính trong Blender): nòng hướng về tay trái khi cầm 2 tay, áp vai khi quỳ/đứng bắn,
@@ -406,6 +413,9 @@ const RAINSCR=(()=>{const u={uT:{value:0},uI:{value:0},uA:{value:1.7}};const m=n
 function resize(){const w=innerWidth,h=innerHeight;RAINSCR.uA.value=w/h;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
 addEventListener('resize',resize);resize();
 const audio=createAudio();audio.fileSrc={chim:ASSETS.chim,xuan:ASSETS.xuan,gp:ASSETS.gp,fetchBuf};
+// nhạc nền các đoạn giữa (02/12/2026, nhạc anh Thắng đưa vào kho) + tiếng reo hò lúc cờ tung bay
+for(const k of['c02_phao_dai','c03_quyet_dinh','c04_keo_phao','c05_mo_man','c06_cao_diem','c06b_dem_hao','c07_vong_vay','c08_duong_ham'])audio.fileSrc['m_'+k.split('_')[0]]=ASSETS['m_'+k.split('_')[0]]||('audio/nhac/'+k+'.mp3');
+audio.fileSrc.reo=ASSETS.reo||'audio/nhac/reo_ho.mp3';
 clearTreesNear(Object.values(SC.duong),26);
 // cây thật (model CayTT_ từ Blender) thay khối cây trong bán kính gần camera
 const treeLOD=(()=>{const NEAR=MOBILE?260:520,CAP=MOBILE?350:1400;const src={};gC.scene.traverse(o=>{if(/^CayM_/.test(o.name)&&!src[o.name])src[o.name]=o});
