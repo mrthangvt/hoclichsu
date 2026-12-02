@@ -6,7 +6,9 @@
       cho biết “Đọc hết bài để nhận +10 EXP” / “✓ Đã học”.
    3. Dấu ✓ trên thẻ, nút mở bài đã học (mọi nơi có onclick openItem / v22OpenLesson).
    4. Hồ sơ học tập (cửa sổ hồ sơ của app): cấp bậc, thang 10 cấp, tiến độ theo loại và theo triều đại, cách nhận EXP,
-      đăng ký / đăng nhập để lưu lâu dài. Mở bằng liên kết bất kỳ có data-v70-ho-so hoặc #ho-so-hoc-tap. */
+      đăng ký / đăng nhập để lưu lâu dài. Mở bằng liên kết bất kỳ có data-v70-ho-so hoặc #ho-so-hoc-tap.
+   5. V8.2 (03/12/2026): thẻ “Bảng xếp hạng” trong Hồ sơ học tập — top 50 người học (STT, tên, cấp bậc, EXP) từ
+      /api/v6/tien-do/xep-hang, vị trí của mình, tuỳ chọn ẩn tên. Mở thẳng bằng #bang-xep-hang hoặc data-v70-xep-hang. */
 (function () {
   'use strict';
   const T = () => window.HLS_TIEN_DO;
@@ -130,25 +132,81 @@
     return tcn && (m[2] || /^\D*\d{1,4}\s*[–-]\s*\d{1,4}\s*TCN|^\D*\d{1,4}\s*TCN/.test(s)) ? -n : n;
   }
   const hoa = (s) => String(s || '').replace(/^\p{Ll}/u, (c) => c.toUpperCase());
-  function moHoSo(e) {
+  function moHoSo(e, the) {
     if (e && e.preventDefault) e.preventDefault();
     document.querySelectorAll('.v61-hop,.v61-tk-menu').forEach((x) => x.remove());
     const t = T(); if (!t) return;
     t.san.then(() => {
       if (typeof v21OpenCustomModal !== 'function') return;
       v21OpenCustomModal('HỒ SƠ HỌC TẬP', 'Bảng vàng của bạn', veHoSo());
-      const b = document.getElementById('modalbody');
+      const goc = document.querySelector('#modalbody .v70-hs'); if (!goc) return;
       const k = document.querySelector('#overlay .modal'); if (k) k.scrollTop = 0;
-      b.querySelectorAll('[data-v70-mo]').forEach((x) => x.addEventListener('click', () => { try { HLS_DUONG_DAN.dinhTuyen(x.dataset.v70Mo); } catch (_) {} }));
-      b.querySelectorAll('[data-v70-tk]').forEach((x) => x.addEventListener('click', () => { if (window.HLS_TK) HLS_TK.mo(x.dataset.v70Tk); }));
+      goc.addEventListener('click', (ev) => {
+        const x = ev.target.closest('[data-v70-mo],[data-v70-tk],[data-v70-tab]'); if (!x) return;
+        if (x.dataset.v70Mo) { try { HLS_DUONG_DAN.dinhTuyen(x.dataset.v70Mo); } catch (_) {} }
+        else if (x.dataset.v70Tk) { if (window.HLS_TK) HLS_TK.mo(x.dataset.v70Tk); }
+        else chonThe(goc, x.dataset.v70Tab);
+      });
+      goc.addEventListener('change', (ev) => { if (ev.target.matches('[data-v70-an]')) doiAn(goc, !ev.target.checked, ev.target); });
+      if (the === 'xep-hang') chonThe(goc, 'xep-hang');
     });
   }
+  function chonThe(goc, ten) {
+    goc.querySelectorAll('[data-v70-tab]').forEach((b) => { const on = b.dataset.v70Tab === ten; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; });
+    goc.querySelectorAll('[data-v70-the]').forEach((p) => { p.hidden = p.dataset.v70The !== ten; });
+    if (ten === 'xep-hang') taiXepHang(goc.querySelector('[data-v70-the="xep-hang"]'));
+  }
+
+  /* ---------- 5. Bảng xếp hạng ---------- */
+  async function taiXepHang(hop) {
+    if (!hop) return;
+    if (!/^https?:$/.test(location.protocol)) { hop.innerHTML = '<p class="v70-xh-chu">Bảng xếp hạng cần mở trang trên hoclichsu.com.</p>'; return; }
+    if (!hop.dataset.da) hop.innerHTML = '<p class="v70-xh-chu">Đang tải bảng xếp hạng…</p>';
+    let j;
+    try {
+      const r = await fetch(T().goc + 'api/v6/tien-do/xep-hang', { credentials: 'same-origin', cache: 'no-store' });
+      if (!r.ok) throw new Error(r.status);
+      j = await r.json();
+    } catch (_) { hop.innerHTML = '<p class="v70-xh-chu">Chưa tải được bảng xếp hạng. Bạn thử lại sau ít phút nhé.</p>'; return; }
+    hop.dataset.da = '1';
+    hop.innerHTML = veXepHang(j);
+  }
+  function veXepHang(j) {
+    const top = j.top || [], toi = j.toi;
+    let h = '<p class="v70-xh-dau">Top ' + (top.length || 50) + ' người học nhiều nhất · ' + so(j.so_nguoi || 0) + ' thành viên đang học. Cùng EXP thì ai đạt trước xếp trên.</p>';
+    if (!top.length) h += '<p class="v70-xh-chu">Bảng vàng còn trống — hãy là người đầu tiên ghi danh!</p>';
+    else h += '<div class="v70-xh-khung"><table class="v70-xh"><thead><tr><th scope="col">STT</th><th scope="col">Tên</th><th scope="col">Cấp bậc</th><th scope="col">EXP</th></tr></thead><tbody>'
+      + top.map((x) => '<tr class="' + (x.hang <= 3 ? 'h' + x.hang : '') + (x.toi ? ' toi' : '') + '"><td class="stt"><span>' + x.hang + '</span></td><td class="ten">' + esc(x.ten) + (x.toi ? ' <small>(bạn)</small>' : '') + '</td>'
+        + '<td class="cap"><span class="v70-xh-c"><span class="v70-xh-anh">' + anhCap(x.cap) + '</span><span>' + esc(x.cap.ten) + '</span></span></td><td class="exp">' + so(x.exp) + '</td></tr>').join('')
+      + '</tbody></table></div>';
+    if (toi && toi.tinh) {
+      if (toi.an) h += '<p class="v70-xh-toi">Tên bạn đang ẩn khỏi bảng xếp hạng · ' + so(toi.exp) + ' EXP.</p>';
+      else if (!toi.hang) h += '<p class="v70-xh-toi">Bạn chưa có EXP — đọc một bài, xem một sa bàn để ghi danh lên bảng.</p>';
+      else if (toi.hang > top.length) h += '<p class="v70-xh-toi">Bạn đang đứng thứ <b>' + so(toi.hang) + '</b> với <b>' + so(toi.exp) + ' EXP</b> — học thêm để vào top ' + top.length + '!</p>';
+      h += '<label class="v70-xh-an"><input type="checkbox" data-v70-an' + (toi.an ? '' : ' checked') + '> Hiện tên tôi trên bảng xếp hạng</label>';
+    } else if (toi) h += '<p class="v70-xh-toi">Tài khoản quản trị, biên tập không tính vào bảng xếp hạng.</p>';
+    else h += '<div class="v70-hs-tk khach"><p><b>Đăng ký thành viên</b> để ghi tên lên bảng vàng cùng mọi người.</p>'
+      + (window.HLS_TK ? '<div><button type="button" data-v70-tk="dang-ky">Đăng ký</button><button type="button" data-v70-tk="dang-nhap" class="phu">Đăng nhập</button></div>' : '') + '</div>';
+    return h;
+  }
+  async function doiAn(goc, an, o) {
+    o.disabled = true;
+    try {
+      const r = await fetch(T().goc + 'api/v6/tien-do/xep-hang', { method: 'POST', credentials: 'same-origin', headers: { 'x-hls': '1', 'content-type': 'application/json' }, body: JSON.stringify({ an }) });
+      if (!r.ok) throw new Error(r.status);
+    } catch (_) { o.checked = an; o.disabled = false; return; }
+    taiXepHang(goc.querySelector('[data-v70-the="xep-hang"]'));
+  }
+
   function veHoSo() {
     const t = T(), B = t.bang(), c = t.cap(), ds = t.ds(), tiep = c.tiep;
     const tatCa = (window.HLS_DUONG_DAN && HLS_DUONG_DAN.tatCa()) || [];
     const ten = Object.fromEntries(tatCa.map((m) => [m.duong, m]));
     const pt = tiep ? Math.round(((c.tong - c.exp) / (tiep.exp - c.exp)) * 100) : 100;
-    let h = '<div class="v70-hs">';
+    let h = '<div class="v70-hs"><div class="v70-tabs" role="tablist" aria-label="Hồ sơ học tập">'
+      + '<button type="button" role="tab" data-v70-tab="ho-so" aria-selected="true">📜 Hồ sơ của tôi</button>'
+      + '<button type="button" role="tab" data-v70-tab="xep-hang" aria-selected="false" tabindex="-1">🏆 Bảng xếp hạng</button></div>'
+      + '<div class="v70-the" data-v70-the="xep-hang" role="tabpanel" hidden></div><div class="v70-the" data-v70-the="ho-so" role="tabpanel">';
     // Cấp hiện tại
     h += '<section class="v70-hs-dau"><div class="v70-hs-anh">' + anhCap({ ...c }) + '</div><div><div class="v70-hs-bac">Bậc ' + c.bac + ' / ' + c.ds.length + '</div>'
       + '<h3>' + esc(c.ten) + '</h3><p>' + esc(c.mo_ta || '') + '</p>'
@@ -181,18 +239,18 @@
     // Cách nhận EXP
     const q = B.quy_tac || {};
     h += '<h4>Cách nhận EXP</h4><ul class="v70-cach">'
-      + '<li><b>5–10 EXP</b> đọc hết một hồ sơ nhân vật, sự kiện, mốc cuộc đời Bác Hồ, bài SGK (bài ngắn 5, bài dài 10)</li>'
-      + '<li><b>10–50 EXP</b> đọc hết hồ sơ một triều đại (có bài chuyên đề: 30, bài rất dài: 50)</li>'
-      + '<li><b>+' + (q.thuong_trieu_dai || 50) + ' EXP</b> thông thạo một triều đại</li>'
-      + '<li><b>' + (q.sa_ban || 50) + ' EXP</b> xem hết phim một sa bàn 3D</li>'
+      + '<li><b>5–' + (q.tran_bai || 60) + ' EXP</b> đọc hết một bài — cứ khoảng ' + so(q.chu_moi_5_exp || 300) + ' chữ được 5 EXP: hồ sơ nhân vật, sự kiện ngắn 5–15, mốc cuộc đời Bác Hồ 25, bài SGK đầy đủ 40–50</li>'
+      + '<li><b>đến ' + (q.tran_trieu_dai || 100) + ' EXP</b> đọc hết hồ sơ một triều đại, thời kỳ (bài chuyên đề dài)</li>'
+      + '<li><b>+' + (q.thuong_trieu_dai || 100) + ' EXP</b> thông thạo một triều đại: đọc hồ sơ triều đại và mọi nhân vật, sự kiện của nó</li>'
+      + '<li><b>' + (q.sa_ban || 30) + ' EXP</b> xem hết phim một sa bàn 3D</li>'
       + '<li><b>' + (q.khi_tai || 5) + ' EXP</b> xem thông tin một khí tài trong Bảo tàng quân sự</li>'
       + '<li><b>' + (q.cau || 2) + ' EXP</b> mỗi câu trả lời đúng lần đầu trong Bộ đề ôn Sử</li>'
-      + '</ul><p class="v70-hs-chu">Mỗi bài, sa bàn, khí tài, câu hỏi chỉ tính EXP một lần. “Đọc hết” là cuộn tới cuối bài và dành đủ thời gian đọc.</p>';
-    return h + '</div>';
+      + '</ul><p class="v70-hs-chu">Mỗi bài, sa bàn, khí tài, câu hỏi chỉ tính EXP một lần; số EXP của từng bài hiện ngay dưới tiêu đề bài. “Đọc hết” là cuộn tới cuối bài và dành đủ thời gian đọc. Muốn đỗ Trạng nguyên phải học gần hết nội dung của trang.</p>';
+    return h + '</div></div>';
   }
   document.addEventListener('click', (e) => {
-    const a = e.target.closest && e.target.closest('[data-v70-ho-so],a[href="#ho-so-hoc-tap"]');
-    if (a) moHoSo(e);
+    const a = e.target.closest && e.target.closest('[data-v70-ho-so],[data-v70-xep-hang],a[href="#ho-so-hoc-tap"],a[href="#bang-xep-hang"]');
+    if (a) moHoSo(e, a.matches('[data-v70-xep-hang],a[href="#bang-xep-hang"]') ? 'xep-hang' : '');
   });
 
   /* ---------- khởi động ---------- */
@@ -203,7 +261,9 @@
       veHuyHieu(); quet();
       setInterval(nhip, 1000);
       new MutationObserver(henLai).observe(document.body, { childList: true, subtree: true });
-      if (location.hash === '#ho-so-hoc-tap') moHoSo();
+      const hs = location.hash || window.HLS_HASH0 || '';     // định tuyến đường dẫn có thể đã xoá # khỏi địa chỉ
+      if (hs === '#ho-so-hoc-tap') moHoSo();
+      else if (hs === '#bang-xep-hang') moHoSo(null, 'xep-hang');
     });
   }
   if (document.readyState === 'complete') setTimeout(chay, 0); else window.addEventListener('load', () => setTimeout(chay, 0));

@@ -440,3 +440,42 @@ bản OCR ở `Tai-Lieu-Su/_van-ban/`), Vũ Kỳ *Truyện kể về Bác Hồ �
 - `vietsu/static/v59.js`: dòng nguồn ở popup mốc và bài viết chặng hiện thêm “Tư liệu thêm: …” khi có `nguon_them` (cùng kiểu chữ dòng nguồn cũ, không đổi giao diện khác).
 - Số trang Vũ Kỳ là trang in của sách; số trang kỷ yếu là trang in ghi ở chân trang (đã đối chiếu từng chỗ trích).
 - Đã thử bản dựng: mở mốc 1946, 1947, 2006 từ `/?p=chu-tich-ho-chi-minh/`, nguồn hiện đúng, không lỗi JS.
+
+## V8.2 (03/12/2026, nhánh `claude/exp-xep-hang`) — Thang EXP khó hơn, viền vàng cấp bậc, Bảng xếp hạng top 50
+Theo yêu cầu chủ dự án: lên cấp quá dễ (xem 2–3 sa bàn, đọc 1–2 thời kỳ đã đỗ Tú tài); icon cấp bậc có viền vàng, huy hiệu trên thanh trên cùng nhỏ hơn;
+trong Hồ sơ học tập thêm thẻ xem bảng xếp hạng top 50 (STT, Tên, Cấp bậc, EXP).
+
+**Thang EXP mới (`tools/xuat_bang_exp.py` → `static/v70/bang-exp.json`, phiên bản 2)**
+- EXP một bài theo công đọc: 5 EXP cho mỗi ~300 chữ, ít nhất 5, nhiều nhất 60 (hồ sơ triều đại: 100). Ví dụ: nhân vật ngắn 5–15,
+  mốc Hồ Chí Minh 25, bài SGK đầy đủ (V7.1+, số chữ lấy từ `static/v71/sgk/muc-luc.json`) 40–50, hồ sơ triều đại dài 100.
+  Bài mới chưa có trong bản chụp nội dung lấy mức EXP phổ biến của loại bài.
+- Sa bàn 50 → **30** (xem phim là việc thụ động); thông thạo triều đại 50 → **100**; khí tài 5, câu hỏi 2 giữ nguyên.
+- Tổng 8.586 → **15.806 EXP**. Ngưỡng cấp (tỉ lệ tổng): Học trò 0 · Đồng sinh 240 · **Tú tài 950** (trước 170) · Cử nhân 2.050 · Phó bảng 3.500 ·
+  Đồng tiến sĩ 5.000 · Hoàng giáp 6.800 · Thám hoa 8.800 · Bảng nhãn 11.300 · **Trạng nguyên 14.200** (≈ 90 % nội dung).
+  Ví dụ: xem 3 sa bàn + đọc hết 2 triều đại kèm nhân vật, sự kiện ≈ 550 EXP → Đồng sinh; Tú tài cần thêm khoảng 8 bài SGK đầy đủ.
+- EXP đã lưu **tính lại theo bảng mới**: máy chủ (`vs_tien_do.dong_bo_exp`, chạy khi khởi động và khi `bang-exp.json` đổi) và trình duyệt
+  (`tien-do.js` `tinhLai`, cho khách). Người đã học không mất việc đã làm, chỉ đổi số EXP và có thể tụt cấp theo thang mới.
+
+**Chống gian lận (vì bảng xếp hạng công khai)**
+- Máy chủ chỉ nhận khóa có trong bảng EXP (bỏ EXP mặc định cho đường dẫn lạ — trước đây tự chế đường dẫn cũng được 10 EXP).
+  ⇒ Thêm bài mới phải chạy lại `python3 vietsu/tools/xuat_bang_exp.py` (không `--tinh-lai-cap` để giữ ngưỡng cấp).
+- Tối đa **2.000 EXP / tài khoản / ngày** (cỡ 8 giờ đọc); phần vượt trả về `hoan`, trình duyệt giữ trong hàng chờ và gửi lại lần sau.
+- Quản trị khóa tài khoản gian lận thì tên tự rời bảng xếp hạng.
+
+**Bảng xếp hạng**
+- `GET /api/v6/tien-do/xep-hang`: top 50 (hạng, tên hiển thị, cấp bậc + ảnh, EXP), số người đang học, vị trí của mình (nếu đăng nhập).
+  Cùng EXP: ai đạt trước xếp trên. Chỉ tài khoản Thành viên đang hoạt động (quản trị, biên tập không tính — tài khoản thử nghiệm).
+  Tên trông như email chỉ hiện phần trước @. Kết quả giữ 30 giây trong bộ nhớ.
+- `POST /api/v6/tien-do/xep-hang {an: true|false}`: thành viên tự ẩn/hiện tên (bảng `xep_hang_an`). Chính sách riêng tư cập nhật.
+- Giao diện (`static/v70.js|css`): Hồ sơ học tập có hai thẻ **📜 Hồ sơ của tôi** / **🏆 Bảng xếp hạng**; ba hạng đầu huy chương vàng, bạc, đồng;
+  dòng của mình tô sáng; ngoài top 50 hiện “Bạn đang đứng thứ N”; khách thấy nút Đăng ký / Đăng nhập. Mở thẳng: `#bang-xep-hang`.
+- “Cách nhận EXP” trong hồ sơ viết lại theo quy tắc mới.
+
+**Giao diện khác**
+- Ảnh cấp bậc (huy hiệu, hồ sơ, thang khoa cử, bảng xếp hạng) có viền vàng + quầng sáng; cấp chưa đạt chỉ xám ảnh, viền vẫn vàng.
+- Huy hiệu trên thanh trên cùng nhỏ hơn: cao 36 → 30 px, ảnh 28 → 24 px (điện thoại: 40 → 32 px, ảnh 30 → 24 px).
+- Tay kéo / nút thu gọn cột menu (V7.5) không còn nổi đè lên cửa sổ hồ sơ.
+
+**Kiểm tra**: máy chủ thật (FastAPI + SQLite tạm) với 64 người học giả lập; API: thưởng triều đại, giới hạn ngày (2.000 EXP, phần dư `hoan`),
+khóa lạ bị từ chối, ẩn tên cần X-HLS, tính lại EXP khi đổi bảng; Chromium 1440 px sáng/tối và 390 px: hai thẻ, bảng 50 dòng, vị trí của mình,
+bật/tắt ẩn tên, liên kết `#bang-xep-hang`, khách; không lỗi JS.
