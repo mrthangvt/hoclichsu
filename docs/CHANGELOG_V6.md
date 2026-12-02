@@ -408,3 +408,18 @@ Tiếp yêu cầu chủ dự án (02/12): “bổ sung lại các lớp 8-9-11-1
 - Bỏ các chi tiết không tìm thấy trong nguồn (vd. vụ Lệ Chi viên, lệ hồi tị, Hòa ước Véc-xai 1783 → ghi đúng “Hiệp ước Vécxai” theo LS11NC tr.19).
 - Bài 7, 8 nhắc nút sa bàn Như Nguyệt 1077, Bạch Đằng 938 đã có trong `sgk_kntt_lop11.json`. Không đổi giao diện, không đổi JSON.
 - `muc-luc.json` 78 bài (lớp 6, 8, 9, 11). Đã thử mở bài từ menu: bài đầy đủ hiện đúng, ghi chú đánh số, không lỗi JavaScript.
+
+## V8.0 (03/12/2026, nhánh `claude/sgk-lop-12`) — Sách giáo khoa lớp 12: bài đầy đủ cho 17 bài
+Tiếp yêu cầu chủ dự án (02/12): “bổ sung lại các lớp 8-9-11-12, biên tập nội dung vào”, mỗi bài chắt lọc 1.500–2.000 chữ.
+
+- **Bài viết**: `vietsu/static/v71/sgk/lop12/bai-01.html` … `bai-17.html`, 1.504–1.618 chữ/bài, 6–9 ghi chú nguồn có số trang,
+  viết lại bằng lời văn riêng theo mục lục KNTT 12.
+- **Nguồn**:
+  - *Thế giới, ASEAN (bài 1–5)*: Lịch sử 12 Nâng cao (chương trình 2006, NXB GDVN 2014), Hiến chương LHQ, Hiến chương ASEAN, Tuyên bố Cua-la Lăm-pơ 2015.
+  - *Việt Nam 1945 – nay (bài 6–14)*: Lịch sử 12 Nâng cao, *Lịch sử Việt Nam* (Viện Sử học, 2017) tập 10–15.
+  - *Hồ Chí Minh (bài 15–17)*: 3 cuốn anh Thắng thêm vào thư mục tài liệu — Kỷ yếu hội thảo *Chủ tịch Hồ Chí Minh – Hành trình tìm đường cứu nước*
+    (NXB Tổng hợp TP.HCM, 2011, 2 tập, đã OCR ra `Tai-Lieu-Su/_van-ban/CTHCM-DuongCuuNuoc*.txt`), Vũ Kỳ *Truyện kể về Bác Hồ – Những chặng đường
+    trường kỳ kháng chiến* (NXB CTQG Sự thật, 2015), *Tiểu sử Chủ tịch Hồ Chí Minh* (NXB CTQG, 1999 — không ghi số trang vì bản điện tử không có).
+- Bài 7, 8 nhắc sa bàn Điện Biên Phủ, Thành cổ Quảng Trị (nút đã có trong JSON lớp 12). Không đổi giao diện.
+- `tools/build_sgk_bai.py` → `muc-luc.json` 95 bài (lớp 6, 8, 9, 11, 12). Còn lớp 7, 10.
+- Đã thử bản dựng: bài 1, 8, 15, 16, 17 mở đúng từ đường dẫn `/sach-giao-khoa-lich-su/lop-12/…`.
