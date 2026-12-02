@@ -361,3 +361,20 @@ Sửa: mô tả trong Hồ sơ học tập không bị căn đều hai bên trê
    đầu trang áp sẵn (không nhảy bố cục). Nền trống đồng cố định dời theo cột.
 6. **Thoát sa bàn → Không gian lịch sử không nháy trang chủ**: `thoat.js` về `/khong-gian-lich-su/` (trang dựng sẵn) thay `?p=`;
    mở thẳng một mục (đường dẫn mục hoặc `?p=`) → đầu trang thêm `hls-cho-muc` giấu nội dung tới khi `v59-duong-dan.js` chuyển xong.
+
+## V7.7 (02/12/2026, nhánh `claude/sgk-lop-8`) — Sách giáo khoa lớp 8: bài đầy đủ cho 19 bài + 2 chủ đề chung
+Theo yêu cầu chủ dự án (02/12, 21:00): “bổ sung lại các lớp 8-9-11-12, biên tập nội dung vào”. Thư mục mới `Tai-Lieu-Su/SGK-LICH-SU`
+là **SGK chương trình 2006 (NXB Giáo dục Việt Nam tái bản 2014), đủ sách, trích được chữ**: Lịch sử 7, 8, 9, Lịch sử 11 Nâng cao,
+Lịch sử 12 Nâng cao (Lịch sử 9 mã TCVN3 → chuyển Unicode). Giữ mục lục **Kết nối tri thức** như V7.1; dùng các sách này + bộ *Lịch sử Việt Nam*
+15 tập (Viện Sử học, 2017) làm nguồn trích dẫn có số trang. Không ghi số trang SGK Kết nối tri thức lớp 8–12 (chưa có sách).
+
+- **Bài viết**: `vietsu/static/v71/sgk/lop8/bai-01.html` … `bai-19.html`, `bai-cd1.html`, `bai-cd2.html` — 2.506–2.938 chữ/bài,
+  8–15 ghi chú nguồn/bài, viết lại bằng lời văn riêng theo mục lục KNTT; có bảng hệ thống, mục tìm hiểu thêm, gợi ý tự học; địa danh theo đơn vị
+  hành chính sau sáp nhập 2025. Nguồn chính: Lịch sử 8 (Bài 1–30), Lịch sử 7 (Bài 6, 22–28), Lịch sử 11 Nâng cao, Lịch sử 9 (Bài 16),
+  Lịch sử Việt Nam tập 1, 3, 4, 5, 13, 14.
+- Chủ đề 2 (Biển Đông) theo quan điểm chính thức: đội Hoàng Sa – Bắc Hải (LSVN t4 tr.160–163), triều Nguyễn đo đạc cắm mốc (t5 tr.612–616),
+  sự kiện 1974 và giải phóng Trường Sa 1975 (t13 tr.536–537), tuyên bố 1978 (t14 tr.355).
+- Bài 8 (Tây Sơn) và Bài 17 (1858–1884) nhắc tới sa bàn 3D Ngọc Hồi – Đống Đa, Đà Nẵng 1858 (nút sa bàn đã có trong `sgk_kntt_lop8.json`).
+- Không đổi giao diện, không đổi dữ liệu JSON; `tools/build_sgk_bai.py` → `muc-luc.json` 41 bài (lớp 6 + lớp 8).
+- Đã thử: Chrome 1280 px và 420 px — bài mở đúng, ghi chú đánh số, không lỗi JavaScript.
+
