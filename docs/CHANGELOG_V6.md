@@ -293,3 +293,22 @@ Sau khi V7.0a lên, máy đã vào hoclichsu.com trước đó vẫn treo ở B�
 (`cache-control: max-age=86400`), nên vẫn chạy `v69.js` cũ. Kiểm tra trên Chrome: tải lại `v69.js` mới vào bộ đệm → trang Bảo tàng
 mở bình thường, bảo tàng 3D tải xong. Sửa: `build_v59.py` (`tach_ma` bước 5) gắn `?v=<băm 10 ký tự nội dung>` vào mọi
 `static/*.js|css` và `khong-gian/chung/*.js` không có băm trong tên → đổi nội dung là đổi địa chỉ, trình duyệt và Cloudflare tải bản mới ngay.
+
+## V7.1 (02/12/2026, nhánh `claude/sgk-bai-day-du`) — Sách giáo khoa: bài đầy đủ, bắt đầu từ lớp 6
+Theo yêu cầu chủ dự án: nội dung menu Sách giáo khoa mới chủ yếu là đầu mục. Chủ dự án chốt (02/12): **giữ bộ Kết nối tri thức** (mục lục hiện có),
+viết **bài dài 2.500–4.000 chữ có ghi nguồn**, làm theo từng lớp, mỗi lớp một PR. Đợt này: **lớp 6, đủ 20 bài**.
+
+- **Bài viết**: `vietsu/static/v71/sgk/lop6/bai-01.html` … `bai-20.html` — 2.501–2.697 chữ/bài, 13–21 ghi chú nguồn (`span.ghi-chu`, số trang), theo
+  đúng mục của SGK (bản tái bản trong `Hoc-lich-su/Tai-Lieu-Su`, OCR từng trang), viết lại bằng lời văn riêng; bổ sung từ *Lịch sử Việt Nam* tập 1
+  (Viện Sử học, 2017) với số trang. Mỗi bài có mục tìm hiểu thêm, bảng hệ thống, liên hệ; địa danh ghi theo đơn vị hành chính sau sáp nhập 2025 như SGK.
+  Không viết lại Ghi nhớ / Câu hỏi ôn tập (vẫn lấy từ `sgk_kntt_lop6.json`).
+- **Hiển thị**: `static/v71.js` — mở bài SGK (v58.js) thì tải bài đầy đủ thay cho khối gạch đầu dòng (`.vs58-muc`); giữ tóm tắt, Ghi nhớ, Câu hỏi,
+  nút chuyển bài/timeline/sa bàn; ghi chú đánh số và tự liên kết nhân vật bằng `HLS_NOI_DUNG.trangTri` (như chuyên đề V6.6), danh sách ghi chú
+  đặt trước dòng “Mở SGK…”. Mục lục lớp ghi “Bài đầy đủ · N chữ”. `v58.js`: thêm `data-ma` cho `.vs58-doc`, bọc khối mục trong `.vs58-muc`.
+- **Công cụ**: `tools/build_sgk_bai.py` kiểm tra thẻ (CMS giữ được), ≥ 3 mục h2, mục “Nguồn tham khảo”, ≥ 8 ghi chú, ≥ 2.500 chữ; ghi
+  `static/v71/sgk/muc-luc.json`. `build_v59.py` tự gọi và nạp `v71.js`; `pages.yml` chép `v71.js`, `static/v71/`.
+- **Dữ liệu lớp 6**: Bài 9 (Trung Quốc cổ đại) và Bài 13 sửa mục cho khớp SGK tái bản (Bài 9 bỏ “Từ Hán đến Tuỳ”, thêm “Tiến trình lịch sử”);
+  Bài 18 thêm nút **Sa bàn 3D Bạch Đằng 938**.
+- **Tư liệu**: các PDF SGK lớp 8, 9, 11, 12 mới cập nhật trên ổ là **bộ Chân trời sáng tạo, bản mẫu một phần** (lớp 8 hết tr. 51, lớp 9 hết tr. 74,
+  lớp 11, 12 vài bài đầu) → chỉ dùng đối chiếu; lớp 7 (KNTT, đủ sách) làm đợt sau, rồi 8–12.
+- Đã thử: Chrome 1280 px và 390 px — 20 bài mở đúng, ghi chú, liên kết, nút sa bàn; không lỗi JavaScript.

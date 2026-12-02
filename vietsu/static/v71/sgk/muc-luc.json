@@ -1,0 +1,206 @@
+{
+ "phien_ban": "7.1",
+ "ghi_chu": "Sinh tự động bởi vietsu/tools/build_sgk_bai.py — không sửa tay.",
+ "bai": {
+  "g6-sgk-1": {
+   "tep": "lop6/bai-01.html",
+   "lop": 6,
+   "so": 1,
+   "ten": "Lịch sử và cuộc sống",
+   "v": "2054c64795",
+   "so_chu": 2586,
+   "so_ghi_chu": 15,
+   "so_muc": 5
+  },
+  "g6-sgk-2": {
+   "tep": "lop6/bai-02.html",
+   "lop": 6,
+   "so": 2,
+   "ten": "Dựa vào đâu để biết và phục dựng lại lịch sử?",
+   "v": "b311d9e1d1",
+   "so_chu": 2665,
+   "so_ghi_chu": 18,
+   "so_muc": 8
+  },
+  "g6-sgk-3": {
+   "tep": "lop6/bai-03.html",
+   "lop": 6,
+   "so": 3,
+   "ten": "Thời gian trong lịch sử",
+   "v": "ae2faf8ff9",
+   "so_chu": 2573,
+   "so_ghi_chu": 13,
+   "so_muc": 7
+  },
+  "g6-sgk-4": {
+   "tep": "lop6/bai-04.html",
+   "lop": 6,
+   "so": 4,
+   "ten": "Nguồn gốc loài người",
+   "v": "a402ca308f",
+   "so_chu": 2534,
+   "so_ghi_chu": 16,
+   "so_muc": 7
+  },
+  "g6-sgk-5": {
+   "tep": "lop6/bai-05.html",
+   "lop": 6,
+   "so": 5,
+   "ten": "Xã hội nguyên thuỷ",
+   "v": "f3cbdc1656",
+   "so_chu": 2522,
+   "so_ghi_chu": 21,
+   "so_muc": 7
+  },
+  "g6-sgk-6": {
+   "tep": "lop6/bai-06.html",
+   "lop": 6,
+   "so": 6,
+   "ten": "Sự chuyển biến và phân hoá của xã hội nguyên thuỷ",
+   "v": "2d4947cba6",
+   "so_chu": 2542,
+   "so_ghi_chu": 16,
+   "so_muc": 7
+  },
+  "g6-sgk-7": {
+   "tep": "lop6/bai-07.html",
+   "lop": 6,
+   "so": 7,
+   "ten": "Ai Cập và Lưỡng Hà cổ đại",
+   "v": "25a3658448",
+   "so_chu": 2688,
+   "so_ghi_chu": 19,
+   "so_muc": 6
+  },
+  "g6-sgk-8": {
+   "tep": "lop6/bai-08.html",
+   "lop": 6,
+   "so": 8,
+   "ten": "Ấn Độ cổ đại",
+   "v": "cd27fc0ca9",
+   "so_chu": 2537,
+   "so_ghi_chu": 16,
+   "so_muc": 6
+  },
+  "g6-sgk-9": {
+   "tep": "lop6/bai-09.html",
+   "lop": 6,
+   "so": 9,
+   "ten": "Trung Quốc cổ đại",
+   "v": "e63bf7660c",
+   "so_chu": 2697,
+   "so_ghi_chu": 19,
+   "so_muc": 6
+  },
+  "g6-sgk-10": {
+   "tep": "lop6/bai-10.html",
+   "lop": 6,
+   "so": 10,
+   "ten": "Hy Lạp và La Mã cổ đại",
+   "v": "5c120388d8",
+   "so_chu": 2619,
+   "so_ghi_chu": 19,
+   "so_muc": 7
+  },
+  "g6-sgk-11": {
+   "tep": "lop6/bai-11.html",
+   "lop": 6,
+   "so": 11,
+   "ten": "Các quốc gia sơ kì ở Đông Nam Á",
+   "v": "2d3f59cb0e",
+   "so_chu": 2516,
+   "so_ghi_chu": 14,
+   "so_muc": 7
+  },
+  "g6-sgk-12": {
+   "tep": "lop6/bai-12.html",
+   "lop": 6,
+   "so": 12,
+   "ten": "Sự hình thành và bước đầu phát triển của các vương quốc phong kiến ở Đông Nam Á (từ thế kỉ VII đến thế kỉ X)",
+   "v": "b775cd185d",
+   "so_chu": 2520,
+   "so_ghi_chu": 14,
+   "so_muc": 7
+  },
+  "g6-sgk-13": {
+   "tep": "lop6/bai-13.html",
+   "lop": 6,
+   "so": 13,
+   "ten": "Giao lưu văn hoá ở Đông Nam Á từ đầu Công nguyên đến thế kỉ X",
+   "v": "8a460dbab0",
+   "so_chu": 2515,
+   "so_ghi_chu": 15,
+   "so_muc": 7
+  },
+  "g6-sgk-14": {
+   "tep": "lop6/bai-14.html",
+   "lop": 6,
+   "so": 14,
+   "ten": "Nhà nước Văn Lang, Âu Lạc",
+   "v": "be1a738435",
+   "so_chu": 2519,
+   "so_ghi_chu": 19,
+   "so_muc": 5
+  },
+  "g6-sgk-15": {
+   "tep": "lop6/bai-15.html",
+   "lop": 6,
+   "so": 15,
+   "ten": "Chính sách cai trị của các triều đại phong kiến phương Bắc và sự chuyển biến của xã hội Âu Lạc",
+   "v": "05c7a80a61",
+   "so_chu": 2577,
+   "so_ghi_chu": 16,
+   "so_muc": 6
+  },
+  "g6-sgk-16": {
+   "tep": "lop6/bai-16.html",
+   "lop": 6,
+   "so": 16,
+   "ten": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X",
+   "v": "b453c8c248",
+   "so_chu": 2631,
+   "so_ghi_chu": 18,
+   "so_muc": 7
+  },
+  "g6-sgk-17": {
+   "tep": "lop6/bai-17.html",
+   "lop": 6,
+   "so": 17,
+   "ten": "Cuộc đấu tranh bảo tồn và phát triển văn hoá dân tộc của người Việt",
+   "v": "11e378bd94",
+   "so_chu": 2504,
+   "so_ghi_chu": 17,
+   "so_muc": 8
+  },
+  "g6-sgk-18": {
+   "tep": "lop6/bai-18.html",
+   "lop": 6,
+   "so": 18,
+   "ten": "Bước ngoặt lịch sử đầu thế kỉ X",
+   "v": "aa9e5d0b13",
+   "so_chu": 2529,
+   "so_ghi_chu": 18,
+   "so_muc": 6
+  },
+  "g6-sgk-19": {
+   "tep": "lop6/bai-19.html",
+   "lop": 6,
+   "so": 19,
+   "ten": "Vương quốc Chăm-pa từ thế kỉ II đến thế kỉ X",
+   "v": "5e2f5988c0",
+   "so_chu": 2501,
+   "so_ghi_chu": 15,
+   "so_muc": 6
+  },
+  "g6-sgk-20": {
+   "tep": "lop6/bai-20.html",
+   "lop": 6,
+   "so": 20,
+   "ten": "Vương quốc Phù Nam",
+   "v": "38e6b7ba66",
+   "so_chu": 2519,
+   "so_ghi_chu": 16,
+   "so_muc": 6
+  }
+ }
+}
