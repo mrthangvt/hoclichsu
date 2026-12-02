@@ -8,8 +8,8 @@
 #v26AuthButton{display:none!important}
 
 /* ---------- 2. Chân trang ---------- */
-.hls-chan{margin:56px 0 0;padding:28px 4px 96px;border-top:1px solid rgba(214,172,92,.28);color:#b9c3c4;font-size:14px;line-height:1.7}
-.hls-chan-luoi{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(2,minmax(160px,1fr));gap:28px}
+.hls-chan{margin:56px 0 0;padding:28px 36px 96px;border-top:1px solid rgba(214,172,92,.28);color:#b9c3c4;font-size:14px;line-height:1.7}
+.hls-chan-luoi{display:grid;grid-template-columns:minmax(220px,1.4fr) repeat(2,minmax(160px,1fr));gap:28px 48px}
 .hls-chan h2{font-size:12.5px!important;letter-spacing:.14em;text-transform:uppercase;color:#d6ac5c;margin:0 0 10px!important;font-weight:700}
 .hls-chan ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
 .hls-chan a{color:#e8ddc7;text-decoration:none}
@@ -22,7 +22,7 @@ body.theme-light .hls-chan{color:#5d5246;border-top-color:rgba(140,100,50,.3)}
 body.theme-light .hls-chan h2{color:#8a5a1c}
 body.theme-light .hls-chan a,body.theme-light .hls-chan button{color:#3d3125}
 body.theme-light .hls-chan-cuoi{color:#7d7266;border-top-color:rgba(0,0,0,.08)}
-@media (max-width:760px){.hls-chan-luoi{grid-template-columns:1fr 1fr}.hls-chan-luoi>div:first-child{grid-column:1/-1}.hls-chan{padding-bottom:120px}}
+@media (max-width:760px){.hls-chan-luoi{grid-template-columns:1fr 1fr;gap:24px}.hls-chan-luoi>div:first-child{grid-column:1/-1}.hls-chan{padding:24px 18px 120px}}
 /* Chân trang chỉ hiện ở các mục cuộn được (ẩn khi đang ở Bảo tàng 3D toàn khung) */
 .hls-chan[hidden]{display:none!important}
 /* Danh sách đầy đủ (thu gọn) ở chân trang các mục — cho người đọc tra nhanh và cho máy tìm kiếm đi tới mọi bài */
@@ -54,3 +54,15 @@ html.hls-hoi-cookie #hlsDongY{display:block}
    build_v59.py thêm lớp hls-da-ve vào <html> khi trình duyệt đã vẽ chữ (FCP) — ảnh không tranh băng thông với nội dung chính. */
 html:not(.hls-da-ve) #aiOpen .ai-mascot,html:not(.hls-da-ve) .ai-header-mascot{background-image:none!important}
 html:not(.hls-da-ve) body:not(.theme-light)::before{background-image:radial-gradient(ellipse at center,transparent 25%,#091820b0 83%)!important}
+
+/* ---------- V7.5 (02/12/2026, chủ dự án) ---------- */
+/* Không gian lịch sử: trên web không hiện bản đồ SVG vẽ cũ trước bản đồ OpenStreetMap (v62.js); OSM lỗi → .v62-loi hiện lại SVG */
+html.hls-web .v23-map-viewport:not(.v62-co-map):not(.v62-loi)>svg{visibility:hidden}
+html.hls-web .v23-map-viewport:not(.v62-co-map):not(.v62-loi)::after{content:"Đang tải bản đồ…";position:absolute;inset:0;display:grid;place-items:center;
+ font:600 14px "Be Vietnam Pro",system-ui,sans-serif;color:#b9a77f;letter-spacing:.04em;pointer-events:none}
+html.hls-web .v23-map-viewport:not(.v62-co-map):not(.v62-loi){background:#0e1c23}
+html.hls-web body.theme-light .v23-map-viewport:not(.v62-co-map):not(.v62-loi){background:#f4eee2}
+/* Mở thẳng một mục: giấu nội dung tới khi định tuyến xong (đầu trang thêm lớp, v59-duong-dan.js gỡ) */
+html.hls-cho-muc .main>:not(.top):not(.mobile-sections){visibility:hidden}
+/* Chủ tịch Hồ Chí Minh, giao diện sáng: bỏ nền khối dòng thời gian (để lộ nền trống đồng như phần trên) */
+body.theme-light #hcmHistory .hcm-board{background:transparent!important;box-shadow:none!important}

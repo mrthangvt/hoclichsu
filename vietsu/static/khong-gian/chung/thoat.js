@@ -12,7 +12,7 @@
    Mã sa bàn gọi được: window.HLS_THOAT.mo() mở hộp, window.HLS_THOAT.di('khong-gian'|'trang-chu') đi thẳng.
 
    Địa chỉ: gốc website = phần đường dẫn trước "/khong-gian/" (hoclichsu.com/, GitHub Pages /hoclichsu/, máy anh :8000/).
-   Không gian lịch sử mở bằng ?p=khong-gian-lich-su/ (v59-duong-dan.js đọc ?p và mở đúng mục).
+   Không gian lịch sử mở bằng /khong-gian-lich-su/ (trang dựng sẵn; v59-duong-dan.js mở đúng mục).
    Nếu sa bàn nằm trong khung trên trang chủ (Bảo tàng, v65.js) thì gọi window.HLS_DONG_KHUNG(dich) của trang ngoài: đóng khung,
    mở đúng mục, không tải lại trang. Khung khác (bản chuyển tầng 2.2) thì đổi địa chỉ trang ngoài cùng cùng nguồn. */
 (function () {
@@ -28,7 +28,8 @@
     if (/^https?:$/.test(location.protocol) && i >= 0) return location.origin + p.slice(0, i) + '/';
     return 'https://hoclichsu.com/';   // bản Artifact / mở tệp trực tiếp
   })();
-  const DICH = { 'khong-gian': goc + '?p=khong-gian-lich-su/', 'trang-chu': goc };
+  // V7.5: dùng đường dẫn thật (trang dựng sẵn của mục) thay ?p= — đầu trang giấu trang chủ tới khi vào đúng mục, không nháy.
+  const DICH = { 'khong-gian': goc + 'khong-gian-lich-su/', 'trang-chu': goc };
 
   const css = `
 .hls-thoat{font:700 12.5px/1 "Be Vietnam Pro",system-ui,sans-serif;letter-spacing:.02em;color:#f6ecd6;background:rgba(150,44,30,.88);

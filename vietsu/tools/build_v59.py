@@ -93,6 +93,15 @@ XUAT_BAN=[
   '<div class="footer">HỌC LỊCH SỬ · từ thời dựng nước đến hiện đại</div>'),
  ('"note":"Bản PDF đang có kết thúc giữa một câu vào năm 1656; chưa đủ thời kỳ sau đó."',
   '"note":"Thời Lê trung hưng kéo dài đến năm 1789; các diễn biến từ giữa thế kỷ XVII trở đi xem thêm Việt Nam sử lược."'),
+    # V7.5 (02/12/2026, chủ dự án): 7 nút nhảy theo 7 chặng cuộc đời Chủ tịch Hồ Chí Minh (thay 5 nút cũ).
+    ('<button class="toolbtn" onclick="hcmGo(1911)">1911 · Ra đi</button><button class="toolbtn" onclick="hcmGo(1941)">1941 · Trở về</button><button class="toolbtn" onclick="hcmGo(1945)">1945 · Độc lập</button><button class="toolbtn" onclick="hcmGo(1969)">1969 · Di sản</button><button class="toolbtn" onclick="hcmGo(2026)">Đến hiện tại</button>',
+     '<button class="toolbtn" onclick="hcmGo(1890)" title="Thơ ấu và trưởng thành (1890–1911)">1890 · Thơ ấu</button><button class="toolbtn" onclick="hcmGo(1911)" title="Bôn ba tìm đường cứu nước (1911–1924)">1911 · Tìm đường</button><button class="toolbtn" onclick="hcmGo(1924)" title="Hoạt động cách mạng tại nước ngoài (1924–1941)">1924 · Quốc tế</button><button class="toolbtn" onclick="hcmGo(1941)" title="Lãnh đạo Tổng khởi nghĩa Tháng Tám (1941–1945)">1941 · Về nước</button><button class="toolbtn" onclick="hcmGo(1945)" title="Lãnh đạo kháng chiến chống Pháp (1945–1954)">1945 · Chống Pháp</button><button class="toolbtn" onclick="hcmGo(1954)" title="Kháng chiến chống Mỹ và thống nhất đất nước (1954–1969)">1954 · Chống Mỹ</button><button class="toolbtn" onclick="hcmGo(1969)" title="Di sản Hồ Chí Minh (1969 – nay)">1969 · Di sản</button>'),
+    # V7.5: mặc định giao diện SÁNG. Chỉ lựa chọn bấm nút mới được nhớ (khóa mới hls_giao_dien) — khóa cũ vietsutheme bị mã cũ
+    # tự ghi "dark" ở mọi lần mở trang nên không dùng để biết người xem có chủ động chọn tối hay không.
+    ("function v24ToggleTheme(){v24ApplyTheme(v24Theme==='light'?'dark':'light')}",
+     "function v24ToggleTheme(){v24ApplyTheme(v24Theme==='light'?'dark':'light');try{localStorage.setItem('hls_giao_dien',v24Theme)}catch(_){}}"),
+    ("v24ApplyTheme(localStorage.getItem('vietsutheme')||'dark')}catch(_){v24ApplyTheme('dark')}",
+     "v24ApplyTheme(localStorage.getItem('hls_giao_dien')||'light')}catch(_){v24ApplyTheme('light')}"),
 ]
 
 # Đổi tên website/app thành "Học Lịch Sử" (25/11/2026). Giữ tên sách "Đại Việt sử ký (toàn thư)".
@@ -220,7 +229,7 @@ def tach_ma(html):
     than=_re.sub(r"<script([^>]*)>(.*?)</script>",js,than,flags=_re.S)
     # (4) giao diện sáng ngay khi có <body>
     j=than.find(">")+1
-    than=than[:j]+"<script>try{if(localStorage.getItem('vietsutheme')==='light')document.body.classList.add('theme-light')}catch(e){}</script>"+than[j:]
+    than=than[:j]+"<script>try{if(localStorage.getItem('hls_giao_dien')!=='dark')document.body.classList.add('theme-light')}catch(e){document.body.classList.add('theme-light')}</script>"+than[j:]
     html=dau+than
     # (5) V7.0b: dấu phiên bản cho tệp tĩnh không có băm trong tên (static/v*.js, khong-gian/chung/*.js).
     # Máy chủ cho trình duyệt lưu đệm .js 24 giờ: thiếu dấu này, người đã vào trang vẫn chạy mã cũ (lỗi treo Bảo tàng 02/12/2026
@@ -339,13 +348,13 @@ def build():
     n=du_lieu()
     source=(STATIC/"Viet_Su_Timeline_V5.8_Offline.html").read_text(encoding="utf-8")
     # V6.8: mã đo lường Google Analytics / Tag Manager (mã nhập trong /admin › Đo lường, xem vs_do_luong.py)
-    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css"><link rel="stylesheet" href="static/v70.css">'
-    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script><script defer src="khong-gian/chung/tien-do.js"></script><script defer src="static/v70.js"></script><script defer src="static/v71.js"></script>'
+    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css"><link rel="stylesheet" href="static/v70.css"><link rel="stylesheet" href="static/v75.css">'
+    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script><script defer src="khong-gian/chung/tien-do.js"></script><script defer src="static/v70.js"></script><script defer src="static/v71.js"></script><script defer src="static/v75.js"></script>'
     if source.count("</head>")!=1 or source.count("</body>")!=1:
         raise AssertionError("Không đúng cấu trúc V5.8")
     if "static/v59" in source:
         raise AssertionError("V5.8 không được chứa mã V5.9")
-    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js","v70.css","v70.js","v70/bang-exp.json","khong-gian/chung/tien-do.js","v71.js","v71/sgk/muc-luc.json"]:
+    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js","v70.css","v70.js","v75.css","v75.js","v70/bang-exp.json","khong-gian/chung/tien-do.js","v71.js","v71/sgk/muc-luc.json"]:
         if not (STATIC/f).is_file():
             raise AssertionError("Thiếu tệp "+f)
     result=source.replace("</head>",css+"</head>",1).replace("</body>",js+"</body>",1)
@@ -367,7 +376,16 @@ def build():
          'setTimeout(function(){c.remove("hls-cho-cms")},9000);'
          # V7.3: chưa chọn đồng ý cookie → hiện ngay hộp hỏi dựng sẵn trong HTML (vẽ cùng lần đầu, không đợi mã) — trước đây
          # hộp do do-luong.js chèn sau khi gọi API nên thành phần lớn nhất vẽ muộn (LCP điện thoại 5,7 s).
-         'try{if(localStorage.getItem("hls_dong_y")===null)c.add("hls-hoi-cookie")}catch(e){}}})();</script>')
+         'try{if(localStorage.getItem("hls_dong_y")===null)c.add("hls-hoi-cookie")}catch(e){}'
+         # V7.5: trang web (không phải tệp offline) → bản đồ Không gian dùng OSM, giấu bản đồ SVG cũ ngay từ đầu (v62.js gỡ nếu OSM lỗi).
+         'c.add("hls-web");'
+         # V7.5: độ rộng cột menu đã chỉnh (v75.js) áp ngay từ đầu, không nhảy bố cục
+         'try{var w=+localStorage.getItem("hls_cot");if(w&&matchMedia("(min-width:761px)").matches){document.documentElement.style.setProperty("--hls-cot",w+"px");c.add("hls-cot");if(w<=132)c.add("hls-cot-gon")}}catch(e){}'
+         # V7.5: mở thẳng một MỤC (Không gian, Nhân vật, HCM, Bảo tàng, Bộ đề, SGK) bằng đường dẫn hoặc ?p= → giấu nội dung trang chủ
+         # tới khi v59-duong-dan.js chuyển xong (trước đây trang chủ hiện ra rồi mới nhảy sang mục — "nháy").
+         'try{var dd=location.pathname+(new URLSearchParams(location.search).get("p")||"");'
+         'if(/(bao-tang-quan-su|bo-de-on-su|chu-tich-ho-chi-minh|khong-gian-lich-su|nhan-vat-lich-su|sach-giao-khoa-lich-su)\/(lop-\d+\/)?$/.test(dd)){'
+         'c.add("hls-cho-muc");setTimeout(function(){c.remove("hls-cho-muc")},6000)}}catch(e){}}})();</script>')
     result=result.replace('<head><meta charset="utf-8">','<head><meta charset="utf-8">'+goc+cho,1)
     # Nạp sớm chữ thư pháp cho tiêu đề lớn (v67.css).
     result=result.replace("</head>",'<link rel="preload" href="static/v67/lovefilm.woff2" as="font" type="font/woff2" crossorigin></head>',1)

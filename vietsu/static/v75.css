@@ -1,0 +1,27 @@
+/* Học Lịch Sử V7.5 — cột menu trái kéo được / thu gọn chỉ còn logo (02/12/2026, chủ dự án). Mã: static/v75.js.
+   Chỉ máy tính (> 760 px). Độ rộng lưu localStorage hls_cot; đầu trang (build_v59.py) áp sẵn để không nhảy bố cục. */
+@media (min-width:761px){
+ html.hls-cot .app{grid-template-columns:var(--hls-cot,250px) minmax(0,1fr)!important}
+ html.hls-cot .app>aside{width:var(--hls-cot,250px)!important;min-width:0!important;max-width:none!important}
+ /* Lớp nền trống đồng cố định bắt đầu sau cột menu */
+ html.hls-cot body::before{left:var(--hls-cot,250px)!important;width:calc(100% - var(--hls-cot,250px))!important}
+ /* Thu gọn: logo nguyên vẹn thu nhỏ, menu chỉ còn biểu tượng (di chuột hiện tên), ẩn phần chân cột */
+ html.hls-cot-gon .app>aside{padding:24px 12px!important;overflow-x:hidden}
+ html.hls-cot-gon .app>aside .seal{padding:0!important;margin:0 0 18px!important;min-height:0!important;justify-content:center}
+ html.hls-cot-gon .app>aside .seal .vs53-logo{width:100%!important;max-width:100%!important;margin:0!important}
+ html.hls-cot-gon .app>aside .seal .vs53-logo img{width:100%!important;height:auto!important;max-width:100%!important}
+ html.hls-cot-gon .app>aside .nav{justify-content:center!important;padding:11px 0!important;gap:0!important}
+ html.hls-cot-gon .app>aside .nav>span:not(.nav-icon){display:none!important}
+ html.hls-cot-gon .app>aside .nav .nav-icon{margin:0!important}
+ html.hls-cot-gon .app>aside .sidebar-foot,html.hls-cot-gon .app>aside>a{display:none!important}
+ /* Tay kéo ở mép cột + nút thu gọn / mở rộng */
+ .v75-keo{position:fixed;top:0;bottom:0;left:calc(var(--hls-cot,250px) - 4px);width:8px;z-index:60;cursor:col-resize;background:transparent}
+ .v75-keo:hover,.v75-keo.dang{background:linear-gradient(90deg,transparent 3px,rgba(214,172,92,.6) 3px,rgba(214,172,92,.6) 5px,transparent 5px)}
+ .v75-nut{position:fixed;top:92px;left:calc(var(--hls-cot,250px) - 13px);z-index:61;width:26px;height:26px;border-radius:50%;
+  border:1px solid rgba(214,172,92,.6);background:#17232a;color:#e8bf6f;font:700 14px/1 system-ui,sans-serif;cursor:pointer;
+  display:grid;place-items:center;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.35);opacity:.85}
+ .v75-nut:hover,.v75-nut:focus-visible{opacity:1;outline:none;border-color:#f0cd7e}
+ body.theme-light .v75-nut{background:#fffaf1;color:#8a5a12;border-color:#c99a4a}
+ html.v75-dang-keo,html.v75-dang-keo *{cursor:col-resize!important;user-select:none!important}
+}
+@media (max-width:760px){.v75-keo,.v75-nut{display:none!important}}
