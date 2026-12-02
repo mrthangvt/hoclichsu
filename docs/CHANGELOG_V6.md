@@ -347,3 +347,17 @@ và ~800 KB mã tải ngay từ đầu tranh băng thông với chữ màn hình
 `hocsinh` → `hoc-tro`, `dongsinh`, `tutai`, `cunhan`, `phobang`, `dongtiensi`, `hoanggiap`, `thamhoa`, `bangnhan`, `trangnguyen` theo mã cấp.
 `bang-exp.json` trường `anh` đã gán. Huy hiệu thanh trên cùng và thang cấp phóng to quanh khuôn mặt; thông báo “🎓 Đỗ …!” kèm ảnh cấp mới.
 Sửa: mô tả trong Hồ sơ học tập không bị căn đều hai bên trên điện thoại.
+
+## V7.5 (02/12/2026, nhánh `claude/sua-giao-dien-0212`) — 6 chỉnh sửa giao diện theo chủ dự án
+1. **Không gian lịch sử**: trên web không còn hiện bản đồ SVG vẽ cũ trước bản đồ OpenStreetMap — đầu trang thêm `html.hls-web`,
+   `v69.css` giấu SVG và hiện “Đang tải bản đồ…” tới khi `v62.js` gắn `v62-co-map`; OSM lỗi / không WebGL → `v62-loi` hiện lại SVG.
+2. **Chủ tịch Hồ Chí Minh**: 7 nút theo 7 chặng (1890 Thơ ấu · 1911 Tìm đường · 1924 Quốc tế · 1941 Về nước · 1945 Chống Pháp ·
+   1954 Chống Mỹ · 1969 Di sản; di chuột hiện tên chặng đầy đủ) thay 5 nút cũ (`XUAT_BAN`); giao diện sáng bỏ nền khối `.hcm-board`.
+3. **Mặc định giao diện sáng**: chỉ lựa chọn bấm nút mới được nhớ (khóa mới `hls_giao_dien`; khóa cũ `vietsutheme` bị mã V4 tự ghi
+   "dark" mỗi lần mở trang nên bỏ qua).
+4. **Chân trang**: lề trái/phải 36 px (điện thoại 18 px), khoảng cách cột 48 px — chữ không sát vạch cột menu.
+5. **Cột menu kéo được / thu gọn** (`static/v75.js|css`, máy tính): kéo mép cột (200–340 px), kéo hẹp hơn 170 px hoặc bấm nút ‹ ›
+   → thu gọn 128 px chỉ còn logo + biểu tượng menu (di chuột hiện tên); nháy đúp mép cột → 250 px. Lưu `localStorage.hls_cot`,
+   đầu trang áp sẵn (không nhảy bố cục). Nền trống đồng cố định dời theo cột.
+6. **Thoát sa bàn → Không gian lịch sử không nháy trang chủ**: `thoat.js` về `/khong-gian-lich-su/` (trang dựng sẵn) thay `?p=`;
+   mở thẳng một mục (đường dẫn mục hoặc `?p=`) → đầu trang thêm `hls-cho-muc` giấu nội dung tới khi `v59-duong-dan.js` chuyển xong.

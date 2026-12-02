@@ -109,7 +109,7 @@ function duongHienTai(){
 }
 function khoiDong(){
  caiBoc();
- if(!WEB)return;
+ if(!WEB){document.documentElement.classList.remove('hls-cho-muc');return;}
  const q=new URLSearchParams(location.search).get('p');
  if(q){const d=q.replace(/^\/+/,'');try{history.replaceState({hls:d},'',GOC+d+location.hash);}catch(_){}}
  const d=duongHienTai();
@@ -120,6 +120,8 @@ function khoiDong(){
   if(va&&Object.keys(va).length)dinhTuyen('');
   datDiaChi('dong-thoi-gian-su-viet/',true);
  }
+ // V7.5: đã chuyển xong mục mở thẳng → hiện nội dung (đầu trang giấu bằng lớp hls-cho-muc để trang chủ không nháy qua).
+ requestAnimationFrame(()=>document.documentElement.classList.remove('hls-cho-muc'));
  window.addEventListener('popstate',()=>{const d=duongHienTai();if(typeof closeModal==='function'&&document.getElementById('overlay')?.classList.contains('show')){dangDinhTuyen=true;try{closeModal();}finally{dangDinhTuyen=false;}}dinhTuyen(d);});
 }
 

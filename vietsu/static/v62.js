@@ -5,6 +5,8 @@
    - Pin = ảnh sa bàn + tên, màu theo loại; gần nhau thì gom thành cụm có số; bấm pin → bay tới + thẻ "Xem không gian 3D".
    - Cử chỉ hợp tác: máy tính Ctrl/⌘ + cuộn để phóng; điện thoại hai ngón để kéo/phóng, một ngón cuộn trang.
    - Không có mạng, không WebGL, bản offline (file://) hoặc nạp lỗi → giữ bản đồ SVG cũ.
+   - V7.5: trên web bản đồ SVG cũ bị giấu ngay từ đầu (html.hls-web, v69.css) — chỉ hiện "Đang tải bản đồ…" tới khi OSM sẵn sàng;
+     lỗi → lớp v62-loi hiện lại SVG.
    Thư viện: static/v62/maplibre-gl.js (+ worker), giấy phép BSD-3 (static/v62/LICENSE-maplibre-gl.txt). */
 (function(){
 'use strict';
@@ -119,7 +121,7 @@ async function nap(){
   if(chan)chan.textContent='Bản đồ © OpenStreetMap (OpenFreeMap). Vị trí điểm ghim là vị trí đại diện của di tích/chiến trường; với các trận đánh cổ là vị trí trên bản đồ hiện nay.';
   return map;
  })().catch(e=>{console.warn('Bản đồ MapLibre không dùng được, giữ bản đồ SVG:',e&&e.message||e);const k=document.getElementById('v62Map');if(k)k.remove();
-  const vp=document.getElementById('v23MapViewport');if(vp)vp.classList.remove('v62-co-map');MAP=null;return null;});
+  const vp=document.getElementById('v23MapViewport');if(vp){vp.classList.remove('v62-co-map');vp.classList.add('v62-loi');}MAP=null;return null;});
  return dangNap;
 }
 
