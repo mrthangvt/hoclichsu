@@ -341,3 +341,9 @@ và ~800 KB mã tải ngay từ đầu tranh băng thông với chữ màn hình
 - **Nén ảnh mạnh hơn** (`nen_anh`, tệp `-n2.webp`): linh vật 65 → 41 KB (cao 220 px), nền trống đồng 122 → 63 KB.
 - Lighthouse tại máy (điện thoại, gzip): 0,65–0,73 → **0,86–0,91** (LCP 4,9–6,0 → 2,6 s; TBT 240–400 ms); máy tính 1,0.
   Đã thử: không lỗi JS; EXP (Bộ đề trong khung, Bảo tàng, sa bàn), mở bài theo đường dẫn.
+
+### V7.4 (02/12/2026, nhánh `claude/anh-cap-bac`) — Ảnh 10 cấp bậc khoa cử
+Ảnh chủ dự án vẽ (thư mục `Hinh-Anh-Su` trên máy anh Thắng, 1024×1024) → `static/v70/cap/<mã>.webp` 256×256 q80 (14–24 KB/ảnh);
+`hocsinh` → `hoc-tro`, `dongsinh`, `tutai`, `cunhan`, `phobang`, `dongtiensi`, `hoanggiap`, `thamhoa`, `bangnhan`, `trangnguyen` theo mã cấp.
+`bang-exp.json` trường `anh` đã gán. Huy hiệu thanh trên cùng và thang cấp phóng to quanh khuôn mặt; thông báo “🎓 Đỗ …!” kèm ảnh cấp mới.
+Sửa: mô tả trong Hồ sơ học tập không bị căn đều hai bên trên điện thoại.

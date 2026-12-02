@@ -136,7 +136,7 @@
     thongBao('+' + cong + ' EXP', nhan || '');
     for (const k of Object.keys(th)) thongBao('+' + th[k] + ' EXP', 'Thông thạo ' + tenTrieuDai(k.slice(2)), 'thuong');
     const sau = cap();
-    if (sau.bac > truoc.bac) setTimeout(() => thongBao('🎓 Đỗ ' + sau.ten + '!', sau.mo_ta || 'Chúc mừng bạn lên cấp mới.', 'cap'), 900);
+    if (sau.bac > truoc.bac) setTimeout(() => thongBao('🎓 Đỗ ' + sau.ten + '!', sau.mo_ta || 'Chúc mừng bạn lên cấp mới.', 'cap', sau.anh), 900);
     baoDoi(); dongBo();
     return cong;
   }
@@ -148,7 +148,7 @@
   function baoDoi() { for (const f of nguoiNghe) { try { f(api); } catch (e) { console.warn(e); } } }
 
   /* ---------- thông báo +EXP ---------- */
-  function thongBao(lon, nho, kieu) {
+  function thongBao(lon, nho, kieu, anh) {
     if (!document.body) return;
     let hop = document.getElementById('hlsExpHop');
     if (!hop) {
@@ -157,7 +157,7 @@
         + '#hlsExpHop .t{display:flex;align-items:center;gap:10px;background:#17232a;color:#f1e6cf;border:1px solid rgba(217,180,110,.6);border-radius:12px;padding:9px 16px 9px 12px;'
         + 'font:600 14px/1.35 "Be Vietnam Pro",system-ui,sans-serif;box-shadow:0 10px 28px rgba(0,0,0,.35);animation:hlsExpVao .35s ease-out both}'
         + '#hlsExpHop .t b{color:#e8bf6f;font-size:16px;white-space:nowrap}#hlsExpHop .t span{font-weight:500;opacity:.9;max-width:52vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}'
-        + '#hlsExpHop .t.cap{background:linear-gradient(135deg,#5b3d12,#2a1d0b);border-color:#e8bf6f;padding:14px 20px;flex-direction:column;align-items:flex-start;gap:2px}#hlsExpHop .t.cap b{font-size:20px}#hlsExpHop .t.cap span{white-space:normal;max-width:72vw}'
+        + '#hlsExpHop .t.cap{background:linear-gradient(135deg,#5b3d12,#2a1d0b);border-color:#e8bf6f;padding:12px 20px 12px 12px;gap:14px}#hlsExpHop .t.cap b{font-size:20px}#hlsExpHop .t.cap span{white-space:normal;max-width:72vw}'
         + '#hlsExpHop .t.thuong{border-color:#7fbf8a}#hlsExpHop .t.di{animation:hlsExpRa .4s ease-in both}'
         + '@keyframes hlsExpVao{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}@keyframes hlsExpRa{to{opacity:0;transform:translateY(10px)}}'
         + '@media (max-width:760px){#hlsExpHop{bottom:calc(84px + env(safe-area-inset-bottom))}}'
@@ -168,8 +168,14 @@
       document.body.appendChild(hop);
     }
     const t = document.createElement('div'); t.className = 't' + (kieu ? ' ' + kieu : '');
-    const b = document.createElement('b'); b.textContent = lon; t.appendChild(b);
-    if (nho) { const s = document.createElement('span'); s.textContent = nho; t.appendChild(s); }
+    let o = t;
+    if (anh) {   // V7.4: thông báo lên cấp kèm ảnh cấp bậc
+      const i = document.createElement('img'); i.src = GOC + anh; i.alt = ''; i.width = 64; i.height = 64;
+      i.style.cssText = 'width:64px;height:64px;border-radius:50%;object-fit:cover;flex:0 0 auto;border:2px solid #e8bf6f';
+      t.appendChild(i); o = document.createElement('div'); o.style.cssText = 'display:grid;gap:2px'; t.appendChild(o);
+    }
+    const b = document.createElement('b'); b.textContent = lon; o.appendChild(b);
+    if (nho) { const s = document.createElement('span'); s.textContent = nho; o.appendChild(s); }
     hop.appendChild(t);
     while (hop.children.length > 3) hop.firstChild.remove();
     setTimeout(() => { t.classList.add('di'); setTimeout(() => t.remove(), 420); }, kieu === 'cap' ? 5200 : 3200);
