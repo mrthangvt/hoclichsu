@@ -307,7 +307,8 @@ def as_article(r):
 # ============================================================ articles API
 @app.get("/api/health")
 def health():
-    return {"ok": True, "app": "Học Lịch Sử", "version": VERSION, "ai_connected": bool(os.getenv("OPENAI_API_KEY"))}
+    # V7.6: không công khai phiên bản phần mềm và việc có khóa AI hay không (thông tin giúp kẻ tấn công chọn lỗ hổng).
+    return {"ok": True}
 
 
 @app.get("/api/articles")

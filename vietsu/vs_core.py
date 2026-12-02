@@ -214,20 +214,50 @@ ai_limiter = RateLimiter(10, 3600)
 auth_fail_limiter = RateLimiter(10, 900)
 
 
+# V7.6 (02/12/2026): hoclichsu.com chạy sau Cloudflare → địa chỉ nginx thấy ($remote_addr) là máy chủ biên của Cloudflare,
+# dùng chung cho hàng nghìn người. Trước đây mọi giới hạn tần suất (240 yêu cầu API/phút, 5 đăng ký/giờ, 10 lần đăng nhập sai…)
+# vì thế áp cho CẢ NHÓM người dùng cùng một máy biên → lúc đông người sẽ bị chặn oan (429), kẻ dò mật khẩu làm khóa lây người khác.
+# Nay: chỉ khi kết nối thật sự đến từ dải IP Cloudflare mới tin header CF-Connecting-IP (Cloudflare tự ghi đè, người dùng không
+# giả được); kết nối thẳng vào IP máy chủ thì vẫn dùng địa chỉ kết nối. Dải IP: https://www.cloudflare.com/ips/ (cập nhật 28/09/2023).
+import ipaddress as _ipa
+
+CLOUDFLARE_NETS = [_ipa.ip_network(x) for x in (
+    "173.245.48.0/20", "103.21.244.0/22", "103.22.200.0/22", "103.31.4.0/22", "141.101.64.0/18", "108.162.192.0/18",
+    "190.93.240.0/20", "188.114.96.0/20", "197.234.240.0/22", "198.41.128.0/17", "162.158.0.0/15", "104.16.0.0/13",
+    "104.24.0.0/14", "172.64.0.0/13", "131.0.72.0/22",
+    "2400:cb00::/32", "2606:4700::/32", "2803:f800::/32", "2405:b500::/32", "2405:8100::/32", "2a06:98c0::/29", "2c0f:f248::/32")]
+_NOI_BO = ("127.0.0.1", "::1", "localhost")
+
+
+def la_cloudflare(ip: str) -> bool:
+    try:
+        a = _ipa.ip_address(ip)
+    except ValueError:
+        return False
+    return any(a in n for n in CLOUDFLARE_NETS)
+
+
 def client_ip(request: Request | None) -> str:
-    """IP người dùng. Chỉ tin X-Real-IP / X-Forwarded-For khi request đến từ reverse proxy trên chính máy chủ
-    (nginx/aaPanel → 127.0.0.1), tránh bị giả mạo header từ Internet."""
+    """IP người dùng thật.
+    1) Kết nối từ nginx trên chính máy (127.0.0.1) → địa chỉ nginx thấy: X-Real-IP (hoặc phần cuối X-Forwarded-For).
+       (uvicorn --proxy-headers có thể đã thay request.client bằng địa chỉ đó.)
+    2) Địa chỉ đó thuộc Cloudflare → dùng CF-Connecting-IP. Người ngoài không giả được: kết nối thẳng thì địa chỉ không phải
+       Cloudflare; đi qua Cloudflare thì Cloudflare ghi đè header này."""
     if request is None or request.client is None:
         return "unknown"
-    peer = request.client.host or "unknown"
-    if peer in ("127.0.0.1", "::1", "localhost"):
+    ip = request.client.host or "unknown"
+    if ip in _NOI_BO:
         real = (request.headers.get("x-real-ip") or "").strip()
-        if real:
-            return real[:64]
         xff = [x.strip() for x in (request.headers.get("x-forwarded-for") or "").split(",") if x.strip()]
-        if xff:
-            return xff[-1][:64]
-    return peer
+        ip = real or (xff[-1] if xff else ip)
+    if la_cloudflare(ip):
+        cf = (request.headers.get("cf-connecting-ip") or "").strip()
+        try:
+            if cf:
+                return str(_ipa.ip_address(cf))[:64]
+        except ValueError:
+            pass
+    return ip[:64]
 
 
 # ---------------------------------------------------------------- auth
