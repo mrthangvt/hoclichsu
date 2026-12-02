@@ -19,7 +19,9 @@ function dat(){
   if(e.target.closest('[data-cookie]')){e.preventDefault();window.HLS_DONG_Y&&window.HLS_DONG_Y.mo();}
  });
  // Ẩn chân trang khi Bảo tàng 3D chiếm toàn bộ cột (mục này không cuộn).
- const xem=()=>{const bt=document.getElementById('vs65Museum');chan.hidden=!!(bt&&!bt.hidden&&bt.offsetParent);};
+ // Chỉ gán khi đổi: gán hidden=true lần nữa vẫn sinh bản ghi thay đổi thuộc tính → bộ theo dõi tự gọi lại mãi, treo trang
+ // (lỗi 02/12/2026: vào Bảo tàng là treo, vì khi đó chân trang luôn bị gán ẩn).
+ const xem=()=>{const bt=document.getElementById('vs65Museum');const an=!!(bt&&!bt.hidden&&bt.offsetParent);if(chan.hidden!==an)chan.hidden=an;};
  new MutationObserver(xem).observe(document.body,{attributes:true,subtree:true,attributeFilter:['hidden']});xem();
 }
 /* Tiêu đề tab theo nội dung đang xem. Trang /nhan-vat-lich-su/…/ (tools/build_seo.py) có og:title riêng — giữ đúng tiêu đề đó
