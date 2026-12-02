@@ -781,6 +781,176 @@
    "so_chu": 1622,
    "so_ghi_chu": 6,
    "so_muc": 5
+  },
+  "g12-sgk-1": {
+   "tep": "lop12/bai-01.html",
+   "lop": 12,
+   "so": 1,
+   "ten": "Liên hợp quốc",
+   "v": "f223383c82",
+   "so_chu": 1618,
+   "so_ghi_chu": 6,
+   "so_muc": 6
+  },
+  "g12-sgk-2": {
+   "tep": "lop12/bai-02.html",
+   "lop": 12,
+   "so": 2,
+   "ten": "Trật tự thế giới trong Chiến tranh lạnh",
+   "v": "6c62a8a4e2",
+   "so_chu": 1520,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-3": {
+   "tep": "lop12/bai-03.html",
+   "lop": 12,
+   "so": 3,
+   "ten": "Trật tự thế giới sau Chiến tranh lạnh",
+   "v": "febd6c3cfc",
+   "so_chu": 1510,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-4": {
+   "tep": "lop12/bai-04.html",
+   "lop": 12,
+   "so": 4,
+   "ten": "Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+   "v": "f9a41a9308",
+   "so_chu": 1516,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-5": {
+   "tep": "lop12/bai-05.html",
+   "lop": 12,
+   "so": 5,
+   "ten": "Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+   "v": "9d1753819f",
+   "so_chu": 1538,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-6": {
+   "tep": "lop12/bai-06.html",
+   "lop": 12,
+   "so": 6,
+   "ten": "Cách mạng tháng Tám năm 1945",
+   "v": "7e14c4e536",
+   "so_chu": 1564,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-7": {
+   "tep": "lop12/bai-07.html",
+   "lop": 12,
+   "so": 7,
+   "ten": "Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)",
+   "v": "c3a17af176",
+   "so_chu": 1543,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-8": {
+   "tep": "lop12/bai-08.html",
+   "lop": 12,
+   "so": 8,
+   "ten": "Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)",
+   "v": "02e1280b03",
+   "so_chu": 1539,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-9": {
+   "tep": "lop12/bai-09.html",
+   "lop": 12,
+   "so": 9,
+   "ten": "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay. Một số bài học lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay",
+   "v": "125413d9ad",
+   "so_chu": 1526,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-10": {
+   "tep": "lop12/bai-10.html",
+   "lop": 12,
+   "so": 10,
+   "ten": "Khái quát về công cuộc Đổi mới từ năm 1986 đến nay",
+   "v": "f1ab7ba6ae",
+   "so_chu": 1521,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-11": {
+   "tep": "lop12/bai-11.html",
+   "lop": 12,
+   "so": 11,
+   "ten": "Thành tựu cơ bản và bài học của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay",
+   "v": "2ad89bdd30",
+   "so_chu": 1508,
+   "so_ghi_chu": 6,
+   "so_muc": 4
+  },
+  "g12-sgk-12": {
+   "tep": "lop12/bai-12.html",
+   "lop": 12,
+   "so": 12,
+   "ten": "Hoạt động đối ngoại của Việt Nam trong đấu tranh giành độc lập dân tộc (từ đầu thế kỉ XX đến trước Cách mạng tháng Tám năm 1945)",
+   "v": "0be8e5df80",
+   "so_chu": 1513,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-13": {
+   "tep": "lop12/bai-13.html",
+   "lop": 12,
+   "so": 13,
+   "ten": "Hoạt động đối ngoại của Việt Nam trong kháng chiến chống Pháp (1945 – 1954) và kháng chiến chống Mỹ (1954 – 1975)",
+   "v": "955360e332",
+   "so_chu": 1553,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-14": {
+   "tep": "lop12/bai-14.html",
+   "lop": 12,
+   "so": 14,
+   "ten": "Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay",
+   "v": "db70e0785e",
+   "so_chu": 1521,
+   "so_ghi_chu": 6,
+   "so_muc": 4
+  },
+  "g12-sgk-15": {
+   "tep": "lop12/bai-15.html",
+   "lop": 12,
+   "so": 15,
+   "ten": "Khái quát cuộc đời và sự nghiệp của Hồ Chí Minh",
+   "v": "697418b2e1",
+   "so_chu": 1504,
+   "so_ghi_chu": 7,
+   "so_muc": 5
+  },
+  "g12-sgk-16": {
+   "tep": "lop12/bai-16.html",
+   "lop": 12,
+   "so": 16,
+   "ten": "Hồ Chí Minh – Anh hùng giải phóng dân tộc",
+   "v": "3484982475",
+   "so_chu": 1596,
+   "so_ghi_chu": 9,
+   "so_muc": 4
+  },
+  "g12-sgk-17": {
+   "tep": "lop12/bai-17.html",
+   "lop": 12,
+   "so": 17,
+   "ten": "Dấu ấn Hồ Chí Minh trong lòng nhân dân thế giới và Việt Nam",
+   "v": "98b92e6515",
+   "so_chu": 1506,
+   "so_ghi_chu": 9,
+   "so_muc": 4
   }
  }
 }
