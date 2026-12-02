@@ -231,28 +231,55 @@ def tach_ma(html):
         if not f.is_file():return m.group(0)
         return m.group(1)+duong+"?v="+hashlib.sha1(f.read_bytes()).hexdigest()[:10]+'"'
     html=_re.sub(r'((?:src|href)=")((?:static/(?!v69/app/|v69/font/|v69/anh/)|khong-gian/chung/)[^"?#]+\.(?:js|css))"',dau_pb,html)
+    # (6) V7.3: tải mã SAU lần vẽ đầu. Thẻ <script defer src> bị trình duyệt tải ngay từ đầu (~800 KB) và tranh băng thông với
+    # chữ/ảnh trên màn hình đầu → điện thoại chậm hiện nội dung chính (LCP). Gom mọi thẻ defer trong <body> vào một đoạn nạp
+    # ở cuối trang: chèn lại đúng thứ tự (async=false, giữ id) ngay sau khung hình đầu. Mã cũ đăng ký DOMContentLoaded/load
+    # muộn vẫn được gọi (bọc addEventListener) — cách chạy giống hệt defer, chỉ bắt đầu tải muộn hơn vài trăm mili giây.
+    i_than=html.find("<body")
+    ds=[]
+    def gom_js(m):
+        ds.append([m.group(1)]+([m.group(2)] if m.group(2) else []))
+        return ""
+    than=_re.sub(r'<script defer src="([^"]+)"(?: id="([^"]+)")?></script>',gom_js,html[i_than:])
+    nap=("<script>(function(){var D=document,W=window,L="+json.dumps(ds,separators=(",",":"))+",dcl=0,ld=0,da=0;"
+         "D.addEventListener('DOMContentLoaded',function(){dcl=1});W.addEventListener('load',function(){ld=1});"
+         "function bo(goc,dt){return function(t,f,o){if((t==='DOMContentLoaded'&&dcl)||(t==='load'&&ld&&dt===W)){"
+         "setTimeout(function(){var e=new Event(t);if(typeof f==='function')f.call(dt,e);else if(f&&f.handleEvent)f.handleEvent(e)},0);return}"
+         "return goc.call(this,t,f,o)}}"
+         "D.addEventListener=bo(D.addEventListener,D);W.addEventListener=bo(W.addEventListener,W);"
+         "function chay(){if(da)return;da=1;D.documentElement.classList.add('hls-da-ve');for(var i=0;i<L.length;i++){var s=D.createElement('script');s.src=L[i][0];"
+         "if(L[i][1])s.id=L[i][1];s.async=false;D.body.appendChild(s)}}"
+         # Đợi lần vẽ có chữ đầu tiên (FCP) — rAF có thể chạy trước khi chữ hiện (font đang tải); thẻ ẩn: nạp ngay.
+         "var sau=function(){D.documentElement.classList.add('hls-da-ve');setTimeout(chay,0)};"
+         "if(D.visibilityState==='hidden')sau();"
+         "else{try{var po=new PerformanceObserver(function(l){if(l.getEntriesByName('first-contentful-paint').length){po.disconnect();sau()}});"
+         "po.observe({type:'paint',buffered:true})}catch(e){if(W.requestAnimationFrame)requestAnimationFrame(sau);else sau()}"
+         "setTimeout(chay,3000)}})();</script>")
+    than=than.replace("</body>",nap+"</body>",1)
+    html=html[:i_than]+than
+    dem["nap_sau"]=len(ds)
     print(f"V6.9: {dem['js'][0]} khối mã ({dem['js'][1]/1e3:.0f} KB, chạy defer), 1 tệp CSS gộp ({dem['css'][1]/1e3:.0f} KB), "
           f"{dem['font'][0]} font woff2 ({dem['font'][1]/1e3:.0f} KB) ra static/v69/")
     return html
 
 def nen_anh(f):
-    """Trả tên tệp WebP nhẹ hơn (tạo một lần) hoặc None. Linh vật hiển thị tối đa 84×110 px → giữ cao 288 px (≥ 2,5×)."""
+    """Trả tên tệp WebP nhẹ hơn (tạo một lần) hoặc None. Linh vật hiển thị tối đa 84×110 px → giữ cao 220 px (2× màn hình nét)."""
     try:
         from PIL import Image
     except ImportError:
         return None
-    ra=f.with_name(f.stem+"-n.webp")
+    ra=f.with_name(f.stem+"-n2.webp")   # V7.3: -n2 = cài đặt nén mới (linh vật cao 220 px q80; ảnh nền q72, kênh trong suốt q60)
     if not ra.exists():
         im=Image.open(f)
         if getattr(im,"n_frames",1)>1:
             fr,du=[],[]
             for i in range(im.n_frames):
                 im.seek(i);x=im.convert("RGBA")
-                if x.height>288:x=x.resize((round(x.width*288/x.height),288),Image.LANCZOS)
+                if x.height>220:x=x.resize((round(x.width*220/x.height),220),Image.LANCZOS)
                 fr.append(x);du.append(im.info.get("duration",100))
-            fr[0].save(ra,save_all=True,append_images=fr[1:],duration=du,loop=0,quality=88,method=6)
+            fr[0].save(ra,save_all=True,append_images=fr[1:],duration=du,loop=0,quality=80,method=6)
         else:
-            im.convert("RGBA").save(ra,quality=82,method=6)
+            im.convert("RGBA").save(ra,quality=72,alpha_quality=60,method=6)
     return ra.name if ra.stat().st_size<f.stat().st_size*0.8 else None
 
 def tach_anh(html):
@@ -274,6 +301,13 @@ def tach_anh(html):
     html=_re.sub(r'data:(image/(?:webp|png|jpeg|gif));base64,([A-Za-z0-9+/=]+)',doi,html)
     print(f"V6.9: tách {dem[0]} ảnh nhúng ({dem[1]/1e6:.1f} MB base64) ra static/v69/anh/")
     return html
+
+# V7.3: hộp hỏi đồng ý cookie dựng sẵn (ẩn bằng CSS v69.css, hiện khi <html> có lớp hls-hoi-cookie);
+# khong-gian/chung/do-luong.js gắn nút Đồng ý / Không, hoặc gỡ hộp nếu máy chủ tắt đo lường.
+HOP_COOKIE=('<div id="hlsDongY" data-san="1" role="dialog" aria-label="Đồng ý cookie đo lường">'
+ '<p>Học Lịch Sử dùng cookie của Google Analytics để đếm lượt xem và cải thiện nội dung. Bạn có đồng ý không? '
+ '<a href="chinh-sach-bao-mat/">Chính sách bảo mật</a></p>'
+ '<div class="n"><button type="button" class="k">Không</button><button type="button" class="c">Đồng ý</button></div></div>')
 
 # V6.9: chân trang có liên kết thật (công cụ tìm kiếm đọc được) — v69.js chuyển vào cuối cột nội dung.
 CHAN_TRANG=('<footer class="hls-chan" aria-label="Chân trang"><div class="hls-chan-luoi">'
@@ -330,7 +364,10 @@ def build():
     cho=('<script>(function(){var c=document.documentElement.classList;'
          'if(/^https?:$/.test(location.protocol)){var s=null;try{s=JSON.parse(localStorage.getItem("hls_trang_chu")||"null")}catch(e){}'
          'if(s){if(s.quote_bat===false)c.add("hls-an-quote");if(s.app_bat===false)c.add("hls-an-app")}else c.add("hls-cho-cms");'
-         'setTimeout(function(){c.remove("hls-cho-cms")},9000)}})();</script>')
+         'setTimeout(function(){c.remove("hls-cho-cms")},9000);'
+         # V7.3: chưa chọn đồng ý cookie → hiện ngay hộp hỏi dựng sẵn trong HTML (vẽ cùng lần đầu, không đợi mã) — trước đây
+         # hộp do do-luong.js chèn sau khi gọi API nên thành phần lớn nhất vẽ muộn (LCP điện thoại 5,7 s).
+         'try{if(localStorage.getItem("hls_dong_y")===null)c.add("hls-hoi-cookie")}catch(e){}}})();</script>')
     result=result.replace('<head><meta charset="utf-8">','<head><meta charset="utf-8">'+goc+cho,1)
     # Nạp sớm chữ thư pháp cho tiêu đề lớn (v67.css).
     result=result.replace("</head>",'<link rel="preload" href="static/v67/lovefilm.woff2" as="font" type="font/woff2" crossorigin></head>',1)
@@ -344,6 +381,8 @@ def build():
     result=xoa_cau(tach_anh(result))
     assert result.count("</body>")==1
     result=result.replace("</body>",CHAN_TRANG+"</body>",1)
+    mb=_re.search(r"<body[^>]*>",result)
+    result=result[:mb.end()]+HOP_COOKIE+result[mb.end():]
     result=tach_ma(result)
     (STATIC/"Viet_Su_Timeline_V5.9_Offline.html").write_text(result,encoding="utf-8")
     print(f"V5.9: nội dung V5.8 bỏ {len(XUAT_BAN)} nhãn kiểm duyệt; thêm v59.css, v59-data.js ({n[0]} nhân vật, {n[1]} sự kiện, {n[2]} mốc Hồ Chí Minh, bài viết 7 chặng), v59.js")

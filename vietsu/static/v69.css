@@ -38,3 +38,19 @@ body.theme-light .hls-chan-ds summary,body.theme-light .hls-chan-ds h3{color:#8a
 #yearNav:empty{min-height:48px}
 @media (max-width:760px){#yearNav:empty{min-height:44px}}
 #timeline:empty{min-height:300vh}
+
+/* ---------- V7.3: hộp hỏi đồng ý cookie dựng sẵn trong HTML (build_v59.py HOP_COOKIE; nút do do-luong.js gắn) ---------- */
+#hlsDongY{display:none;position:fixed;left:16px;bottom:16px;z-index:2147483000;max-width:440px;background:#17232a;color:#efe6d4;
+ border:1px solid rgba(214,172,92,.55);border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.45);
+ font:14px/1.55 "Be Vietnam Pro",system-ui,sans-serif}
+html.hls-hoi-cookie #hlsDongY{display:block}
+#hlsDongY p{margin:0 0 10px;text-align:left}#hlsDongY a{color:#e8bf6f}
+#hlsDongY .n{display:flex;gap:8px;justify-content:flex-end}
+#hlsDongY button{font:inherit;font-weight:600;border-radius:9px;padding:7px 14px;cursor:pointer;border:1px solid rgba(214,172,92,.6);background:transparent;color:#efe6d4}
+#hlsDongY button.c{background:#c99a4a;color:#1b1408;border-color:#c99a4a}
+@media (max-width:760px){#hlsDongY{left:10px;right:10px;max-width:none;bottom:calc(76px + env(safe-area-inset-bottom))}}
+
+/* ---------- V7.3: ảnh trang trí (linh vật trợ lý, vân trống đồng nền tối) tải sau lần vẽ chữ đầu tiên ----------
+   build_v59.py thêm lớp hls-da-ve vào <html> khi trình duyệt đã vẽ chữ (FCP) — ảnh không tranh băng thông với nội dung chính. */
+html:not(.hls-da-ve) #aiOpen .ai-mascot,html:not(.hls-da-ve) .ai-header-mascot{background-image:none!important}
+html:not(.hls-da-ve) body:not(.theme-light)::before{background-image:radial-gradient(ellipse at center,transparent 25%,#091820b0 83%)!important}

@@ -328,3 +328,16 @@ Theo yêu cầu chủ dự án.
 - **Cấu hình trên VPS**: `docs/VPS_AAPANEL.md` › “Gửi thư … và đăng nhập bằng Google”.
 - Đã thử: đăng ký → đăng xuất → quên mật khẩu → mở liên kết trong thư → đặt mật khẩu mới → đăng nhập; dùng lại liên kết → 410;
   Google (giả lập Google): tạo mới, đăng nhập lần 2, gộp email đã đăng ký, state sai, aud sai, email chưa xác minh, chống chuyển hướng ra ngoài.
+
+## V7.3 (02/12/2026, nhánh `claude/toi-uu-mobile`) — Tăng tốc bản điện thoại
+PageSpeed điện thoại (chủ dự án đo): 59–69, LCP 5,7 s — thành phần lớn nhất là **hộp hỏi cookie** do `do-luong.js` chèn sau khi gọi API,
+và ~800 KB mã tải ngay từ đầu tranh băng thông với chữ màn hình đầu. Giao diện không đổi (so ảnh 9 màn hình: không khác).
+- **Hộp hỏi cookie dựng sẵn trong HTML** (`build_v59.py` `HOP_COOKIE`, CSS `v69.css`), hiện ngay lần vẽ đầu khi `<html>` có lớp
+  `hls-hoi-cookie` (đoạn mã đầu trang thêm nếu chưa chọn). `do-luong.js` gắn nút ngay, gỡ hộp nếu máy chủ tắt đo lường.
+- **Tải mã sau lần vẽ chữ đầu tiên** (`tach_ma` bước 6): mọi `<script defer src>` trong `<body>` gom vào một đoạn nạp ở cuối trang,
+  chèn lại đúng thứ tự (async=false, giữ id) khi trình duyệt báo FCP (PerformanceObserver 'paint'; thẻ ẩn nạp ngay; dự phòng 3 s).
+  `addEventListener('DOMContentLoaded'|'load')` đăng ký muộn vẫn được gọi (bọc) — mã cũ chạy như defer.
+- **Ảnh trang trí sau FCP**: linh vật trợ lý và vân trống đồng nền tối chỉ tải khi `<html>` có lớp `hls-da-ve` (CSS `v69.css`).
+- **Nén ảnh mạnh hơn** (`nen_anh`, tệp `-n2.webp`): linh vật 65 → 41 KB (cao 220 px), nền trống đồng 122 → 63 KB.
+- Lighthouse tại máy (điện thoại, gzip): 0,65–0,73 → **0,86–0,91** (LCP 4,9–6,0 → 2,6 s; TBT 240–400 ms); máy tính 1,0.
+  Đã thử: không lỗi JS; EXP (Bộ đề trong khung, Bảo tàng, sa bàn), mở bài theo đường dẫn.
