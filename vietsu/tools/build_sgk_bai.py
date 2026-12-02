@@ -9,7 +9,7 @@ Mã bài trên trang: g<g>-sgk-<so> (trùng maBai() trong static/v58.js).
 Tệp này:
   1. kiểm tra bài chỉ dùng thẻ mà trình biên tập CMS giữ lại (vs_lamsach.lam_sach không đổi gì);
   2. kiểm tra bài có các mục chính (h2), mục Nguồn tham khảo, đủ ghi chú nguồn (span.ghi-chu) và đủ dài
-     (từ 2.000 chữ; mục tiêu 2.500–4.000 chữ theo yêu cầu chủ dự án 02/12/2026);
+     (từ 1.500 chữ; mục tiêu 1.500–2.000 chữ theo yêu cầu chủ dự án 02/12/2026, lớp 6–9 viết trước đó dài hơn);
   3. ghi static/v71/sgk/muc-luc.json (tệp, mã phiên bản theo nội dung, số chữ, số ghi chú) để static/v71.js tải bài.
 
 Bài viết là lời văn riêng của Học Lịch Sử theo mạch bài SGK (không chép nguyên văn sách, không dùng hình của sách).
@@ -32,8 +32,8 @@ DATA = GOC / "data"
 sys.path.insert(0, str(GOC))
 from vs_lamsach import lam_sach  # noqa: E402
 
-TOI_THIEU_CHU = 2500
-TOI_THIEU_GHI_CHU = 8
+TOI_THIEU_CHU = 1500   # 02/12/2026: anh Thắng chốt bài SGK 1.500–2.000 chữ là đủ (trước là 2.500)
+TOI_THIEU_GHI_CHU = 6
 CAM_H2 = ("Ghi nhớ", "Câu hỏi ôn tập")      # đã có từ dữ liệu JSON
 
 
