@@ -80,8 +80,11 @@ const canvas = $('c');
 // V1.7 Khe Sanh (anh Thắng: xem trên điện thoại gần các chương cuối bị tải lại từ đầu — trình duyệt điện thoại thiếu bộ nhớ đồ hoạ thì bỏ trang):
 // máy cảm ứng dùng độ phân giải thấp hơn và bỏ khử răng cưa nhiều mẫu (bộ đệm MSAA tốn bộ nhớ gấp nhiều lần)
 const MAY_CAM_UNG = matchMedia('(pointer: coarse)').matches;
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MAY_CAM_UNG, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, MAY_CAM_UNG ? 1.25 : 1.75));
+// V8.4 (03/12/2026): nút "Chất lượng cao" (khong-gian/chung/giao-dien.js, nhớ trong localStorage 'hls_chat_luong' = 'cao').
+// Cao: khử răng cưa cả trên điện thoại, độ phân giải tới 2×, ảnh địa hình gốc, lưới địa hình dày hơn. Thường: như cũ (máy yếu an toàn).
+const CL_CAO = (() => { try { return localStorage.getItem('hls_chat_luong') === 'cao'; } catch (e) { return false; } })();
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: !MAY_CAM_UNG || CL_CAO, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, CL_CAO ? 2 : MAY_CAM_UNG ? 1.25 : 1.75));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -97,6 +100,7 @@ const hemi = new THREE.HemisphereLight(0xbfd2e0, 0x4a4434, 0.9);
 const amb = new THREE.AmbientLight(0xffffff, 0.35);
 const fill = new THREE.PointLight(0xfff2e0, 2.2, 260, 0);
 scene.add(sun, sun.target, hemi, amb, fill);
+window.HLS_3D = { renderer, scene, cao: CL_CAO, mayCamUng: MAY_CAM_UNG, boMay: '2.2.0' }; dispatchEvent(new Event('hls-3d'));   // V8.4: nút Chất lượng (giao-dien.js)
 
 /*@@RIENG:s5@@*/
 const clipList = [];       // materials that follow the section toggle
@@ -182,7 +186,7 @@ ground.rotation.x = -Math.PI / 2; ground.position.y = BASE; scene.add(ground);
 
 // ------------------------------------------------------------------ terrain
 // TH: cao độ đỉnh lưới địa hình; hG(): cao độ đúng theo tam giác lưới (người, cây đặt bằng hàm này để không lún vào sườn đồi)
-const TG = 560, TH = new Float32Array((TG + 1) * (TG + 1));   // 2.2 (V1.5): lưới địa hình 560² (≈ 630 nghìn tam giác, trước 700² ≈ 980 nghìn) — nhẹ cho card đồ hoạ yếu
+const TG = CL_CAO ? 720 : 560, TH = new Float32Array((TG + 1) * (TG + 1));   // 2.2 (V1.5): lưới địa hình 560² (≈ 630 nghìn tam giác, trước 700² ≈ 980 nghìn) — nhẹ cho card đồ hoạ yếu
 let TERRAIN = null;
 // 2.2: VÙNG PHẲNG — công trình dựng sẵn (vd. khuôn viên Dinh) có mặt sân riêng; hG trả độ cao mặt sân trong vùng đó để xe, người không lún
 const PHANG = [];        // { cx, cz, c, s, s0, s1, d0, d1, h } — hình chữ nhật xoay (s dọc, d ngang) quanh (cx, cz) three
@@ -194,8 +198,32 @@ function hG(x, z) {
   const fx = gj - j, fz = gi - i, n = TG + 1, a = TH[i * n + j], b = TH[i * n + j + 1], c = TH[(i + 1) * n + j], d = TH[(i + 1) * n + j + 1];
   return fx + fz <= 1 ? a + (b - a) * fx + (c - a) * fz : d + (c - d) * (1 - fx) + (b - d) * (1 - fz);
 }
-const colorTex = await new THREE.TextureLoader().loadAsync('data/color.jpg');
-colorTex.flipY = false; colorTex.colorSpace = THREE.SRGBColorSpace; colorTex.anisotropy = 8; colorTex.needsUpdate = true;
+// V8.4: ảnh địa hình nén KTX2 (pack.json › terrain(.tang).ktx2, tools/sa_ban/do_hoa/nen_ktx2.mjs) cho máy cảm ứng ở chất lượng thường:
+// ảnh 4096² JPEG giải nén ra ~90 MB bộ nhớ đồ hoạ, bản KTX2 (ETC1S) chỉ ~6 MB — điện thoại không còn bị trình duyệt bỏ trang giữa phim.
+const KTX2 = { L: null };
+async function ktx2Loader() {
+  if (!KTX2.L) { const { KTX2Loader } = await import('@@ENGINE@@vendor/three/addons/loaders/KTX2Loader.js');
+    KTX2.L = new KTX2Loader().setTranscoderPath('@@ENGINE@@vendor/three/addons/libs/basis/').detectSupport(renderer); }
+  return KTX2.L;
+}
+let colorTex = null;
+if (TT.ktx2 && (MAY_CAM_UNG || QS.get('ktx2') === '1') && !CL_CAO && QS.get('ktx2') !== '0') {
+  try { colorTex = await (await ktx2Loader()).loadAsync(new URL(TT.ktx2, PBASE).href); } catch (e) { console.warn('KTX2 lỗi, dùng JPEG', e); colorTex = null; }
+}
+if (!colorTex) colorTex = await new THREE.TextureLoader().loadAsync('data/color.jpg');
+// ảnh màu dạng vẽ được (bản đồ nhỏ, bản đồ tư liệu, màu vành ngoài): KTX2 nằm trên card đồ hoạ, không vẽ lên canvas được → dùng bản nhỏ color-nho.jpg
+let ANH_MAU = colorTex.image;
+if (colorTex.isCompressedTexture) {
+  const nho = TT.ktx2Nho || TT.ktx2.replace(/\.ktx2$/, '-nho.jpg');
+  try { ANH_MAU = await createImageBitmap(await (await globalThis.fetch(new URL(nho, PBASE).href)).blob()); }
+  catch (e) { ANH_MAU = document.createElement('canvas'); ANH_MAU.width = ANH_MAU.height = 4; }
+}
+colorTex.flipY = false; colorTex.colorSpace = THREE.SRGBColorSpace; colorTex.anisotropy = CL_CAO ? renderer.capabilities.getMaxAnisotropy() : 8; colorTex.needsUpdate = true;
+// V8.4: bóng khuất nướng sẵn (ambient occlusion) — tools/sa_ban/do_hoa/nuong_ao.py; nhân vào màu đất, không tốn tính toán lúc chạy
+let aoTex = null;
+if (TT.ao && QS.get('ao') !== '0') {
+  try { aoTex = await new THREE.TextureLoader().loadAsync(new URL(TT.ao, PBASE).href); aoTex.flipY = false; aoTex.colorSpace = THREE.NoColorSpace; aoTex.needsUpdate = true; } catch (e) { aoTex = null; }
+}
 progress(0.25);
 {
   const G = TG, n = G + 1;
@@ -220,11 +248,13 @@ progress(0.25);
   geo.setIndex(idx); geo.computeVertexNormals();
   const mat = new THREE.MeshStandardMaterial({ map: colorTex, roughness: 0.93, metalness: 0 });
   mat.onBeforeCompile = (sh) => {
-    sh.uniforms.uLevel = U.level; sh.uniforms.uWetTop = U.wetTop;
+    sh.uniforms.uLevel = U.level; sh.uniforms.uWetTop = U.wetTop; sh.uniforms.uAO = { value: aoTex }; sh.uniforms.uAOk = { value: aoTex ? 1 : 0 };
     sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP;')
       .replace('#include <project_vertex>', '#include <project_vertex>\nvWP=(modelMatrix*vec4(transformed,1.)).xyz;');
     sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWP; uniform float uLevel,uWetTop;')
+      .replace('#include <common>', '#include <common>\nuniform sampler2D uAO; uniform float uAOk;')
       .replace('#include <map_fragment>', `#include <map_fragment>
+        diffuseColor.rgb*=mix(1.0,texture2D(uAO,vMapUv).r,uAOk);
         float wet=smoothstep(uWetTop+0.25,uWetTop-0.5,vWP.y)*step(uLevel-0.05,vWP.y);
         diffuseColor.rgb*=mix(1.0,0.66,wet);
         float under=smoothstep(uLevel+0.05,uLevel-1.2,vWP.y);
@@ -422,7 +452,8 @@ const GLBX = { L: null, SU: null, cache: {} };
 async function glbLoad(url) {
   if (!GLBX.L) { const [{ GLTFLoader }, { MeshoptDecoder }, su] = await Promise.all([import('@@ENGINE@@vendor/three/addons/loaders/GLTFLoader.js'),
     import('@@ENGINE@@vendor/three/addons/libs/meshopt_decoder.module.js'), import('@@ENGINE@@vendor/three/addons/utils/SkeletonUtils.js')]);
-    GLBX.L = new GLTFLoader(); GLBX.L.setMeshoptDecoder(MeshoptDecoder); GLBX.SU = su; }
+    GLBX.L = new GLTFLoader(); GLBX.L.setMeshoptDecoder(MeshoptDecoder); GLBX.SU = su;
+    GLBX.L.setKTX2Loader(await ktx2Loader()); }   // V8.4: GLB có ảnh bề mặt KTX2 (KHR_texture_basisu) cũng đọc được
   if (!GLBX.cache[url]) GLBX.cache[url] = GLBX.L.loadAsync(url);
   return GLBX.cache[url];
 }
@@ -595,6 +626,7 @@ const sceneIdx = (t) => { let i = 0; while (i < NSC - 1 && t >= SC[i + 1].t0) i+
 
 // ------------------------------------------------------------------ trạng thái
 let T = 0, playing = false, speed = 1, appMode = 'film', povOn = false, userCam = false, tideAuto = true, forcedSky = '';
+window.__SB_T = () => T;   // V8.4: nút Chất lượng tải lại sa bàn tại đúng giây đang xem (giao-dien.js)
 let exploreI = 0, sectionShot = false, lastShot = '', lastScene = '', lastLine = '', flyA = null, held = null;
 const camLook = new THREE.Vector3();
 const veil = $('veil'), card = $('card');
@@ -671,7 +703,7 @@ $('autorot').onclick = () => setAuto(!controls.autoRotate);
 
 // ------------------------------------------------------------------ bản đồ nhỏ (vòng tròn sa bàn, Bắc lên trên)
 const mm = $('mm'), mmx = mm.getContext('2d'); mm.width = mm.height = 300;
-const mmImg = colorTex.image;
+const mmImg = ANH_MAU;
 const mmPx = (x, z) => [((x + R) / (2 * R)) * 300, ((z + R) / (2 * R)) * 300];
 /*@@RIENG:s42@@*/
 // ------------------------------------------------------------------ chọn điểm trên địa hình

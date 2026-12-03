@@ -338,7 +338,8 @@ CHAN_TRANG=('<footer class="hls-chan" aria-label="Chân trang"><div class="hls-c
  '<li><a href="sach-giao-khoa-lich-su/" data-app="sach-giao-khoa-lich-su/" data-vs-exam-linked="1">Sách giáo khoa Lịch sử</a></li>'
  '<li><a href="bo-de-on-su/" data-app="bo-de-on-su/">Bộ đề ôn Sử</a></li></ul></div>'
  '<div><h2>Về chúng tôi</h2><ul>'
- '<li><a href="gioi-thieu/">Giới thiệu</a></li><li><a href="lien-he/">Liên hệ</a></li>'
+ '<li><a href="gioi-thieu/">Giới thiệu</a></li><li><a href="nguon-va-phuong-phap/">Nguồn &amp; phương pháp</a></li>'
+ '<li><button type="button" data-bao-sai>Báo sai sót</button></li><li><a href="lien-he/">Liên hệ</a></li>'
  '<li><a href="chinh-sach-bao-mat/">Chính sách bảo mật</a></li><li><a href="dieu-khoan-su-dung/">Điều khoản sử dụng</a></li>'
  '<li><button type="button" data-cookie>Cài đặt cookie</button></li></ul></div></div>'
  '<div class="hls-chan-cuoi"><span>© 2026 Học Lịch Sử · hoclichsu.com</span>'
@@ -353,13 +354,13 @@ def build():
     n=du_lieu()
     source=(STATIC/"Viet_Su_Timeline_V5.8_Offline.html").read_text(encoding="utf-8")
     # V6.8: mã đo lường Google Analytics / Tag Manager (mã nhập trong /admin › Đo lường, xem vs_do_luong.py)
-    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css"><link rel="stylesheet" href="static/v70.css"><link rel="stylesheet" href="static/v75.css"><link rel="stylesheet" href="static/v83.css">'
-    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script><script defer src="khong-gian/chung/tien-do.js"></script><script defer src="static/v70.js"></script><script defer src="static/v71.js"></script><script defer src="static/v75.js"></script><script defer src="static/v83.js"></script>'
+    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css"><link rel="stylesheet" href="static/v70.css"><link rel="stylesheet" href="static/v75.css"><link rel="stylesheet" href="static/v83.css"><link rel="stylesheet" href="static/v84.css">'
+    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script><script defer src="khong-gian/chung/tien-do.js"></script><script defer src="static/v70.js"></script><script defer src="static/v71.js"></script><script defer src="static/v75.js"></script><script defer src="static/v83.js"></script><script defer src="static/v84.js"></script>'
     if source.count("</head>")!=1 or source.count("</body>")!=1:
         raise AssertionError("Không đúng cấu trúc V5.8")
     if "static/v59" in source:
         raise AssertionError("V5.8 không được chứa mã V5.9")
-    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js","v70.css","v70.js","v75.css","v75.js","v70/bang-exp.json","khong-gian/chung/tien-do.js","v71.js","v71/sgk/muc-luc.json","v83.css","v83.js","v83/nhan-vat.json"]:
+    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js","v70.css","v70.js","v75.css","v75.js","v70/bang-exp.json","khong-gian/chung/tien-do.js","v71.js","v71/sgk/muc-luc.json","v83.css","v83.js","v83/nhan-vat.json","v84.css","v84.js"]:
         if not (STATIC/f).is_file():
             raise AssertionError("Thiếu tệp "+f)
     result=source.replace("</head>",css+"</head>",1).replace("</body>",js+"</body>",1)
@@ -369,7 +370,7 @@ def build():
     # vẫn đúng khi địa chỉ đổi thành /nhan-vat-lich-su/... (xem static/v59-duong-dan.js).
     goc=('<script>(function(){var p=location.pathname,m=p.match(/^(.*?\\/)(?:dong-thoi-gian-su-viet|chu-tich-ho-chi-minh|'
          'nhan-vat-lich-su|khong-gian-lich-su|sach-giao-khoa-lich-su|bo-de-on-su|bao-tang-quan-su|su-kien|'
-         'gioi-thieu|lien-he|chinh-sach-bao-mat|dieu-khoan-su-dung)(?:\\/|$)/);'
+         'gioi-thieu|nguon-va-phuong-phap|lien-he|chinh-sach-bao-mat|dieu-khoan-su-dung)(?:\\/|$)/);'
          'var b=m?m[1]:p.replace(/[^\\/]*$/,"");window.HLS_GOC=b;'
          'if(/^https?:$/.test(location.protocol))document.write(\'<base href="\'+b+\'">\');})();</script>')
     assert result.find('<head><meta charset="utf-8">')>=0

@@ -31,6 +31,7 @@ import vs_noidung
 import vs_tep
 import vs_baiviet
 import vs_do_luong
+import vs_bao_sai
 import vs_tien_do
 import vs_dang_nhap_them
 import avatar_v46
@@ -221,6 +222,7 @@ def initialize():
     vs_baiviet.init_bai_viet()
     vs_tien_do.init_tien_do()
     vs_dang_nhap_them.init_dang_nhap_them()
+    vs_bao_sai.init_bao_sai()
 
 
 initialize()
@@ -232,6 +234,7 @@ app.include_router(vs_tep.router)       # V6: thư viện ảnh
 app.include_router(vs_baiviet.router)   # V6: bài viết, chuyên mục, trang công khai
 app.include_router(vs_dang_nhap_them.router)   # V7.2: quên mật khẩu (thư), đăng nhập Google
 app.include_router(vs_tien_do.router)   # V7.0: tiến độ học tập, EXP, cấp bậc khoa cử
+app.include_router(vs_bao_sai.router)   # V8.4: báo sai sót (chân trang) + quản trị
 app.include_router(vs_do_luong.router)  # V6.8: Google Analytics / Tag Manager, bảng số liệu trong /admin
 
 

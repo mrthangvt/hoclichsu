@@ -141,13 +141,17 @@
     "data": "terrain/meta.json",
     "height": "terrain/height.png",
     "image": "terrain/color.jpg",
-    "phongDai": 2
+    "phongDai": 2,
+    "ktx2": "terrain/color.ktx2",
+    "ao": "terrain/ao.jpg"
    },
    "ta-con": {
     "data": "terrain/ta-con/meta.json",
     "height": "terrain/ta-con/height.png",
     "image": "terrain/ta-con/color.jpg",
-    "phongDai": 1
+    "phongDai": 1,
+    "ktx2": "terrain/ta-con/color.ktx2",
+    "ao": "terrain/ta-con/ao.jpg"
    }
   },
   "note": "GĐ2 chưa làm: các tệp địa hình chưa có. phongDai là đề xuất (vùng núi đã cao, không cần ×6 như đồng bằng Sài Gòn)."
