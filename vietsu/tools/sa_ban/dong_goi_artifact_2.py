@@ -92,6 +92,12 @@ if "chung/thoat.js" in html:
     html = re.sub(r'src="[./]*chung/thoat\.js"', 'src="chung/thoat.js"', html)
     # bản Artifact không đo lường (thoat.js tự nạp do-luong.js khi chưa có HLS_DO_LUONG)
     html = html.replace('<script src="chung/thoat.js"', '<script>window.HLS_DO_LUONG = { da: false, artifact: true };</script><script src="chung/thoat.js"', 1)
+# V8.4: giao diện chung (chung/giao-dien.css|js + font/) đi kèm bản Artifact
+if "chung/giao-dien" in html:
+    (RA / "chung" / "font").mkdir(parents=True, exist_ok=True)
+    for f in ("giao-dien.css", "giao-dien.js"): shutil.copyfile(KG / "chung" / f, RA / "chung" / f)
+    for f in (KG / "chung" / "font").iterdir(): shutil.copyfile(f, RA / "chung" / "font" / f.name)
+    html = re.sub(r'(href|src)="[./]*chung/giao-dien\.(css|js)"', r'\1="chung/giao-dien.\2"', html)
 (RA / "app.html").write_text(html, encoding="utf-8")
 # trang khung ngoài: một iframe app.html; giữ voice (nếu gói có) để lời dẫn chạy liền qua các lần đổi tầng
 voice = (P.get("audio") or {}).get("voice")

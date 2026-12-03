@@ -52,7 +52,8 @@ const isWater = (x, z) => WM[Math.min(NG - 1, Math.max(0, Math.floor((z + HALF) 
 // ------------------------------------------------------------------ renderer
 const canvas = $('c');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
+const CL_CAO = (() => { try { return localStorage.getItem('hls_chat_luong') === 'cao'; } catch (e) { return false; } })();   // V8.4: nút Chất lượng cao (chung/giao-dien.js)
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, CL_CAO ? 2 : 1.75));
 renderer.setSize(innerWidth, innerHeight);
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -68,6 +69,7 @@ const hemi = new THREE.HemisphereLight(0xbfd2e0, 0x4a4434, 0.9);
 const amb = new THREE.AmbientLight(0xffffff, 0.35);
 const fill = new THREE.PointLight(0xfff2e0, 2.2, 260, 0);
 scene.add(sun, sun.target, hemi, amb, fill);
+window.HLS_3D = { renderer, scene, cao: CL_CAO, boMay: '2.1.1' }; dispatchEvent(new Event('hls-3d'));
 
 /*@@RIENG:s6@@*/
 const clipList = [];       // materials that follow the section toggle

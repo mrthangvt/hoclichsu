@@ -98,7 +98,7 @@ const groundMat = fogShader({
   // ---- vành ngoài: đất kéo dài từ mép sa bàn ra xa, màu lấy theo màu mép địa hình (anh Thắng: vùng ngoài vòng tròn phải tương đồng màu sa bàn)
   try {
     ground.visible = false;
-    const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c2 = cv.getContext('2d', { willReadFrequently: true }); c2.drawImage(colorTex.image, 0, 0, 1024, 1024); const im = c2.getImageData(0, 0, 1024, 1024).data;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c2 = cv.getContext('2d', { willReadFrequently: true }); c2.drawImage(ANH_MAU, 0, 0, 1024, 1024); const im = c2.getImageData(0, 0, 1024, 1024).data;
     const mau = (x, z) => { const u = Math.min(1023, Math.max(0, Math.floor((x + HALF) / (2 * HALF) * 1024))), v = Math.min(1023, Math.max(0, Math.floor((z + HALF) / (2 * HALF) * 1024))), k = (v * 1024 + u) * 4; return [im[k] / 255, im[k + 1] / 255, im[k + 2] / 255]; };
     const NA = 720, RS = [1.0, 1.015, 1.04, 1.08, 1.15, 1.26, 1.42, 1.66, 2.0, 2.5, 3.2, 4.2], pos = [], col = [], idx = [];
     const tb = [0, 0, 0]; let nt = 0; for (let a = 0; a < NA; a++) { const t = (a / NA) * 6.2832, h = hAt(Math.cos(t) * R * 0.99, Math.sin(t) * R * 0.99); if (h > 2) { const m = mau(Math.cos(t) * R * 0.97, Math.sin(t) * R * 0.97); tb[0] += m[0]; tb[1] += m[1]; tb[2] += m[2]; nt++; } }
@@ -1632,7 +1632,7 @@ const VT = {};
   // (7) mũi tên liền một khối (thân + đầu chung một lưới). Thêm (22:32): ảnh KTX2, bóng nướng sẵn, tải dần theo mức chi tiết, nút "Chất lượng cao".
 
   // ---------------------------------------------------------------- CHẤT LƯỢNG: thường / cao (nút trên màn hình, nhớ trong máy)
-  const CL = (() => { let cao = false; try { cao = localStorage.getItem('hls_bg_cl') === 'cao'; } catch (e) {} if (new URLSearchParams(location.search).get('chatluong') === 'cao') cao = true;
+  const CL = (() => { let cao = false; try { cao = localStorage.getItem('hls_chat_luong') === 'cao' || localStorage.getItem('hls_bg_cl') === 'cao'; } catch (e) {}   /* V8.4: dùng chung khoá 'hls_chat_luong' với nút Chất lượng cao của mọi sa bàn (chung/giao-dien.js) */ if (new URLSearchParams(location.search).get('chatluong') === 'cao') cao = true;
     const dt = matchMedia('(pointer: coarse)').matches, kc = +(new URLSearchParams(location.search).get('cay') || 1);
     return { cao, dt, rGan: () => kc * (cao ? 430 : dt ? 170 : 270), rXa: () => kc * (cao ? 1500 : dt ? 520 : 850), nGan: () => kc * (cao ? 14000 : dt ? 2600 : 6500), nXa: () => kc * (cao ? 32000 : dt ? 6000 : 14000) }; })();
   KS.CL = CL;
@@ -1640,9 +1640,9 @@ const VT = {};
     if (KS.ktx2) KS.ktx2(); if (RUNG.mat) RUNG.mat.forEach((m) => { m.needsUpdate = true; }); RUNG.ban = -1; if (DETAIL.u) DETAIL.u.uPhap.value = CL.cao ? 1 : 0; };
   { const b = document.createElement('button'); b.id = 'btCL'; b.type = 'button';
     const ve = () => { b.textContent = CL.cao ? '✦ Chất lượng cao: BẬT' : '✧ Chất lượng cao'; b.title = 'Máy khoẻ: nhiều cây hơn, nhìn xa hơn, ảnh mặt đất nét hơn, độ phân giải cao hơn'; b.classList.toggle('on', CL.cao); };
-    b.onclick = () => { CL.cao = !CL.cao; try { localStorage.setItem('hls_bg_cl', CL.cao ? 'cao' : 'thuong'); } catch (e) {} ve(); apDungCL(); };
+    b.onclick = () => { CL.cao = !CL.cao; try { localStorage.setItem('hls_bg_cl', CL.cao ? 'cao' : 'thuong'); localStorage.setItem('hls_chat_luong', CL.cao ? 'cao' : 'thuong'); } catch (e) {} ve(); apDungCL(); };
     const st = document.createElement('style'); st.textContent = '#btCL{position:fixed;right:14px;bottom:86px;z-index:36;background:rgba(24,20,15,.86);color:#f1e2b8;border:1px solid #c9a24a;border-radius:99px;padding:7px 14px;font:600 12.5px system-ui,sans-serif;cursor:pointer}#btCL.on{background:#b8862a;color:#1a130b}@media(max-width:640px){#btCL{bottom:128px;right:8px;padding:6px 10px;font-size:11.5px}}';
-    document.head.append(st); ve(); document.body.append(b); }
+    document.head.append(st); ve(); setTimeout(() => { if (!document.getElementById('gdChatLuong')) document.body.append(b); }, 2500); }   /* có nút chung của trang (giao-dien.js) thì không thêm nút thứ hai */
 
   // ---------------------------------------------------------------- ẢNH MẶT ĐẤT KTX2 (nén GPU, nhẹ bộ nhớ card đồ hoạ) — JPG tải trước, KTX2 thay khi tải xong; máy không đọc KTX2 giữ JPG
   KS.ktx2 = (() => { let xong = false; return () => { if (xong) return; xong = true;
