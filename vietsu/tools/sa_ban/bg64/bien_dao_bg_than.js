@@ -4,7 +4,7 @@
   // (7) mũi tên liền một khối (thân + đầu chung một lưới). Thêm (22:32): ảnh KTX2, bóng nướng sẵn, tải dần theo mức chi tiết, nút "Chất lượng cao".
 
   // ---------------------------------------------------------------- CHẤT LƯỢNG: thường / cao (nút trên màn hình, nhớ trong máy)
-  const CL = (() => { let cao = false; try { cao = localStorage.getItem('hls_bg_cl') === 'cao'; } catch (e) {} if (new URLSearchParams(location.search).get('chatluong') === 'cao') cao = true;
+  const CL = (() => { let cao = false; try { cao = localStorage.getItem('hls_chat_luong') === 'cao' || localStorage.getItem('hls_bg_cl') === 'cao'; } catch (e) {}   /* V8.4: dùng chung khoá 'hls_chat_luong' với nút Chất lượng cao của mọi sa bàn (chung/giao-dien.js) */ if (new URLSearchParams(location.search).get('chatluong') === 'cao') cao = true;
     const dt = matchMedia('(pointer: coarse)').matches, kc = +(new URLSearchParams(location.search).get('cay') || 1);
     return { cao, dt, rGan: () => kc * (cao ? 430 : dt ? 170 : 270), rXa: () => kc * (cao ? 1500 : dt ? 520 : 850), nGan: () => kc * (cao ? 14000 : dt ? 2600 : 6500), nXa: () => kc * (cao ? 32000 : dt ? 6000 : 14000) }; })();
   KS.CL = CL;
@@ -12,9 +12,9 @@
     if (KS.ktx2) KS.ktx2(); if (RUNG.mat) RUNG.mat.forEach((m) => { m.needsUpdate = true; }); RUNG.ban = -1; if (DETAIL.u) DETAIL.u.uPhap.value = CL.cao ? 1 : 0; };
   { const b = document.createElement('button'); b.id = 'btCL'; b.type = 'button';
     const ve = () => { b.textContent = CL.cao ? '✦ Chất lượng cao: BẬT' : '✧ Chất lượng cao'; b.title = 'Máy khoẻ: nhiều cây hơn, nhìn xa hơn, ảnh mặt đất nét hơn, độ phân giải cao hơn'; b.classList.toggle('on', CL.cao); };
-    b.onclick = () => { CL.cao = !CL.cao; try { localStorage.setItem('hls_bg_cl', CL.cao ? 'cao' : 'thuong'); } catch (e) {} ve(); apDungCL(); };
+    b.onclick = () => { CL.cao = !CL.cao; try { localStorage.setItem('hls_bg_cl', CL.cao ? 'cao' : 'thuong'); localStorage.setItem('hls_chat_luong', CL.cao ? 'cao' : 'thuong'); } catch (e) {} ve(); apDungCL(); };
     const st = document.createElement('style'); st.textContent = '#btCL{position:fixed;right:14px;bottom:86px;z-index:36;background:rgba(24,20,15,.86);color:#f1e2b8;border:1px solid #c9a24a;border-radius:99px;padding:7px 14px;font:600 12.5px system-ui,sans-serif;cursor:pointer}#btCL.on{background:#b8862a;color:#1a130b}@media(max-width:640px){#btCL{bottom:128px;right:8px;padding:6px 10px;font-size:11.5px}}';
-    document.head.append(st); ve(); document.body.append(b); }
+    document.head.append(st); ve(); setTimeout(() => { if (!document.getElementById('gdChatLuong')) document.body.append(b); }, 2500); }   /* có nút chung của trang (giao-dien.js) thì không thêm nút thứ hai */
 
   // ---------------------------------------------------------------- ẢNH MẶT ĐẤT KTX2 (nén GPU, nhẹ bộ nhớ card đồ hoạ) — JPG tải trước, KTX2 thay khi tải xong; máy không đọc KTX2 giữ JPG
   KS.ktx2 = (() => { let xong = false; return () => { if (xong) return; xong = true;
@@ -48,11 +48,14 @@
   const DI_BO = new Set(['di', 'chay', 'xung', 'truon', 'nhay', 'khom', 'di2']);
   const DANH_OK = new Set(['chay', 'xung', 'ban', 'quy', 'ngam', 'nem', 'nga', 'nam', 'nap']);
   { const _dongDat = dongDat; dongDat = (ten, clip, ...a) => {
-      if (ten === 'dan') clip = clip === 'di2' || clip === 'di' ? clip : clip === 'ngoi' ? 'ngoi' : 'dung';
+      if (ten === 'dan' || ten === 'dc') clip = clip === 'di' || clip === 'di2' ? 'di' : 'dung';   /* mẫu dân 04/12: chỉ 'dung' (đứng thẳng, đưa tay nhẹ) và 'di'; 'dc' dân công vác bao gạo */
       else if (typeof clip === 'string' && clip[0] === '!') { clip = clip.slice(1); if (!DANH_OK.has(clip)) clip = 'dung'; if (ten === 'kt') ten = 'qgp'; }
       else if (ten === 'qgp' || ten === 'kt' || ten === 'my') { if (ten === 'kt') ten = 'qgp'; clip = clip === 'ngoiXe' ? 'ngoi' : DI_BO.has(clip) ? 'di' : 'dung'; }
+      const nb = NHIP[ten] && NHIP[ten][clip]; if (nb) a[0] = a[0] * (clip === 'di' ? TOC_DI : TOC_CHAY) / nb;   /* nhịp chân khớp tốc độ di chuyển: không trượt */
       return _dongDat(ten, clip, ...a); }; }
-  const TOC_DI = 1.3, TOC_CHAY = 3.8;   /* m/s — khớp nhịp bước clip 'di' (1,3 s/chu kỳ) và 'chay' (0,73 s) — người không trượt */
+  /* tốc độ di chuyển trong phim (m/s). Mỗi mẫu bước một độ dài khác nhau: nhịp bước đo trên xương khi nướng (nhan_vat_lai/do_nhip.py) →
+     tua nhanh / chậm động tác để bàn chân không trượt: bộ đội (mẫu Mậu Thân) đi 1,12, chạy 2,46; dân 1,33; lính VNCH chạy 3,78 */
+  const TOC_DI = 1.3, TOC_CHAY = 3.0, NHIP = { qgp: { di: 1.12, chay: 2.46, xung: 2.46 }, dan: { di: 1.33 }, dc: { di: 1.33 }, my: { chay: 3.78, xung: 3.78 } };
   const vongDi = (c, r, n, w, j0, a0 = 0, ten = 'qgp') => { for (let i = 0; i < n; i++) { const a = a0 + (i / n) * 6.2832 + (w * TOC_DI) / r, x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r; if (!ganMay(x, z, 500)) continue;
       dd(ten, 'di', w, ph(i + j0), x, hG(x, z), z, a + Math.PI / 2, 1, j0 + i); } };
   const quaLai = (A, B_, w, j0, lech = 0, ten = 'qgp') => { const L = Math.hypot(B_.x - A.x, B_.z - A.z) || 1, Tdi = L / TOC_DI, chu = 2 * Tdi + 4, u = (w + bam(j0, 1, 5) * chu) % chu;

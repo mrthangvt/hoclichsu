@@ -1,6 +1,6 @@
 {
  "id": "chien-dich-binh-gia-1964",
- "version": "0.1.0",
+ "version": "0.2.0",
  "engine": "^2.2",
  "kind": "battle",
  "title": "Chiến dịch Bình Giã 1964–1965",
@@ -76,13 +76,13 @@
    "file": "units/linh-qgp-a.nvz",
    "image": "units/linh-qgp-a.jpg",
    "side": 0,
-   "note": "bộ đội (mũ tai bèo) — quân phục 1964 MINH HOẠ; lưới thưa units/linh-qgp-a-x.nvz"
+   "note": "bộ đội mũ tai bèo cầm AK — mẫu Mậu Thân (mtb) nướng lại 04/12/2026: tay phải nắm tay cầm có cò, tay trái đỡ ốp lót ở mọi động tác (đứng ngắm / đứng bắn ghép thân trên của quỳ bắn); lưới thưa units/linh-qgp-a-x.nvz; quân phục 1964 MINH HOẠ"
   },
   "linh-qgp-b": {
-   "file": "units/linh-qgp-b.nvz",
+   "file": "units/linh-qgp-a.nvz",
    "image": "units/linh-qgp-b.jpg",
    "side": 0,
-   "note": "bộ đội (đầu trần)"
+   "note": "như trên, quân phục xanh rêu nhạt"
   },
   "linh-kt-a": {
    "file": "units/linh-kt-a.nvz",
@@ -97,10 +97,16 @@
    "note": "như trên"
   },
   "dan-nam-bo": {
-   "file": "units/dan-nam-bo-1.nvz",
-   "image": "units/dan-nam-bo-1.jpg",
+   "file": "units/dan-nam-bo.nvz",
+   "image": "units/dan-nam-bo-nau.jpg",
    "side": 0,
-   "note": "người dân Nam Bộ (áo bà ba, nón lá) — dân công, dân ấp; chỉ dùng dáng đi, đứng (không dùng dáng chắp tay sau lưng); trung lập, side chỉ để hợp lệ"
+   "note": "người dân Nam Bộ (áo bà ba nâu / đen / trắng, nón lá) — mẫu có xương của bảo tàng nướng lại 04/12/2026: đứng thẳng, đưa tay nhẹ; đi"
+  },
+  "dan-cong": {
+   "file": "units/dan-cong.nvz",
+   "image": "units/dan-cong-nau.jpg",
+   "side": 0,
+   "note": "dân công vác bao gạo trên vai phải, tay phải giữ đầu bao (cùng mẫu dân, nhan_vat_lai/lam_dan_nam_bo.py)"
   },
   "linh-vnch": {
    "file": "units/linh-vnch.nvz",

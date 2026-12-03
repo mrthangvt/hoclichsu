@@ -76,4 +76,12 @@ s = s.replace("console.error('dàn cảnh Tây Nguyên'", "console.error('dàn c
 # máy sát đất trên vùng cao (Bình Giã ~200 m): hAt là lưới nền thô nên "above" bị tính cao gấp nhiều lần → mặt cắt gần 4–5 m nuốt mất người đứng cạnh máy
 R_ = ("  const above = Math.max(1, camera.position.y - Math.max(gh, tideNow));", "  const above = Math.max(1, camera.position.y - Math.max(ghm, tideNow));")
 assert R_[0] in s; s = s.replace(R_[0], R_[1])
+# anh Thắng 04/12/2026: bộ đội cầm AK đúng tay (mẫu Mậu Thân nướng lại), dân Nam Bộ đứng thẳng (ba màu áo), dân công vác bao gạo ('dc')
+R_ = [("dongNap('qgpA', 'linh-qgp-a', 'linh-qgp-a', 300); dongNap('qgpB', 'linh-qgp-b', 'linh-qgp-b', 300); dongNap('dan0', 'dan-nam-bo-1', 'dan-nam-bo-1', 200); dongNap('dan1', 'dan-nam-bo-2', 'dan-nam-bo-2', 200); dongNap('dan2', 'dan-nam-bo-3', 'dan-nam-bo-3', 200);",
+       "dongNap('qgpA', 'linh-qgp-a', 'linh-qgp-a', 300); dongNap('qgpB', 'linh-qgp-a', 'linh-qgp-b', 300); dongNap('dan0', 'dan-nam-bo', 'dan-nam-bo-nau', 200); dongNap('dan1', 'dan-nam-bo', 'dan-nam-bo-den', 200); dongNap('dan2', 'dan-nam-bo', 'dan-nam-bo-trang', 200); dongNap('dc0', 'dan-cong', 'dan-cong-nau', 120); dongNap('dc1', 'dan-cong', 'dan-cong-den', 120); dongNap('dc2', 'dan-cong', 'dan-cong-trang', 120);"),
+      ("dongNap('qgpBx', 'linh-qgp-b-x', 'linh-qgp-b', 700);", "dongNap('qgpBx', 'linh-qgp-a-x', 'linh-qgp-b', 700);"),
+      ("ten === 'dan' ? 'dan' + (vi % 3) : ten;", "ten === 'dan' ? 'dan' + (vi % 3) : ten === 'dc' ? 'dc' + (vi % 3) : ten;")]
+for a, b in R_:
+    assert s.count(a) == 1, a[:50]; s = s.replace(a, b)
+import sys as _s; _s.path.insert(0, str(Path(__file__).resolve().parents[1] / 'kho_khi_tai')); from va_canh_quat import va; s = va(s)
 dst.write_text(s); print('ok', len(s), 'ký tự')

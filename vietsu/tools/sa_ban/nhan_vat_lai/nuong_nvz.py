@@ -28,7 +28,7 @@ mes.sort(key=lambda o: -len(o.data.polygons)); me_o = mes[0]
 if os.environ.get('KHONG_SUNG') == '1':                                        # lính không cầm súng (kíp thao tác tên lửa, ĐBP trên không 26/11): bỏ súng gắn vào xương
     for o in list(bpy.data.objects):
         if o.type == 'MESH' and o.parent == arm and o.parent_type == 'BONE': bpy.data.objects.remove(o, do_unlink=True)
-PHU = []
+PHU = []; PHU_U = float(os.environ.get('PHU_U', 264))                        # cột màu của đồ gắn xương trên dải phụ 64 px: 264 súng (gỗ sẫm), 232 cán tre / bao tải
 for o in bpy.data.objects:                                                     # súng… gắn cứng vào một xương: đổi thành nhóm đỉnh của xương đó (trọng số 1)
     if o.type == 'MESH' and o.parent == arm and o.parent_type == 'BONE' and o.parent_bone:
         if os.environ.get('SUNG_XOAY'):                                          # xoay súng quanh trục nòng (độ) — mẫu Thành cổ: băng đạn quay ngang, cần quay xuống đất (anh Thắng 24/11)
@@ -37,7 +37,7 @@ for o in bpy.data.objects:                                                     #
         Mw = o.matrix_world.copy(); xb = o.parent_bone; o.parent = None; o.matrix_world = Mw
         vg = o.vertex_groups.new(name=xb); vg.add(list(range(len(o.data.vertices))), 1.0, 'REPLACE')
         if not o.data.uv_layers: o.data.uv_layers.new(name=me_o.data.uv_layers.active.name)
-        for d in o.data.uv_layers.active.data: d.uv = (264 / 512, 0.02)                    # màu súng ở dải phụ
+        for d in o.data.uv_layers.active.data: d.uv = (PHU_U / 512, 0.02)                  # màu súng ở dải phụ (PHU_U=232: màu cán tre — bao gạo, đòn gánh)
         o.data.uv_layers.active.name = me_o.data.uv_layers.active.name
         PHU.append(o); mes.append(o)
 print('phụ', [o.name for o in PHU])
@@ -66,7 +66,7 @@ me = me_o.data
 for p_ in me.polygons:                                                         # ảnh màu nới dải 64 px phía dưới: đỉnh thân dồn lên, đỉnh súng (uv.y 0,02) giữ ở dải
     for li in p_.loop_indices:
         d = me.uv_layers.active.data[li]
-        if not (abs(d.uv[1] - 0.02) < 1e-6 and abs(d.uv[0] - 264 / 512) < 1e-6): d.uv[1] = (d.uv[1] * 512 + 64) / 576
+        if not (abs(d.uv[1] - 0.02) < 1e-6 and abs(d.uv[0] - PHU_U / 512) < 1e-6): d.uv[1] = (d.uv[1] * 512 + 64) / 576
         else: d.uv[1] = 32 / 576
 if CAM:
     uvn = me.uv_layers.active.name
