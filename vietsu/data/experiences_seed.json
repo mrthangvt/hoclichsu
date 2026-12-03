@@ -409,5 +409,42 @@
         "text": "Tuyến giao thông vận tải qua sông Gianh, Đồng Hới."
       }
     ]
+  },
+  {
+    "id": "chien-dich-tay-nguyen-1975",
+    "title": "Chiến dịch Tây Nguyên 1975",
+    "period": "4 – 24/3/1975",
+    "entity_id": "",
+    "timeline_year": 1975,
+    "mode": "battle3d",
+    "reconstruction_level": "concept",
+    "asset_url": "/khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-tay-nguyen-1975",
+    "notes": "Sa bàn 3D (bộ máy 2.2.0, gói packs/chien-dich-tay-nguyen-1975) — tái dựng mô phỏng theo lời dẫn thu âm; một sa bàn liền (nền chiến dịch + ba vùng chi tiết Buôn Ma Thuột, Phước An, đường số 7); số liệu, mốc thời gian theo nguồn trong sources.json; vị trí, số người, số xe là minh họa.",
+    "source_urls": [],
+    "status": "prototype",
+    "hotspots": [
+      {
+        "id": "buon-ma-thuot",
+        "name": "Buôn Ma Thuột",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Trận then chốt 10 – 11/3/1975, sở chỉ huy Sư đoàn 23 bị đánh chiếm."
+      },
+      {
+        "id": "duong-so-7",
+        "name": "Đường số 7",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Quân đoàn II rút chạy khỏi Kon Tum, Pleiku, bị chặn đánh ở Cheo Reo, Củng Sơn."
+      }
+    ]
   }
 ]

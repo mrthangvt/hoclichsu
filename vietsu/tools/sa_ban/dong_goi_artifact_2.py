@@ -86,6 +86,12 @@ try {{
 }} catch (e) {{ console.error(e); say("Không dựng được sa bàn: " + e.message); }}
 </script>''' + html[cuoi:]
 html = re.sub(r"<title>.*?</title>", f"<title>Sa bàn {P['title']}</title>", html)
+# nút ⏻ Thoát dùng chung (chung/thoat.js, 01/12/2026): chép vào bản Artifact, sửa đường dẫn tương đối của sa-ban.html
+if "chung/thoat.js" in html:
+    (RA / "chung").mkdir(exist_ok=True); shutil.copyfile(KG / "chung" / "thoat.js", RA / "chung" / "thoat.js")
+    html = re.sub(r'src="[./]*chung/thoat\.js"', 'src="chung/thoat.js"', html)
+    # bản Artifact không đo lường (thoat.js tự nạp do-luong.js khi chưa có HLS_DO_LUONG)
+    html = html.replace('<script src="chung/thoat.js"', '<script>window.HLS_DO_LUONG = { da: false, artifact: true };</script><script src="chung/thoat.js"', 1)
 (RA / "app.html").write_text(html, encoding="utf-8")
 # trang khung ngoài: một iframe app.html; giữ voice (nếu gói có) để lời dẫn chạy liền qua các lần đổi tầng
 voice = (P.get("audio") or {}).get("voice")
