@@ -61,5 +61,5 @@
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
 
   /* tải bộ quay sau khi trang đã chạy */
-  addEventListener('DOMContentLoaded',()=>{const s=document.createElement('script');s.type='module';s.src='/xuat_phim/quay.js';document.body.appendChild(s)});
+  if(!Q.has('xp'))addEventListener('DOMContentLoaded',()=>{const s=document.createElement('script');s.type='module';s.src='/xuat_phim/quay.js';document.body.appendChild(s)});   /* xp=1: trang do teaser.html (khung cha) điều khiển */
 })();

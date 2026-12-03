@@ -70,3 +70,24 @@ Lưu ý: sau khi nhường luồng (`await`), khung vẽ WebGL bị xoá → lu�
 - Lưu ý khi chỉnh: sau khi đổi vị trí máy quay đột ngột cần ≥ 2 khung mới thấy nhân vật (sa bàn cắt nhân vật ngoài khung
   nhìn theo máy của khung trước) — bộ quay đã chạy trước `chuan_bi` giây nên không ảnh hưởng.
 - Hoa đăng ở phân cảnh 10 chỉ là đốm sáng mờ, quay cận không rõ → trailer dùng cảnh Thành cổ hôm nay.
+
+## Teaser nhiều sa bàn, giữ giao diện app (`teaser.html`, 03/12/2026)
+
+Lướt qua nhiều sa bàn trong một phim, **giữ nguyên nút, thanh phim, bảng tên của app** (người xem thấy đây là sa bàn chứ không phải phim dựng):
+
+1. Bật máy chủ: `python3 vietsu/tools/xuat_phim/may_chu.py` (hoặc bấm đúp `bat_may_chu_xuat_phim.command` ở gốc bản sao repo).
+2. Xem thử: `http://127.0.0.1:8765/xuat_phim/teaser.html?k=teaser_ra_mat&che_do=xem_thu` (ảnh JPEG trong `ket_qua/`; `&chi=c01,c05` chỉ làm vài cảnh; `&quet=60` chụp mỗi 5 s để tìm đoạn dữ dội).
+3. Xuất: `...&che_do=xuat` → `ket_qua/teaser_ra_mat.h264` + `teaser_ra_mat_xuat.json`.
+4. Ghép tiếng: `python3 vietsu/tools/xuat_phim/ghep_teaser.py teaser_ra_mat --nhac "<nhạc>.mp3" --nhac_tu 3 --no "<tiếng nổ>.mp3" --ra ~/Desktop/teaser.mp4`.
+
+Cách chạy: `teaser.js` (trang cha) mở từng sa bàn trong iframe 1920×1080; `may_chu.py` chèn `dong_ho_ao.js` vào mọi trang `/khong-gian/…html?xp=1`. Mỗi cảnh trong `teaser_ra_mat.json`:
+- `trang`: trang sa bàn. Bộ máy 2.2 nhận `&tang=<tầng>&t=<giây>&phat=1&voice=0` để mở thẳng đúng lúc (giờ trong `packs/<id>/story.json` › scenes[].shots).
+- `canh`: số thứ tự hồi trong danh sách `#slist` (đếm từ 0) — bộ máy 1.x, 2.1.x; `js`: lệnh chọn cảnh cho sa bàn cũ (`__DIR.goto(i,t)` Điện Biên Phủ, `__STORY.goto` Thành cổ); `cho_js`: điều kiện chờ API sẵn sàng.
+- `bo_qua`: giây chạy trước (không ghi); `dai`: độ dài; `chu`: chữ nhấn; `ket`: thẻ cuối (logo + dòng chữ).
+- `tat_loi:false` / `bam_cho:false`: không tắt lời bình / không bấm nút "▶ Xem phim" giữa màn hình (Bạch Đằng: nút này đưa phim về đầu).
+
+Lưu ý đã gặp:
+- Lời bình kéo thời gian phim theo tệp giọng chạy giờ thật → teaser tự bấm tắt `#bvo` (hoặc `voice=0`).
+- html-to-image phải chạy ở trang CHA: trong trang sa bàn, setTimeout/rAF là đồng hồ ảo nên sẽ treo. Trang có bản đồ nhỏ WebGL không chụp được → tự bỏ canvas phụ.
+- Bộ máy 2.2 nhiều tầng địa hình: chọn hồi ở tầng khác thì trang tự tải lại; teaser tự chờ trang mới.
+- Ảnh xem thử ngoài khoảng [bo_qua, bo_qua+dai] không có chữ/màn đen chuyển cảnh.

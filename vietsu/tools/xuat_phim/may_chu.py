@@ -9,6 +9,7 @@ Mở:     http://127.0.0.1:8765/quay/thanh-co-quang-tri/?auto&w=1080&h=1920&che_
   /khong-gian/...   → vietsu/static/khong-gian/... (sa bàn, nguyên bản, không sửa)
   /static/...       → vietsu/static/... (phông chữ, logo)
   /xuat_phim/...    → vietsu/tools/xuat_phim/... (bộ quay, danh sách khoảnh khắc)
+  /khong-gian/…html?xp=1 → trang sa bàn bất kỳ kèm đồng hồ ảo (teaser nhiều sa bàn: /xuat_phim/teaser.html)
   /quay/<sa-ban>/   → index.html của sa bàn, chèn <base> + dong_ho_ao.js vào đầu <head> (chỉ trong bộ nhớ, không ghi đè tệp)
   POST /xuat_phim/luu?ten=<tệp>  → ghi vào vietsu/tools/xuat_phim/ket_qua/<tệp>
 """
@@ -47,6 +48,9 @@ class XuLy(http.server.SimpleHTTPRequestHandler):
         m = re.fullmatch(r'/quay/([a-z0-9-]+)/(index\.html)?', u.path)
         if m:
             return self.trang_quay(m.group(1))
+        # trang sa bàn bất kỳ (bộ máy 1.x/2.x, sa bàn cũ) mở kèm ?xp=1: chèn đồng hồ ảo vào đầu <head> (dùng cho teaser.html)
+        if u.path.startswith('/khong-gian/') and 'xp=1' in u.query and (u.path.endswith('.html') or u.path.endswith('/')):
+            return self.trang_xp(u.path)
         if u.path in ('/', '/xuat_phim/'):
             self.send_response(302); self.send_header('Location', '/quay/thanh-co-quang-tri/?auto&w=1080&h=1920&che_do=xem_thu'); self.end_headers(); return
         return super().do_GET()
@@ -59,6 +63,16 @@ class XuLy(http.server.SimpleHTTPRequestHandler):
         chen = (f'<base href="/khong-gian/{sa_ban}/">\n'
                 '<script src="/xuat_phim/dong_ho_ao.js"></script>\n')
         html = re.sub(r'(<head[^>]*>)', lambda k: k.group(1) + chen, html, count=1)
+        b = html.encode('utf-8')
+        self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8')
+        self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+
+    def trang_xp(self, duong):
+        tep = self.translate_path(duong + ('index.html' if duong.endswith('/') else ''))
+        if not os.path.isfile(tep):
+            return self.send_error(404, 'Không có trang ' + duong)
+        html = open(tep, encoding='utf-8').read()
+        html = re.sub(r'(<head[^>]*>)', lambda k: k.group(1) + '\n<script src="/xuat_phim/dong_ho_ao.js"></script>\n', html, count=1)
         b = html.encode('utf-8')
         self.send_response(200); self.send_header('Content-Type', 'text/html; charset=utf-8')
         self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
