@@ -8,7 +8,7 @@
   });
   for (const k of ['Đêm', 'Rạng đông', 'Hoàng hôn']) if (SKY[k]) SKY[k].fog = Math.min(SKY[k].fog, 0.00003);   /* sa bàn rộng 54 km: sương mỏng hơn Bình Giã */
   SKYKEYS.length = 0;
-  SKYKEYS.push([0, 'Sương sớm', 0.01], [M('C01', 2), 'Thu sáng', 4], [H('C02').t0, 'Thu trưa', 0.01], [H('C03').t0, 'Thu sáng', 0.01], [M('C03', 10), 'Chiều thu', 4],
+  SKYKEYS.push([0, 'Thu sáng', 0.01], [H('C02').t0, 'Thu trưa', 0.01], [H('C03').t0, 'Thu sáng', 0.01], [M('C03', 10), 'Chiều thu', 4],
     [H('C04').t0, 'Thu sáng', 0.01], [M('C04', 9), 'Chiều thu', 3], [M('C04', 11) - 0.5, 'Đêm', 2.5],
     [H('C05').t0, 'Rạng đông', 0.01], [M('C05', 2), 'Sương sớm', 2], [M('C05', 3), 'Khói súng', 4], [M('C05', 13) - 0.5, 'Đêm', 2], [M('C05', 14), 'Khói súng', 3],
     [H('C06').t0, 'Thu sáng', 0.01], [M('C06', 4), 'Thu trưa', 3], [H('C07').t0, 'Thu trưa', 0.01], [M('C07', 9), 'Chiều thu', 4],
