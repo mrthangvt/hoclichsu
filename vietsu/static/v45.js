@@ -34,6 +34,9 @@ function mark(id,p){
 }
 function render(){
  const grid=document.getElementById('v25CharacterGrid');if(!grid||typeof persons==='undefined')return;
+ // V8.3: xếp theo dòng thời gian (static/v83.js). Chưa tải xong v83 → chờ tối đa 4 giây rồi mới dùng cách chia cũ.
+ if(window.HLS_NV&&window.HLS_NV.ve(grid,esc,mark))return;
+ if(!window.HLS_NV&&!window.__v83Het){if(!window.__v83Cho){window.__v83Cho=setTimeout(()=>{window.__v83Het=!window.HLS_NV;try{window.v25RenderCharacters()}catch(e){}},4000)}grid.innerHTML='<p class="v83-cho">Đang sắp xếp nhân vật theo dòng thời gian…</p>';return}
  const q=(document.getElementById('v25CharacterSearch')?.value||'').toLocaleLowerCase('vi');
  const rows=Object.entries(persons).filter(([id,p])=>p?.name&&[p.name,p.period||'',p.role||''].join(' ').toLocaleLowerCase('vi').includes(q)).sort((a,b)=>a[1].name.localeCompare(b[1].name,'vi'));
  const vi=rows.filter(([id])=>VN.has(id)),cn=rows.filter(([id])=>CN.has(id)),other=rows.filter(([id])=>!VN.has(id)&&!CN.has(id));

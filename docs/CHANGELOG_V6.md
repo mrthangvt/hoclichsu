@@ -487,3 +487,43 @@ trong Hồ sơ học tập thêm thẻ xem bảng xếp hạng top 50 (STT, Tên
 **Kiểm tra**: máy chủ thật (FastAPI + SQLite tạm) với 64 người học giả lập; API: thưởng triều đại, giới hạn ngày (2.000 EXP, phần dư `hoan`),
 khóa lạ bị từ chối, ẩn tên cần X-HLS, tính lại EXP khi đổi bảng; Chromium 1440 px sáng/tối và 390 px: hai thẻ, bảng 50 dòng, vị trí của mình,
 bật/tắt ẩn tên, liên kết `#bang-xep-hang`, khách; không lỗi JS.
+
+## V8.3 (03/12/2026, nhánh `claude/sap-xep-nhan-vat`) — Trang Nhân vật lịch sử theo dòng thời gian
+Theo yêu cầu chủ dự án: bỏ cách chia “Việt Nam 69 / Trung Quốc 9 / Nhân vật khác 254” (nhóm “khác” chứa nhiều nhân vật Việt Nam),
+xếp 332 hồ sơ theo mạch lịch sử, thêm bộ lọc. Không xoá, không thêm, không sửa nội dung hồ sơ nào.
+
+**Phân loại (`tools/phan_loai_nhan_vat.py` → `static/v83/nhan-vat.json` + báo cáo `docs/NHAN_VAT_PHAN_LOAI.md`)**
+- Đọc dữ liệu từ ứng dụng đã dựng (mọi lớp `persons` + danh sách nhân vật của từng triều đại trên Dòng thời gian).
+- Chỉ xếp khi dữ liệu nói rõ, theo thứ tự căn cứ: (1) hồ sơ nằm trong danh sách nhân vật của một triều đại trên Dòng thời gian;
+  (2) vai trò ghi rõ triều đại (“Vua thứ 2 · Nhà Lý”, “thời Trần”, “Tướng nhà Đông Hán”); (3) vai trò nhắc sự kiện định nghĩa thời kỳ
+  (“khởi nghĩa Lam Sơn”, “Hai Bà Trưng”); (4) nhóm nguồn `kind` (“Thời Nguyễn – kháng Pháp thế kỉ XIX”, “Phong trào yêu nước đầu thế kỉ XX”);
+  (5) năm sinh – mất cho nhân vật từ thế kỷ XIX (gắn mọi thời kỳ mà quãng đời trưởng thành đi qua; thời kỳ chính theo mốc năm trong vai trò,
+  sống quá 1955 → “từ 1945”, còn lại thời kỳ chiếm nhiều năm nhất). Không đủ căn cứ → “Chưa phân loại”.
+- 12 thời kỳ theo đề xuất + “Nhân vật thế giới và đối chiếu lịch sử” + “Chưa phân loại”. Mỗi hồ sơ hiện **một lần** ở thời kỳ chính;
+  70 hồ sơ gắn nhiều thời kỳ vẫn tìm thấy khi lọc thời kỳ khác (vd. Lê Lợi: Minh thuộc – Lam Sơn và Lê sơ).
+- Kết quả: 8 · 24 · 15 · 21 · 39 · 13 · 16 · 42 · 12 · 54 · 38 · 40 (12 thời kỳ) + 9 thế giới + 1 chưa phân loại (Hồ Xuân Hương:
+  “cuối thế kỉ XVIII – đầu XIX”, giao thời ba triều) = **332**.
+- Nhân vật nước ngoài có trận đánh / mốc gắn trực tiếp với một thời kỳ Việt Nam xếp vào thời kỳ đó, nhóm “Nhân vật nước ngoài liên quan trực tiếp”
+  (Hốt Tất Liệt, Toa Đô, Mã Viện, Tô Định, Cao Biền, Liễu Thăng, Sầm Nghi Đống, Chế Bồng Nga); còn lại vào mục thế giới.
+- Loại hồ sơ: truyền thuyết (6), hồ sơ nhóm (5: Hùng Vương, Lưu Bang – Hạng Vũ, Tam Quốc, Thơ Đường, Khang Hy – Càn Long), văn học / văn hóa (2).
+  Triệu Đà, Sĩ Nhiếp mang nhãn “Quan điểm sử cổ” theo dữ liệu.
+- Vai trò (8 nhóm) nhận từ chữ trong trường vai trò. Trong mỗi thời kỳ: vua chúa → lãnh đạo khởi nghĩa, anh hùng → tướng, quan, chính trị →
+  văn hóa, tôn giáo → nước ngoài liên quan; mỗi nhóm theo mốc năm; hồ sơ chỉ ghi “thế kỷ …” vào cuối mục “Chưa xác định rõ niên đại”.
+- Lỗi dữ liệu phát hiện: mục “Nhà Nguyên” (Trung Quốc, mã `nguyen`) của Dòng thời gian chứa cả Gia Long, Minh Mạng, Nguyễn Tri Phương — bỏ qua khi xếp.
+- **Thêm / sửa hồ sơ nhân vật → chạy lại `python3 vietsu/tools/phan_loai_nhan_vat.py`** (sau `build_v59.py`). Hồ sơ thêm qua CMS chưa có trong
+  tệp phân loại vẫn hiện, ở mục “Chưa phân loại”.
+
+**Giao diện (`static/v83.js|css`, móc vào `v45.js` render)**
+- Dòng giới thiệu mới; ô tìm kiếm (không dấu cũng tìm được; theo tên, tên khác, niên đại, vai trò, triều đại, thời kỳ, sự kiện, nhân vật liên quan);
+  5 bộ lọc bật cùng lúc: thời kỳ, triều đại / chính thể (danh sách theo thời kỳ đang chọn), vai trò, phạm vi (Việt Nam / Trung Quốc / khác),
+  loại hồ sơ; nút “Xoá bộ lọc”; số hồ sơ phù hợp; khi rỗng có lời nhắn + nút xoá lọc.
+- Mặc định theo dòng thời gian Việt Nam: hàng nút nhảy tới từng thời kỳ (kèm số hồ sơ), mỗi thời kỳ có số thứ tự, mốc, số hồ sơ đếm từ dữ liệu,
+  ghi chú “cùng thời” / “niên đại ước lệ”.
+- Thẻ giữ nguyên lớp, ảnh và cách mở hồ sơ cũ (đã so 332 ảnh trước/sau: trùng khớp); thêm nhãn triều đại (khi niên đại chưa ghi), phạm vi
+  nước ngoài, loại hồ sơ. Điện thoại: bộ lọc 2 cột, thẻ 1 cột, hàng thời kỳ cuộn ngang, không tràn khung.
+- Trang cho máy tìm kiếm (`build_seo.py`): danh sách đầy đủ ở chân trang nhóm theo thời kỳ thay vì theo chữ cái.
+- Chưa tải được tệp phân loại (bản offline mở bằng file://) → tự quay về cách chia cũ sau tối đa 4 giây.
+
+**Kiểm tra**: 332 thẻ / 332 hồ sơ khác nhau trước và sau; lọc Lê sơ (23, gồm người khởi nghĩa Lam Sơn), Lê sơ + tướng lĩnh (5), Trung Quốc (14),
+truyền thuyết (6), hồ sơ nhóm (5), Trần – Hồ + Nhà Hồ (3), tìm “bach dang” (4), “Lam Sơn” (13), tìm rỗng → thông báo + xoá lọc; mở thẻ Trần Hưng Đạo
+đúng hồ sơ và đường dẫn; nhảy tới thời kỳ; giao diện sáng / tối; 390 px không thẻ nào tràn; không lỗi JS.

@@ -51,6 +51,11 @@ def du_lieu():
 # "thử nghiệm"…) khỏi giao diện để xuất bản nội dung. Giữ nguyên các ghi chú nguồn và ghi chú sử học
 # (truyền thuyết, niên đại ước lệ, ảnh minh họa không phải chân dung tư liệu, "Tái dựng mô phỏng" của sa bàn).
 XUAT_BAN=[
+ # V8.3: trang Nhân vật xếp theo dòng thời gian — dòng giới thiệu mới
+ ("characters:{title:'NHÂN VẬT LỊCH SỬ',description:'Khám phá chân dung, niên đại, câu chuyện và quan hệ giữa các nhân vật qua những thời kỳ lịch sử.'",
+  "characters:{title:'NHÂN VẬT LỊCH SỬ',description:'Khám phá nhân vật theo dòng thời gian, triều đại, vai trò và sự kiện lịch sử.'"),
+ ("<h1>NHÂN VẬT LỊCH SỬ</h1><p>Khám phá chân dung, niên đại, câu chuyện và những mối liên hệ giữa các nhân vật trong lịch sử. Mỗi hồ sơ có thể chia sẻ bằng đường dẫn riêng.</p>",
+  "<h1>NHÂN VẬT LỊCH SỬ</h1><p>Khám phá nhân vật theo dòng thời gian, triều đại, vai trò và sự kiện lịch sử.</p>"),
  ("Hồ sơ đang được xây dựng. Một số nhân vật sử dụng hình minh họa, nội dung cần tiếp tục thẩm định sử liệu.",
   "Một số nhân vật dùng hình minh họa, không phải chân dung tư liệu."),
  (" Nội dung cần được chuyên gia thẩm định trước khi phát hành giáo dục.",""),
@@ -348,13 +353,13 @@ def build():
     n=du_lieu()
     source=(STATIC/"Viet_Su_Timeline_V5.8_Offline.html").read_text(encoding="utf-8")
     # V6.8: mã đo lường Google Analytics / Tag Manager (mã nhập trong /admin › Đo lường, xem vs_do_luong.py)
-    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css"><link rel="stylesheet" href="static/v70.css"><link rel="stylesheet" href="static/v75.css">'
-    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script><script defer src="khong-gian/chung/tien-do.js"></script><script defer src="static/v70.js"></script><script defer src="static/v71.js"></script><script defer src="static/v75.js"></script>'
+    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css"><link rel="stylesheet" href="static/v70.css"><link rel="stylesheet" href="static/v75.css"><link rel="stylesheet" href="static/v83.css">'
+    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script><script defer src="khong-gian/chung/tien-do.js"></script><script defer src="static/v70.js"></script><script defer src="static/v71.js"></script><script defer src="static/v75.js"></script><script defer src="static/v83.js"></script>'
     if source.count("</head>")!=1 or source.count("</body>")!=1:
         raise AssertionError("Không đúng cấu trúc V5.8")
     if "static/v59" in source:
         raise AssertionError("V5.8 không được chứa mã V5.9")
-    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js","v70.css","v70.js","v75.css","v75.js","v70/bang-exp.json","khong-gian/chung/tien-do.js","v71.js","v71/sgk/muc-luc.json"]:
+    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js","v70.css","v70.js","v75.css","v75.js","v70/bang-exp.json","khong-gian/chung/tien-do.js","v71.js","v71/sgk/muc-luc.json","v83.css","v83.js","v83/nhan-vat.json"]:
         if not (STATIC/f).is_file():
             raise AssertionError("Thiếu tệp "+f)
     result=source.replace("</head>",css+"</head>",1).replace("</body>",js+"</body>",1)
