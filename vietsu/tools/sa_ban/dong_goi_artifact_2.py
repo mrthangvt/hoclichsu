@@ -48,8 +48,8 @@ shutil.copytree(E, RA / "engine" / E.name, ignore=shutil.ignore_patterns("loi.js
 shutil.copytree(D, RA / "packs" / goi, ignore=shutil.ignore_patterns(P.get("script") or "-", "*.md"))
 # Artifact không phục vụ đuôi .nvz, .glb: lưu thành chữ base64 (<tên>.b64.txt), trang đổi ngược khi tải (máy chủ nén gzip phần chữ khi gửi)
 import base64
-NHI_PHAN = (".nvz", ".glb", ".bin")
-for f in list((RA / "packs").rglob("*")):
+NHI_PHAN = (".nvz", ".glb", ".bin", ".ktx2", ".wasm")   # 03/12/2026: thêm ảnh nén KTX2 và bộ giải mã basis (Bình Giã)
+for f in list((RA / "packs").rglob("*")) + list((RA / "engine").rglob("*.wasm")):
     if f.is_file() and f.suffix in NHI_PHAN:
         f.with_name(f.name + ".b64.txt").write_text(base64.b64encode(f.read_bytes()).decode()); f.unlink()
 
@@ -71,10 +71,10 @@ if (/chan-doan/.test(location.hash)) {{ ghi("chẩn đoán: " + location.href.sp
 const _f = globalThis.fetch.bind(globalThis);          // tệp nhị phân .nvz/.glb nằm dưới dạng base64 .b64.txt
 globalThis.fetch = async (u, o) => {{
   const s = typeof u === "string" ? u : u instanceof URL ? u.href : u.url;
-  if (!/\\.(nvz|glb|bin)(\\?|$)/.test(s)) return _f(u, o);
-  const r = await _f(s.replace(/(\\.(nvz|glb|bin))(\\?|$)/, "$1.b64.txt$3"), o); if (!r.ok) return r;
+  if (!/\\.(nvz|glb|bin|ktx2|wasm)(\\?|$)/.test(s)) return _f(u, o);
+  const r = await _f(s.replace(/(\\.(nvz|glb|bin|ktx2|wasm))(\\?|$)/, "$1.b64.txt$3"), o); if (!r.ok) return r;
   const t = (await r.text()).trim(), b = Uint8Array.from(atob(t), (c) => c.charCodeAt(0));
-  return new Response(b, {{ status: 200, headers: {{ "content-type": "application/octet-stream" }} }});
+  return new Response(b, {{ status: 200, headers: {{ "content-type": /\\.wasm(\\?|$)/.test(s) ? "application/wasm" : "application/octet-stream" }} }});
 }};
 try {{
   const base = new URL("packs/{goi}/", location.href).href;
