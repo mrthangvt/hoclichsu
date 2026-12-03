@@ -1,0 +1,141 @@
+{
+ "reconstruction": "Tái dựng mô phỏng; mốc ngày giờ theo nguồn, vị trí, đội hình, số lượng là MINH HOẠ trừ khi ghi nguồn.",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Báo Nhân Dân — chuyên đề Chiến dịch Tây Nguyên",
+   "url": "https://nhandan.vn/special/chien-dich-tay-nguyen/index.html",
+   "used_for": "diễn biến, mốc ngày"
+  },
+  {
+   "id": "S2",
+   "title": "Bảo tàng Lịch sử quốc gia — Chiến dịch Tây Nguyên (từ 4/3 đến 24/3/1975)",
+   "url": "https://baotanglichsu.vn/vi/Articles/2002/67978/chien-dich-tay-nguyen-tu-4-3-djen-24-3-1975.html",
+   "used_for": "mốc 4/3 – 24/3, phân kỳ"
+  },
+  {
+   "id": "S3",
+   "title": "Báo Nhân Dân — Nghệ thuật tác chiến bộ đội đặc công trong Chiến dịch Tây Nguyên năm 1975",
+   "url": "https://special.nhandan.vn/nghe-thuat-tac-chien-bo-doi-dac-cong-trong-Chien-dich-Tay-Nguyen-nam-1975/index.html",
+   "used_for": "đặc công đêm 9 rạng 10/3"
+  },
+  {
+   "id": "S4",
+   "title": "Tạp chí Quốc phòng toàn dân — Sư đoàn 320A trong Chiến dịch Tây Nguyên 1975",
+   "url": "https://tapchiqptd.vn/vi/ky-niem-45-nam-ngay-giai-phong-mien-nam-3041975-3042020/su-doan-320a-trong-chien-dich-tay-nguyen-1975/15248.html",
+   "used_for": "Thuần Mẫn, truy kích đường 7"
+  },
+  {
+   "id": "S5",
+   "title": "Báo Quân đội nhân dân — Chiến dịch Tây Nguyên mở đầu cuộc Tổng tiến công và nổi dậy Xuân 1975",
+   "url": "https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/nghe-thuat-quan-su/chien-dich-tay-nguyen-mo-dau-cuoc-tong-tien-cong-va-noi-day-xuan-1975-807195",
+   "used_for": "quyết tâm, nghi binh, phản kích"
+  },
+  {
+   "id": "S6",
+   "title": "SGGP — Gặp vị tướng phá cổng Sở Chỉ huy Sư đoàn 23 ngụy năm 1975",
+   "url": "https://www.sggp.org.vn/gap-vi-tuong-pha-cong-so-chi-huy-su-doan-23-nguy-nam-1975-post796172.html",
+   "used_for": "Đại đội 9: 10 T-54B, 10 K-63 vào qua cửa mở gần kho Mai Hắc Đế; xe 980 húc cổng sáng 11/3"
+  },
+  {
+   "id": "S7",
+   "title": "Đại biểu Nhân dân — Dấu ấn lịch sử từ chiếc xe tăng số hiệu 980",
+   "url": "https://daibieunhandan.vn/dau-an-lich-su-tu-chiec-xe-tang-so-hieu-980-10363777.html",
+   "used_for": "khoảng 9 giờ 11/3 xe 980 cùng Tiểu đoàn 4, Trung đoàn 24 đột kích sở chỉ huy Sư đoàn 23; xe 980 sau đó đánh ở Cheo Reo"
+  },
+  {
+   "id": "S8",
+   "title": "Báo Nhân Dân — Chiến thắng lịch sử Buôn Ma Thuột",
+   "url": "https://special.nhandan.vn/chienthanglichsu_buonmathuot/index.html",
+   "used_for": "2 giờ 3 phút 10/3 nổ súng; đặc công đánh sân bay thị xã, kho Mai Hắc Đế; Trung đoàn 25 cắt đường 21 sáng 5/3"
+  },
+  {
+   "id": "S9",
+   "title": "Báo Nhân Dân — Chiến thắng Buôn Ma Thuột, bước phát triển vượt bậc của tác chiến hiệp đồng binh chủng",
+   "url": "https://special.nhandan.vn/chienthangbuonmathuot_buocphattrien_hiepdongbinhchung/index.html",
+   "used_for": "bố trí địch: Sư đoàn 23, Trung đoàn 8 thiết giáp, khu Trần Hưng Đạo — sân bay Hòa Bình"
+  },
+  {
+   "id": "S10",
+   "title": "Wikipedia — Ban Me Thuot East Airfield (Phụng Dực / Hòa Bình)",
+   "url": "https://en.wikipedia.org/wiki/Ban_Me_Thuot_East_Airfield",
+   "used_for": "toạ độ sân bay Hòa Bình 12,666 B · 108,118 Đ; 12–13/3 Trung đoàn 45 đổ quân bằng trực thăng"
+  },
+  {
+   "id": "S11",
+   "title": "Wikipedia — Phạm Văn Phú",
+   "url": "https://en.wikipedia.org/wiki/Ph%E1%BA%A1m_V%C4%83n_Ph%C3%BA",
+   "used_for": "cuộc họp Cam Ranh 14/3/1975"
+  },
+  {
+   "id": "S12",
+   "title": "Báo Nhân Dân — Truy kích địch trên đường 7",
+   "url": "https://special.nhandan.vn/truy-kich-dich-tren-duong-7/index.html",
+   "used_for": "Trung đoàn 64 (Sư đoàn 320) chặn phía nam Cheo Reo, cầu Sông Bờ"
+  },
+  {
+   "id": "S13",
+   "title": "VOV — Chiến thắng Buôn Ma Thuột: hồi ức của những người trong cuộc",
+   "url": "https://vov.vn/chinh-tri/chien-thang-buon-ma-thuot-hoi-uc-cua-nhung-nguoi-trong-cuoc-post1176544.vov",
+   "used_for": "Tiểu đoàn 2, Trung đoàn 25 đánh kho Mai Hắc Đế; xe tăng ém trong rừng, cây cưa sẵn 3/4 gốc"
+  },
+  {
+   "id": "S14",
+   "title": "Tiền Phong số đặc biệt 30/4/2026",
+   "url": "https://tienphong.vn/epaper/2026/TP-30-4/38/",
+   "used_for": "Sư đoàn 3 đánh đèo An Khê, làm chủ đường 19 sáng 4/3/1975"
+  },
+  {
+   "id": "S15",
+   "title": "Báo Nhân Dân — Ký ức Buôn Ma Thuột: con đường bí mật",
+   "url": "https://special.nhandan.vn/kyuc_buonmathuot_conduongbimat/index.html",
+   "used_for": "Trung đoàn 575 công binh mở đường ngầm vượt sông Sêrêpốk cho xe tăng, pháo"
+  },
+  {
+   "id": "S16",
+   "title": "Đại Đoàn Kết — Chuyện về chiếc xe tăng T-54 trên tượng đài chiến thắng Buôn Ma Thuột",
+   "url": "https://daidoanket.vn/chuyen-ve-chiec-xe-tang-t-54-tren-tuong-dai-chien-thang-buon-ma-thuot-10303293.html",
+   "used_for": "đường Thống Nhất (nay Lê Duẩn) → cổng chính sở chỉ huy Sư đoàn 23; Ngã Sáu"
+  },
+  {
+   "id": "S17",
+   "title": "Báo Nhân Dân — Nghệ thuật nghi binh tạo thế trong chiến dịch Tây Nguyên",
+   "url": "https://nhandan.vn/special/nghethuatnghibinhtrongchiendichTayNguyen/index.html",
+   "used_for": "nghi binh kìm Sư đoàn 23 ở Pleiku"
+  },
+  {
+   "id": "S18",
+   "title": "Báo Nhân Dân — Hướng dẫn trải nghiệm sa bàn ảo (Chiến dịch Tây Nguyên)",
+   "url": "https://nhandan.vn/post-871730.html",
+   "used_for": "Sư đoàn 10 tiêu diệt địch ở Nông Trại – Phước An"
+  },
+  {
+   "id": "S19",
+   "title": "Báo Nhân Dân — Chiến thắng đường 5",
+   "url": "https://nhandan.vn/chien-thang-duong-5-post522430.html",
+   "used_for": "đoạn đèo Dinh Ông – dốc Đá Đề trên đường 7; cầu phao qua sông Ba, Hòn Kén 18 – 19/3"
+  },
+  {
+   "id": "M1",
+   "title": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org",
+   "used_for": "sông, đường, điểm dân cư hôm nay (lọc theo 1975) — © OpenStreetMap contributors (ODbL)"
+  },
+  {
+   "id": "M2",
+   "title": "AWS Terrain Tiles (Terrarium)",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used_for": "độ cao"
+  }
+ ],
+ "viTri": {
+  "Sở chỉ huy Sư đoàn 23": "ƯỚC LƯỢNG 12,6685 B · 108,0350 Đ — S16: tiến từ đường Thống Nhất (nay Lê Duẩn) qua nhà thờ, cư xá sĩ quan (nay Hội trường Tỉnh ủy) tới cổng chính; đặt cạnh khu đất quân sự hôm nay (OSM) phía tây đường Lê Duẩn. Cần sơ đồ trận đánh để chốt.",
+  "Khu kho Mai Hắc Đế": "ƯỚC LƯỢNG 12,6705 B · 108,0250 Đ — theo tên đường Mai Hắc Đế hôm nay (OSM); một nguồn ghi \"hướng Tây Bắc\" (baohatinh.vn). Cần đối chiếu.",
+  "Sân bay thị xã": "ƯỚC LƯỢNG 12,690 B · 108,032 Đ — chưa tìm được toạ độ; S8 chỉ ghi \"sân bay thị xã\".",
+  "Sân bay Hòa Bình (Phụng Dực)": "12,666 B · 108,118 Đ (S10); đường băng 1975 vẽ ngắn hơn đường băng hôm nay — MINH HOẠ.",
+  "Thuần Mẫn": "ƯỚC LƯỢNG 13,53 B · 108,08 Đ (đường 14, phía nam Chư Sê) — chưa chốt.",
+  "Chư Cúc, Nông Trại": "ƯỚC LƯỢNG quanh Phước An trên đường 21 — chưa tìm được toạ độ.",
+  "Sở chỉ huy chiến dịch": "MINH HOẠ (rừng phía tây bắc Buôn Ma Thuột) — không theo toạ độ thật.",
+  "Buôn Gia Vầm": "ƯỚC LƯỢNG ~40 km bắc Buôn Ma Thuột (lời Đoàn Sinh Hưởng, nhandan.vn)."
+ }
+}

@@ -118,5 +118,15 @@
     "year": 1965,
     "category": "Chiến dịch – sa bàn",
     "source_note": "Vị trí đại diện: cầu Hàm Rồng (Thanh Hóa); sa bàn gồm Quảng Bình, Hà Nội, Hàm Rồng."
+  },
+  {
+    "id": "chien-dich-tay-nguyen-1975",
+    "kind": "battle",
+    "lat": 12.68,
+    "lon": 108.04,
+    "name": "Buôn Ma Thuột – Tây Nguyên",
+    "year": 1975,
+    "category": "Chiến dịch – sa bàn",
+    "source_note": "Vị trí đại diện: thị xã Buôn Ma Thuột (Đắk Lắk), nơi diễn ra trận then chốt; vị trí sở chỉ huy Sư đoàn 23, kho Mai Hắc Đế, chốt Chư Cúc và các điểm khác trong sa bàn là ước lượng."
   }
 ]
