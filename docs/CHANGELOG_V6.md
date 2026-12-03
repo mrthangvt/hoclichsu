@@ -450,7 +450,7 @@ trong Hồ sơ học tập thêm thẻ xem bảng xếp hạng top 50 (STT, Tên
   mốc Hồ Chí Minh 25, bài SGK đầy đủ (V7.1+, số chữ lấy từ `static/v71/sgk/muc-luc.json`) 40–50, hồ sơ triều đại dài 100.
   Bài mới chưa có trong bản chụp nội dung lấy mức EXP phổ biến của loại bài.
 - Sa bàn 50 → **30** (xem phim là việc thụ động); thông thạo triều đại 50 → **100**; khí tài 5, câu hỏi 2 giữ nguyên.
-- Tổng 8.586 → **15.806 EXP**. Ngưỡng cấp (tỉ lệ tổng): Học trò 0 · Đồng sinh 240 · **Tú tài 950** (trước 170) · Cử nhân 2.050 · Phó bảng 3.500 ·
+- Tổng 8.586 → **15.836 EXP**. Ngưỡng cấp (tỉ lệ tổng): Học trò 0 · Đồng sinh 240 · **Tú tài 950** (trước 170) · Cử nhân 2.050 · Phó bảng 3.500 ·
   Đồng tiến sĩ 5.000 · Hoàng giáp 6.800 · Thám hoa 8.800 · Bảng nhãn 11.300 · **Trạng nguyên 14.200** (≈ 90 % nội dung).
   Ví dụ: xem 3 sa bàn + đọc hết 2 triều đại kèm nhân vật, sự kiện ≈ 550 EXP → Đồng sinh; Tú tài cần thêm khoảng 8 bài SGK đầy đủ.
 - EXP đã lưu **tính lại theo bảng mới**: máy chủ (`vs_tien_do.dong_bo_exp`, chạy khi khởi động và khi `bang-exp.json` đổi) và trình duyệt
