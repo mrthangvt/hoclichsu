@@ -40,7 +40,7 @@ MUC = {   # chuyên mục: tiêu đề, nhãn ngắn, mô tả
     "dong-thoi-gian-su-viet/": ("Dòng thời gian sử Việt", "Dòng thời gian",
         "Các triều đại và thời kỳ lịch sử Việt Nam từ thời dựng nước đến hiện đại, đặt cạnh Trung Quốc và phương Tây trên cùng một trục thời gian."),
     "nhan-vat-lich-su/": ("Nhân vật lịch sử Việt Nam", "Nhân vật",
-        "Hồ sơ các nhân vật lịch sử Việt Nam: vua chúa, danh tướng, nhà văn hóa, anh hùng dân tộc — niên đại, vai trò, tiểu sử và nguồn sử liệu."),
+        "Hồ sơ các nhân vật lịch sử Việt Nam theo dòng thời gian, triều đại, vai trò và sự kiện: vua chúa, danh tướng, nhà văn hóa, anh hùng dân tộc — niên đại, tiểu sử và nguồn sử liệu."),
     "su-kien/": ("Sự kiện lịch sử Việt Nam", "Sự kiện",
         "Các trận đánh, cuộc khởi nghĩa, cải cách và sự kiện tiêu biểu của lịch sử Việt Nam theo thứ tự thời gian."),
     "chu-tich-ho-chi-minh/": ("Chủ tịch Hồ Chí Minh — cuộc đời và sự nghiệp", "Hồ Chí Minh",
@@ -668,8 +668,19 @@ def main():
     for d in chi_muc.get("nhan-vat", []):
         nv.setdefault(chu_cai(tat_ca[d]["ten_hien"]), []).append((d, tat_ca[d]["ten_hien"], tat_ca[d].get("phu_hien", "")))
     thu_tu = sorted(nv, key=lambda c: ("ĐĐ" if c == "Đ" else "") + khong_dau(c) if c != "Đ" else "d~")
+    ds_nv = [(c, nv[c]) for c in thu_tu]
+    # V8.3: danh sách nhân vật theo thời kỳ như trang Nhân vật (static/v83/nhan-vat.json, tools/phan_loai_nhan_vat.py)
+    pl_tep = GOC / "static" / "v83" / "nhan-vat.json"
+    if pl_tep.exists():
+        PL = json.loads(pl_tep.read_text(encoding="utf-8"))
+        theo_tk = {t["ma"]: [] for t in PL["thoi_ky"]}
+        for d in chi_muc.get("nhan-vat", []):
+            c = PL["ho_so"].get(tat_ca[d].get("ma") or "", {})
+            theo_tk.setdefault(c.get("tk", "chua-phan-loai"), []).append(
+                (c.get("moc") is None, c.get("moc") or 0, d, tat_ca[d]["ten_hien"], tat_ca[d].get("phu_hien", "")))
+        ds_nv = [(t["ten"], [x[2:] for x in sorted(theo_tk[t["ma"]], key=lambda x: x[:2])]) for t in PL["thoi_ky"] if theo_tk.get(t["ma"])]
     muc_trang = {
-        "nhan-vat-lich-su/": [(c, nv[c]) for c in thu_tu],
+        "nhan-vat-lich-su/": ds_nv,
         "dong-thoi-gian-su-viet/": [(g, ds) for g, ds in (
             ("Việt Nam", [x for x in ds_muc("trieu-dai") if not la_tq(tat_ca[x[0]])]),
             ("Trung Quốc (đối chiếu)", [x for x in ds_muc("trieu-dai") if la_tq(tat_ca[x[0]])])) if ds],
