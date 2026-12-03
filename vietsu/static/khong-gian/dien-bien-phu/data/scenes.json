@@ -258,27 +258,64 @@
     },
     {
      "id": "phao_155",
-     "dur": 15.77,
+     "dur": 5.81,
      "target": [
-      -760,
-      -800
+      -888,
+      -850
      ],
-     "tz": 2,
-     "az": 160,
-     "el": 18,
-     "dist": 170,
+     "tz": 1.5,
+     "az": 150,
+     "el": 9,
+     "dist": 34,
      "daz": 25,
      "high": false,
      "blend": 0,
      "cut": true,
      "fov": 42,
-     "dist2": 90,
-     "el2": 14,
+     "dist2": 20,
+     "el2": 7,
      "v2": "C02_S04"
     },
     {
+     "id": "xe_phap_chay",
+     "dur": 5.0,
+     "target": "xe_phap",
+     "fb": [
+      -980,
+      -470
+     ],
+     "tz": 0,
+     "az": 40,
+     "el": 9,
+     "dist": 15,
+     "dist2": 11,
+     "daz": 20,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 45
+    },
+    {
+     "id": "tuan_tra_trung_tam",
+     "dur": 4.96,
+     "target": "tuan_tra",
+     "fb": [
+      -720,
+      -703
+     ],
+     "tz": 0,
+     "az": 30,
+     "el": 7,
+     "dist": 6.5,
+     "daz": 20,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 45
+    },
+    {
      "id": "cu_diem_him_lam",
-     "dur": 15.77,
+     "dur": 6.54,
      "target": [
       720,
       1480
@@ -293,6 +330,25 @@
      "cut": true,
      "fov": 42,
      "v2": "C02_S05"
+    },
+    {
+     "id": "tuan_tra_him_lam",
+     "dur": 9.23,
+     "target": "tuan_tra",
+     "fb": [
+      720,
+      1480
+     ],
+     "tz": 0,
+     "az": -35,
+     "el": 9,
+     "dist": 8,
+     "dist2": 12,
+     "daz": -30,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 45
     },
     {
      "id": "three_sectors_overview",
@@ -394,6 +450,10 @@
      "do": "sectors",
      "t0": 59.28,
      "t1": 98
+    },
+    {
+     "do": "kip_phao",
+     "t0": 44.0
     }
    ],
    "note": "Lính dù chỉ mô phỏng tượng trưng, không phản ánh quân số thực.",
@@ -440,14 +500,14 @@
      ],
      "tz": 1.2,
      "az": 200,
-     "el": 10,
-     "dist": 30,
+     "el": 12,
+     "dist": 26,
      "daz": 20,
      "high": false,
      "blend": 0,
      "cut": true,
      "fov": 45,
-     "dist2": 18,
+     "dist2": 14,
      "v2": "C03_S01"
     },
     {
@@ -463,8 +523,8 @@
      "dist": 2.8,
      "daz": -15,
      "high": false,
-     "blend": 3,
-     "cut": false,
+     "blend": 0,
+     "cut": true,
      "fov": 45,
      "dist2": 1.8,
      "v2": "C03_S02"
@@ -513,10 +573,10 @@
     {
      "t": 0.0,
      "tod": "dem",
-     "rain": 0.35,
-     "wind": 0.4,
+     "rain": 0.5,
+     "wind": 0.45,
      "fog": 1.0,
-     "may": 0.8
+     "may": 0.85
     }
    ],
    "lines": [
@@ -578,7 +638,7 @@
      "1954-01-31"
     ]
    ],
-   "seeing": "Lán Sở Chỉ huy giữa rừng, sa bàn thu nhỏ của lòng chảo. Phục trang nhân vật chưa được thẩm định.",
+   "seeing": "Lán Sở Chỉ huy giữa rừng, sa bàn thu nhỏ của lòng chảo.",
    "voice": "audio/voice/C03.mp3"
   },
   {
@@ -589,7 +649,7 @@
     "1954-02-01",
     "1954-03-12"
    ],
-   "durationSec": 159,
+   "durationSec": 157,
    "layers": {
     "fortifications": 1,
     "vn": 1,
@@ -652,7 +712,7 @@
     },
     {
      "id": "keo_phao_can",
-     "dur": 20.73,
+     "dur": 18.7,
      "target": "keo_phao",
      "tz": 0,
      "az": 30,
@@ -748,7 +808,7 @@
      "fog": 1.0
     },
     {
-     "t": 133.4,
+     "t": 131.37,
      "tod": "chieu"
     }
    ],
@@ -794,75 +854,75 @@
      "text": "Và trên những sườn núi dựng đứng, một cuộc hành quân khác còn gian khổ hơn đang diễn ra."
     },
     {
-     "t": 70.28,
+     "t": 68.25,
      "text": "Kéo pháo vào trận địa."
     },
     {
-     "t": 72.5,
+     "t": 70.47,
      "text": "Những khẩu pháo nặng hàng tấn phải vượt qua đèo cao, vực sâu và những con đường được mở giữa núi rừng."
     },
     {
-     "t": 79.87,
+     "t": 77.84,
      "text": "Từng sợi dây được căng hết sức."
     },
     {
-     "t": 82.1,
+     "t": 80.07,
      "text": "Từng bước chân bám chặt vào đất đá."
     },
     {
-     "t": 84.47,
+     "t": 82.44,
      "text": "Người phía trước kéo. Người phía sau giữ. Cả tập thể cùng dồn sức để đưa khẩu pháo tiến lên từng mét."
     },
     {
-     "t": 91.86,
+     "t": 89.83,
      "text": "Có những thời điểm, chỉ một sơ suất cũng có thể đẩy khẩu pháo cùng những người lính xuống vực sâu."
     },
     {
-     "t": 98.25,
+     "t": 96.22,
      "text": "Nhưng không ai buông tay."
     },
     {
-     "t": 100.3,
+     "t": 98.27,
      "text": "Bởi tất cả đều hiểu rằng, mỗi khẩu pháo đến được trận địa sẽ góp thêm một phần sức mạnh cho trận quyết chiến đang tới gần."
     },
     {
-     "t": 108.77,
+     "t": 106.74,
      "text": "Và rồi, khi phương châm tác chiến thay đổi, những khẩu pháo đã đưa vào lại phải được kéo ra để bố trí cho phương án mới."
     },
     {
-     "t": 117.43,
+     "t": 115.4,
      "text": "Công sức tưởng như phải làm lại từ đầu."
     },
     {
-     "t": 120.01,
+     "t": 117.98,
      "text": "Nhưng mệnh lệnh được chấp hành."
     },
     {
-     "t": 122.13,
+     "t": 120.1,
      "text": "Và những người lính lại tiếp tục kéo pháo."
     },
     {
-     "t": 126.11,
+     "t": 124.08,
      "text": "Ngày qua ngày, các trận địa được đào sâu vào lòng núi, che giấu dưới cây rừng."
     },
     {
-     "t": 132.23,
+     "t": 130.2,
      "text": "Những khẩu pháo từng vượt hàng trăm khúc cua và dốc núi giờ đây đã có vị trí chiến đấu."
     },
     {
-     "t": 138.62,
+     "t": 136.59,
      "text": "Bên dưới, quân Pháp vẫn tin tưởng vào sức mạnh của hệ thống phòng ngự."
     },
     {
-     "t": 143.3,
+     "t": 141.27,
      "text": "Nhưng từ trên những đỉnh núi, một thế trận hoàn toàn khác đang dần hình thành."
     },
     {
-     "t": 148.51,
+     "t": 146.48,
      "text": "Một thế trận được xây dựng không chỉ bằng vũ khí."
     },
     {
-     "t": 151.7,
+     "t": 149.67,
      "text": "Mà bằng sức người, sức dân và ý chí quyết thắng của cả dân tộc Việt Nam."
     }
    ],
@@ -875,16 +935,16 @@
     },
     {
      "do": "keophao_reverse",
-     "t0": 102.77,
-     "t1": 136.76999999999998
+     "t0": 100.74,
+     "t1": 134.74
     },
     {
      "do": "phao_nghi"
     },
     {
      "do": "trench",
-     "t0": 126.11,
-     "t1": 159,
+     "t0": 124.08,
+     "t1": 156.97,
      "s0": 0,
      "s1": 0.3
     }
@@ -961,7 +1021,7 @@
     },
     {
      "id": "xung_phong_him_lam",
-     "dur": 10.58,
+     "dur": 5.29,
      "target": "nhom:0",
      "tz": 0,
      "az": 200,
@@ -972,6 +1032,23 @@
      "blend": 0,
      "cut": true,
      "fov": 45,
+     "v2": "C05_S03"
+    },
+    {
+     "id": "thu_him_lam_phia_phap",
+     "dur": 5.29,
+     "target": "thu:0",
+     "dist": 5.5,
+     "dist2": 3.6,
+     "tz": 0.5,
+     "side": 2.0,
+     "daz": 0,
+     "el": 0,
+     "az": 0,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 50,
      "v2": "C05_S03"
     },
     {
@@ -1311,7 +1388,7 @@
     },
     {
      "id": "xung_phong_C1",
-     "dur": 11.29,
+     "dur": 5.64,
      "target": "nhom:2",
      "tz": 0,
      "az": 200,
@@ -1322,6 +1399,23 @@
      "blend": 0,
      "cut": true,
      "fov": 48,
+     "v2": "C06_S05"
+    },
+    {
+     "id": "thu_C1_phia_phap",
+     "dur": 5.65,
+     "target": "thu:2",
+     "dist": 5.5,
+     "dist2": 3.6,
+     "tz": 0.5,
+     "side": 2.0,
+     "daz": 0,
+     "el": 0,
+     "az": 0,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 50,
      "v2": "C06_S05"
     },
     {
@@ -1347,21 +1441,27 @@
     {
      "t": 0.0,
      "tod": "dem",
+     "rain": 0,
+     "wind": 0.5,
+     "fog": 1.3,
+     "may": 0.6,
+     "storm": 0
+    },
+    {
+     "t": 30.5,
      "rain": 0.6,
-     "wind": 0.7,
-     "fog": 1.6,
-     "may": 0.9,
-     "storm": 1
+     "may": 0.85
     },
     {
-     "t": 70.2,
+     "t": 40.0,
+     "rain": 0,
+     "may": 0.55
+    },
+    {
+     "t": 60.0,
      "tod": "sang",
-     "rain": 0.85
-    },
-    {
-     "t": 111.0,
-     "tod": "ngay",
-     "rain": 0.5
+     "rain": 0,
+     "fog": 1.2
     }
    ],
    "lines": [
@@ -1577,11 +1677,11 @@
     {
      "t": 0.0,
      "tod": "dem",
-     "rain": 0.55,
-     "wind": 0.5,
-     "fog": 1.4,
-     "may": 0.85,
-     "storm": 1
+     "rain": 0.28,
+     "wind": 0.4,
+     "fog": 1.3,
+     "may": 0.75,
+     "storm": 0
     }
    ],
    "lines": [
@@ -1746,20 +1846,10 @@
     {
      "t": 0.0,
      "tod": "ngay",
-     "rain": 0.4,
-     "wind": 0.6,
-     "fog": 1.4,
-     "may": 0.85
-    },
-    {
-     "t": 56.0,
-     "rain": 0.9,
-     "storm": 1
-    },
-    {
-     "t": 98.0,
-     "rain": 0.3,
-     "storm": 0
+     "rain": 0,
+     "wind": 0.5,
+     "fog": 1.2,
+     "may": 0.55
     }
    ],
    "lines": [
@@ -1886,15 +1976,16 @@
      "dur": 30.36,
      "target": "dao_ham",
      "tz": 0,
-     "az": 200,
-     "el": 8,
-     "dist": 5,
-     "daz": 30,
+     "az": 180,
+     "el": 7,
+     "dist": 4.6,
+     "daz": 0,
      "high": false,
      "blend": 0,
      "cut": true,
-     "fov": 52,
-     "v2": "C08_S02"
+     "fov": 55,
+     "v2": "C08_S02",
+     "dist2": 3.0
     },
     {
      "id": "A1_cutaway",
@@ -1951,7 +2042,7 @@
     },
     {
      "id": "xung_phong_A1",
-     "dur": 18.89,
+     "dur": 9.45,
      "target": "nhom:0",
      "tz": 0,
      "az": 200,
@@ -1962,6 +2053,23 @@
      "blend": 0,
      "cut": true,
      "fov": 45,
+     "v2": "C08_S06"
+    },
+    {
+     "id": "thu_A1_phia_phap",
+     "dur": 9.44,
+     "target": "thu:0",
+     "dist": 6,
+     "dist2": 4,
+     "tz": 0.5,
+     "side": 2.0,
+     "daz": 0,
+     "el": 0,
+     "az": 0,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 50,
      "v2": "C08_S06"
     },
     {
@@ -1989,10 +2097,10 @@
     {
      "t": 0.0,
      "tod": "dem",
-     "rain": 0.25,
-     "wind": 0.4,
-     "fog": 1.4,
-     "may": 0.8
+     "rain": 0,
+     "wind": 0.35,
+     "fog": 1.3,
+     "may": 0.6
     },
     {
      "t": 188.0,
@@ -2501,7 +2609,7 @@
     },
     {
      "id": "geneva_cards",
-     "dur": 27.48,
+     "dur": 13.99,
      "target": [
       -800,
       -1100
@@ -2518,8 +2626,39 @@
      "v2": "C10_S03"
     },
     {
+     "id": "doan_quan_ve",
+     "dur": 13.49,
+     "target": "doan_ve",
+     "tz": 0,
+     "az": 70,
+     "el": 9,
+     "dist": 16,
+     "dist2": 26,
+     "daz": 25,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 45
+    },
+    {
+     "id": "doan_quan_ve_xa",
+     "dur": 13.01,
+     "target": "doan_ve",
+     "tz": 0,
+     "az": 200,
+     "el": 22,
+     "dist": 70,
+     "dist2": 140,
+     "el2": 30,
+     "daz": 15,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 42
+    },
+    {
      "id": "ridge_reveal",
-     "dur": 32.07,
+     "dur": 19.06,
      "target": [
       -800,
       -1300
@@ -2665,11 +2804,16 @@
     {
      "do": "geneva",
      "t0": 48.01,
-     "t1": 68.00999999999999
+     "t1": 62.0
     },
     {
      "do": "endtitle",
      "t0": 109.56
+    },
+    {
+     "do": "doan_ve",
+     "t0": 56.0,
+     "t1": 116.0
     }
    ],
    "histKeys": [
