@@ -25,3 +25,5 @@
  html.v75-dang-keo,html.v75-dang-keo *{cursor:col-resize!important;user-select:none!important}
 }
 @media (max-width:760px){.v75-keo,.v75-nut{display:none!important}}
+/* V8.2: cửa sổ hồ sơ đang mở → ẩn tay kéo / nút thu gọn cột menu (không nổi đè lên cửa sổ) */
+body:has(#overlay.show) .v75-keo,body:has(#overlay.show) .v75-nut{display:none}

@@ -8,6 +8,8 @@
    Bảng EXP + cấp bậc: static/v70/bang-exp.json (vietsu/tools/xuat_bang_exp.py). Máy chủ: vietsu/vs_tien_do.py.
    Khách: lưu ở localStorage 'hls_tien_do'. Thành viên: gửi lên /api/v6/tien-do; khi đăng nhập, tiến độ khách gộp vào tài khoản.
    Trong khung (Bảo tàng nhúng trang chủ, Bộ đề ôn Sử) dùng chung bộ tiến độ của trang cha.
+   V8.2: EXP của khóa đã lưu luôn tính lại theo bảng EXP hiện hành (đổi bảng không để lệch số); chỉ nhận khóa có trong bảng;
+   máy chủ giới hạn EXP mỗi ngày — khóa bị hoãn ("hoan") giữ lại trong hàng chờ, gửi lại lần sau.
 
    window.HLS_TIEN_DO: san (Promise) · co(khoa) · xong(khoa|[khoa], nhãn) · tong() · cap() · bang() · ds() · khoa(loai, mã)
                        · nghe(fn) · dongBo() · dangNhap() · goc
@@ -26,7 +28,6 @@
   const GOC = src.includes('/khong-gian/') ? src.slice(0, src.indexOf('/khong-gian/') + 1) : (window.HLS_GOC || '/');
   const WEB = /^https?:$/.test(location.protocol);
   const KHO = 'hls_tien_do', KHO_XEM = 'hls_tien_do_xem';
-  const MAC_DINH = { 'nhan-vat-lich-su/': 10, 'su-kien/': 10, 'chu-tich-ho-chi-minh/': 10, 'sach-giao-khoa-lich-su/': 10, 'dong-thoi-gian-su-viet/': 10 };
   let B = null, may = null;                  // bảng EXP; may: {dang_nhap:bool} khi đã hỏi máy chủ
   const nguoiNghe = [];
 
@@ -42,7 +43,7 @@
   /* ---------- bảng EXP ---------- */
   const san = fetch(GOC + 'static/v70/bang-exp.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null)).catch(() => null)
-    .then((j) => { B = j || { bai: {}, trung: {}, trieu_dai: {}, sa_ban: {}, khi_tai: {}, cau_hoi: [], cap: [], quy_tac: {} }; B._cau = new Set(B.cau_hoi || []); return B; })
+    .then((j) => { B = j || { bai: {}, trung: {}, trieu_dai: {}, sa_ban: {}, khi_tai: {}, cau_hoi: [], cap: [], quy_tac: {} }; B._cau = new Set(B.cau_hoi || []); tinhLai(); return B; })
     .then(() => hoiMayChu()).then(() => { baoDoi(); return api; });
 
   function chuan(khoa) {
@@ -53,13 +54,22 @@
     if (loai === 'b') {
       ma = (B.trung || {})[ma] || ma;
       if (B.bai[ma]) return ['b:' + ma, B.bai[ma]];
-      if (/^[a-z0-9-]+\/(?:[a-z0-9-]+\/){1,2}$/.test(ma)) for (const [dau, e] of Object.entries(MAC_DINH)) if (ma.startsWith(dau) && ma !== dau) return ['b:' + ma, e];
       return null;
     }
     if (loai === 's' && B.sa_ban[ma]) return [khoa, B.sa_ban[ma].exp || q.sa_ban || 50];
     if (loai === 'k' && B.khi_tai[ma]) return [khoa, B.khi_tai[ma].exp || q.khi_tai || 5];
     if (loai === 'c' && B._cau.has(ma)) return [khoa, q.cau || 2];
     return null;
+  }
+  // EXP đã lưu trên máy theo bảng hiện hành (bảng đổi ở V8.2: bài dài nhiều EXP hơn, sa bàn 30, thông thạo triều đại 100).
+  function giaTri(k) {
+    if (k.startsWith('t:')) return (B.trieu_dai || {})[k.slice(2)] ? ((B.quy_tac || {}).thuong_trieu_dai || 50) : null;
+    const r = chuan(k); return r && r[0] === k ? r[1] : null;
+  }
+  function tinhLai() {
+    let doi = false;
+    for (const [k, v] of Object.entries(KHOA.khoa)) { const g = giaTri(k); if (g != null && g !== v) { KHOA.khoa[k] = g; doi = true; } }
+    if (doi) ghi(KHOA);
   }
   const tong = () => Object.values(KHOA.khoa).reduce((a, b) => a + b, 0);
   function cap(t) {
@@ -101,7 +111,8 @@
       if (KHOA.chu == null && Object.keys(KHOA.khoa).length) {   // tiến độ khách → gộp vào tài khoản
         KHOA.cho = [...new Set([...(KHOA.cho || []), ...Object.keys(KHOA.khoa)])];
       }
-      KHOA.chu = 1; KHOA.khoa = { ...j.khoa }; ghi(KHOA);
+      const giu = {}; for (const k of KHOA.cho || []) { const g = giaTri(k); if (g != null && !j.khoa[k]) giu[k] = g; }
+      KHOA.chu = 1; KHOA.khoa = { ...giu, ...j.khoa }; ghi(KHOA);
       if ((KHOA.cho || []).length) await dongBo();
     } catch (_) { may = { dang_nhap: false }; }
   }
@@ -110,11 +121,16 @@
     if (!may || !may.dang_nhap || !(KHOA.cho || []).length) return Promise.resolve();
     if (dangGui) return dangGui;
     const gui = KHOA.cho.slice(0, 1000);
+    let conGui = false;
     dangGui = goi({ khoa: gui }).then((j) => {
-      KHOA = doc(); KHOA.cho = (KHOA.cho || []).filter((k) => !gui.includes(k));
-      const truoc = tong(); KHOA.khoa = { ...j.khoa }; ghi(KHOA);
+      // "hoan": quá mức EXP trong ngày của máy chủ — giữ trong hàng chờ (và vẫn hiện trên máy), gửi lại lần sau.
+      const hoan = new Set(j.hoan || []);
+      KHOA = doc(); KHOA.cho = (KHOA.cho || []).filter((k) => !gui.includes(k) || hoan.has(k));
+      conGui = KHOA.cho.some((k) => !hoan.has(k));
+      const giu = {}; for (const k of hoan) { const g = giaTri(k); if (g != null) giu[k] = g; }
+      const truoc = tong(); KHOA.khoa = { ...giu, ...j.khoa }; ghi(KHOA);
       if (tong() !== truoc) baoDoi();
-    }).catch(() => {}).finally(() => { dangGui = null; if ((KHOA.cho || []).length && may.dang_nhap) setTimeout(dongBo, 4000); });
+    }).catch(() => {}).finally(() => { dangGui = null; if (conGui && may.dang_nhap) setTimeout(dongBo, 4000); });
     return dangGui;
   }
 

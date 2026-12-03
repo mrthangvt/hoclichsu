@@ -23,15 +23,22 @@ from xuat_noi_dung import may_chu  # noqa: E402
 
 RA = GOC / "static" / "v70" / "bang-exp.json"
 
-# ---------------------------------------------------------------- quy tắc EXP (chủ dự án duyệt 02/12/2026)
-def exp_bai(loai, so_chu):
-    if loai == "trieu-dai":                      # hồ sơ triều đại; bài chuyên đề dài cộng nhiều hơn
-        return 10 if so_chu < 1500 else 30 if so_chu < 10000 else 50
-    if loai in ("nhan-vat", "su-kien", "hcm", "bai-hoc"):
-        return 5 if so_chu < 300 else 10
-    return 0
+# ---------------------------------------------------------------- quy tắc EXP
+# V7.0 (02/12/2026): bài 5/10, triều đại 10/30/50, sa bàn 50, thưởng triều đại 50 — lên cấp quá nhanh.
+# V8.2 (03/12/2026, chủ dự án yêu cầu “khó lên cấp hơn”): EXP theo công đọc — 5 EXP cho mỗi ~300 chữ
+# (khoảng 1–1,5 phút đọc), bài ngắn nhất 5; sa bàn xem phim là việc thụ động nên còn 30; thông thạo triều đại 100.
+CHU_MOI_5_EXP = 300
+TRAN_BAI = {"trieu-dai": 100}                     # trần EXP một bài; loại khác: TRAN_MAC_DINH
+TRAN_MAC_DINH = 60
 
-EXP_SA_BAN, EXP_KHI_TAI, EXP_CAU, THUONG_TRIEU_DAI = 50, 5, 2, 50
+
+def exp_bai(loai, so_chu):
+    if loai not in ("trieu-dai", "nhan-vat", "su-kien", "hcm", "bai-hoc"):
+        return 0
+    return max(5, min(TRAN_BAI.get(loai, TRAN_MAC_DINH), 5 * round(so_chu / CHU_MOI_5_EXP)))
+
+
+EXP_SA_BAN, EXP_KHI_TAI, EXP_CAU, THUONG_TRIEU_DAI = 30, 5, 2, 100
 TI_LE_PHIM, PHUT_MAC_DINH = 0.7, 5               # xem ≥ 70 % thời lượng phim; sa bàn chưa có phim: 5 phút
 
 # Cấp bậc theo khoa cử (thang EXP tính bên dưới theo tổng EXP có thể đạt). Ảnh: static/v70/cap/<mã>.webp (xem dưới).
@@ -47,8 +54,9 @@ CAP = [
     ("bang-nhan", "Bảng nhãn", "Đệ nhất giáp, đệ nhị danh — một trong Tam khôi."),
     ("trang-nguyen", "Trạng nguyên", "Đệ nhất giáp, đệ nhất danh — đứng đầu khoa thi."),
 ]
-# Ngưỡng theo phần trăm tổng EXP: đầu nhanh lên cấp, càng về sau càng cần học nhiều.
-TI_LE_CAP = [0, 0.004, 0.02, 0.06, 0.13, 0.22, 0.34, 0.48, 0.64, 0.85]
+# Ngưỡng theo phần trăm tổng EXP. V7.0: Tú tài 2 % (xem 2–3 sa bàn là đỗ) → V8.2: Tú tài 6 %, Trạng nguyên 90 %
+# (phải học gần hết nội dung của trang). Đồng sinh vẫn đến nhanh (1,5 %) để người mới thấy mình tiến bộ.
+TI_LE_CAP = [0, 0.015, 0.06, 0.13, 0.22, 0.32, 0.43, 0.56, 0.72, 0.90]
 
 
 def khong_dau(s):
@@ -148,6 +156,9 @@ def main():
     site = pathlib.Path(ts[0]) if ts else site_tam()
     app = asyncio.run(doc_app(site))
     nd = json.load(gzip.open(GOC / "data" / "noi_dung_seo.json.gz"))["muc"]
+    # Bài SGK đã có bài viết đầy đủ (V7.1+): số chữ của bài viết đó thay cho khối gạch đầu dòng cũ.
+    ml = GOC / "static" / "v71" / "sgk" / "muc-luc.json"
+    sgk = json.loads(ml.read_text(encoding="utf-8")).get("bai", {}) if ml.exists() else {}
 
     bai, thong_tin = {}, {}
     for d, m in app["bai"].items():
@@ -155,10 +166,22 @@ def main():
             continue
         n = nd.get(d) or {}
         so_chu = n.get("so_chu") or 0
+        ma = n.get("ma") or m.get("ma") or ""
+        if ma.startswith("bai:") and ma[4:] in sgk:
+            so_chu = max(so_chu, sgk[ma[4:]].get("so_chu") or 0)
         thong_tin[d] = (m["loai"], khong_dau(n.get("ten") or d), n.get("phu") or "", so_chu)
         e = exp_bai(m["loai"], so_chu)
         if e:
             bai[d] = e
+    # Bài mới chưa có trong bản chụp nội dung (chưa biết số chữ): lấy mức EXP phổ biến của loại bài đó.
+    theo_loai = {}
+    for d, e in bai.items():
+        if thong_tin[d][3]:
+            theo_loai.setdefault(thong_tin[d][0], []).append(e)
+    for d in bai:
+        if not thong_tin[d][3] and theo_loai.get(thong_tin[d][0]):
+            ds = sorted(theo_loai[thong_tin[d][0]])
+            bai[d] = ds[len(ds) // 2]
     # Bài trùng tên (ví dụ hai hồ sơ “Âu Lạc”): chỉ tính một lần, về bản nhiều nội dung (như build_seo.py).
     nhom, trung = {}, {}
     for d, (loai, ten, phu, _) in thong_tin.items():
@@ -205,8 +228,9 @@ def main():
         loai_dem[l] = loai_dem.get(l, 0) + 1
     out = {
         "ghi_chu": "Tạo bằng vietsu/tools/xuat_bang_exp.py — không sửa tay (trừ trường 'anh' của cấp bậc).",
-        "phien_ban": 1,
-        "quy_tac": {"sa_ban": EXP_SA_BAN, "khi_tai": EXP_KHI_TAI, "cau": EXP_CAU, "thuong_trieu_dai": THUONG_TRIEU_DAI},
+        "phien_ban": 2,
+        "quy_tac": {"sa_ban": EXP_SA_BAN, "khi_tai": EXP_KHI_TAI, "cau": EXP_CAU, "thuong_trieu_dai": THUONG_TRIEU_DAI,
+                    "chu_moi_5_exp": CHU_MOI_5_EXP, "tran_bai": TRAN_MAC_DINH, "tran_trieu_dai": TRAN_BAI["trieu-dai"]},
         "tong_exp": tong,
         "dem": {**loai_dem, "sa-ban": len(sb), "khi-tai": len(kt), "cau-hoi": len(ch), "thuong-trieu-dai": len(trieu_dai)},
         "cap": cap,
