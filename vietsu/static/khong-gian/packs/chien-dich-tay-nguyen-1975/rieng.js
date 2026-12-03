@@ -98,7 +98,7 @@ const groundMat = fogShader({
   // ---- vành ngoài: đất kéo dài từ mép sa bàn ra xa, màu lấy theo màu mép địa hình (anh Thắng: vùng ngoài vòng tròn phải tương đồng màu sa bàn)
   try {
     ground.visible = false;
-    const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c2 = cv.getContext('2d', { willReadFrequently: true }); c2.drawImage(colorTex.image, 0, 0, 1024, 1024); const im = c2.getImageData(0, 0, 1024, 1024).data;
+    const cv = document.createElement('canvas'); cv.width = cv.height = 1024; const c2 = cv.getContext('2d', { willReadFrequently: true }); c2.drawImage(ANH_MAU, 0, 0, 1024, 1024); const im = c2.getImageData(0, 0, 1024, 1024).data;
     const mau = (x, z) => { const u = Math.min(1023, Math.max(0, Math.floor((x + HALF) / (2 * HALF) * 1024))), v = Math.min(1023, Math.max(0, Math.floor((z + HALF) / (2 * HALF) * 1024))), k = (v * 1024 + u) * 4; return [im[k] / 255, im[k + 1] / 255, im[k + 2] / 255]; };
     const NA = 720, RS = [1.0, 1.015, 1.04, 1.08, 1.15, 1.26, 1.42, 1.66, 2.0, 2.5, 3.2, 4.2], pos = [], col = [], idx = [];
     const tb = [0, 0, 0]; let nt = 0; for (let a = 0; a < NA; a++) { const t = (a / NA) * 6.2832, h = hAt(Math.cos(t) * R * 0.99, Math.sin(t) * R * 0.99); if (h > 2) { const m = mau(Math.cos(t) * R * 0.97, Math.sin(t) * R * 0.97); tb[0] += m[0]; tb[1] += m[1]; tb[2] += m[2]; nt++; } }

@@ -1815,7 +1815,7 @@ const HERO_PINS = (HCM && TANG === 'noi-do') ? [['Xe tăng 843 · T-54B', () => 
       const L = (k) => LL(MOC[k][0], MOC[k][1], 0), D = ['tacon', 'h881n', 'h950', 'khesanh', 'langvay', 'coroc'].map(L);
       let x0 = Math.min(...D.map((v) => v.x)), x1 = Math.max(...D.map((v) => v.x)), z0 = Math.min(...D.map((v) => v.z)), z1 = Math.max(...D.map((v) => v.z)); const mx = (x1 - x0) * 0.18, mz = (z1 - z0) * 0.18; x0 -= mx; x1 += mx; z0 -= mz; z1 += mz;
       if ((x1 - x0) / (z1 - z0) < 1.5) { const c = (x0 + x1) / 2, w = (z1 - z0) * 1.5; x0 = c - w / 2; x1 = c + w / 2; } else { const c = (z0 + z1) / 2, h = (x1 - x0) / 1.5; z0 = c - h / 2; z1 = c + h / 2; }
-      const px = (v) => [(v.x - x0) / (x1 - x0) * W2, (v.z - z0) / (z1 - z0) * H2], im = colorTex.image, iw = im.width, ih = im.height;
+      const px = (v) => [(v.x - x0) / (x1 - x0) * W2, (v.z - z0) / (z1 - z0) * H2], im = ANH_MAU, iw = im.width, ih = im.height;
       g.filter = 'sepia(0.55) saturate(0.85) brightness(1.08) contrast(0.95)';
       g.drawImage(im, (x0 + HALF) / (2 * HALF) * iw, (z0 + HALF) / (2 * HALF) * ih, (x1 - x0) / (2 * HALF) * iw, (z1 - z0) / (2 * HALF) * ih, 0, 0, W2, H2); g.filter = 'none';
       g.fillStyle = 'rgba(238,224,190,0.28)'; g.fillRect(0, 0, W2, H2); g.strokeStyle = 'rgba(80,60,30,0.25)'; g.lineWidth = 1; for (let i = 1; i < 12; i++) { g.beginPath(); g.moveTo(i * W2 / 12, 0); g.lineTo(i * W2 / 12, H2); g.stroke(); } for (let i = 1; i < 8; i++) { g.beginPath(); g.moveTo(0, i * H2 / 8); g.lineTo(W2, i * H2 / 8); g.stroke(); }

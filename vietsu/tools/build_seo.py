@@ -20,6 +20,7 @@ import datetime, hashlib, html, json, os, pathlib, re, sys, unicodedata, urllib.
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_duong_dan as BD   # ảnh chia sẻ 1200×630 (the, the_web), thẻ meta
+import nguon_phuong_phap as NPP   # V8.4: trang Nguồn & phương pháp
 
 GOC = pathlib.Path(__file__).resolve().parents[1]
 SITE = pathlib.Path(sys.argv[1] if len(sys.argv) > 1 else "_site")
@@ -482,9 +483,11 @@ bài chuyên đề có ghi chú đánh số đến từng trang sách.</p>
 Chân dung nhân vật và các sa bàn 3D là <strong>tái dựng mô phỏng</strong> để minh họa, không phải tư liệu gốc.</p>
 <h2>Sửa sai</h2>
 <p>Lịch sử cần chính xác. Nếu bạn thấy sai sót về niên đại, tên gọi, số liệu hay cách diễn đạt, hãy gửi cho chúng tôi qua {em},
-kèm nguồn tham khảo nếu có. Chúng tôi xem xét và sửa trong thời gian sớm nhất, ngày cập nhật ghi ở cuối mỗi bài.</p>
+kèm nguồn tham khảo nếu có, hoặc bấm <em>Báo sai sót</em> ở chân trang. Chúng tôi xem xét và sửa trong thời gian sớm nhất, ngày cập nhật ghi ở cuối mỗi bài. Xem thêm <a href="{P}nguon-va-phuong-phap/">Nguồn &amp; phương pháp</a>.</p>
 <h2>Thực hiện</h2>
 <p>{TEN} do nhóm làm phim tài liệu lịch sử <strong>Trường Thắng Documentary</strong> xây dựng và phát triển.</p>"""),
+        "nguon-va-phuong-phap/": ("Nguồn & phương pháp", "Học Lịch Sử lấy tư liệu từ đâu, sa bàn 3D dựng thế nào, phần nào theo tư liệu, phần nào minh họa; danh mục nguồn từng sa bàn và cách báo sai sót.",
+            NPP.html_trang(P, EMAIL)),
         "lien-he/": ("Liên hệ", "Liên hệ Ban biên tập Học Lịch Sử: góp ý nội dung, báo sai sót, hợp tác giáo dục.", f"""
 <p>Ban biên tập {TEN} luôn cảm ơn mọi góp ý giúp nội dung chính xác và hữu ích hơn.</p>
 <h2>Email</h2><p>{em}</p>
@@ -622,7 +625,7 @@ def main():
         chi_muc[loai] = ds
 
     co_trang = set(tat_ca) | set(MUC) | {f"sach-giao-khoa-lich-su/lop-{g}/" for g in range(6, 13)} | \
-        {"gioi-thieu/", "lien-he/", "chinh-sach-bao-mat/", "dieu-khoan-su-dung/"}
+        {"gioi-thieu/", "nguon-va-phuong-phap/", "lien-he/", "chinh-sach-bao-mat/", "dieu-khoan-su-dung/"}
 
     # ---- ảnh chia sẻ
     og = SITE / "static" / "og"
@@ -766,7 +769,7 @@ def main():
     # ---- sitemap, robots, llms, IndexNow, bản ghi
     vao = [("", HOM_NAY)] + [(d, ban_ghi[d][1]) for d in MUC] + \
           [(f"sach-giao-khoa-lich-su/lop-{g}/", ban_ghi[f"sach-giao-khoa-lich-su/lop-{g}/"][1]) for g in sorted(lop)] + \
-          [(d, ban_ghi[d][1]) for d in ("gioi-thieu/", "lien-he/", "chinh-sach-bao-mat/", "dieu-khoan-su-dung/")] + \
+          [(d, ban_ghi[d][1]) for d in ("gioi-thieu/", "nguon-va-phuong-phap/", "lien-he/", "chinh-sach-bao-mat/", "dieu-khoan-su-dung/")] + \
           [(d, m["ngay"]) for d, m in tat_ca.items() if chi_muc_ok(m)]
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -801,7 +804,7 @@ def main():
         ds = [d for d in chi_muc.get(loai, []) if chi_muc_ok(tat_ca[d])]
         if ds:
             llms += [f"## {tieu}", ""] + [dong(d) for d in ds] + [""]
-    llms += ["## Về trang", "", f"- [Giới thiệu]({CHINH}/gioi-thieu/)", f"- [Chính sách bảo mật]({CHINH}/chinh-sach-bao-mat/)",
+    llms += ["## Về trang", "", f"- [Giới thiệu]({CHINH}/gioi-thieu/)", f"- [Nguồn & phương pháp]({CHINH}/nguon-va-phuong-phap/): nguồn tư liệu, cách dựng sa bàn, báo sai sót", f"- [Chính sách bảo mật]({CHINH}/chinh-sach-bao-mat/)",
              f"- [Liên hệ]({CHINH}/lien-he/): {EMAIL}", f"- [Toàn văn nội dung cho mô hình ngôn ngữ]({CHINH}/llms-full.txt)", ""]
     (SITE / "llms.txt").write_text("\n".join(llms), encoding="utf-8")
     full = [f"# {TEN} — toàn văn nội dung (hoclichsu.com)", "",
@@ -824,7 +827,7 @@ def main():
     (SITE / "static" / "seo").mkdir(parents=True, exist_ok=True)
     (SITE / "static" / "seo" / "ban-ghi.json").write_text(json.dumps(ban_ghi, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"SEO ({URL}): {len(tat_ca)} bài ({dem['index']} lập chỉ mục, {dem['noindex']} noindex: ngắn < {NGUONG} ký tự hoặc trùng {so_trung}), "
-          f"{len(muc_trang) + len(lop)} trang chuyên mục, 4 trang thông tin, sitemap {len(vao)} địa chỉ, "
+          f"{len(muc_trang) + len(lop)} trang chuyên mục, 5 trang thông tin, sitemap {len(vao)} địa chỉ, "
           f"llms-full.txt {len(chr(10).join(full)) // 1024} KB")
 
 

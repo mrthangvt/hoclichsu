@@ -100,6 +100,12 @@ Trường thêm ở 1.1: `terrain.water` (`"shader"` = nước theo độ sâu),
 - **Nút bắt đầu** ở màn tải ghi "▶ Xem phim" (nút phụ "🧭 Khám phá sa bàn"). Nút vào sa bàn trên trang chủ: "3D Vào sa bàn 3D", mở trong cùng thẻ.
 - **Khí tài**: chỉ dùng mẫu Blender của kho chung (`_KHO-CHUNG/khi-tai`, Project › kho-khi-tai-v0.md; bản trong repo: `bao-tang-quan-su/models/`). Gói 2.2 ghép khối kho bằng `python3 vietsu/tools/sa_ban/kho_khi_tai/ghep_kho.py <gói> vietsu/static/khong-gian/bao-tang-quan-su/models <tệp cũ>=<mã> …` (bánh lăn, xích chạy, cánh quạt quay, lưới gộp khi xa). Không đưa mẫu Tripo khối liền vào gói mới khi kho đã có mẫu.
 
+### 3c. Giao diện, nguồn, đồ hoạ — từ 03/12/2026 (V8.4)
+- Mọi trang sa bàn nạp `chung/giao-dien.css` + `chung/giao-dien.js` (cạnh `chung/thoat.js`). Nhãn nút **không** bắt đầu bằng emoji; trạng thái bật dùng lớp `on` / `aria-pressed` như cũ (giao diện chung vẽ vạch đồng). Không thêm hiệu ứng nhấp nháy, kính mờ.
+- `sources.json` của gói là nguồn của trang công khai `/nguon-va-phuong-phap/`: mỗi nguồn lịch sử ghi `title` + `url` công khai; tư liệu nội bộ (kịch bản, ảnh trên ổ) để không có `url` hoặc `type` "kịch bản"/"ảnh tham khảo" — trang sẽ bỏ qua.
+- Báo sai sót KHÔNG đặt trong sa bàn (nút ở chân trang website).
+- Bộ máy 2.2.0: tầng địa hình (`terrain` hoặc `terrain.tang.<tên>`) nhận thêm `ktx2` (ảnh màu KTX2, `tools/sa_ban/do_hoa/nen_ktx2.mjs dia-hinh <gói>`, kèm `color-nho.jpg`) và `ao` (bóng khuất nướng sẵn, `tools/sa_ban/do_hoa/nuong_ao.py <gói>`). Mã riêng của gói cần ảnh màu để vẽ lên canvas thì dùng `ANH_MAU`, không dùng `colorTex.image` (KTX2 không vẽ lên canvas được).
+
 ## 4. Bộ máy (engine) — mô-đun và API
 Bộ máy 1.0.0 tách từ sa bàn Ngọc Hồi – Đống Đa V10 bằng `tools/sa_ban/tach_bo_may.py` (ghi lại từng chỗ sửa). Các phần trong `sa-ban.js`: tải gói; địa hình, nước, nền chân trời, núi xa; vật thể đặt hàng loạt; nhãn, mốc, bản đồ nhỏ; ghi chú review; trời, ngày đêm; mũi tên; phim tự động (máy quay theo `keys`, phụ đề, voice làm đồng hồ); khám phá, đi bộ; so sánh hai mốc; nhân vật (tải `.nvz` dần theo cảnh), binh khí, cờ theo phe; góc nhìn nhân vật; hiệu ứng; âm nền theo cảnh. Từ 1.1 sẽ tách thành tệp mô-đun riêng (`core/`, `story/`, `fx/`…) — không đổi định dạng gói. Phần của Quảng Trị (follow, units GLB có xương) và Điện Biên Phủ (director, shots, hist) gộp vào ở Giai đoạn 3.
 
