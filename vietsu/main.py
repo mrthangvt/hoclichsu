@@ -88,7 +88,7 @@ GA_CONNECT = " https://www.googletagmanager.com https://*.google-analytics.com h
 def _csp(path: str) -> str:
     if path.startswith(("/khong-gian/", "/static/khong-gian/")):
         # Sa bàn 3D: cần WebAssembly (giải nén mô hình meshopt) và blob: (ảnh trong GLB)
-        return ("default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'" + GA_SCRIPT + "; "
+        return ("default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:" + GA_SCRIPT + "; "
                 "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob:; "
                 "font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' blob: data:" + GA_CONNECT + "; media-src 'self' blob: data:; "
                 "worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'")

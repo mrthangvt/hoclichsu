@@ -1,0 +1,1652 @@
+{
+ "khop": 0.9837,
+ "dai": 838.8,
+ "canh": [
+  {
+   "id": "C01",
+   "ten": "Cơn bão thép – Trailer mở đầu",
+   "cau": [
+    [
+     0.0,
+     2.33,
+     "Tháng Ba năm 1975!",
+     1.0
+    ],
+    [
+     3.06,
+     4.67,
+     "Xích xe tăng nghiền qua đất đỏ.",
+     1.0
+    ],
+    [
+     5.15,
+     6.03,
+     "Pháo binh gầm vang!",
+     1.0
+    ],
+    [
+     6.56,
+     7.92,
+     "Đặc công luồn sâu trong đêm.",
+     1.0
+    ],
+    [
+     8.37,
+     10.18,
+     "Trực thăng địch vội vã đổ quân.",
+     0.86
+    ],
+    [
+     11.02,
+     12.19,
+     "Buôn Ma Thuột rung chuyển.",
+     1.0
+    ],
+    [
+     12.51,
+     14.4,
+     "Những đoàn xe tháo chạy trên đường núi.",
+     1.0
+    ],
+    [
+     14.64,
+     16.21,
+     "Khói lửa phủ kín cao nguyên.",
+     1.0
+    ],
+    [
+     16.21,
+     18.49,
+     "Nhưng bom đạn không thể chặn bước quân ta!",
+     0.0
+    ],
+    [
+     16.89,
+     24.56,
+     "Hãy quay ngược thời gian, về mùa Xuân 1975, để chứng kiến đòn tiến công làm thay đổi cục diện toàn miền Nam!",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C01-01",
+     "co": "Đặc tả",
+     "dien": "Cận xích xe tăng nghiến đất đỏ, bụi tung thấp, nòng pháo rung theo thân xe",
+     "moc": "",
+     "kt": "Xe tăng hiện có; bánh xích; bùn đất"
+    },
+    {
+     "id": "C01-02",
+     "co": "Trung",
+     "dien": "Pháo binh khai hỏa, góc sát nòng và cơ cấu giật lùi",
+     "moc": "",
+     "kt": "Pháo kéo; kíp pháo"
+    },
+    {
+     "id": "C01-03",
+     "co": "Cận",
+     "dien": "Đặc công luồn sát công sự trong đêm, cận quân phục và khí tài",
+     "moc": "",
+     "kt": "Đặc công; súng AK"
+    },
+    {
+     "id": "C01-04",
+     "co": "Toàn",
+     "dien": "Trực thăng vận của quân đội Sài Gòn tiến vào vùng Phước An, không nhận là diễn ra trong thị xã",
+     "moc": "",
+     "kt": "Trực thăng UH-1"
+    },
+    {
+     "id": "C01-05",
+     "co": "Trung",
+     "dien": "Thiết giáp và xe quân sự trên đường số 7, chuyển động hỗn loạn trong khi người dân được thể hiện riêng, an toàn",
+     "moc": "",
+     "kt": "M113; xe GMC"
+    },
+    {
+     "id": "C01-06",
+     "co": "Đại toàn",
+     "dien": "Từ bản đồ Buôn Ma Thuột kéo lên sa bàn toàn Tây Nguyên, đảo dòng thời gian về cuối 1974",
+     "moc": "",
+     "kt": "Bản đồ Tây Nguyên"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "ten": "Tây Nguyên – Chìa khóa chiến lược",
+   "cau": [
+    [
+     25.32,
+     27.61,
+     "Cuối năm 1974.",
+     1.0
+    ],
+    [
+     28.49,
+     35.68,
+     "Tây Nguyên trải rộng trên những cao nguyên đất đỏ, những cánh rừng nối tiếp và các trục đường chiến lược dẫn xuống duyên hải miền Trung.",
+     0.96
+    ],
+    [
+     35.92,
+     40.86,
+     "Giữ được Tây Nguyên là giữ được một vùng địa bàn có thể tác động mạnh tới cả miền Nam.",
+     1.0
+    ],
+    [
+     41.54,
+     46.49,
+     "Ở phía bắc là Kon Tum, Pleiku, những trung tâm phòng thủ lớn của quân đội Sài Gòn.",
+     1.0
+    ],
+    [
+     47.05,
+     53.76,
+     "Phía nam là Buôn Ma Thuột, nơi có đường số 14 chạy xuyên cao nguyên và đường số 21 nối về vùng duyên hải.",
+     0.96
+    ],
+    [
+     53.96,
+     60.55,
+     "Quân địch bố trí nhiều lực lượng ở bắc Tây Nguyên, tin rằng đây sẽ là hướng tiến công chủ yếu của quân ta.",
+     1.0
+    ],
+    [
+     60.95,
+     68.14,
+     "Trong khi ấy, Buôn Ma Thuột tuy giữ vị trí quan trọng lại trở thành nơi có thể bị cô lập nếu các tuyến giao thông bị khóa chặt.",
+     0.97
+    ],
+    [
+     68.14,
+     72.08,
+     "Giữa những cánh rừng, các đơn vị chủ lực đang lặng lẽ cơ động.",
+     1.0
+    ],
+    [
+     72.48,
+     75.42,
+     "Lương thực, đạn dược, nhiên liệu được chuyển về phía trước.",
+     1.0
+    ],
+    [
+     75.7,
+     80.56,
+     "Những cây cầu tạm, đường hành quân bí mật được chuẩn bị cho xe tăng và pháo lớn.",
+     1.0
+    ],
+    [
+     81.33,
+     83.34,
+     "Một bàn cờ quân sự đã mở ra.",
+     1.0
+    ],
+    [
+     83.62,
+     87.63,
+     "Và lần này, đòn quyết định sẽ đánh vào nơi đối phương ít ngờ tới!",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C02-01",
+     "co": "Đại toàn",
+     "dien": "Địa hình Tây Nguyên 1975: Kon Tum – Pleiku – Buôn Ma Thuột – Nha Trang; giữ đúng hướng tương đối",
+     "moc": "",
+     "kt": "Bản đồ địa hình"
+    },
+    {
+     "id": "C02-02",
+     "co": "Toàn",
+     "dien": "Rừng cao nguyên, con đường đất đỏ, tuyến vận tải ngụy trang",
+     "moc": "",
+     "kt": "Địa hình; cây; đường"
+    },
+    {
+     "id": "C02-03",
+     "co": "Cận",
+     "dien": "Bản đồ quân sự giấy, ngón tay chỉ các đường 14, 19, 21",
+     "moc": "",
+     "kt": "Bản đồ; thước"
+    },
+    {
+     "id": "C02-04",
+     "co": "Trung",
+     "dien": "Quân ta hành quân luồn rừng và tiếp vận",
+     "moc": "",
+     "kt": "Bộ binh; xe tải"
+    },
+    {
+     "id": "C02-05",
+     "co": "Đặc tả",
+     "dien": "Bánh xích xe tăng và dây cáp kéo qua nền đất đỏ",
+     "moc": "",
+     "kt": "T-54/T-55 đúng kho"
+    },
+    {
+     "id": "C02-06",
+     "co": "Đại toàn",
+     "dien": "Trên sa bàn tương phản các cụm phòng thủ bắc Tây Nguyên và mục tiêu Buôn Ma Thuột",
+     "moc": "",
+     "kt": "Biểu tượng đơn vị"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "ten": "Quyết tâm chọn Buôn Ma Thuột",
+   "cau": [
+    [
+     88.44,
+     92.37,
+     "Đầu năm 1975, thời cơ chiến lược đang đến gần.",
+     1.0
+    ],
+    [
+     93.13,
+     100.32,
+     "Bộ Chính trị, Quân ủy Trung ương và Bộ Tổng tư lệnh quyết định mở chiến dịch Tây Nguyên, lấy Buôn Ma Thuột làm mục tiêu chủ yếu.",
+     0.96
+    ],
+    [
+     100.6,
+     106.43,
+     "Đây là một lựa chọn táo bạo, nhưng có cơ sở từ thế trận và cách bố trí lực lượng của đối phương.",
+     1.0
+    ],
+    [
+     107.2,
+     114.6,
+     "Trên chiến trường, Bộ Tư lệnh chiến dịch do Tư lệnh Hoàng Minh Thảo và Chính ủy Đặng Vũ Hiệp lãnh đạo khẩn trương hoàn chỉnh phương án.",
+     1.0
+    ],
+    [
+     114.8,
+     119.82,
+     "Đại tướng Văn Tiến Dũng trực tiếp theo dõi, chỉ đạo với tư cách đại diện Bộ Tổng tư lệnh.",
+     1.0
+    ],
+    [
+     120.54,
+     124.76,
+     "Muốn đánh trúng Buôn Ma Thuột, trước hết phải khiến quân địch nhìn về một hướng khác.",
+     1.0
+    ],
+    [
+     125.08,
+     130.98,
+     "Phải giữ chúng ở Pleiku, Kon Tum, đồng thời cắt đứt những tuyến đường có thể đưa viện binh về phía nam.",
+     1.0
+    ],
+    [
+     131.22,
+     137.24,
+     "Các sư đoàn bộ binh, trung đoàn đặc công, pháo binh, công binh và xe tăng được phân công nhiệm vụ.",
+     0.9
+    ],
+    [
+     137.56,
+     144.38,
+     "Đằng sau những cuộc hành quân bí mật là hàng nghìn con người chuẩn bị cho một trận đánh hiệp đồng binh chủng quy mô lớn.",
+     1.0
+    ],
+    [
+     145.1,
+     152.4,
+     "Thế trận bắt đầu hình thành: nghi binh ở phía bắc, chia cắt trên các trục đường, và bất ngờ tập trung sức mạnh vào Buôn Ma Thuột.",
+     1.0
+    ],
+    [
+     152.48,
+     155.13,
+     "Từng bước, chiếc bẫy chiến lược khép lại.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C03-01",
+     "co": "Trung",
+     "dien": "Sở chỉ huy chiến dịch, Hoàng Minh Thảo và Đặng Vũ Hiệp xem bản đồ; không giả lời thoại",
+     "moc": "",
+     "kt": "Chỉ huy hero"
+    },
+    {
+     "id": "C03-02",
+     "co": "Cận",
+     "dien": "Dụng cụ đánh dấu đường 14, 19, 21 trên bản đồ",
+     "moc": "",
+     "kt": "Sa bàn giấy"
+    },
+    {
+     "id": "C03-03",
+     "co": "Toàn",
+     "dien": "Công binh mở tuyến tiến cho tăng, ngụy trang pháo",
+     "moc": "",
+     "kt": "Công binh"
+    },
+    {
+     "id": "C03-04",
+     "co": "Đặc tả",
+     "dien": "Thiết bị thông tin vô tuyến thời kỳ 1975, tay điều chỉnh núm",
+     "moc": "",
+     "kt": "Điện đài"
+    },
+    {
+     "id": "C03-05",
+     "co": "Trung",
+     "dien": "Kíp tăng kiểm tra xích, bánh chịu tải, đạn và dụng cụ",
+     "moc": "",
+     "kt": "Tăng 273"
+    },
+    {
+     "id": "C03-06",
+     "co": "Đại toàn",
+     "dien": "Bản đồ các mũi nghi binh phía bắc và hướng đột kích chủ yếu vào nam Tây Nguyên",
+     "moc": "",
+     "kt": "Bản đồ"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "ten": "Nghi binh – Buộc đối phương nhìn về Pleiku",
+   "cau": [
+    [
+     155.85,
+     159.3,
+     "Những ngày cuối tháng Hai năm 1975.",
+     1.0
+    ],
+    [
+     159.82,
+     163.0,
+     "Ở bắc Tây Nguyên, hoạt động của quân ta bất ngờ gia tăng.",
+     1.0
+    ],
+    [
+     163.44,
+     169.94,
+     "Sư đoàn 968 cùng lực lượng đặc công và các đơn vị phối thuộc tạo sức ép quanh Kon Tum, Pleiku.",
+     1.0
+    ],
+    [
+     170.18,
+     175.32,
+     "Những cuộc tập kích vào sân bay, kho tàng và mục tiêu quân sự khiến đối phương phải báo động.",
+     1.0
+    ],
+    [
+     175.96,
+     179.94,
+     "Trong các sở chỉ huy quân đội Sài Gòn, những bản tin liên tiếp đổ về.",
+     1.0
+    ],
+    [
+     180.38,
+     182.38,
+     "Quân ta đang hoạt động mạnh ở phía bắc.",
+     1.0
+    ],
+    [
+     182.67,
+     186.28,
+     "Họ phải tiếp tục giữ lực lượng để bảo vệ những địa bàn quan trọng ấy.",
+     1.0
+    ],
+    [
+     186.52,
+     190.54,
+     "Nhưng sâu trong rừng, hướng chuẩn bị chủ yếu lại nằm ở phía nam.",
+     1.0
+    ],
+    [
+     190.94,
+     195.8,
+     "Sư đoàn 316 và các đơn vị tăng cường âm thầm đến gần Buôn Ma Thuột.",
+     1.0
+    ],
+    [
+     196.04,
+     202.02,
+     "Những chiếc xe tăng được ngụy trang, pháo được kéo vào trận địa, bộ đội tìm đường qua những khu vực kín đáo.",
+     1.0
+    ],
+    [
+     202.34,
+     207.32,
+     "Sự yên lặng của những đoàn quân đôi khi quan trọng chẳng kém tiếng nổ của pháo binh.",
+     1.0
+    ],
+    [
+     208.04,
+     215.47,
+     "Bởi đến khi đối phương nhận ra Buôn Ma Thuột mới là điểm quyết định, thời gian để điều động lực lượng ứng cứu sẽ không còn nhiều nữa.",
+     1.0
+    ],
+    [
+     216.39,
+     219.0,
+     "Đòn nghi binh đã làm xong phần việc của nó.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C04-01",
+     "co": "Toàn",
+     "dien": "Pleiku thời 1975, sân bay Cù Hanh và doanh trại, chú thích tái dựng",
+     "moc": "",
+     "kt": "Căn cứ bắc Tây Nguyên"
+    },
+    {
+     "id": "C04-02",
+     "co": "Cận",
+     "dien": "Hỏa lực tập kích khu vực quân sự trong đêm nhìn từ xa, tránh mô tả sát thương đồ họa",
+     "moc": "",
+     "kt": "Pháo; flash"
+    },
+    {
+     "id": "C04-03",
+     "co": "Trung",
+     "dien": "Địch liên lạc ở sở chỉ huy, quan sát bản đồ",
+     "moc": "",
+     "kt": "Quân đội Sài Gòn"
+    },
+    {
+     "id": "C04-04",
+     "co": "Đặc tả",
+     "dien": "Vật liệu ngụy trang trên nòng pháo và tháp tăng",
+     "moc": "",
+     "kt": "Tăng; lưới lá"
+    },
+    {
+     "id": "C04-05",
+     "co": "Toàn",
+     "dien": "Cột quân di chuyển dưới tán rừng vào nam Tây Nguyên",
+     "moc": "",
+     "kt": "Bộ binh 316"
+    },
+    {
+     "id": "C04-06",
+     "co": "Đại toàn",
+     "dien": "Bản đồ nhấn hai luồng khác biệt: hoạt động nghi binh bắc, lực lượng chủ yếu ở nam",
+     "moc": "",
+     "kt": "Bản đồ"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "ten": "4–9 tháng Ba – Khóa các con đường",
+   "cau": [
+    [
+     219.28,
+     222.73,
+     "Ngày 4 tháng Ba năm 1975.",
+     1.0
+    ],
+    [
+     223.37,
+     225.62,
+     "Chiến dịch Tây Nguyên chính thức mở màn.",
+     1.0
+    ],
+    [
+     226.42,
+     228.99,
+     "Nhưng đòn đầu không đánh thẳng vào Buôn Ma Thuột.",
+     1.0
+    ],
+    [
+     229.19,
+     238.18,
+     "Trên những tuyến giao thông chiến lược, các đơn vị quân ta đồng loạt tiến công, đánh cắt đường số 19 và đường số 21, chia cách Tây Nguyên với đồng bằng duyên hải.",
+     1.0
+    ],
+    [
+     238.46,
+     242.93,
+     "Trên đường số 14, các mũi tiến công tiếp tục chia cắt bắc và nam Tây Nguyên.",
+     1.0
+    ],
+    [
+     243.73,
+     245.34,
+     "Từng chốt phòng ngự bị đánh bật.",
+     1.0
+    ],
+    [
+     245.62,
+     248.16,
+     "Những đoạn đường quan trọng rơi vào tầm khống chế.",
+     1.0
+    ],
+    [
+     248.64,
+     252.14,
+     "Xe tiếp viện của quân đội Sài Gòn khó có thể đi qua như trước.",
+     1.0
+    ],
+    [
+     252.46,
+     254.75,
+     "Ngày 8 tháng Ba, quân ta đánh chiếm Thuần Mẫn.",
+     0.7
+    ],
+    [
+     255.75,
+     259.6,
+     "Ngày 9 và 10 tháng Ba, Đức Lập bị tiến công và bị đánh chiếm.",
+     0.93
+    ],
+    [
+     259.92,
+     262.41,
+     "Thế bao vây quanh Buôn Ma Thuột ngày càng siết chặt.",
+     1.0
+    ],
+    [
+     263.13,
+     265.98,
+     "Trên bản đồ, các tuyến tiếp viện dần bị cắt đứt.",
+     1.0
+    ],
+    [
+     266.26,
+     270.92,
+     "Phía ngoài thành phố, xe tăng, bộ binh và pháo binh đã vào vị trí chờ lệnh.",
+     1.0
+    ],
+    [
+     271.12,
+     277.27,
+     "Buôn Ma Thuột, từ một trung tâm quân sự quan trọng, nay trở thành mục tiêu bị cô lập giữa cao nguyên.",
+     1.0
+    ],
+    [
+     278.23,
+     279.56,
+     "Giờ nổ súng đang đến!",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C05-01",
+     "co": "Đại toàn",
+     "dien": "Map animated Đường 19 – 21 – 14, hiện các điểm cắt nối tiếp theo thời gian",
+     "moc": "",
+     "kt": "Map"
+    },
+    {
+     "id": "C05-02",
+     "co": "Trung",
+     "dien": "Bộ binh và công binh lập chốt tại đoạn đường chiến lược",
+     "moc": "",
+     "kt": "Bộ binh"
+    },
+    {
+     "id": "C05-03",
+     "co": "Cận",
+     "dien": "Biển chỉ đường phong cách 1975; bánh xe GMC bên đoạn đường bị chặn",
+     "moc": "",
+     "kt": "GMC"
+    },
+    {
+     "id": "C05-04",
+     "co": "Toàn",
+     "dien": "Trận Thuần Mẫn tái dựng không gian tổng thể, đơn vị chiếm địa bàn",
+     "moc": "",
+     "kt": "Thuần Mẫn"
+    },
+    {
+     "id": "C05-05",
+     "co": "Trung",
+     "dien": "Đức Lập, quân ta phối hợp tiến công đồn phòng thủ",
+     "moc": "",
+     "kt": "Pháo; bộ binh"
+    },
+    {
+     "id": "C05-06",
+     "co": "Đại toàn",
+     "dien": "Bản đồ zoom vào Buôn Ma Thuột với các đường tiếp viện bị vô hiệu hóa",
+     "moc": "",
+     "kt": "Map"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "ten": "Đêm 9 rạng 10 tháng Ba – Đặc công mở cửa",
+   "cau": [
+    [
+     280.28,
+     282.89,
+     "Đêm ngày 9, rạng sáng ngày 10 tháng Ba.",
+     1.0
+    ],
+    [
+     283.62,
+     288.6,
+     "Trong thị xã Buôn Ma Thuột, những vị trí quân sự trọng yếu vẫn đang chìm trong bóng tối.",
+     1.0
+    ],
+    [
+     288.88,
+     293.46,
+     "Nhưng trên những hướng tiếp cận đã định, các đơn vị đặc công của quân ta bí mật luồn sâu.",
+     1.0
+    ],
+    [
+     294.22,
+     302.94,
+     "Mục tiêu của họ là những điểm hiểm yếu: sân bay, kho tàng, các cơ sở thông tin và những vị trí có thể ngăn cản bộ binh, xe tăng tiến vào thị xã.",
+     0.97
+    ],
+    [
+     303.14,
+     308.2,
+     "Những người lính áp sát hàng rào, vượt qua vật cản, chờ thời cơ đồng loạt nổ súng.",
+     1.0
+    ],
+    [
+     308.2,
+     311.2,
+     "Hỏa lực của quân ta bất ngờ đánh vào các mục tiêu.",
+     0.83
+    ],
+    [
+     311.53,
+     315.1,
+     "Các trận địa trong thành phố và vùng ven bùng lên giao tranh.",
+     0.92
+    ],
+    [
+     315.74,
+     322.44,
+     "Tại khu kho Mai Hắc Đế, sân bay thị xã và các mục tiêu khác, lực lượng đặc công đánh chiếm những bàn đạp quan trọng.",
+     0.88
+    ],
+    [
+     322.6,
+     328.59,
+     "Ở phía sân bay Hòa Bình, các đơn vị luồn sâu tiếp tục đánh vào hệ thống phòng thủ của quân đội Sài Gòn.",
+     1.0
+    ],
+    [
+     329.4,
+     333.38,
+     "Cùng lúc, những đơn vị bộ binh bên ngoài lợi dụng các cửa mở tiến sâu.",
+     0.94
+    ],
+    [
+     333.82,
+     337.36,
+     "Phía sau họ là những đội hình xe tăng đã chuẩn bị sẵn sàng.",
+     1.0
+    ],
+    [
+     337.6,
+     342.5,
+     "Trên cao nguyên đất đỏ, tiếng súng đêm ấy không chỉ báo hiệu một trận tập kích.",
+     1.0
+    ],
+    [
+     343.23,
+     347.17,
+     "Nó mở đầu cuộc tiến công vào mục tiêu then chốt của toàn chiến dịch.",
+     1.0
+    ],
+    [
+     347.77,
+     349.78,
+     "Buôn Ma Thuột bắt đầu rung chuyển!",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C06-01",
+     "co": "Cận",
+     "dien": "Đặc công bò thấp qua cỏ, cận giày, vũ khí, dây đeo và biểu cảm",
+     "moc": "",
+     "kt": "Đặc công GLB"
+    },
+    {
+     "id": "C06-02",
+     "co": "Trung",
+     "dien": "Đơn vị tiến đến khu công sự/hàng rào, không thể hiện cách vượt cản quá cụ thể nếu không có tư liệu",
+     "moc": "",
+     "kt": "Công sự"
+    },
+    {
+     "id": "C06-03",
+     "co": "Toàn",
+     "dien": "Bản đồ sân bay thị xã, kho Mai Hắc Đế, sân bay Hòa Bình: nhiều mục tiêu khác nhau",
+     "moc": "",
+     "kt": "Địa danh"
+    },
+    {
+     "id": "C06-04",
+     "co": "Đặc tả",
+     "dien": "Đạn súng và hộp tiếp đạn thời 1975, đèn điện đài, vỏ đạn",
+     "moc": "",
+     "kt": "Vũ khí"
+    },
+    {
+     "id": "C06-05",
+     "co": "Trung",
+     "dien": "Bộ binh lợi dụng bàn đạp mở rộng khu vực kiểm soát",
+     "moc": "",
+     "kt": "Bộ binh"
+    },
+    {
+     "id": "C06-06",
+     "co": "Đại toàn",
+     "dien": "Mảng đêm của Buôn Ma Thuột, đốm sáng giao tranh nối nhiều hướng",
+     "moc": "",
+     "kt": "Buôn Ma Thuột"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "ten": "10 tháng Ba – Xe tăng tiến vào Buôn Ma Thuột",
+   "cau": [
+    [
+     350.54,
+     354.16,
+     "Rạng sáng ngày 10 tháng Ba năm 1975.",
+     1.0
+    ],
+    [
+     354.28,
+     356.57,
+     "Pháo binh quân ta đồng loạt khai hỏa.",
+     1.0
+    ],
+    [
+     356.85,
+     360.5,
+     "Những loạt đạn dồn dập đánh vào các vị trí phòng thủ của quân đội Sài Gòn.",
+     1.0
+    ],
+    [
+     360.98,
+     364.96,
+     "Từ nhiều hướng, bộ binh cùng xe tăng phát triển tiến công vào thị xã.",
+     1.0
+    ],
+    [
+     365.68,
+     371.42,
+     "Những chiếc xe tăng tiến qua các tuyến đường đất đỏ, vượt vật cản và đưa bộ binh bám theo phía sau.",
+     0.95
+    ],
+    [
+     371.7,
+     373.67,
+     "Từng cụm mục tiêu quân sự bị uy hiếp.",
+     1.0
+    ],
+    [
+     374.03,
+     379.21,
+     "Tiếng xích thép, tiếng động cơ và tiếng pháo trộn lẫn giữa những dãy nhà, công sự, sân bay.",
+     1.0
+    ],
+    [
+     379.82,
+     389.66,
+     "Các đơn vị của Sư đoàn 316, Trung đoàn 95B, Trung đoàn 24, Trung đoàn xe tăng 273 và lực lượng đặc công phối hợp tiến công.",
+     1.0
+    ],
+    [
+     389.86,
+     396.05,
+     "Cách đánh không chỉ dựa vào sức mạnh hỏa lực, mà còn là bất ngờ đánh từ những bàn đạp đã mở bên trong.",
+     0.96
+    ],
+    [
+     396.77,
+     399.63,
+     "Quân đội Sài Gòn tổ chức chống trả quyết liệt.",
+     1.0
+    ],
+    [
+     399.99,
+     402.68,
+     "Máy bay được huy động đánh vào các đội hình tiến quân.",
+     1.0
+    ],
+    [
+     403.04,
+     406.06,
+     "Một số vị trí phòng thủ vẫn giữ được đến ngày hôm sau.",
+     1.0
+    ],
+    [
+     406.26,
+     415.29,
+     "Trên các trục tiến công, quân ta vừa đánh, vừa phát triển đội hình, chia cắt từng cụm địch để không cho chúng liên kết thành một tuyến phòng ngự vững chắc.",
+     1.0
+    ],
+    [
+     415.93,
+     418.46,
+     "Từng tiếng nổ vang lên, từng mục tiêu đổi chủ.",
+     1.0
+    ],
+    [
+     418.87,
+     422.6,
+     "Và cả Buôn Ma Thuột đang bước vào trận đánh quyết định số phận Tây Nguyên.",
+     1.0
+    ],
+    [
+     422.88,
+     426.86,
+     "Nhưng điểm tựa cuối cùng của đối phương vẫn chưa bị đánh bật.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C07-01",
+     "co": "Đại toàn",
+     "dien": "Bản đồ các mũi tiến công vào Buôn Ma Thuột không đưa tên 5 hướng nếu bản đồ chưa kiểm chứng",
+     "moc": "",
+     "kt": "Map"
+    },
+    {
+     "id": "C07-02",
+     "co": "Đặc tả",
+     "dien": "Cận nòng pháo T-54/T-55, tháp pháo xoay, vỏ xích lăn qua đất đỏ",
+     "moc": "",
+     "kt": "Tăng hero"
+    },
+    {
+     "id": "C07-03",
+     "co": "Trung",
+     "dien": "Bộ binh bám theo tăng từ góc thấp phía sau",
+     "moc": "",
+     "kt": "Bộ binh"
+    },
+    {
+     "id": "C07-04",
+     "co": "Cận",
+     "dien": "Hệ thống kính ngắm/đường hàn/thùng phụ tùng xe tăng, không đặt hàng không đúng cấu hình",
+     "moc": "",
+     "kt": "Tăng"
+    },
+    {
+     "id": "C07-05",
+     "co": "Toàn",
+     "dien": "Các cụm phòng thủ tại thị xã và sân bay, hỏa lực phòng thủ",
+     "moc": "",
+     "kt": "M113; công sự"
+    },
+    {
+     "id": "C07-06",
+     "co": "Đại toàn",
+     "dien": "Cảnh thị xã giữa khói súng, camera lên cao thể hiện thành quả và điểm chưa chiếm",
+     "moc": "",
+     "kt": "Buôn Ma Thuột"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "ten": "11 tháng Ba – Đập tan sở chỉ huy phòng ngự",
+   "cau": [
+    [
+     427.3,
+     429.14,
+     "Sáng ngày 11 tháng Ba.",
+     1.0
+    ],
+    [
+     429.83,
+     437.74,
+     "Sau một đêm giao tranh, lực lượng quân đội Sài Gòn co về những cứ điểm còn lại, trọng tâm là khu vực sở chỉ huy Sư đoàn 23.",
+     1.0
+    ],
+    [
+     437.94,
+     441.12,
+     "Đúng sáu giờ, quân ta mở đợt tiến công mới.",
+     1.0
+    ],
+    [
+     441.56,
+     443.41,
+     "Pháo binh dồn hỏa lực vào trận địa.",
+     0.88
+    ],
+    [
+     443.81,
+     450.48,
+     "Những đơn vị bộ binh và xe tăng tiến lên từ các hướng đã chọn, đánh vào hệ thống phòng thủ đang bị chia cắt.",
+     1.0
+    ],
+    [
+     451.28,
+     454.34,
+     "Giữa tiếng pháo, những khẩu súng bộ binh tiếp tục vang lên.",
+     1.0
+    ],
+    [
+     454.62,
+     459.24,
+     "Xe tăng yểm trợ cho bộ đội tiến qua những tuyến đường và khu nhà có công sự.",
+     0.94
+    ],
+    [
+     459.52,
+     466.96,
+     "Các đơn vị đặc công và bộ binh giữ vững những vị trí đã chiếm trong ngày trước, ngăn đối phương tổ chức phản kích từ phía sau.",
+     1.0
+    ],
+    [
+     467.56,
+     477.49,
+     "Đến khoảng mười giờ ba mươi phút, theo các tài liệu lịch sử quân sự Việt Nam, quân ta làm chủ căn cứ chỉ huy Sư đoàn 23, hoàn thành trận then chốt mở màn tại Buôn Ma Thuột.",
+     1.0
+    ],
+    [
+     478.14,
+     481.19,
+     "Cờ giải phóng xuất hiện trên những vị trí vừa được làm chủ.",
+     1.0
+    ],
+    [
+     481.64,
+     485.9,
+     "Trong các sở chỉ huy đối phương, tin thất thủ Buôn Ma Thuột gây chấn động mạnh.",
+     1.0
+    ],
+    [
+     486.06,
+     490.64,
+     "Một mắt xích quan trọng của hệ thống phòng thủ Tây Nguyên đã bị phá vỡ.",
+     1.0
+    ],
+    [
+     491.44,
+     499.06,
+     "Nhưng cuộc chiến chưa kết thúc: lực lượng Sư đoàn 23 còn lại đang được điều về tổ chức phản kích, với hy vọng chiếm lại thị xã.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C08-01",
+     "co": "Cận",
+     "dien": "Kíp pháo thao tác cuối khi nhận lệnh, khoảnh khắc khai hỏa",
+     "moc": "",
+     "kt": "Pháo"
+    },
+    {
+     "id": "C08-02",
+     "co": "Trung",
+     "dien": "Xe tăng tiến bên công sự, nòng pháo bám đúng hướng",
+     "moc": "",
+     "kt": "Tăng"
+    },
+    {
+     "id": "C08-03",
+     "co": "Toàn",
+     "dien": "Bộ binh chia tổ tiến dọc đường vào khu sở chỉ huy",
+     "moc": "",
+     "kt": "Bộ binh"
+    },
+    {
+     "id": "C08-04",
+     "co": "Đặc tả",
+     "dien": "Cận cờ trên vị trí đã làm chủ, cảnh chuyển lúc 10:30",
+     "moc": "",
+     "kt": "Cờ thời kỳ"
+    },
+    {
+     "id": "C08-05",
+     "co": "Đại toàn",
+     "dien": "Trận địa sở chỉ huy Sư đoàn 23 theo mô phỏng địa hình có đối chiếu",
+     "moc": "",
+     "kt": "Sở chỉ huy"
+    },
+    {
+     "id": "C08-06",
+     "co": "Trung",
+     "dien": "Các đơn vị quân ta liên lạc và củng cố trận địa",
+     "moc": "",
+     "kt": "Điện đài"
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "ten": "12–18 tháng Ba – Đánh bại cuộc phản kích",
+   "cau": [
+    [
+     499.58,
+     504.08,
+     "Buôn Ma Thuột thất thủ khiến bộ chỉ huy quân đội Sài Gòn phải phản ứng gấp.",
+     1.0
+    ],
+    [
+     504.24,
+     508.74,
+     "Những lực lượng còn lại của Sư đoàn 23 được huy động nhằm chiếm lại thị xã.",
+     1.0
+    ],
+    [
+     509.26,
+     515.81,
+     "Trực thăng vận chuyển quân xuống khu vực Phước An, trong khi các đơn vị dưới đất tìm cách mở đường tiến về phía tây.",
+     1.0
+    ],
+    [
+     516.61,
+     518.78,
+     "Nhưng quân ta đã dự kiến tình huống ấy.",
+     1.0
+    ],
+    [
+     519.02,
+     524.96,
+     "Các đơn vị Sư đoàn 10 cùng lực lượng phối thuộc nhanh chóng tổ chức đánh địch ngay trên các hướng phản kích.",
+     1.0
+    ],
+    [
+     525.6,
+     529.33,
+     "Từ Phước An đến Nông Trại, Chư Cúc, những trận đánh diễn ra liên tiếp.",
+     1.0
+    ],
+    [
+     529.66,
+     536.72,
+     "Trên địa hình đồi thấp và những tuyến đường qua rừng, bộ binh, pháo binh và xe tăng phối hợp chặn đánh các cụm quân tiếp viện.",
+     1.0
+    ],
+    [
+     536.88,
+     543.22,
+     "Mỗi lần đối phương tìm cách tập hợp đội hình là thêm một lần phải đối mặt với sức ép từ nhiều hướng.",
+     1.0
+    ],
+    [
+     543.59,
+     547.4,
+     "Những chiếc trực thăng không thể tự mình xoay chuyển thế trận dưới mặt đất.",
+     1.0
+    ],
+    [
+     547.88,
+     552.54,
+     "Đến ngày 18 tháng Ba, cuộc phản kích nhằm giành lại Buôn Ma Thuột bị đánh bại.",
+     1.0
+    ],
+    [
+     552.7,
+     558.2,
+     "Sư đoàn 23 quân đội Sài Gòn chịu tổn thất nặng nề và mất khả năng thực hiện mục tiêu phản công.",
+     1.0
+    ],
+    [
+     558.97,
+     565.35,
+     "Từ đây, sự tan vỡ của thế phòng ngự Tây Nguyên diễn ra nhanh chóng hơn tất cả những gì đối phương dự tính.",
+     0.96
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C09-01",
+     "co": "Toàn",
+     "dien": "UH-1 chở quân xuống bãi đáp ở khu vực Phước An (không phải trung tâm thị xã)",
+     "moc": "",
+     "kt": "UH-1"
+    },
+    {
+     "id": "C09-02",
+     "co": "Đặc tả",
+     "dien": "Cận càng đáp trực thăng, cửa khoang và quân trang trên người lính",
+     "moc": "",
+     "kt": "UH-1"
+    },
+    {
+     "id": "C09-03",
+     "co": "Đại toàn",
+     "dien": "Bản đồ Phước An – Nông Trại – Chư Cúc và các mũi phản kích",
+     "moc": "",
+     "kt": "Map"
+    },
+    {
+     "id": "C09-04",
+     "co": "Trung",
+     "dien": "Bộ binh Sư đoàn 10 giữ trận địa, hiệp đồng pháo",
+     "moc": "",
+     "kt": "Bộ binh"
+    },
+    {
+     "id": "C09-05",
+     "co": "Cận",
+     "dien": "Bánh xích xe tăng, khí tài cơ giới trong địa hình đường đất",
+     "moc": "",
+     "kt": "Tăng"
+    },
+    {
+     "id": "C09-06",
+     "co": "Toàn",
+     "dien": "Đội hình phản kích bị ngăn chặn, chuyển sang bản đồ thu hẹp vùng kiểm soát",
+     "moc": "",
+     "kt": "Thiết giáp đối phương"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "ten": "Quyết định rút bỏ bắc Tây Nguyên",
+   "cau": [
+    [
+     566.03,
+     567.28,
+     "Buôn Ma Thuột đã mất.",
+     1.0
+    ],
+    [
+     567.44,
+     568.56,
+     "Cuộc phản kích thất bại.",
+     1.0
+    ],
+    [
+     568.96,
+     574.58,
+     "Tại Pleiku và Kon Tum, bộ chỉ huy quân đội Sài Gòn đứng trước một tình thế ngày càng nghiêm trọng.",
+     1.0
+    ],
+    [
+     575.02,
+     587.1,
+     "Ngày 14 tháng Ba năm 1975, trong cuộc họp tại Cam Ranh, Tổng thống Nguyễn Văn Thiệu quyết định điều chỉnh thế bố trí, cho lực lượng Quân đoàn II rút khỏi bắc Tây Nguyên để bảo toàn quân số.",
+     0.96
+    ],
+    [
+     587.34,
+     589.71,
+     "Đường số 19 đã bị cắt.",
+     1.0
+    ],
+    [
+     589.99,
+     594.38,
+     "Các trục giao thông lớn không còn bảo đảm cho một cuộc rút quân có tổ chức.",
+     1.0
+    ],
+    [
+     594.82,
+     602.1,
+     "Đường số 7, dẫn từ Pleiku qua Cheo Reo về phía Tuy Hòa, được lựa chọn dù nhiều đoạn đã xuống cấp và khó cơ động.",
+     0.96
+    ],
+    [
+     602.26,
+     606.76,
+     "Những đội hình quân sự bắt đầu rời khỏi các vị trí từng được củng cố nhiều năm.",
+     1.0
+    ],
+    [
+     607.17,
+     611.99,
+     "Xe thiết giáp, pháo kéo, xe vận tải cùng những đoàn người chen chúc trên đường núi.",
+     1.0
+    ],
+    [
+     612.71,
+     617.34,
+     "Cùng đi trên tuyến đường ấy là nhiều gia đình thường dân tìm cách rời vùng chiến sự.",
+     1.0
+    ],
+    [
+     617.54,
+     622.16,
+     "Họ mang theo những gì có thể chất lên xe và hy vọng sẽ tới được nơi an toàn.",
+     1.0
+    ],
+    [
+     622.92,
+     627.46,
+     "Nhưng càng tiến về phía đông, đoàn quân rút lui càng rơi vào tình trạng hỗn loạn.",
+     1.0
+    ],
+    [
+     627.78,
+     631.04,
+     "Và những nút thắt của đường số 7 đang chờ phía trước.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C10-01",
+     "co": "Trung",
+     "dien": "Cuộc họp chỉ huy tại Cam Ranh tái dựng không lời",
+     "moc": "",
+     "kt": "Nguyễn Văn Thiệu, Phạm Văn Phú"
+    },
+    {
+     "id": "C10-02",
+     "co": "Cận",
+     "dien": "Bản đồ đường số 19 bị cắt, bút dịch sang đường số 7",
+     "moc": "",
+     "kt": "Bản đồ"
+    },
+    {
+     "id": "C10-03",
+     "co": "Toàn",
+     "dien": "Đoàn xe M113, GMC, pháo kéo rời Pleiku",
+     "moc": "",
+     "kt": "M113; GMC"
+    },
+    {
+     "id": "C10-04",
+     "co": "Đặc tả",
+     "dien": "Cận bánh xe, dây kéo pháo, vật dụng trên xe; chi tiết đúng 1975",
+     "moc": "",
+     "kt": "Xe"
+    },
+    {
+     "id": "C10-05",
+     "co": "Trung",
+     "dien": "Thường dân sơ tán riêng, biểu hiện lo âu nhưng không giật gân",
+     "moc": "",
+     "kt": "Dân thường"
+    },
+    {
+     "id": "C10-06",
+     "co": "Đại toàn",
+     "dien": "Bản đồ Pleiku – Cheo Reo – Củng Sơn – Tuy Hòa, đường 7",
+     "moc": "",
+     "kt": "Map"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "ten": "Đường số 7 – Cheo Reo, Củng Sơn",
+   "cau": [
+    [
+     631.52,
+     639.27,
+     "Từ ngày 17 tháng Ba, trên Đường số 7, cuộc rút quân từ Pleiku về phía duyên hải trở thành một cuộc tháo chạy đầy hỗn loạn.",
+     1.0
+    ],
+    [
+     640.03,
+     644.85,
+     "Đội hình nối dài qua những đoạn đường hẹp, những con dốc và khu vực cầu cống khó vượt.",
+     1.0
+    ],
+    [
+     645.17,
+     649.18,
+     "Những chiếc xe thiết giáp, pháo và phương tiện vận tải có lúc kẹt cứng.",
+     0.93
+    ],
+    [
+     649.18,
+     653.03,
+     "Phía sau là người dân sơ tán, trước mặt là những đoạn đường chưa thông.",
+     1.0
+    ],
+    [
+     653.88,
+     660.7,
+     "Sư đoàn 320 của quân ta nhanh chóng cơ động truy kích, chặn đánh những cụm quân rút chạy tại khu vực Cheo Reo.",
+     0.96
+    ],
+    [
+     661.06,
+     665.2,
+     "Giao tranh tiếp diễn qua các ngày 17, 18 và 19 tháng Ba.",
+     1.0
+    ],
+    [
+     665.4,
+     670.39,
+     "Nhiều đơn vị quân đội Sài Gòn tan rã, khí tài và phương tiện bị bỏ lại dọc đường.",
+     0.95
+    ],
+    [
+     671.03,
+     674.89,
+     "Đối với dân thường đang tìm nơi lánh nạn, những ngày ấy là một thảm cảnh.",
+     0.94
+    ],
+    [
+     675.21,
+     681.12,
+     "Người dân bị cuốn vào dòng xe cộ và giao tranh, phải chịu những mất mát, chia lìa trong cuộc rút lui.",
+     1.0
+    ],
+    [
+     681.2,
+     683.65,
+     "Quân ta tiếp tục tiến xuống Củng Sơn.",
+     1.0
+    ],
+    [
+     684.01,
+     688.83,
+     "Đến ngày 24 tháng Ba, sau những trận đánh quyết liệt, vị trí này bị đánh chiếm.",
+     0.95
+    ],
+    [
+     689.67,
+     692.32,
+     "Tuyến rút lui chiến lược của đối phương bị đánh gãy.",
+     1.0
+    ],
+    [
+     692.72,
+     696.5,
+     "Sự kiểm soát của quân đội Sài Gòn trên toàn Tây Nguyên tan vỡ.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C11-01",
+     "co": "Đại toàn",
+     "dien": "Địa hình dốc đường 7 đoạn Cheo Reo, dòng xe kéo dài",
+     "moc": "",
+     "kt": "Terrain historical"
+    },
+    {
+     "id": "C11-02",
+     "co": "Cận",
+     "dien": "Chi tiết M113, xe tải, pháo kéo bị bỏ lại; không dựng hàng trăm model giống hệt",
+     "moc": "",
+     "kt": "M113, GMC"
+    },
+    {
+     "id": "C11-03",
+     "co": "Trung",
+     "dien": "Đội hình Sư đoàn 320 trên hướng truy kích, cảnh xa và có phân đội",
+     "moc": "",
+     "kt": "Bộ binh"
+    },
+    {
+     "id": "C11-04",
+     "co": "Toàn",
+     "dien": "Giao tranh ở Cheo Reo theo bản đồ địa phương, khói và đường tắc",
+     "moc": "",
+     "kt": "Cheo Reo"
+    },
+    {
+     "id": "C11-05",
+     "co": "Trung",
+     "dien": "Góc riêng người dân sơ tán tìm nơi an toàn; không đưa họ vào đồ họa chiến công",
+     "moc": "",
+     "kt": "Dân thường"
+    },
+    {
+     "id": "C11-06",
+     "co": "Đại toàn",
+     "dien": "Sa bàn chuyển Cheo Reo sang Củng Sơn, đánh dấu 24/3",
+     "moc": "",
+     "kt": "Map"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "ten": "24 tháng Ba – Tây Nguyên đổi chủ",
+   "cau": [
+    [
+     696.78,
+     700.55,
+     "Ngày 24 tháng Ba năm 1975.",
+     1.0
+    ],
+    [
+     701.08,
+     706.05,
+     "Sau ba tuần tiến công và truy kích, quân ta làm chủ các địa bàn chủ yếu của Tây Nguyên.",
+     1.0
+    ],
+    [
+     706.41,
+     713.24,
+     "Những vị trí từng là trung tâm phòng thủ của đối phương ở Pleiku, Kon Tum và Buôn Ma Thuột nay đã thay đổi hoàn toàn.",
+     1.0
+    ],
+    [
+     713.52,
+     718.06,
+     "Từ trên cao nhìn xuống, một vùng chiến lược rộng lớn đã được giải phóng.",
+     1.0
+    ],
+    [
+     718.42,
+     725.57,
+     "Những tuyến giao thông từng bị khống chế nay trở thành con đường để các đơn vị phát triển lực lượng, đưa hậu cần tiến về phía trước.",
+     1.0
+    ],
+    [
+     726.34,
+     731.28,
+     "Nhân dân ở nhiều nơi đón bộ đội, trở lại những ngôi nhà và buôn làng sau ngày chiến sự.",
+     1.0
+    ],
+    [
+     731.4,
+     738.78,
+     "Nhưng đâu đó vẫn còn dấu vết của đạn pháo, những đoàn người thất lạc, những gia đình đang tìm nhau giữa những tháng ngày biến động.",
+     1.0
+    ],
+    [
+     739.51,
+     750.66,
+     "Chiến dịch Tây Nguyên đã tạo ra một bước ngoặt: lực lượng quân đội Sài Gòn tại Quân khu II bị tổn thất và tan rã trên quy mô lớn; hệ thống phòng thủ của họ không còn giữ được thế liên hoàn như trước.",
+     0.96
+    ],
+    [
+     750.82,
+     756.37,
+     "Trên bản đồ, hướng tiến công của quân ta bắt đầu mở rộng xuống vùng duyên hải miền Trung.",
+     1.0
+    ],
+    [
+     756.73,
+     759.07,
+     "Một cơ hội chiến lược mới đã xuất hiện.",
+     1.0
+    ],
+    [
+     759.59,
+     764.66,
+     "Và nhịp độ của cuộc tiến công mùa Xuân năm 1975 sẽ còn tăng lên.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C12-01",
+     "co": "Đại toàn",
+     "dien": "Toàn cảnh sa bàn Tây Nguyên chuyển kiểm soát tới mốc 24/3",
+     "moc": "",
+     "kt": "Map"
+    },
+    {
+     "id": "C12-02",
+     "co": "Toàn",
+     "dien": "Pleiku và Kon Tum sau rút quân, phân biệt thời điểm tiếp quản",
+     "moc": "",
+     "kt": "City"
+    },
+    {
+     "id": "C12-03",
+     "co": "Trung",
+     "dien": "Nhân dân và bộ đội gặp nhau tại vùng mới giải phóng",
+     "moc": "",
+     "kt": "Civilians"
+    },
+    {
+     "id": "C12-04",
+     "co": "Cận",
+     "dien": "Quân trang, bụi đỏ và bàn tay sửa thiết bị sau chiến đấu",
+     "moc": "",
+     "kt": "Props"
+    },
+    {
+     "id": "C12-05",
+     "co": "Đại toàn",
+     "dien": "Các tuyến đường tiến từ Tây Nguyên xuống duyên hải hiện dần",
+     "moc": "",
+     "kt": "Map"
+    },
+    {
+     "id": "C12-06",
+     "co": "Trung",
+     "dien": "Bộ đội hậu cần và xe tải tiếp tục hành quân",
+     "moc": "",
+     "kt": "Transport"
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "ten": "Từ Tây Nguyên đến mùa Xuân toàn thắng",
+   "cau": [
+    [
+     764.82,
+     768.19,
+     "Cuối tháng Ba năm 1975.",
+     1.0
+    ],
+    [
+     768.75,
+     772.2,
+     "Từ Tây Nguyên, quân ta phát triển tiến công xuống đồng bằng duyên hải.",
+     1.0
+    ],
+    [
+     772.53,
+     777.46,
+     "Các chiến trường Huế, Đà Nẵng và Nam Trung Bộ lần lượt chuyển biến với nhịp độ rất nhanh.",
+     0.84
+    ],
+    [
+     777.78,
+     782.76,
+     "Những đoàn quân, những đội hình xe tăng, pháo binh và bộ binh tiếp tục tiến về phía trước.",
+     1.0
+    ],
+    [
+     782.92,
+     786.05,
+     "Ngày 31 tháng Ba, Quy Nhơn được giải phóng.",
+     1.0
+    ],
+    [
+     786.41,
+     790.46,
+     "Tiếp đó là Tuy Hòa, Nha Trang và Cam Ranh trong những ngày đầu tháng Tư.",
+     1.0
+    ],
+    [
+     790.79,
+     793.76,
+     "Không gian chiến lược của cuộc kháng chiến đã thay đổi căn bản.",
+     1.0
+    ],
+    [
+     794.4,
+     807.34,
+     "Từ những hoạt động nghi binh ở Pleiku, Kon Tum; những trận đánh cắt đường số 14, 19 và 21; trận then chốt Buôn Ma Thuột; cho đến các cuộc phản kích thất bại và đoàn quân rút lui tan rã trên Đường số 7...",
+     0.96
+    ],
+    [
+     807.66,
+     814.62,
+     "Chiến dịch Tây Nguyên cho thấy sức mạnh của việc chọn đúng hướng, tạo bất ngờ, tập trung lực lượng và nắm bắt thời cơ.",
+     1.0
+    ],
+    [
+     815.14,
+     822.61,
+     "Nhưng chiến thắng cũng được đánh đổi bằng sự hy sinh của những người lính và những đau thương mà chiến sự để lại cho người dân.",
+     1.0
+    ],
+    [
+     823.33,
+     829.96,
+     "Ngày 30 tháng Tư còn ở phía trước, song cánh cửa đi tới ngày thống nhất đã được mở rộng từ mùa Xuân Tây Nguyên.",
+     1.0
+    ],
+    [
+     830.24,
+     833.05,
+     "Tây Nguyên 1975!",
+     1.0
+    ],
+    [
+     833.7,
+     838.32,
+     "Đòn mở đầu đưa cuộc Tổng tiến công và nổi dậy mùa Xuân tiến tới toàn thắng!",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C13-01",
+     "co": "Đại toàn",
+     "dien": "Sa bàn chuyển từ Tây Nguyên sang các tỉnh duyên hải, chỉ hiển thị đúng các mốc được kể",
+     "moc": "",
+     "kt": "Map"
+    },
+    {
+     "id": "C13-02",
+     "co": "Toàn",
+     "dien": "Bộ đội và đoàn xe tăng tiến dọc đường đèo, không làm giả trận cụ thể",
+     "moc": "",
+     "kt": "Tăng; transport"
+    },
+    {
+     "id": "C13-03",
+     "co": "Cận",
+     "dien": "Lần cuối cận tăng, pháo, điện đài và bàn tay người lính",
+     "moc": "",
+     "kt": "Models hero"
+    },
+    {
+     "id": "C13-04",
+     "co": "Trung",
+     "dien": "Người dân đoàn tụ, khôi phục sinh hoạt, không chiến thắng hóa thương vong",
+     "moc": "",
+     "kt": "Dân thường"
+    },
+    {
+     "id": "C13-05",
+     "co": "Đại toàn",
+     "dien": "Toàn cảnh bản đồ Việt Nam, nối mốc 1975 đến ngày 30/4",
+     "moc": "",
+     "kt": "Map"
+    },
+    {
+     "id": "C13-06",
+     "co": "Toàn",
+     "dien": "Khung hình kết Sử Việt và tiêu đề Tây Nguyên 1975",
+     "moc": "",
+     "kt": "Title"
+    }
+   ]
+  }
+ ]
+}

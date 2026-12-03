@@ -107,6 +107,16 @@
       "year": 1965,
       "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=ban-pha-mien-bac-1965",
       "status": "thu-nghiem"
+    },
+    {
+      "id": "chien-dich-tay-nguyen-1975",
+      "version": "1.1.0",
+      "kind": "battle",
+      "title": "Chiến dịch Tây Nguyên 1975",
+      "period": "vndcch",
+      "year": 1975,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-tay-nguyen-1975",
+      "status": "thu-nghiem"
     }
   ]
 }
