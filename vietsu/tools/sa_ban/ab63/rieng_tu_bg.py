@@ -96,4 +96,9 @@ rep("Q.push([n, n.quaternion.clone(), u.truc_xoay || 'Y', (u.vong_phut || 360) /
 # ---- 9. xích M113: quãng đường hình xích mỗi khung ≤ 0,06 m (xe 5 m/s ở 30–60 khung/giây nhảy hơn nửa mắt xích → mắt nhìn như xích đứng yên / chạy lùi)
 rep("K.d += (dx * KHO._f.x + dz * KHO._f.z) / s; } }", "const dd = (dx * KHO._f.x + dz * KHO._f.z) / s; K.d += dd; K.dx = (K.dx || 0) + Math.max(-0.06, Math.min(0.06, dd)); } }")
 rep("const u = ((K.d / b) % 2 + 2) % 2;", "const u = (((K.dx || 0) / b) % 2 + 2) % 2;")
+# ---- 10. tiếng khí tài lên/xuống nhanh theo vật (hằng số 0,6 s → trực thăng qua rồi mới nghe tiếng)
+rep("for (const n in AM.beds) AM.beds[n].gain.setTargetAtTime((plan[n] || 0) * k * duck, now, 0.6);",
+    "for (const n in AM.beds) AM.beds[n].gain.setTargetAtTime((plan[n] || 0) * k * duck, now, /^(trucan|trucanxa|xetang|xedung|canhquat|c47|maybaynb)$/.test(n) ? 0.15 : 0.6);")
+# ---- 11. âm thanh lỗi không được chặn cập nhật khí tài (cánh quạt, xích) chạy sau nó trong cùng vòng vẽ
+rep("updateLabels(); amTick(dt);", "updateLabels(); try { amTick(dt); } catch (e) { if (!amTick.loi) { amTick.loi = 1; console.error('Lỗi âm thanh', e); } }")
 dst.write_text(s); print('ok', len(s), 'ký tự')

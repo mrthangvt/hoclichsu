@@ -22,7 +22,7 @@ units = {k: v for k, v in TP['units'].items() if not k.startswith('linh-kt')}
 units['linh-qgp-a']['note'] = 'bộ đội cầm súng (mẫu đã duyệt, nhan_vat_chuan.json) — CẦN THAY: súng trong tay là AK, năm 1963 Quân khu 8 dùng súng trường, trung liên, carbine; quân phục MINH HOẠ'
 units['linh-vnch']['note'] = 'lính quân đội Sài Gòn mũ sắt (mẫu đã duyệt) — CẦN THAY: súng M16 chưa có năm 1963 (đúng: M1 Garand, carbine M1/M2, BAR); dùng chung cho lính dù'
 pack = {
- 'id': 'tran-ap-bac-1963', 'version': '0.1.1', 'engine': '^2.2', 'kind': 'battle',
+ 'id': 'tran-ap-bac-1963', 'version': '0.1.2', 'engine': '^2.2', 'kind': 'battle',
  'title': 'Trận Ấp Bắc 1963', 'subtitle': '2/1/1963 · Ấp Bắc, Tân Thới (Cai Lậy, Mỹ Tho) · trận đầu đánh bại trực thăng vận, thiết xa vận',
  'label': 'Tái dựng mô phỏng lịch sử – đối chiếu tư liệu', 'period': 'vndcch', 'year': 1963, 'storyLabel': 'Kịch bản 10 hồi', 'script': 'rieng.js',
  'coords': {'system': 'blender', 'note': 'MỘT sa bàn liền: nền tâm 10,4363 B · 106,1905 Đ (khu di tích Ấp Bắc), R 6 km + một mảnh chi tiết terrain/vung/ap-bac (R 3 km: Ấp Bắc, Tân Thới, Tân Hội, bãi đổ quân). '

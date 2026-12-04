@@ -2359,7 +2359,7 @@ const VT = {};
       const d = cp.distanceTo(X.o.position), v = X._d0 !== undefined && bay > X._t0 ? (X._d0 - d) / (bay - X._t0) : 0;
       if (song && !X._bg && d < 230 && v > 12 && v < 400) { X._bg = true; amShot('baygan', clamp(1.25 - d / 260, 0.3, 1) * 0.85); }
       if (d > 420) X._bg = false; X._d0 = d; X._t0 = bay; }
-    p.trucan = Math.max(p.trucan || 0, 0.9 * uh * uhG); p.trucanxa = Math.max(p.trucanxa || 0, 0.85 * uh * (1 - uhG)); p.xetang = Math.max(p.xetang || 0, 0.75 * xe); p.xedung = Math.max(p.xedung || 0, 0.6 * xd); p.c47 = Math.max(p.c47 || 0, 0.75 * mb); p.canhquat = Math.max(p.canhquat || 0, 0.7 * lq); };
+    p.trucan = Math.max(p.trucan || 0, 0.9 * uh * uhG); p.trucanxa = Math.max(p.trucanxa || 0, 0.85 * uh * (1 - uhG)); p.xetang = Math.max(p.xetang || 0, 0.75 * xe); p.xedung = Math.max(p.xedung || 0, 0.6 * xd); p.c47 = Math.max(p.c47 || 0, 0.75 * mb); p.canhquat = Math.max(p.canhquat || 0, 0.7 * lq); return p; };
   KS.amMoc = () => { const L = [], cp = camera.position, vol = (p, r) => clamp(1.15 - cp.distanceTo(p) / r, 0, 1), w = TW(T), dw = w - T;
     for (const e of NO) { if (Math.abs(e.w - w) > 30) continue; const v = vol(e.p, 3500); if (v > 0.06 && L.length < 300) L.push([e.w + Math.min(2, cp.distanceTo(e.p) / 340) - dw, 'no', 0.6 * v]); }
     for (const b of BAN) { if (Math.abs(b.w - w) > 30) continue; const r = b.X.lich(b.w); if (!r) continue; const p = V3(r.x, hG(r.x, r.z), r.z), v = vol(p, 5000); if (v > 0.05 && L.length < 400) L.push([b.w + Math.min(3, cp.distanceTo(p) / 340) - dw, 'pao_' + (1 + (Math.floor(b.w * 7) % 4)), 0.7 * v]); }
@@ -2612,7 +2612,7 @@ function amTick(dt) {
   if (!AM.ready || !AM.on) { AM.prevT = T; return; }
   const live = (appMode === 'film' && playing) || appMode === 'explore', i = sceneIdx(T), sc = SC[i], u = clamp((T - sc.t0) / (sc.t1 - sc.t0), 0, 1);
   const plan = amThem(amPlan(i, u)), k = live ? 1 : 0.15, now = AM.ctx.currentTime, duck = voxNoi() ? (HCM ? 0.75 : 0.45) : (HCM ? 1 : 0.8);
-  for (const n in AM.beds) AM.beds[n].gain.setTargetAtTime((plan[n] || 0) * k * duck, now, 0.6);
+  for (const n in AM.beds) AM.beds[n].gain.setTargetAtTime((plan[n] || 0) * k * duck, now, /^(trucan|trucanxa|xetang|xedung|canhquat|c47|maybaynb)$/.test(n) ? 0.15 : 0.6);
   if (live && appMode === 'film' && T > AM.prevT && T - AM.prevT < 1) {
     for (const [tc, n, v] of AM_MOC()) if (tc > AM.prevT && tc <= T) amShot(n, v);
     const tt = performance.now() / 1000;
@@ -2817,7 +2817,7 @@ function update(dt) {
   { const el = THE_EL(); let c = null; if (appMode === 'film') for (const x of STORY.the || []) if (t >= x[0] && t < x[1]) c = x;   // thẻ hồi
     if (c) { const k = Math.min(1, (t - c[0]) / 0.6, (c[1] - t) / 0.8); if (el.dataset.k !== c[0] + '') { el.dataset.k = c[0] + ''; el.children[0].textContent = c[2]; el.children[1].textContent = c[3]; } el.style.opacity = k; el.style.display = ''; }
     else el.style.display = 'none'; }
-  updateLabels(); amTick(dt); MU.tick(); MOC_NGAY.tick(); try { KHO.capNhat(performance.now() / 1000); } catch (e) { if (!KHO.loi) { KHO.loi = 1; console.error('Lỗi khí tài', e); } }
+  updateLabels(); try { amTick(dt); } catch (e) { if (!amTick.loi) { amTick.loi = 1; console.error('Lỗi âm thanh', e); } } MU.tick(); MOC_NGAY.tick(); try { KHO.capNhat(performance.now() / 1000); } catch (e) { if (!KHO.loi) { KHO.loi = 1; console.error('Lỗi khí tài', e); } }
   fpsN++; const nw = performance.now(); if (nw - fpsT > 1000) { $('fps').textContent = Math.round((fpsN * 1000) / (nw - fpsT)) + ' fps'; fpsN = 0; fpsT = nw; drawMinimap(); }
   else if ((fpsN & 7) === 0) drawMinimap();
 }
