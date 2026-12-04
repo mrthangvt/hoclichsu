@@ -8,7 +8,7 @@ TN, KS, HCM, RG, BK = P / 'chien-dich-tay-nguyen-1975', P / 'khe-sanh-1968', P /
 def cp(a, b):
     b = G / b; b.parent.mkdir(parents=True, exist_ok=True); shutil.copyfile(a, b)
 for f in (TN / 'units').iterdir():
-    if not f.name.startswith(('linh-qgp', 'dan-nam-bo')): cp(f, 'units/' + f.name)
+    if not f.name.startswith(('linh-qgp', 'dan-nam-bo', 'dan-cong', 'linh-vnch', 'to-coi')): cp(f, 'units/' + f.name)   # các mẫu nướng riêng cho Bình Giã (04/12) — không chép đè
 # bộ đội, dân, dân công: mẫu đã sửa 04/12/2026 (tay cầm súng, dáng đứng, vác gạo) — nướng bằng nhan_vat_lai/ (xem docs/KHUNG_SA_BAN.md mục 58–63),
 # giữ nguyên trong units/ của gói này, không chép đè từ gói khác
 for f in ['co-mtdtgp.png', 'co-qgp.png', 'co-vnch.png']: cp(TN / 'props' / f, 'props/' + f)
@@ -24,7 +24,7 @@ for f in (TN / 'audio').iterdir():
 for f in (TN / 'audio/nhac').iterdir(): cp(f, 'audio/nhac/' + f.name)
 TP = json.load(open(TN / 'pack.json'))
 pack = {
- 'id': 'chien-dich-binh-gia-1964', 'version': '0.2.0', 'engine': '^2.2', 'kind': 'battle',
+ 'id': 'chien-dich-binh-gia-1964', 'version': '0.3.0', 'engine': '^2.2', 'kind': 'battle',
  'title': 'Chiến dịch Bình Giã 1964–1965', 'subtitle': '2/12/1964 – 3/1/1965 · Bình Giã, Đức Thạnh, Đường số 2, Quảng Giới · đòn đánh vào chiến lược Chiến tranh đặc biệt',
  'label': 'Tái dựng mô phỏng lịch sử – đối chiếu tư liệu', 'period': 'vndcch', 'year': 1964, 'storyLabel': 'Kịch bản 14 hồi', 'script': 'rieng.js',
  'coords': {'system': 'blender', 'note': 'MỘT sa bàn liền: nền tâm 10,585 B · 107,245 Đ, R 15 km (Bà Rịa – Đức Thạnh – Bình Giã – sông Ray) + hai mảnh chi tiết terrain/vung/: binh-gia (tâm 10,655 B · 107,290 Đ, R 5,4 km: ấp Bình Giã, Ngãi Giao/chi khu Đức Thạnh, Trảng Trống, đồng trũng, La Vân, Quảng Giới) và duong-2 (10,612 B · 107,234 Đ, R 2,2 km: Đường số 2 qua đồn điền cao su Bình Ba). Dựng bằng tools/sa_ban/bg64/dung_dia_hinh_bg.py. Vị trí Trảng Trống, La Vân, Quảng Giới, đoạn đường phục kích M113, khung ấp chiến lược là ƯỚC LƯỢNG — xem sources.json › viTri.'},
@@ -42,16 +42,17 @@ pack = {
    'note': 'Cờ Mặt trận Dân tộc Giải phóng miền Nam; đổi CO_TA trong rieng.js nếu anh muốn dùng cờ khác.'},
   {'id': 'vnch', 'name': 'Quân đội Sài Gòn (Chi đoàn 3 thiết giáp, Tiểu đoàn Biệt động quân 30, 33, Tiểu đoàn Thủy quân lục chiến số 4, không quân; cố vấn, trực thăng Mỹ)', 'flag': 'props/co-vnch.png', 'note': 'cờ ba sọc'}],
  'units': {
-  'linh-qgp-a': {'file': 'units/linh-qgp-a.nvz', 'image': 'units/linh-qgp-a.jpg', 'side': 0, 'note': 'bộ đội mũ tai bèo cầm AK — mẫu Mậu Thân (mtb) nướng lại 04/12/2026: tay phải nắm tay cầm có cò, tay trái đỡ ốp lót ở mọi động tác (đứng ngắm / đứng bắn ghép thân trên của quỳ bắn); lưới thưa units/linh-qgp-a-x.nvz; quân phục 1964 MINH HOẠ'},
+  'linh-qgp-a': {'file': 'units/linh-qgp-a.nvz', 'image': 'units/linh-qgp-a.jpg', 'side': 0, 'note': 'bộ đội mũ tai bèo cầm AK — mẫu Mậu Thân (mtb) nướng lại 04/12/2026: tay phải nắm tay cầm có cò, tay trái đỡ ốp lót; chạy / xung phong dùng động tác “rifle run” (kho _KHO-CHUNG/dong-tac, Shooter Pack) 3,0 m/s; lưới thưa units/linh-qgp-a-x.nvz; quân phục 1964 MINH HOẠ'},
   'linh-qgp-b': {'file': 'units/linh-qgp-a.nvz', 'image': 'units/linh-qgp-b.jpg', 'side': 0, 'note': 'như trên, quân phục xanh rêu nhạt'},
   'linh-kt-a': {'file': 'units/linh-kt-a.nvz', 'image': 'units/linh-kt-a.jpg', 'side': 0, 'note': 'không dùng trong phim (bộ lọc dáng đổi sang bộ đội cầm súng)'},
   'linh-kt-b': {'file': 'units/linh-kt-b.nvz', 'image': 'units/linh-kt-b.jpg', 'side': 0, 'note': 'như trên'},
   'dan-nam-bo': {'file': 'units/dan-nam-bo.nvz', 'image': 'units/dan-nam-bo-nau.jpg', 'side': 0, 'note': 'người dân Nam Bộ (áo bà ba nâu / đen / trắng, nón lá) — mẫu có xương của bảo tàng nướng lại 04/12/2026: đứng thẳng, đưa tay nhẹ; đi'},
   'dan-cong': {'file': 'units/dan-cong.nvz', 'image': 'units/dan-cong-nau.jpg', 'side': 0, 'note': 'dân công vác bao gạo trên vai phải, tay phải giữ đầu bao (cùng mẫu dân, nhan_vat_lai/lam_dan_nam_bo.py)'},
-  'linh-vnch': {'file': 'units/linh-vnch.nvz', 'image': 'units/linh-vnch.jpg', 'side': 1, 'note': 'lính quân đội Sài Gòn (mẫu gói Khe Sanh) — dùng chung cho biệt động quân, thủy quân lục chiến, thiết giáp; quân phục MINH HOẠ'}},
+  'linh-vnch': {'file': 'units/linh-vnch.nvz', 'image': 'units/linh-vnch.jpg', 'side': 1, 'note': 'lính quân đội Sài Gòn mũ sắt cầm M16 — rig bảo tàng + động tác mtb, nướng lại 04/12/2026 (V0.3): tay phải tay cầm, tay trái ốp lót (tay_trai_op_lot.py); dùng chung cho biệt động quân, thủy quân lục chiến, thiết giáp; quân phục MINH HOẠ'}},
+  'to-coi': {'file': 'units/to-coi.nvz', 'image': 'units/linh-qgp-a.jpg', 'side': 0, 'note': 'tổ cối 82 ly 3 người không cầm súng (nhan_vat_lai/lam_to_coi.py): pháo thủ số 1 quỳ ngắm, số 2 nạp đạn, tổ trưởng phía sau giơ tay chỉ mục tiêu / phất lệnh; ảnh màu dùng units/linh-qgp-a.jpg'},
  'placement': 'placement.json', 'story': 'story.json',
  'audio': {'dir': 'audio/', 'voice': 'audio/voice.mp3', 'music': 'audio/nhac/',
-   'credits': 'Lời dẫn: bản voice anh Thắng làm (Vbee, 03/12/2026) theo KICH_BAN_CLAUDE_CAMERA_14_CANH.md; Hồi 1 chưa có trong bản thu (chữ trên hình). Nhạc nền, tiếng súng, nổ, xe, máy bay: _KHO-CHUNG/nhac-nen (Epidemic Sound, tiengdong.com), dùng lại qua các gói Khe Sanh 1968, Vạn Tường 1965, Tây Nguyên 1975; tiếng trực thăng tổng hợp bằng mã.'},
+   'credits': 'Lời dẫn: bản voice anh Thắng làm (Vbee, 03/12/2026) theo KICH_BAN_CLAUDE_CAMERA_14_CANH.md; phim bắt đầu từ Hồi 2 của kịch bản (bỏ Hồi 1, 04/12). Nhạc nền: _KHO-CHUNG/nhac-nen (Epidemic Sound). Tiếng súng AK, đạn trúng, đại bác, nổ, bom, xe xích: tệp tiengdong.com trong _KHO-CHUNG/nhac-nen, cắt / trộn bằng tools/sa_ban/bg64/lam_am_thanh.py (04/12/2026). Kho chưa có bản ghi trực thăng: tiếng trực thăng (trucan, baygan) tổng hợp — nhịp cánh quạt đập tạo bằng mã, chất tiếng động cơ lấy từ đoạn đầu tệp “tiếng máy bay ném bom” (tiengdong.com).'},
  'budget': {'firstLoadMB': 15}, 'sources': 'sources.json',
  'taiSau': ['terrain/color.ktx2', 'terrain/vung/*/color.ktx2', 'props/dat*.webp', 'props/khi-tai/*.glb', 'props/phao/*.glb', 'props/nha/*.glb', 'units/*.nvz', 'units/*.jpg', 'terrain/vung/*/color.jpg'],
  'terrain': {'data': 'terrain/meta.json', 'height': 'terrain/height.png', 'image': 'terrain/color.jpg',

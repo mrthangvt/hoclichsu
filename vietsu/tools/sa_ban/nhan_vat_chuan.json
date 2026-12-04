@@ -20,6 +20,36 @@
    "mau": "dân công vác bao gạo vai phải (lam_dan_nam_bo.py)",
    "ngay": "2026-12-04",
    "soi": "di: tay phải giữ đầu bao, tay trái đánh theo bước"
+  },
+  "a6fb7c9e97493e8d043942ad5e6d44176869f67b14b8f02cc90d73965d8b73e0": {
+   "mau": "bộ đội mũ tai bèo cầm AK, Bình Giã V0.3 (mtb + \"rifle run\" Shooter Pack cho chay/xung, ngam/ban từ quy) — linh-qgp-a.nvz",
+   "ngay": "2026-12-04",
+   "soi": "dung, di: tay phải nắm tay cầm có cò, tay trái đỡ ốp lót; chay/xung/ban/quy: súng lên vai, tay phải ở tay cầm, tay trái phía trước ốp lót; chạy 3,0 m/s nhịp 0,73 s"
+  },
+  "4f801d5b08bdce2d6d432e8d169bffeb15c32606cb6f5b860290c244c07dacc9": {
+   "mau": "như linh-qgp-a, bản xa (ít tam giác) — linh-qgp-a-x.nvz",
+   "ngay": "2026-12-04",
+   "soi": "như linh-qgp-a"
+  },
+  "93e7c790459cb854608f7d9c5ce9ba128d45dee5a4cc24710aeafe35def77922": {
+   "mau": "lính VNCH mũ sắt cầm M16, Bình Giã V0.3 (rig bảo tàng + động tác mtb, M16 chỉnh theo quy, tay trái IK lên ốp lót ở dung/di — tay_trai_op_lot.py) — linh-vnch.nvz",
+   "ngay": "2026-12-04",
+   "soi": "dung, di: tay phải tay cầm, tay trái ốp lót; chay, ban: súng lên vai, hai tay đúng chỗ"
+  },
+  "d57b96e4976725bd74625c75eb9c17a2f175de47b1fa8f483dacd2c0b968c11b": {
+   "mau": "như linh-vnch, bản xa — linh-vnch-x.nvz",
+   "ngay": "2026-12-04",
+   "soi": "như linh-vnch"
+  },
+  "1a83fd58ec20e696f47a3b693333a3210d98f2f4bc85b690efbbccbbe49ad416": {
+   "mau": "dân công Nam Bộ vác bao gạo trên vai phải (lam_dan_nam_bo.py V0.3) — dan-cong.nvz",
+   "ngay": "2026-12-04",
+   "soi": "tay phải đưa lên giữ bao, tư thế cánh tay giữ cố định mọi khung (hết nhấp nháy)"
+  },
+  "ad4097432c9e8c2bf2eb395a7b50511a1d07703b078a1388ca19f8995d651d1d": {
+   "mau": "tổ cối 3 người không súng (lam_to_coi.py): ngamcoi quỳ ngắm, napcoi nạp đạn, chihuy giơ tay chỉ mục tiêu / phất lệnh — to-coi.nvz",
+   "ngay": "2026-12-04",
+   "soi": "không cầm AK; tổ trưởng không chắp tay sau lưng"
   }
  },
  "loi": {

@@ -16,7 +16,8 @@ BO = {c['id']: [] for c in CANH}
 for c in CANH_V:
     BO[c['id']] = [j for j, x in enumerate(c['cau']) if x[3] < 0.2]
     c['cau'] = [x for x in c['cau'] if x[3] >= 0.2]
-DAU1, DAU, LANG = 25.0, 0.8, 1.2
+BO_HOI1 = True        # anh Thắng 04/12/2026: cắt bỏ đoạn mở đầu (Hồi 1 chưa có voice), phim bắt đầu từ Hồi 2 cũ — các hồi đánh số lại từ 1
+DAU1, DAU, LANG = (0.0 if BO_HOI1 else 25.0), 0.8, 1.2
 CAT = [round((CANH_V[k - 1]['cau'][-1][1] + CANH_V[k]['cau'][0][0]) / 2, 3) for k in range(1, len(CANH_V))]
 doi = lambda t: round(t + DAU1 + DAU + LANG * sum(1 for c in CAT if t >= c), 2)
 mp3 = GOI / 'audio/voice.mp3'; mp3.parent.mkdir(parents=True, exist_ok=True)
@@ -98,10 +99,11 @@ for i, x in enumerate(sh): x['t1'] = sh[i + 1]['t0'] if i + 1 < len(sh) else c1[
 c1['shots'] = sh
 c1['subs'] = [[mocs[j], (mocs[j + 1] if j + 1 < len(mocs) else c1['t1']) - 0.2, tx] for j, tx in enumerate(c1['vo'])]
 for k, c in enumerate(CANH_V):
-    t0 = round(c1['t1'], 2) if k == 0 else round(doi(c['cau'][0][0]) - 0.5, 2)
+    t0 = (0.0 if BO_HOI1 else round(c1['t1'], 2)) if k == 0 else round(doi(c['cau'][0][0]) - 0.5, 2)
+    so = k + 1 if BO_HOI1 else k + 2
     cau = [[doi(a), doi(b), tx] for a, b, tx, _ in c['cau']]
     for j, (a, b, tx) in enumerate(cau): moc[f"{c['id']}.{j}"] = a
-    scenes.append({'id': c['id'], 'hoi': f'Hồi {k + 2}', 'ten': TEN[c['id']], 'title': f"Hồi {k + 2} · {TEN[c['id']]}",
+    scenes.append({'id': c['id'], 'hoi': f'Hồi {so}', 'ten': TEN[c['id']], 'title': f"Hồi {so} · {TEN[c['id']]}",
                    'place': NOI[c['id']], 'date': NGAY[c['id']], 't0': t0, 'nguon': NGUON[c['id']], 'vo': [x[2] for x in cau], '_cau': cau, '_cu': {u['id']: u for u in c['cu']}})
 for k, s in enumerate(scenes):
     s['t1'] = scenes[k + 1]['t0'] if k < len(scenes) - 1 else round(max(s['_cau'][-1][1] + 6.0, DAI + 1.0), 2)
@@ -124,7 +126,8 @@ for k, s in enumerate(scenes):
         parts.append(cur); L = sum(len(p) for p in parts); x = a
         for p in parts: y = x + (b - a) * len(p) / L; subs.append([round(x, 2), round(y, 2), p]); x = y
     s['subs'] = subs
-scenes = [c1] + scenes
+scenes = scenes if BO_HOI1 else [c1] + scenes
+if BO_HOI1: moc = {k: v for k, v in moc.items() if not k.startswith('C01.')}
 # cú dài → nhiều cú ngắn (Đại toàn / Toàn ≤ 3,5 s; còn lại ≤ 4,5 s); cú sau lấy kho trung – cận của hồi
 MAXD = 4.5
 for s in scenes:

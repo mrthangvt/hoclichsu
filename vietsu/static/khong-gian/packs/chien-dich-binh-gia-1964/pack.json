@@ -1,6 +1,6 @@
 {
  "id": "chien-dich-binh-gia-1964",
- "version": "0.2.0",
+ "version": "0.3.0",
  "engine": "^2.2",
  "kind": "battle",
  "title": "Chiến dịch Bình Giã 1964–1965",
@@ -76,7 +76,7 @@
    "file": "units/linh-qgp-a.nvz",
    "image": "units/linh-qgp-a.jpg",
    "side": 0,
-   "note": "bộ đội mũ tai bèo cầm AK — mẫu Mậu Thân (mtb) nướng lại 04/12/2026: tay phải nắm tay cầm có cò, tay trái đỡ ốp lót ở mọi động tác (đứng ngắm / đứng bắn ghép thân trên của quỳ bắn); lưới thưa units/linh-qgp-a-x.nvz; quân phục 1964 MINH HOẠ"
+   "note": "bộ đội mũ tai bèo cầm AK — mẫu Mậu Thân (mtb) nướng lại 04/12/2026: tay phải nắm tay cầm có cò, tay trái đỡ ốp lót; chạy / xung phong dùng động tác “rifle run” (kho _KHO-CHUNG/dong-tac, Shooter Pack) 3,0 m/s; lưới thưa units/linh-qgp-a-x.nvz; quân phục 1964 MINH HOẠ"
   },
   "linh-qgp-b": {
    "file": "units/linh-qgp-a.nvz",
@@ -112,7 +112,13 @@
    "file": "units/linh-vnch.nvz",
    "image": "units/linh-vnch.jpg",
    "side": 1,
-   "note": "lính quân đội Sài Gòn (mẫu gói Khe Sanh) — dùng chung cho biệt động quân, thủy quân lục chiến, thiết giáp; quân phục MINH HOẠ"
+   "note": "lính quân đội Sài Gòn mũ sắt cầm M16 — rig bảo tàng + động tác mtb, nướng lại 04/12/2026 (V0.3): tay phải tay cầm, tay trái ốp lót (tay_trai_op_lot.py); dùng chung cho biệt động quân, thủy quân lục chiến, thiết giáp; quân phục MINH HOẠ"
+  },
+  "to-coi": {
+   "file": "units/to-coi.nvz",
+   "image": "units/linh-qgp-a.jpg",
+   "side": 0,
+   "note": "tổ cối 82 ly 3 người không cầm súng (nhan_vat_lai/lam_to_coi.py): pháo thủ số 1 quỳ ngắm, số 2 nạp đạn, tổ trưởng phía sau giơ tay chỉ mục tiêu / phất lệnh; ảnh màu dùng units/linh-qgp-a.jpg"
   }
  },
  "placement": "placement.json",
@@ -121,7 +127,7 @@
   "dir": "audio/",
   "voice": "audio/voice.mp3",
   "music": "audio/nhac/",
-  "credits": "Lời dẫn: bản voice anh Thắng làm (Vbee, 03/12/2026) theo KICH_BAN_CLAUDE_CAMERA_14_CANH.md; Hồi 1 chưa có trong bản thu (chữ trên hình). Nhạc nền, tiếng súng, nổ, xe, máy bay: _KHO-CHUNG/nhac-nen (Epidemic Sound, tiengdong.com), dùng lại qua các gói Khe Sanh 1968, Vạn Tường 1965, Tây Nguyên 1975; tiếng trực thăng tổng hợp bằng mã."
+  "credits": "Lời dẫn: bản voice anh Thắng làm (Vbee, 03/12/2026) theo KICH_BAN_CLAUDE_CAMERA_14_CANH.md; phim bắt đầu từ Hồi 2 của kịch bản (bỏ Hồi 1, 04/12). Nhạc nền: _KHO-CHUNG/nhac-nen (Epidemic Sound). Tiếng súng AK, đạn trúng, đại bác, nổ, bom, xe xích: tệp tiengdong.com trong _KHO-CHUNG/nhac-nen, cắt / trộn bằng tools/sa_ban/bg64/lam_am_thanh.py (04/12/2026). Kho chưa có bản ghi trực thăng: tiếng trực thăng (trucan, baygan) tổng hợp — nhịp cánh quạt đập tạo bằng mã, chất tiếng động cơ lấy từ đoạn đầu tệp “tiếng máy bay ném bom” (tiengdong.com)."
  },
  "budget": {
   "firstLoadMB": 15

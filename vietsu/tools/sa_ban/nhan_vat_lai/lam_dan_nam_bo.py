@@ -64,12 +64,16 @@ for f in range(g0, g1 + 1):
     Pl.location = vai + ngang * (0.25 * LEN) - tren * (0.45 * LEN) + truoc * (0.30 * LEN); Pl.keyframe_insert('location', frame=f)
 ik = PB[N_('RightForeArm')].constraints.new('IK'); ik.target = E; ik.pole_target = Pl; ik.chain_count = 2; ik.pole_angle = math.radians(-90)
 vac = bpy.data.actions.new('vac'); vac.use_fake_user = True
+# anh Thắng 04/12 (V0.3): cánh tay phải nhấp nháy — IK giải lại từng khung làm khuỷu tay lật qua lại. Giải IK MỘT lần (khung giữa bước),
+# giữ nguyên góc các khớp tay phải (so với xương cha) cho mọi khung: tay đi theo vai, luôn ở đầu bao, không giật
+TAYP = [N_(n) for n in ('RightShoulder', 'RightArm', 'RightForeArm', 'RightHand')] + [pb.name for pb in PB if pb.name.startswith(N_('RightHand')) and pb.name != N_('RightHand')]
+dat(di); sc.frame_set((g0 + g1) // 2); up(); M = {pb.name: pb.matrix.copy() for pb in PB}; dat(None); ik.mute = True
+for pb in sorted(PB, key=lambda p: len(p.bone.parent_recursive)): pb.matrix = M[pb.name]; up()
+GIU = {n: PB[n].matrix_basis.copy() for n in TAYP}
 for f in range(g0, g1 + 1):
-    dat(di); sc.frame_set(f); up()
-    M = {pb.name: pb.matrix.copy() for pb in PB}              # tư thế đã có IK (toạ độ khung xương)
-    dat(None); ik.mute = True
-    for pb in sorted(PB, key=lambda p: len(p.bone.parent_recursive)): pb.matrix = M[pb.name]; up()
-    khoa(vac, f); ik.mute = False
+    dat(di); sc.frame_set(f); up(); B = {pb.name: pb.matrix_basis.copy() for pb in PB}; dat(None)
+    for pb in PB: pb.matrix_basis = GIU.get(pb.name, B[pb.name])
+    up(); khoa(vac, f)
 PB[N_('RightForeArm')].constraints.remove(ik)
 # bao gạo: hộp bo cạnh nằm dọc trên vai phải, gắn xương Spine2 (tư thế nghỉ)
 if BAO:

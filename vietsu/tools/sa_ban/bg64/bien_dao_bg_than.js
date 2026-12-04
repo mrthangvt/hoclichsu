@@ -48,14 +48,15 @@
   const DI_BO = new Set(['di', 'chay', 'xung', 'truon', 'nhay', 'khom', 'di2']);
   const DANH_OK = new Set(['chay', 'xung', 'ban', 'quy', 'ngam', 'nem', 'nga', 'nam', 'nap']);
   { const _dongDat = dongDat; dongDat = (ten, clip, ...a) => {
-      if (ten === 'dan' || ten === 'dc') clip = clip === 'di' || clip === 'di2' ? 'di' : 'dung';   /* mẫu dân 04/12: chỉ 'dung' (đứng thẳng, đưa tay nhẹ) và 'di'; 'dc' dân công vác bao gạo */
+      if (ten === 'coi') { /* tổ cối: giữ nguyên động tác thao tác pháo */ }
+      else if (ten === 'dan' || ten === 'dc') clip = clip === 'di' || clip === 'di2' ? 'di' : 'dung';   /* mẫu dân 04/12: chỉ 'dung' (đứng thẳng, đưa tay nhẹ) và 'di'; 'dc' dân công vác bao gạo */
       else if (typeof clip === 'string' && clip[0] === '!') { clip = clip.slice(1); if (!DANH_OK.has(clip)) clip = 'dung'; if (ten === 'kt') ten = 'qgp'; }
       else if (ten === 'qgp' || ten === 'kt' || ten === 'my') { if (ten === 'kt') ten = 'qgp'; clip = clip === 'ngoiXe' ? 'ngoi' : DI_BO.has(clip) ? 'di' : 'dung'; }
       const nb = NHIP[ten] && NHIP[ten][clip]; if (nb) a[0] = a[0] * (clip === 'di' ? TOC_DI : TOC_CHAY) / nb;   /* nhịp chân khớp tốc độ di chuyển: không trượt */
       return _dongDat(ten, clip, ...a); }; }
   /* tốc độ di chuyển trong phim (m/s). Mỗi mẫu bước một độ dài khác nhau: nhịp bước đo trên xương khi nướng (nhan_vat_lai/do_nhip.py) →
-     tua nhanh / chậm động tác để bàn chân không trượt: bộ đội (mẫu Mậu Thân) đi 1,12, chạy 2,46; dân 1,33; lính VNCH chạy 3,78 */
-  const TOC_DI = 1.3, TOC_CHAY = 3.0, NHIP = { qgp: { di: 1.12, chay: 2.46, xung: 2.46 }, dan: { di: 1.33 }, dc: { di: 1.33 }, my: { chay: 3.78, xung: 3.78 } };
+     tua nhanh / chậm động tác để bàn chân không trượt: bộ đội (mẫu Mậu Thân) đi 1,12, chạy 3,01; dân 1,33; lính VNCH đi 1,13, chạy 3,04 */
+  const TOC_DI = 1.3, TOC_CHAY = 3.0, NHIP = { qgp: { di: 1.12, chay: 3.01, xung: 3.01 }, dan: { di: 1.33 }, dc: { di: 1.33 }, my: { di: 1.13, chay: 3.04, xung: 3.04 } };   /* V0.3: chạy = 'Rifle Run' (Shooter Pack, _KHO-CHUNG/dong-tac), lính VNCH dùng chung động tác bộ đội */
   const vongDi = (c, r, n, w, j0, a0 = 0, ten = 'qgp') => { for (let i = 0; i < n; i++) { const a = a0 + (i / n) * 6.2832 + (w * TOC_DI) / r, x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r; if (!ganMay(x, z, 500)) continue;
       dd(ten, 'di', w, ph(i + j0), x, hG(x, z), z, a + Math.PI / 2, 1, j0 + i); } };
   const quaLai = (A, B_, w, j0, lech = 0, ten = 'qgp') => { const L = Math.hypot(B_.x - A.x, B_.z - A.z) || 1, Tdi = L / TOC_DI, chu = 2 * Tdi + 4, u = (w + bam(j0, 1, 5) * chu) % chu;
@@ -224,5 +225,7 @@
       [VT.hop(3.6, 0.7, 0.08).translate(0, 4.8, 0.2), 0xd8cfb8]]), VT.vc); g.position.set(p.x, hG(p.x, p.z), p.z); g.rotation.y = yaw; scene.add(g); return g; };
   /* đồn (bảo an trong ấp / chi khu Đức Thạnh): tường đất + bao cát vuông, lô cốt góc, nhà lính, cột cờ */
   const donVuong = (c, yaw, a = 34) => { const g = (u, v) => diaPhuong(c, yaw, u, v); const P = [g(-a, -a), g(a, -a), g(a, a), g(-a, a)].map((p) => [p.x, p.z]);
-    tuongBao([...P, P[0]], 4); for (const p of P) loCot(V3(p[0], 0, p[1]), yaw); dai([...P, P[0]].map((p, i, A) => p), 2.2, 0x6b5236, 0.3);
-    nhaDai(g(-a * 0.35, 0), yaw, a * 0.9, 7, 0x8a8e8c); nhaDai(g(a * 0.45, a * 0.2), yaw + Math.PI / 2, a * 0.6, 6, 0x8a8e8c); KHONG_CAY.push([c.x, c.z, a * 1.5]); return P; };
+    /* cổng ở giữa cạnh (u, −a): tường chừa lối 7 m, khung cổng thẳng hàng với tường (anh Thắng 04/12) */
+    const gL = g(-3.6, -a), gR = g(3.6, -a), gC = g(0, -a), o = gC.clone().sub(c); tuongBao([[gR.x, gR.z], P[1], P[2], P[3], P[0], [gL.x, gL.z]], 4);
+    const cong = { p: V3(gC.x, 0, gC.z), yaw: Math.atan2(o.x, o.z) }; congAp(cong.p, cong.yaw); KHONG_CAY.push([gC.x + o.x * 0.3, gC.z + o.z * 0.3, 14]); for (const p of P) loCot(V3(p[0], 0, p[1]), yaw); dai([...P, P[0]].map((p, i, A) => p), 2.2, 0x6b5236, 0.3);
+    nhaDai(g(-a * 0.35, 0), yaw, a * 0.9, 7, 0x8a8e8c); nhaDai(g(a * 0.45, a * 0.2), yaw + Math.PI / 2, a * 0.6, 6, 0x8a8e8c); KHONG_CAY.push([c.x, c.z, a * 1.5]); return { P, cong }; };

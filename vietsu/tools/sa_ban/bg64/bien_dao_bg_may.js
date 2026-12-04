@@ -75,7 +75,9 @@
   // ---- Hồi 4 (đêm 1 rạng 2/12)
   C['C04-01'] = quanh(P.ap, 1700, 900, 3.4, 3.6, 46);
   C['C04-02'] = (u) => { const a = apP(-250, -A_R - 30), b = apP(-260, -A_R + 2); return [cao(a.clone().add(V3(-6 + u * 2, 0, 0)), 1.4), b.clone().setY(b.y + 1.2), 50]; };
-  C['C04-03'] = (u) => { const X = COI.X[1]; const r = X.lich(0); if (!r) return null; const p = V3(r.x, hG(r.x, r.z), r.z); return [cao(p.clone().add(V3(3.2 - u, 0, 2.4)), 1.2), p.clone().setY(p.y + 0.9), 44]; };
+  /* tổ cối 3 người (anh Thắng 04/12): máy chếch trước – bên phải cối ~6 m, thấy đủ nòng, người quỳ ngắm, người nạp đạn, tổ trưởng phía sau */
+  C['C04-03'] = (u) => { const X = COI.X[1]; const r = X.lich(0); if (!r) return null; const p = V3(r.x, hG(r.x, r.z), r.z), f = V3(Math.sin(r.yaw), 0, Math.cos(r.yaw)), sd = V3(f.z, 0, -f.x);
+    return [cao(p.clone().add(f.clone().multiplyScalar(3.6 - u * 0.6)).add(sd.clone().multiplyScalar(5.2 - u * 0.8)), 2.6), p.clone().add(f.clone().multiplyScalar(-0.6)).setY(p.y + 0.5), 46]; };
   C['C04-04'] = (u) => { const c = P.don; return [cao(c.clone().add(V3(-70 + u * 10, 0, 55)), 18), c.clone().setY(c.y + 2), 46]; };
   C['C04-07'] = (u) => { const a = apP(-260, -A_R - 120); return [cao(a.clone().add(V3(14, 0, -10)), 2.2), apP(-260, -A_R - 20).setY(a.y + 1.4), 48]; };
   C['C04-05'] = (u) => { const X = TR.c4.find((x) => x.o && x.o.visible); if (!X) return null; const p = X.o.position; return [cao(P.lzDT.clone().add(V3(-180, 0, 140)), 18), p.clone(), 48]; };
@@ -119,7 +121,9 @@
   C['C08-04'] = quanh(P.dongtrung.clone().lerp(P.lzDB, 0.5), 3800, 3000, 0.4, 0.5, 44);
   C['C08-09'] = canTruc(() => TR.vt[0], 4);
   C['C08-05'] = vat(() => AA.X[0], -2.8, 1.5, -1.2, 0, 2.4, 7, 48, [-2.6, 1.6, -0.8]);
-  C['C08-10'] = (u, t) => { const X = TR.c8b.find((x) => x.o && x.o.visible); if (!X) return null; return [cao(P.dongtrung.clone().add(V3(-320, 0, 260)), 30), X.o.position.clone(), 48]; };
+  /* C08-10 "Các máy bay phải chuyển hướng, đưa quân xuống đồng trũng": toàn đội hình đang vòng rồi xuống thẳng (máy quay cách tâm đội hình ~250 m) */
+  const tamC8 = () => { const L = TR.c8b.filter((x) => x.o && x.o.visible); if (!L.length) return null; const c = V3(0, 0, 0); L.forEach((x) => c.add(x.o.position)); return c.multiplyScalar(1 / L.length); };
+  C['C08-10'] = (u) => { const c = tamC8(); if (!c) return null; return [cao(c.clone().add(V3(-190 + u * 40, 0, 170)), 22), c.clone().setY(c.y + 6), 46]; };
   C['C08-06'] = quanh(P.dongtrung, 900, 380, 1.6, 1.9, 46);
   C['C08-11'] = sauHao(DT.hao, 0.5, dongT, 3, 1.9, 50);
   C['C08-12'] = quanh(P.dongtrung, 1500, 700, 2.0, 2.15, 46);
@@ -141,7 +145,11 @@
   C['C10-05'] = quanh(P.quanggioi, 620, 230, 2.4, 2.7, 46);
   C['C10-08'] = (u, t) => { const c = P.quanggioi.clone().add(V3(-170, 0, -150)); return [cao(c.clone().add(V3(14, 0, 10)), 2.0), P.quanggioi.clone().setY(P.quanggioi.y + 1.5), 50]; };
   C['C10-09'] = canTruc(() => TR.vt10[0], 4);
-  C['C10-10'] = (u) => { const c = P.quanggioi.clone().add(V3(240, 0, 40)); return [cao(c.clone().add(V3(-8, 0, 12)), 1.9), P.quanggioi.clone().setY(P.quanggioi.y + 1.4), 50]; };
+  /* C10-10 "Bộ đội áp sát": máy chạy song song tổ xung phong thứ ba (tính đúng như xungPhong ở bien_dao_bg_canh.js) — anh Thắng 04/12: cảnh chạy phải thấy rõ dáng chạy */
+  const chayC10 = (ben, d, toi, h, fov) => (u, t) => { const w = TW(t), c = P.quanggioi, A = c.clone().add(V3(240, 0, 40)), q = diemS(QG.Q, QG.Q.L - 40 - 2 * 70), B = V3(q.x, 0, q.z).lerp(A, 0.55);
+    const L = A.distanceTo(B), k = clamp((w - M('C10', 7) - 2 * 2.2 - 0.7) * TOC_CHAY / L, 0, 1), m = A.clone().lerp(B, k), f = B.clone().sub(A).normalize(), sd = V3(f.z, 0, -f.x).multiplyScalar(ben);
+    const p = m.clone().add(sd.multiplyScalar(d)).add(f.clone().multiplyScalar(toi)); return [cao(p, h), m.clone().add(f.clone().multiplyScalar(toi * 0.4)).setY(hG(m.x, m.z) + 1.2), fov]; };
+  C['C10-10'] = chayC10(1, 20, 6, 1.7, 40);
   C['C10-11'] = (u) => { const p = QG.roi.clone().add(V3(-20, 0, 12)); return [cao(p.clone().add(V3(13 - u * 3, 0, 11)), 3.2), p.clone().setY(p.y + 1.6), 46]; };
   C['C10-06'] = quanh(P.quanggioi, 2600, 2600, 3.4, 3.5, 44);
   // ---- Hồi 11
@@ -213,17 +221,20 @@
     const hm = (w) => (w - H('C03').t0) * TOC_DI + 40, cg = apP(-655, 0);
     const G = { 'C03-05': L3('C03'), 'C13-04': L3('C13'), 'C06-05': L6,
       'C03-02': [theoHang(CC.QM, hm, 3, 1.8, 1.6, 3.5, 38), theoHang(CC.QM, hm, 16, 4.5, 2.2, 6, 44)],
+      'C08-10': [(u) => { const X = TR.c8b[5]; if (!X.bai || !X.o || !X.o.visible) return null; const b = X.bai; return [cao(b.clone().add(V3(52 - u * 8, 0, -38)), 3.5), X.o.position.clone().setY(X.o.position.y + 1), 44]; }],
+      'C10-10': [chayC10(1, 32, 14, 3, 46), chayC10(-1, 19, 7, 1.5, 34)],
       'C02-07': [(u) => [cao(apP(-735 + u * 8, 26), 2.0), cg.clone().setY(hG(cg.x, cg.z) + 2.6), 44], (u) => [cao(apP(-600 - u * 6, -30), 2.4), apP(-655, 30).setY(P.ap.y + 3), 40]] }, I = {}; C['C13-04'] = G['C13-04'][0];
     for (const c of STORY.scenes) for (const s of c.shots) if (G[s.goc] && s.id !== s.goc) { I[s.goc] = (I[s.goc] || 0) + 1; C[s.id] = G[s.goc][I[s.goc] % G[s.goc].length]; } }
   /* cây đứng chắn giữa máy quay và chủ thể của cú: rừng động bỏ cây gần đường ngắm (RUNG.chan) */
   for (const [id, fn] of Object.entries(C)) { const cu = SHOTS[id]; SHOTS[id] = (u, t) => { let r = null; try { r = fn(u, t); } catch (e) { r = null; } if (r) { const [p] = r; if (!trongR(p, 0.985)) { const k = R * 0.98 / Math.hypot(p.x, p.z); p.x *= k; p.z *= k; } tren(p, 0.5); KS.nhin = r; } return r || (cu ? cu(u, t) : [V3(0, R * 0.4, R * 0.6), V3(0, 0, 0), 45]); }; }
 
   // ================================================================== ÂM THANH (anh Thắng ý 4: khí tài đi lại, bay đều có tiếng — tiếng theo khoảng cách máy quay)
-  window.__bg = { TT, DT, P, D2, TR, XCG, AA, COI, QG, CC, XE, TW, NO, BAN, H, M, ST, KS, VUNG, RUNG, NHA,
-    /* kiểm tra: trực thăng có lúc nào thấp hơn ngọn cây (không kể lúc đậu trên bãi, lúc rơi) — trả về danh sách [mã, w, cao trên ngọn cây] */
-    kiemBay: (buoc = 0.5) => { const L = []; for (const X of XE) { if (!/^uh/.test(X.ma)) continue; for (let w = 0; w < STORY.duration; w += buoc) { const r = X.lich(w); if (!r || !r.bay || r.dat || r.hong) continue;
-      const g = Math.max(hG(r.x, r.z), 0), ng = RUNG.lop ? [[0, 0], [12, 0], [-12, 0], [0, 12], [0, -12]].reduce((m, [a, b]) => RUNG.trong(r.x + a, r.z + b) ? m : Math.max(m, [0, 21, 12, 15, 10, 9, 0, 0, 15][RUNG.lop(r.x + a, r.z + b)] || 0), 0) : 0;
-      if (ng > 0 && r.y - g < ng + 4) L.push([X.ma, +w.toFixed(1), +(r.y - g - ng).toFixed(1)]); } } return L; } };
+  window.__bg = { hG, hS, ngonCay, TT, DT, P, D2, TR, XCG, AA, COI, QG, CC, XE, TW, NO, BAN, H, M, ST, KS, VUNG, RUNG, NHA,
+    /* kiểm tra trực thăng: thấp hơn ngọn cây (trừ lúc đậu / xuống thẳng / rơi) và giật (gia tốc đứng > 60 m/s²: độ cao gãy khúc / nhảy bậc) — trả về [mã, w, lỗi, số] */
+    kiemBay: (buoc = 0.1) => { const L = []; for (const X of XE) { if (!/^uh/.test(X.ma)) continue; let r0 = null, r1 = null;
+      for (let w = 0; w < STORY.duration; w += buoc) { const r = X.lich(w); if (!r || !r.bay || (r.hong && w > r.hongW)) { r0 = r1 = null; continue; }
+        if (!r.dat && !r.xuong && r.y - Math.max(hG(r.x, r.z), 0) < ngonCay(r.x, r.z) + 3) L.push([X.ma, +w.toFixed(1), 'thấp', +(r.y - hG(r.x, r.z)).toFixed(1)]);
+        if (r0 && r1 && Math.abs(r.y - 2 * r0.y + r1.y) > 60 * buoc * buoc && Math.hypot(r.x - r0.x, r.z - r0.z) < 30) L.push([X.ma, +w.toFixed(1), 'giật', +((r.y - 2 * r0.y + r1.y) / buoc / buoc).toFixed(1)]); r1 = r0; r0 = r; } } return L; } };
   KS.amPlan = (id, t) => { const w = TW(t);
     if (id === 'C01') return { gio: 0.12, ak47: 0.34 };
     if (['C02', 'C03', 'C06', 'C13', 'C14'].includes(id)) return { gio: 0.3 };
@@ -240,13 +251,25 @@
       if (X.ma === 'uh34d' || X.ma === 'uh1b') { if (X.r && (!X.r.dat || X.o.userData.quayCanh) && !(X.r.hong && X.r.y !== undefined && X.r.y - hG(X.r.x, X.r.z) < 2)) uh = Math.max(uh, clamp(1.15 - d / (X.r && X.r.dat ? 500 : 1600), 0, 1)); }
       else if (X.ma === 'm113') { if (X.dang && !(X.r && X.r.hong)) xe = Math.max(xe, clamp(1 - d / 420, 0, 1)); }
       else if (X.ma === 'gmc_cckw' || X.ma === 'jeep_mb' || X.ma === 'm35a2') { if (X.dang) oto = Math.max(oto, clamp(1 - d / 380, 0, 1)); } }
+    /* V0.3: trực thăng lướt ngang gần máy quay (đang tiến lại nhanh > 12 m/s, cách < 230 m) → tiếng "baygan" (to dần, Doppler) một lần mỗi lượt */
+    const song = (appMode === 'film' && playing) || appMode === 'explore', bay = performance.now() / 1000;
+    for (const X of XE) { if (X.ma !== 'uh34d' && X.ma !== 'uh1b') continue; if (!X.o || !X.o.visible || !X.r || X.r.dat) { X._bg = false; X._d0 = undefined; continue; }
+      const d = cp.distanceTo(X.o.position), v = X._d0 !== undefined && bay > X._t0 ? (X._d0 - d) / (bay - X._t0) : 0;
+      if (song && !X._bg && d < 230 && v > 12 && v < 400) { X._bg = true; amShot('baygan', clamp(1.25 - d / 260, 0.3, 1) * 0.85); }
+      if (d > 420) X._bg = false; X._d0 = d; X._t0 = bay; }
     p.trucan = Math.max(p.trucan || 0, 0.9 * uh); p.xetang = Math.max(p.xetang || 0, 0.75 * xe); p.oto = Math.max(p.oto || 0, 0.8 * oto); return p; };
   KS.amMoc = () => { const L = [], cp = camera.position, vol = (p, r) => clamp(1.15 - cp.distanceTo(p) / r, 0, 1), w = TW(T), dw = w - T;
     for (const e of NO) { if (Math.abs(e.w - w) > 30) continue; const v = vol(e.p, 3500); if (v > 0.06 && L.length < 300) L.push([e.w + Math.min(2, cp.distanceTo(e.p) / 340) - dw, 'no', 0.6 * v]); }
-    for (const b of BAN) { if (Math.abs(b.w - w) > 30) continue; const r = b.X.lich(b.w); if (!r) continue; const p = V3(r.x, hG(r.x, r.z), r.z), v = vol(p, 2500); if (v > 0.05 && L.length < 400) L.push([b.w + Math.min(2, cp.distanceTo(p) / 340) - dw, b.X.ma === 'coi82' ? 'coi' : 'daibac', 0.8 * v]); }
+    for (const b of BAN) { if (Math.abs(b.w - w) > 30) continue; const r = b.X.lich(b.w); if (!r) continue; const p = V3(r.x, hG(r.x, r.z), r.z), v = vol(p, 2500); if (v > 0.05 && L.length < 400) L.push([b.w + Math.min(2, cp.distanceTo(p) / 340) - dw, b.X.ma === 'coi82' ? 'coi' : b.X.ma === 'dshk' ? 'dan_' + (1 + (Math.round(b.w * 7) % 4)) : 'pao_' + (1 + (Math.round(b.w * 13) % 4)), (b.X.ma === 'dshk' ? 0.55 : 0.8) * v]); }
     if (Math.abs(TR.W_ROI - w) < 30) L.push([TR.W_ROI - dw, 'no', 0.5], [TR.W_ROI + 7 - dw, 'no', 0.7]);
     return L; };
-  KS.amLap = () => [[W_PK, H('C05').t1, 'no', 0.2, 1.8, 2.4], [M('C07', 1), M('C07', 5), 'no', 0.14, 2.2, 3], [M('C08', 9), H('C08').t1, 'no', 0.18, 1.8, 2.6], [M('C10', 3), M('C10', 12), 'no', 0.2, 1.6, 2.4]];
+  /* giao tranh (V0.3): ngoài tiếng nổ, có từng loạt AK gần / xa và tiếng đạn trúng bắn ngẫu nhiên; cảnh cận, trung to hơn cảnh toàn */
+  const coCanh = () => { const c = STORY.scenes.find((c) => T >= c.t0 && T < c.t1), s = c && c.shots.find((s) => T >= s.t0 && T < s.t1), z = s ? s.size : '';
+    return z === 'Cận' ? 1.3 : z === 'Trung' ? 1.12 : z === 'Đại toàn' ? 0.55 : 0.8; };
+  const CHIEN = () => [[M('C04', 1), M('C04', 6)], [W_PK, H('C05').t1], [M('C07', 1), M('C07', 5)], [M('C08', 3), M('C08', 5)], [M('C08', 9), H('C08').t1], [M('C10', 3), M('C10', 12)]];
+  const loat = () => 'dan_' + (1 + Math.floor(Math.random() * 4));
+  KS.amLap = () => { const f = coCanh(); return [[W_PK, H('C05').t1, 'no', 0.2, 1.8, 2.4], [M('C07', 1), M('C07', 5), 'no', 0.14, 2.2, 3], [M('C08', 9), H('C08').t1, 'no', 0.18, 1.8, 2.6], [M('C10', 3), M('C10', 12), 'no', 0.2, 1.6, 2.4],
+    ...CHIEN().flatMap(([a, b]) => [[a, b, loat(), 0.34 * f, 0.45, 1.3], [a, b, loat(), 0.15 * f, 0.3, 0.9], [a, b, 'trung', 0.2 * f, 1.4, 2.6], [a, b, 'nongan', 0.12, 4, 5]])]; };
 
   // ---------------------------------------------------------------- nút ⏻ Thoát dùng chung; chỗ bắt đầu đi bộ (cổng ấp Bình Giã)
   KS.veTrang = () => { if (window.HLS_THOAT && window.HLS_THOAT.mo) return window.HLS_THOAT.mo(); const u = (PACK.ui && PACK.ui.trangChu) || '/'; if (/^https?:/.test(u)) window.open(u, '_blank', 'noopener'); else location.href = u; };

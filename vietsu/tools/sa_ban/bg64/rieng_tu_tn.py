@@ -64,13 +64,13 @@ khoi('const NHAC_KS = {', '};', """const NHAC_KS = { C01: ['quyet-chien', 0, 0.4
 # 6. bảng khí tài kho (đường dẫn gọi thẳng props/khi-tai/<mã>.glb)
 a = s.index('const KHO_KT = '); b = s.index(';\n', a)
 s = s[:a] + 'const KHO_KT = ' + json.dumps({f'data/khi-tai/{m}.glb': m for m in ['m113', 'uh1b', 'uh34d', 'gmc_cckw', 'jeep_mb', 'm35a2', 'coi82', 'coi60']}) + s[b:]
-# 7. tiếng trực thăng (anh Thắng ý 4): thư mục âm thanh không có tiếng trực thăng → tổng hợp: nhịp cánh quạt đập ~4,6 lần/giây (UH-34 bốn lá, UH-1 hai lá), tiếng động cơ piston / tua-bin rít, gió cánh
+# 7. tiếng (anh Thắng 04/12, V0.3): dùng tệp thật trong kho nhac-nen (làm bằng lam_am_thanh.py) — bỏ tiếng trực thăng tổng hợp trong trình duyệt
+#    (trucan nay là tệp: cánh đập 14,7 nhịp/s + chất động cơ cánh quạt thật), thêm từng loạt AK, đạn trúng, từng phát đại bác, trực thăng lướt qua
 a = s.index('  trucan: (ctx) => {'); b = s.index('return b; },', a) + len('return b; },')
-s = s[:a] + """  trucan: (ctx) => { const sr = ctx.sampleRate, n = sr * 4, b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0); let l1 = 0, l2 = 0, l3 = 0;   /* Bình Giã: trực thăng — cánh đập "phạch phạch", máy nổ trầm, tua-bin rít nhẹ, gió cánh */
-    for (let i = 0; i < n; i++) { const t = i / sr, w = Math.random() * 2 - 1; l1 += 0.04 * (w - l1); l2 += 0.25 * (w - l2); l3 += 0.6 * (w - l3);
-      const f = 4.6, ph = (t * f) % 1, dap = Math.exp(-ph * 16) * (1 + 0.15 * Math.sin(t * 0.7)), may = Math.sin(2 * Math.PI * 38 * t) * 0.5 + Math.sin(2 * Math.PI * 76 * t + Math.sin(2 * Math.PI * 9.2 * t)) * 0.3;
-      d[i] = (l1 * 3.0 * (0.35 + dap * 1.6) + (l2 - l3) * 0.25 * (0.6 + dap) + may * 0.16 + Math.sin(2 * Math.PI * (2400 + 30 * Math.sin(t * 2)) * t) * 0.012) * 0.85; }
-    for (let i = 0; i < 4000; i++) { const k = i / 4000; d[i] = d[i] * k + d[n - 4000 + i] * (1 - k); } return b; },""" + s[b:]
+s = s[:a].rstrip(' ') + s[b:].lstrip('\n')
+R_ = ("HCM_ONE = ['no', 'daibac', 'lua', 'vut', 'coi', 'dang', 'bomroi', 'nongan'];",
+      "HCM_ONE = ['no', 'daibac', 'lua', 'vut', 'coi', 'dang', 'bomroi', 'nongan', 'dan_1', 'dan_2', 'dan_3', 'dan_4', 'trung', 'pao_1', 'pao_2', 'pao_3', 'pao_4', 'baygan'];")
+assert s.count(R_[0]) == 1; s = s.replace(*R_)
 s = s.replace("const SG = LL(MOC.bmt[0], MOC.bmt[1], 0);", "const SG = LL(MOC.ap[0], MOC.ap[1], 0);")
 s = s.replace("console.error('dàn cảnh Tây Nguyên'", "console.error('dàn cảnh Bình Giã'")
 # máy sát đất trên vùng cao (Bình Giã ~200 m): hAt là lưới nền thô nên "above" bị tính cao gấp nhiều lần → mặt cắt gần 4–5 m nuốt mất người đứng cạnh máy
@@ -78,7 +78,7 @@ R_ = ("  const above = Math.max(1, camera.position.y - Math.max(gh, tideNow));",
 assert R_[0] in s; s = s.replace(R_[0], R_[1])
 # anh Thắng 04/12/2026: bộ đội cầm AK đúng tay (mẫu Mậu Thân nướng lại), dân Nam Bộ đứng thẳng (ba màu áo), dân công vác bao gạo ('dc')
 R_ = [("dongNap('qgpA', 'linh-qgp-a', 'linh-qgp-a', 300); dongNap('qgpB', 'linh-qgp-b', 'linh-qgp-b', 300); dongNap('dan0', 'dan-nam-bo-1', 'dan-nam-bo-1', 200); dongNap('dan1', 'dan-nam-bo-2', 'dan-nam-bo-2', 200); dongNap('dan2', 'dan-nam-bo-3', 'dan-nam-bo-3', 200);",
-       "dongNap('qgpA', 'linh-qgp-a', 'linh-qgp-a', 300); dongNap('qgpB', 'linh-qgp-a', 'linh-qgp-b', 300); dongNap('dan0', 'dan-nam-bo', 'dan-nam-bo-nau', 200); dongNap('dan1', 'dan-nam-bo', 'dan-nam-bo-den', 200); dongNap('dan2', 'dan-nam-bo', 'dan-nam-bo-trang', 200); dongNap('dc0', 'dan-cong', 'dan-cong-nau', 120); dongNap('dc1', 'dan-cong', 'dan-cong-den', 120); dongNap('dc2', 'dan-cong', 'dan-cong-trang', 120);"),
+       "dongNap('qgpA', 'linh-qgp-a', 'linh-qgp-a', 300); dongNap('qgpB', 'linh-qgp-a', 'linh-qgp-b', 300); dongNap('dan0', 'dan-nam-bo', 'dan-nam-bo-nau', 200); dongNap('dan1', 'dan-nam-bo', 'dan-nam-bo-den', 200); dongNap('dan2', 'dan-nam-bo', 'dan-nam-bo-trang', 200); dongNap('dc0', 'dan-cong', 'dan-cong-nau', 120); dongNap('dc1', 'dan-cong', 'dan-cong-den', 120); dongNap('dc2', 'dan-cong', 'dan-cong-trang', 120); dongNap('coi', 'to-coi', 'linh-qgp-a', 30);"),
       ("dongNap('qgpBx', 'linh-qgp-b-x', 'linh-qgp-b', 700);", "dongNap('qgpBx', 'linh-qgp-a-x', 'linh-qgp-b', 700);"),
       ("ten === 'dan' ? 'dan' + (vi % 3) : ten;", "ten === 'dan' ? 'dan' + (vi % 3) : ten === 'dc' ? 'dc' + (vi % 3) : ten;")]
 for a, b in R_:
