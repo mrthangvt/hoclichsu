@@ -1,0 +1,57 @@
+{
+ "reconstruction": "Tái dựng mô phỏng; mốc ngày giờ theo nguồn, vị trí, đội hình, số lượng là MINH HOẠ trừ khi ghi nguồn. Số liệu kết quả: 450 quân đối phương loại khỏi vòng chiến đấu, 5 trực thăng, 3 M113 (SRC02); ta 12 hy sinh, 13 bị thương; 11 thường dân thiệt mạng (SRC01). Bảo tàng nêu 8 trực thăng bị bắn rơi trên phạm vi thống kê rộng (3 tại mặt trận, 5 nơi khác) — lời dẫn theo số QĐND.",
+ "sources": [
+  {
+   "id": "SRC01",
+   "title": "Bảo tàng Lịch sử Quốc gia — Chiến thắng Ấp Bắc ngày 2-1-1963",
+   "url": "https://baotanglichsu.vn/vi/Articles/2002/61989/chien-thang-ap-bac-ngay-2-1-1963.html",
+   "used_for": "bố trí lực lượng, khí tài, hướng tác chiến, 5 đợt tiến công, thương vong của ta và dân thường"
+  },
+  {
+   "id": "SRC02",
+   "title": "Báo Quân đội nhân dân — Chiến thắng Ấp Bắc, trận đầu đánh bại trực thăng vận, thiết xa vận",
+   "url": "https://www.qdnd.vn/ho-so-su-kien/70-nam-quan-doi-nhan-dan-viet-nam-anh-hung/chien-thang-ap-bac-tran-dau-danh-bai-truc-thang-van-thiet-xa-van-cua-my-nguy-261515",
+   "used_for": "350 quân ta, 13 M113, bắn rơi 5 trực thăng, phá huỷ 3 M113, 450 quân đối phương loại khỏi vòng chiến đấu"
+  },
+  {
+   "id": "SRC03",
+   "title": "Báo Quân đội nhân dân — Chuyển hoá linh hoạt các hình thức tác chiến tại trận Ấp Bắc",
+   "url": "https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/chuyen-hoa-linh-hoat-cac-hinh-thuc-tac-chien-682252",
+   "used_for": "cách tổ chức trận địa, các hướng tiến công"
+  },
+  {
+   "id": "SRC04",
+   "title": "Báo Quân đội nhân dân — Ngày 2-1-1963: LLVT Quân khu 8 giành thắng lợi trong trận Ấp Bắc",
+   "url": "https://www.qdnd.vn/tu-lieu-ho-so/ngay-nay-nam-xua/ngay-2-1-1963-llvt-quan-khu-8-gianh-thang-loi-trong-tran-ap-bac-681906",
+   "used_for": "Nguyễn Văn Điều (Hai Hoàng), thành phần đơn vị"
+  },
+  {
+   "id": "W1",
+   "title": "Wikipedia — Battle of Ap Bac (toạ độ khu di tích)",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Ap_Bac",
+   "used_for": "toạ độ 10,4363 B · 106,1905 Đ (dùng làm tâm sa bàn)"
+  },
+  {
+   "id": "M1",
+   "title": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org",
+   "used_for": "kênh rạch, đường hôm nay — © OpenStreetMap contributors (ODbL), tải 04/12/2026"
+  },
+  {
+   "id": "M2",
+   "title": "AWS Terrain Tiles (Terrarium)",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used_for": "độ cao"
+  }
+ ],
+ "viTri": {
+  "Ấp Bắc": "ƯỚC LƯỢNG: dải vườn dài ~1,6 km dọc rạch Đông – Tây, tâm ~60 m nam toạ độ khu di tích (W1). Cần sơ đồ trận đánh có toạ độ để chốt.",
+  "Tân Thới": "ƯỚC LƯỢNG ~1,6 km tây bắc Ấp Bắc (dải vườn dọc rạch), theo sơ đồ anh Thắng gửi và mô tả \"Ấp Bắc và khu vực Tân Thới\".",
+  "Bãi đổ quân Mỹ Thành": "ƯỚC LƯỢNG ~2,5 km bắc Ấp Bắc; chưa có toạ độ.",
+  "Bãi đổ quân phía tây Ấp Bắc, chỗ trực thăng trúng đạn": "MINH HOẠ (nguồn không cho vị trí từng vụ máy bay rơi — lưu ý sử liệu của kịch bản).",
+  "Hướng 13 xe M113": "MINH HOẠ từ phía tây (qua ruộng, dừng trước mép tây Ấp Bắc); ba xe hỏng đặt ở ba chỗ khác nhau.",
+  "Khu thả dù": "MINH HOẠ phía tây Tân Thới (lời dẫn: \"quân dù được thả xuống khu vực Tân Thới\").",
+  "Công sự quân ta": "MINH HOẠ dọc bờ mương, mép rặng cây Ấp Bắc, Tân Thới.",
+  "Trận địa pháo 105 mm": "MINH HOẠ, ngoài vùng giao tranh."
+ }
+}

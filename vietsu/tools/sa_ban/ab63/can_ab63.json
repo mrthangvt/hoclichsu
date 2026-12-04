@@ -1,0 +1,1022 @@
+{
+ "khop": 0.9663,
+ "dai": 624.43,
+ "canh": [
+  {
+   "id": "C01",
+   "ten": "Bình minh trên đồng ruộng Ấp Bắc",
+   "cau": [
+    [
+     0.0,
+     3.37,
+     "Sáng ngày mồng hai tháng Giêng năm 1963.",
+     0.86
+    ],
+    [
+     5.22,
+     11.0,
+     "Trên cánh đồng Ấp Bắc, tỉnh Mỹ Tho, sương sớm còn phủ trên những thửa ruộng và những con rạch nhỏ.",
+     0.86
+    ],
+    [
+     12.21,
+     14.7,
+     "Từ xa, tiếng động cơ mỗi lúc một rõ.",
+     1.0
+    ],
+    [
+     14.98,
+     18.48,
+     "Một chiếc máy bay trinh sát bay vòng trên bầu trời.",
+     1.0
+    ],
+    [
+     19.56,
+     21.97,
+     "Rồi tiếng cánh quạt trực thăng nối tiếp vang lên.",
+     1.0
+    ],
+    [
+     23.78,
+     28.24,
+     "Giữa vùng đồng bằng yên ả, một cuộc càn quét quy mô lớn đang bắt đầu.",
+     1.0
+    ],
+    [
+     28.96,
+     36.8,
+     "Dưới những hàng cây, bên bờ mương và trong các công sự thấp, những người lính quân Giải phóng lặng lẽ quan sát.",
+     0.91
+    ],
+    [
+     37.77,
+     41.3,
+     "Họ biết đối phương có trực thăng, xe thiết giáp và pháo binh.",
+     1.0
+    ],
+    [
+     42.27,
+     48.54,
+     "Còn họ chỉ có những khẩu súng trong tay, trận địa đã chuẩn bị và sự am hiểu từng con rạch, bờ ruộng.",
+     0.96
+    ],
+    [
+     50.59,
+     58.62,
+     "Chẳng bao lâu nữa, cánh đồng này sẽ trở thành nơi diễn ra một trong những trận chống càn nổi tiếng nhất của cuộc kháng chiến chống Mỹ, cứu nước.",
+     0.97
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C01-01",
+     "co": "Đại toàn",
+     "dien": "Bay thấp qua ruộng lúa, rạch nước, hàng cây Ấp Bắc lúc bình minh.",
+     "moc": "",
+     "kt": "Địa hình nông thôn Mỹ Tho."
+    },
+    {
+     "id": "C01-02",
+     "co": "Cận",
+     "dien": "Giọt sương trên lúa; đầu nòng súng thấp sau bờ mương.",
+     "moc": "",
+     "kt": "Súng bộ binh đúng thời kỳ."
+    },
+    {
+     "id": "C01-03",
+     "co": "Toàn",
+     "dien": "Máy bay quan sát L-19 bay vòng xa trên ruộng.",
+     "moc": "",
+     "kt": "L-19 Bird Dog."
+    },
+    {
+     "id": "C01-04",
+     "co": "Cận",
+     "dien": "Cánh quạt trực thăng quay dần, rung thân máy khi đang bay.",
+     "moc": "",
+     "kt": "H-21 hoặc H-34."
+    },
+    {
+     "id": "C01-05",
+     "co": "Trung",
+     "dien": "Chiến sĩ trong công sự quan sát mà chưa nổ súng.",
+     "moc": "",
+     "kt": "Bộ đội Quân khu 8."
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "ten": "Mỹ Tho và chiến thuật mới",
+   "cau": [
+    [
+     58.86,
+     66.85,
+     "Đầu những năm sáu mươi, Mỹ và chính quyền Sài Gòn đẩy mạnh chiến lược Chiến tranh đặc biệt tại miền Nam.",
+     1.0
+    ],
+    [
+     68.62,
+     72.6,
+     "Những cuộc hành quân càn quét được tổ chức với phương tiện ngày càng hiện đại.",
+     1.0
+    ],
+    [
+     72.84,
+     76.74,
+     "Trực thăng đưa bộ binh vượt qua đồng lầy, kênh rạch.",
+     1.0
+    ],
+    [
+     77.95,
+     85.19,
+     "Xe thiết giáp M113 lội qua ruộng nước, sử dụng hỏa lực trên nóc xe để yểm trợ các đơn vị tiến công.",
+     0.96
+    ],
+    [
+     86.8,
+     93.94,
+     "Tại đồng bằng sông Cửu Long, các cuộc càn quét hướng vào những vùng có cơ sở cách mạng và lực lượng vũ trang hoạt động.",
+     1.0
+    ],
+    [
+     95.71,
+     104.1,
+     "Nhưng chính ở vùng đất sông nước này, quân ta đang tìm cách đánh bại hai chiến thuật mà đối phương hết sức tin tưởng: trực thăng vận và thiết xa vận.",
+     1.0
+    ],
+    [
+     104.3,
+     113.46,
+     "Ấp Bắc, thuộc xã Tân Phú, huyện Cai Lậy, tỉnh Mỹ Tho khi ấy, trở thành nơi thử thách quyết liệt của những cách đánh mới.",
+     0.96
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C02-01",
+     "co": "Đại toàn",
+     "dien": "Bản đồ miền Nam 1963 thu vào Mỹ Tho–Cai Lậy–Ấp Bắc.",
+     "moc": "",
+     "kt": "Bản đồ địa giới lịch sử."
+    },
+    {
+     "id": "C02-02",
+     "co": "Toàn",
+     "dien": "Trực thăng bay qua đồng ruộng trong hoạt cảnh minh họa chiến thuật.",
+     "moc": "",
+     "kt": "H-21 Shawnee."
+    },
+    {
+     "id": "C02-03",
+     "co": "Cận",
+     "dien": "Thân xe M113, xích, nắp lái, súng máy trên nóc.",
+     "moc": "",
+     "kt": "M113."
+    },
+    {
+     "id": "C02-04",
+     "co": "Trung",
+     "dien": "Bộ binh đối phương rời trực thăng và tản ra.",
+     "moc": "",
+     "kt": "Quân đội Sài Gòn."
+    },
+    {
+     "id": "C02-05",
+     "co": "Đại toàn",
+     "dien": "Hai nhóm phương tiện không và bộ tiến vào vùng sa bàn.",
+     "moc": "",
+     "kt": "Bản đồ hướng cơ động."
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "ten": "Lực lượng và thế trận",
+   "cau": [
+    [
+     115.19,
+     121.38,
+     "Trước cuộc càn quét, lực lượng vũ trang ta đã bố trí trận địa tại Ấp Bắc và khu vực Tân Thới.",
+     0.95
+    ],
+    [
+     121.38,
+     133.22,
+     "Nòng cốt là Đại đội Một thuộc Tiểu đoàn Hai trăm sáu mươi mốt của Quân khu Tám, Đại đội Một thuộc Tiểu đoàn Năm trăm mười bốn của tỉnh Mỹ Tho, phối hợp với bộ đội địa phương và du kích.",
+     0.98
+    ],
+    [
+     134.91,
+     144.07,
+     "Theo tổng kết của Báo Quân đội nhân dân, lực lượng chiến đấu khoảng ba trăm năm mươi người, do đồng chí Nguyễn Văn Điều, còn gọi là Hai Hoàng, chỉ huy.",
+     1.0
+    ],
+    [
+     145.72,
+     155.04,
+     "Trước mắt họ là lực lượng càn quét đông hơn nhiều lần, có pháo binh, máy bay, tàu chiến và mười ba xe bọc thép M113 yểm trợ.",
+     0.97
+    ],
+    [
+     155.2,
+     163.77,
+     "Quân ta dựa vào hệ thống bờ mương, công sự, rặng cây và các xóm ấp để tổ chức đánh địch từ nhiều hướng.",
+     0.92
+    ],
+    [
+     164.97,
+     171.17,
+     "Từng tổ chiến đấu chuẩn bị vị trí, đường cơ động và phương án chống bộ binh, trực thăng, thiết giáp.",
+     1.0
+    ],
+    [
+     173.02,
+     175.96,
+     "Cuộc chiến không được quyết định chỉ bằng số lượng vũ khí.",
+     1.0
+    ],
+    [
+     177.04,
+     182.23,
+     "Nó còn phụ thuộc vào cách sử dụng địa hình và lòng kiên cường của những người giữ trận địa.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C03-01",
+     "co": "Đại toàn",
+     "dien": "Sa bàn hiện bố trí Ấp Bắc, Tân Thới và các hướng phòng ngự.",
+     "moc": "",
+     "kt": "Bản đồ sơ đồ nguồn."
+    },
+    {
+     "id": "C03-02",
+     "co": "Trung",
+     "dien": "Nguyễn Văn Điều quan sát sơ đồ với chỉ huy các đơn vị.",
+     "moc": "",
+     "kt": "Nhân vật Hai Hoàng."
+    },
+    {
+     "id": "C03-03",
+     "co": "Cận",
+     "dien": "Đào hào, đặt bao đất, che ngụy trang bằng cây.",
+     "moc": "",
+     "kt": "Công sự chiến đấu."
+    },
+    {
+     "id": "C03-04",
+     "co": "Toàn",
+     "dien": "Các toán quân phòng thủ giãn cách dọc mương và rặng cây.",
+     "moc": "",
+     "kt": "Bộ binh và du kích."
+    },
+    {
+     "id": "C03-05",
+     "co": "Cận",
+     "dien": "Súng trường, trung liên, súng cối 60mm và cơ số đạn.",
+     "moc": "",
+     "kt": "Khí tài ta có căn cứ."
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "ten": "Đợt tiến công đầu tiên",
+   "cau": [
+    [
+     183.76,
+     191.03,
+     "Khoảng năm giờ ba mươi phút sáng ngày mồng hai tháng Giêng, máy bay trinh sát L-19 xuất hiện trên vùng trời Ấp Bắc.",
+     0.77
+    ],
+    [
+     192.92,
+     198.1,
+     "Sau đó, các tốp trực thăng từ sân bay Thân Cửu Nghĩa đưa quân xuống khu vực ấp Mỹ Thành.",
+     1.0
+    ],
+    [
+     198.38,
+     203.21,
+     "Từ các tuyến đường và bờ ruộng, những cánh quân khác tiến về hướng Ấp Bắc.",
+     0.94
+    ],
+    [
+     205.14,
+     211.33,
+     "Đối phương dự tính dùng nhiều gọng kìm khép lại, chia cắt và tiêu diệt lực lượng ta trong một khu vực nhỏ.",
+     1.0
+    ],
+    [
+     213.02,
+     218.05,
+     "Nhưng khi bộ binh tiến gần các vị trí đã chuẩn bị, súng của quân ta bất ngờ nổ vang.",
+     1.0
+    ],
+    [
+     220.1,
+     223.04,
+     "Từng tổ chiến đấu từ các bờ mương và công sự đánh trả.",
+     0.85
+    ],
+    [
+     223.96,
+     227.99,
+     "Những cánh quân đang tiến qua đồng trống phải dừng lại, tìm nơi ẩn nấp.",
+     1.0
+    ],
+    [
+     229.83,
+     231.81,
+     "Đợt tiến công đầu tiên bị chặn đứng.",
+     1.0
+    ],
+    [
+     232.69,
+     238.88,
+     "Trên cánh đồng Ấp Bắc, tiếng súng lúc này đã vang lên khắp những tuyến bờ ruộng, xóm nhà và rặng cây.",
+     0.95
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C04-01",
+     "co": "Đại toàn",
+     "dien": "Vẽ rõ từ Thân Cửu Nghĩa về Mỹ Thành, các hướng bộ binh vào Ấp Bắc.",
+     "moc": "",
+     "kt": "Map có nguồn."
+    },
+    {
+     "id": "C04-02",
+     "co": "Toàn",
+     "dien": "Đội trực thăng H-21 và H-34 bay thấp vào bãi đổ quân.",
+     "moc": "",
+     "kt": "H-21,H-34."
+    },
+    {
+     "id": "C04-03",
+     "co": "Cận",
+     "dien": "Càng trực thăng chạm đất, cửa mở, bộ binh xuống.",
+     "moc": "",
+     "kt": "Trực thăng đổ bộ."
+    },
+    {
+     "id": "C04-04",
+     "co": "Trung",
+     "dien": "Đội hình bộ binh qua ruộng, hỏa lực phòng thủ khai hỏa.",
+     "moc": "",
+     "kt": "Bộ binh, súng."
+    },
+    {
+     "id": "C04-05",
+     "co": "Toàn",
+     "dien": "Camera nâng lên thấy cánh quân địch tản ra và chững lại.",
+     "moc": "",
+     "kt": "Địa hình chiến trường."
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "ten": "Trực thăng giữa làn đạn",
+   "cau": [
+    [
+     240.73,
+     245.8,
+     "Đợt tiến công đầu thất bại, đối phương tiếp tục dùng trực thăng đưa quân đến những vị trí mới.",
+     1.0
+    ],
+    [
+     247.05,
+     254.49,
+     "Trên không, các máy bay vũ trang quần thảo, dùng súng máy và rốc két bắn xuống các khu vực nghi có lực lượng quân Giải phóng.",
+     0.93
+    ],
+    [
+     256.26,
+     261.09,
+     "Dưới mặt đất, các chiến sĩ ta vẫn bám công sự, kiên nhẫn chờ thời cơ.",
+     1.0
+    ],
+    [
+     262.86,
+     269.29,
+     "Khi trực thăng hạ thấp, từ những vị trí đã chọn, các loạt súng bộ binh và trung liên đồng loạt đánh trả.",
+     1.0
+    ],
+    [
+     270.26,
+     274.2,
+     "Chiếc máy bay nghiêng cánh, tìm đường thoát khỏi làn đạn.",
+     1.0
+    ],
+    [
+     275.17,
+     278.31,
+     "Một chiếc khác bị trúng đạn, buộc phải hạ xuống cánh đồng.",
+     1.0
+    ],
+    [
+     280.16,
+     283.66,
+     "Những toán quân đổ bộ bị phân tán giữa ruộng nước và mương rạch.",
+     0.86
+    ],
+    [
+     284.26,
+     286.23,
+     "Việc tiếp ứng trở nên khó khăn.",
+     1.0
+    ],
+    [
+     288.2,
+     295.72,
+     "Theo Báo Quân đội nhân dân, quân ta đã bắn rơi năm máy bay trực thăng trong trận đánh, đồng thời bắn hỏng nhiều chiếc khác.",
+     1.0
+    ],
+    [
+     295.72,
+     306.13,
+     "Ấp Bắc chứng minh rằng trực thăng tuy cơ động, nhưng khi phải hạ thấp để đổ quân, chúng không thể thoát khỏi hỏa lực của những trận địa được tổ chức tốt.",
+     0.94
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C05-01",
+     "co": "Đại toàn",
+     "dien": "Máy bay yểm trợ và tốp trực thăng trên trục bãi đổ quân.",
+     "moc": "",
+     "kt": "H-21,H-34,UH-1A."
+    },
+    {
+     "id": "C05-02",
+     "co": "Cận",
+     "dien": "Cánh quạt kép H-21, động cơ và thân máy rung khi hạ thấp.",
+     "moc": "",
+     "kt": "H-21."
+    },
+    {
+     "id": "C05-03",
+     "co": "Trung",
+     "dien": "Kíp súng bộ binh bắn từ hào có che chắn.",
+     "moc": "",
+     "kt": "Súng bộ binh."
+    },
+    {
+     "id": "C05-04",
+     "co": "Toàn",
+     "dien": "Trực thăng bị trúng đạn hạ khẩn cấp xuống ruộng, không mô phỏng vụ rơi chính xác chưa chứng minh.",
+     "moc": "",
+     "kt": "Mô phỏng."
+    },
+    {
+     "id": "C05-05",
+     "co": "Cận",
+     "dien": "Khoang chở quân, ghế, cửa và càng đáp trực thăng.",
+     "moc": "",
+     "kt": "Model hero."
+    },
+    {
+     "id": "C05-06",
+     "co": "Đại toàn",
+     "dien": "Bãi đổ quân lẫn các kênh rạch và quân yểm trợ.",
+     "moc": "",
+     "kt": "Map."
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "ten": "Tân Thới giữ vững trận địa",
+   "cau": [
+    [
+     307.66,
+     315.26,
+     "Tại khu vực Tân Thới, quân đội Sài Gòn tiếp tục tổ chức tiến công bằng bộ binh, cố mở một hướng đột phá vào trận địa.",
+     1.0
+    ],
+    [
+     315.5,
+     322.74,
+     "Nhưng những người lính thuộc lực lượng phòng thủ vẫn kiên cường chiến đấu từ các công sự đã chuẩn bị.",
+     1.0
+    ],
+    [
+     324.75,
+     326.88,
+     "Đội hình tiến công lọt vào cự ly gần.",
+     1.0
+    ],
+    [
+     328.0,
+     331.3,
+     "Từ những hướng bất ngờ, hỏa lực quân ta đồng loạt bắn trả.",
+     1.0
+    ],
+    [
+     331.58,
+     337.76,
+     "Các mũi bộ binh bị đánh bật, không thể nhanh chóng tiếp cận và hợp sức với những cánh quân khác.",
+     1.0
+    ],
+    [
+     339.85,
+     342.34,
+     "Trên không, trực thăng vẫn liên tục xuất hiện.",
+     1.0
+    ],
+    [
+     343.42,
+     347.36,
+     "Dưới đất, pháo binh đối phương nã đạn vào xóm ấp và các bờ ruộng.",
+     0.93
+    ],
+    [
+     347.6,
+     354.64,
+     "Những trận địa nhỏ giữa đồng bằng đã trở thành điểm tựa cho một cuộc chống càn kéo dài nhiều giờ.",
+     0.95
+    ],
+    [
+     356.65,
+     359.87,
+     "Càng về trưa, thế trận vẫn chưa thể bị phá vỡ.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C06-01",
+     "co": "Đại toàn",
+     "dien": "Sa bàn vùng Tân Thới với hướng tiến công từ Bắc, cần đối chiếu nguồn.",
+     "moc": "",
+     "kt": "Bản đồ Tân Thới."
+    },
+    {
+     "id": "C06-02",
+     "co": "Trung",
+     "dien": "Bộ binh đối phương men theo bờ ruộng.",
+     "moc": "",
+     "kt": "Bộ binh."
+    },
+    {
+     "id": "C06-03",
+     "co": "Cận",
+     "dien": "Lính ta quan sát qua hàng cây, hô tín hiệu.",
+     "moc": "",
+     "kt": "Súng bộ binh."
+    },
+    {
+     "id": "C06-04",
+     "co": "Toàn",
+     "dien": "Trận đánh trong xóm làng, quân địch rút khỏi cửa mở.",
+     "moc": "",
+     "kt": "Mô phỏng theo nguồn."
+    },
+    {
+     "id": "C06-05",
+     "co": "Cận",
+     "dien": "Pháo 105mm đối phương khai hỏa từ trận địa xa.",
+     "moc": "",
+     "kt": "Pháo 105mm."
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "ten": "Mười ba xe M113 tiến vào",
+   "cau": [
+    [
+     361.56,
+     362.45,
+     "Đầu giờ chiều.",
+     1.0
+    ],
+    [
+     364.46,
+     371.13,
+     "Khi những đợt tiến công bằng bộ binh và trực thăng chưa đạt kết quả, đối phương đưa lực lượng thiết giáp vào trận địa.",
+     1.0
+    ],
+    [
+     371.13,
+     379.7,
+     "Mười ba xe M113, loại xe bọc thép bánh xích có thể vượt ruộng nước, tiến về hướng Ấp Bắc.",
+     0.88
+    ],
+    [
+     381.59,
+     383.68,
+     "Những dải xích thép nghiền qua nền ruộng.",
+     1.0
+    ],
+    [
+     384.76,
+     388.42,
+     "Trên nóc xe, súng máy quét về phía các lũy đất và hàng cây.",
+     1.0
+    ],
+    [
+     389.47,
+     392.4,
+     "Bộ binh theo sau tìm cách áp sát các vị trí phòng thủ.",
+     1.0
+    ],
+    [
+     392.64,
+     396.78,
+     "Với quân ta, đây là một thử thách đặc biệt.",
+     1.0
+    ],
+    [
+     397.75,
+     399.76,
+     "Vũ khí chống tăng chuyên dụng rất hạn chế.",
+     1.0
+    ],
+    [
+     400.73,
+     406.44,
+     "Những người lính phải tìm cách tận dụng địa hình, đánh vào điểm yếu và kiềm chế các xe đang tiến tới.",
+     1.0
+    ],
+    [
+     406.64,
+     412.59,
+     "Từng loạt súng tập trung đánh vào những vị trí có thể khống chế hỏa lực trên xe.",
+     1.0
+    ],
+    [
+     413.59,
+     417.29,
+     "Khi thiết giáp tới gần, các tổ chiến đấu tìm thời cơ phản kích.",
+     1.0
+    ],
+    [
+     419.14,
+     423.48,
+     "Những chiếc M113 không thể tạo ra cuộc đột phá như dự tính.",
+     1.0
+    ],
+    [
+     423.68,
+     428.86,
+     "Theo tổng kết của Báo Quân đội nhân dân, ba chiếc bị phá hủy trong trận đánh.",
+     1.0
+    ],
+    [
+     430.75,
+     435.61,
+     "Trên đồng ruộng Ấp Bắc, chiến thuật thiết xa vận đã vấp phải sự kháng cự quyết liệt.",
+     0.89
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C07-01",
+     "co": "Đại toàn",
+     "dien": "13 M113 tiến trên đồng, giữ tỷ lệ và không xuyên bờ mương.",
+     "moc": "",
+     "kt": "M113."
+    },
+    {
+     "id": "C07-02",
+     "co": "Cận",
+     "dien": "Xích M113 quay và lún trong đất ruộng, bùn bắn lên giáp.",
+     "moc": "",
+     "kt": "M113 chi tiết."
+    },
+    {
+     "id": "C07-03",
+     "co": "Cận",
+     "dien": "Súng máy trên nóc, nắp xe, kính quan sát và thân giáp.",
+     "moc": "",
+     "kt": "M113 hero."
+    },
+    {
+     "id": "C07-04",
+     "co": "Toàn",
+     "dien": "Bộ binh phối hợp xe tiếp cận từ hướng nguồn ghi nhận.",
+     "moc": "",
+     "kt": "Bộ binh,M113."
+    },
+    {
+     "id": "C07-05",
+     "co": "Trung",
+     "dien": "Lực lượng ta trong hào phản kích khi xe áp sát.",
+     "moc": "",
+     "kt": "Bộ đội."
+    },
+    {
+     "id": "C07-06",
+     "co": "Đại toàn",
+     "dien": "Hướng tiến công bị chặn lại, không bố trí ba xe hỏng cùng một vị trí nếu chưa có chứng cứ.",
+     "moc": "",
+     "kt": "Map."
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "ten": "Đòn tiến công cuối ngày",
+   "cau": [
+    [
+     437.33,
+     439.02,
+     "Chiều ngày mồng hai tháng Giêng.",
+     0.67
+    ],
+    [
+     439.26,
+     451.39,
+     "Sau nhiều đợt tiến công không thành, đối phương tiếp tục đưa lực lượng dự bị vào chiến trường, trong đó có quân dù được thả xuống khu vực Tân Thới.",
+     0.97
+    ],
+    [
+     451.39,
+     453.52,
+     "Máy bay vận tải xuất hiện trên bầu trời.",
+     1.0
+    ],
+    [
+     453.8,
+     456.78,
+     "Những chiếc dù lần lượt bung ra trên đồng ruộng.",
+     1.0
+    ],
+    [
+     458.54,
+     464.9,
+     "Cùng lúc ấy, pháo binh tiếp tục bắn phá, tìm cách tạo điều kiện cho bộ binh và thiết giáp tiến lên.",
+     1.0
+    ],
+    [
+     466.83,
+     469.48,
+     "Nhưng trận địa phòng thủ của quân ta vẫn tồn tại.",
+     1.0
+    ],
+    [
+     469.68,
+     475.59,
+     "Những người lính sau nhiều giờ chiến đấu vẫn bám chắc vị trí, đánh trả từng mũi tiến công.",
+     1.0
+    ],
+    [
+     477.36,
+     482.84,
+     "Từ buổi sáng đến khi trời sẫm tối, năm đợt tiến công của đối phương đã lần lượt bị đánh bại.",
+     1.0
+    ],
+    [
+     483.68,
+     488.98,
+     "Trận chiến kéo dài khoảng mười bốn giờ, từ sáu giờ sáng đến tám giờ tối.",
+     1.0
+    ],
+    [
+     488.98,
+     493.92,
+     "Ấp Bắc đã đứng vững qua một ngày đạn bom dữ dội.",
+     0.83
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C08-01",
+     "co": "Đại toàn",
+     "dien": "Bản đồ Tân Thới đánh dấu hướng quân dù xuống.",
+     "moc": "",
+     "kt": "Map."
+    },
+    {
+     "id": "C08-02",
+     "co": "Toàn",
+     "dien": "C-47 bay trên đồng ruộng, quân dù nhảy xuống.",
+     "moc": "",
+     "kt": "C-47 dù tròn."
+    },
+    {
+     "id": "C08-03",
+     "co": "Cận",
+     "dien": "Dây dù và chân lính tiếp đất, không đặc tả cá nhân thật.",
+     "moc": "",
+     "kt": "Paratrooper."
+    },
+    {
+     "id": "C08-04",
+     "co": "Trung",
+     "dien": "Các vị trí phòng ngự quân ta chống đỡ đợt cuối.",
+     "moc": "",
+     "kt": "Bộ binh."
+    },
+    {
+     "id": "C08-05",
+     "co": "Cận",
+     "dien": "Đồng hồ dã chiến chuyển gần 20 giờ, trời tối dần.",
+     "moc": "",
+     "kt": "Đạo cụ."
+    },
+    {
+     "id": "C08-06",
+     "co": "Đại toàn",
+     "dien": "Toàn cảnh Ấp Bắc–Tân Thới về hoàng hôn.",
+     "moc": "",
+     "kt": "Địa hình."
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "ten": "Đêm xuống trên Ấp Bắc",
+   "cau": [
+    [
+     495.61,
+     498.26,
+     "Khi màn đêm buông xuống, tiếng súng dần thưa.",
+     0.89
+    ],
+    [
+     498.58,
+     507.71,
+     "Sau mười bốn giờ chiến đấu, lực lượng quân Giải phóng vẫn giữ được đội hình, rồi chủ động rời khỏi khu vực giao tranh trong đêm.",
+     1.0
+    ],
+    [
+     509.6,
+     517.52,
+     "Trên những lối đi giữa ruộng đồng và mương rạch, các tổ chiến đấu dìu thương binh, mang theo vũ khí, lặng lẽ cơ động về nơi an toàn.",
+     0.9
+    ],
+    [
+     519.45,
+     522.18,
+     "Phía sau, xóm ấp mang đầy dấu vết bom đạn.",
+     1.0
+    ],
+    [
+     523.19,
+     525.88,
+     "Nhà cửa bị cháy, người dân chịu nhiều mất mát.",
+     1.0
+    ],
+    [
+     527.57,
+     536.94,
+     "Theo ghi chép của Bảo tàng Lịch sử Quốc gia, phía ta có mười hai chiến sĩ hy sinh, mười ba người bị thương; mười một thường dân thiệt mạng và nhiều người khác bị thương.",
+     0.97
+    ],
+    [
+     538.83,
+     543.7,
+     "Chiến thắng có ý nghĩa lớn, nhưng không làm vơi đi những hy sinh của quân và dân Ấp Bắc.",
+     1.0
+    ],
+    [
+     544.02,
+     552.38,
+     "Những con người đã đi qua ngày chiến đấu ấy hiểu rõ cái giá của tự do và khát vọng được sống bình yên trên quê hương.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C09-01",
+     "co": "Toàn",
+     "dien": "Hoàng hôn tan trên đồng ruộng, khói mỏng từ xa.",
+     "moc": "",
+     "kt": "Địa hình."
+    },
+    {
+     "id": "C09-02",
+     "co": "Trung",
+     "dien": "Bộ đội dìu thương binh rời công sự, theo đường mòn.",
+     "moc": "",
+     "kt": "Nhân vật, cáng."
+    },
+    {
+     "id": "C09-03",
+     "co": "Cận",
+     "dien": "Một người lính khép túi đạn, nhặt vật dụng đồng đội.",
+     "moc": "",
+     "kt": "Đạo cụ."
+    },
+    {
+     "id": "C09-04",
+     "co": "Toàn",
+     "dien": "Người dân nhìn lại xóm làng bị bom đạn, dựng tiết chế.",
+     "moc": "",
+     "kt": "Nhà tranh."
+    },
+    {
+     "id": "C09-05",
+     "co": "Đại toàn",
+     "dien": "Sa bàn đêm, lực lượng ta rời trận địa theo hướng được đối chiếu.",
+     "moc": "",
+     "kt": "Map."
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "ten": "Từ Ấp Bắc đến phong trào đấu tranh",
+   "cau": [
+    [
+     552.38,
+     562.11,
+     "Trận Ấp Bắc ngày mồng hai tháng Giêng năm 1963 khép lại, nhưng tiếng vang của nó lan rộng khắp chiến trường miền Nam.",
+     0.87
+    ],
+    [
+     563.68,
+     576.94,
+     "Theo tổng kết của Báo Quân đội nhân dân, quân và dân ta loại khỏi vòng chiến đấu khoảng bốn trăm năm mươi quân đối phương, bắn rơi năm trực thăng, phá hủy ba xe thiết giáp M113 và đánh chìm một tàu chiến.",
+     1.0
+    ],
+    [
+     577.18,
+     588.48,
+     "Quan trọng hơn, trận đánh cho thấy bộ đội và du kích có thể tổ chức chống càn hiệu quả trước lực lượng được yểm trợ bằng trực thăng, thiết giáp và hỏa lực mạnh.",
+     0.94
+    ],
+    [
+     590.33,
+     598.48,
+     "Từ chiến trường Mỹ Tho, kinh nghiệm chiến đấu được nghiên cứu, phổ biến; tinh thần Ấp Bắc cổ vũ phong trào đấu tranh trên nhiều địa bàn miền Nam.",
+     0.93
+    ],
+    [
+     600.13,
+     609.16,
+     "Giữa những bờ ruộng, con rạch bình dị, quân và dân ta đã tạo nên một dấu mốc trong quá trình đánh bại chiến lược Chiến tranh đặc biệt của Mỹ – Ngụy.",
+     0.97
+    ],
+    [
+     611.13,
+     615.03,
+     "Ấp Bắc, ngày mồng hai tháng Giêng năm 1963.",
+     0.87
+    ],
+    [
+     616.92,
+     617.96,
+     "Một ngày chiến đấu.",
+     1.0
+    ],
+    [
+     619.09,
+     623.31,
+     "Một dấu mốc còn vang vọng trong lịch sử cuộc kháng chiến chống Mỹ, cứu nước.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C10-01",
+     "co": "Đại toàn",
+     "dien": "Từ địa hình Ấp Bắc bay lên bản đồ miền Nam 1963.",
+     "moc": "",
+     "kt": "Map."
+    },
+    {
+     "id": "C10-02",
+     "co": "Cận",
+     "dien": "Đặc tả M113 và trực thăng bất động như hiện vật trưng bày.",
+     "moc": "",
+     "kt": "M113, H-21."
+    },
+    {
+     "id": "C10-03",
+     "co": "Trung",
+     "dien": "Binh sĩ và dân quân tại trận địa sau chiến đấu.",
+     "moc": "",
+     "kt": "Nhân vật."
+    },
+    {
+     "id": "C10-04",
+     "co": "Đại toàn",
+     "dien": "Bản đồ Việt Nam đánh dấu Mỹ Tho, chuyển không gian bảo tàng.",
+     "moc": "",
+     "kt": "Map."
+    },
+    {
+     "id": "C10-05",
+     "co": "Cận",
+     "dien": "Mô hình sa bàn Ấp Bắc xoay nhẹ dưới ánh sáng bảo tàng.",
+     "moc": "",
+     "kt": "Sa bàn."
+    },
+    {
+     "id": "C10-06",
+     "co": "Toàn",
+     "dien": "Hiện tên phim, ngày 2/1/1963 và logo Sử Việt.",
+     "moc": "",
+     "kt": "Overlay."
+    }
+   ]
+  }
+ ]
+}
