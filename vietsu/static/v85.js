@@ -4,7 +4,8 @@
       chia tab theo chuyên mục đã tạo trong CMS. Dữ liệu: GET /api/v6/bai-viet-su (vs_baiviet.py). Nền trống đồng chung (v67.css).
       Bố trí "Tạp chí" (anh Thắng chọn 04/12/2026 trong 3 phương án A Tạp chí / B Lưới thẻ / C Dòng tin):
       bài mới nhất nổi bật ảnh lớn + 2 bài bên + lưới "Bài viết khác"; điện thoại: bài nổi bật + hàng gọn ảnh nhỏ.
-      V8.6: bấm một bài → đọc ngay trong khung nội dung (cột menu trái giữ nguyên), đường dẫn /bai-viet-su/<đường dẫn bài>/,
+      V8.6: bấm một bài → đọc trong cửa sổ (popup) ngay trên trang; nút "Đọc toàn trang" hoặc mở thẳng đường dẫn
+      /bai-viet-su/<đường dẫn bài>/ → đọc trong khung nội dung (cột menu trái giữ nguyên),
       dữ liệu GET /api/v6/bai-viet-su/<đường dẫn bài>; ghi chú + tự liên kết nhân vật/triều đại bằng HLS_NOI_DUNG.trangTri.
    2) Điện thoại (≤ 560 px): thanh dưới giữ 5 mục chính (Dòng thời gian, Hồ Chí Minh, Nhân vật, Không gian, Bảo tàng)
       + nút "Thêm" mở ngăn kéo các mục còn lại (Bài viết sử, Bộ đề ôn Sử, Sách giáo khoa…). Đang ở một mục trong ngăn kéo
@@ -55,7 +56,9 @@ function prepare(){
  // bấm thẻ bài (trong danh sách hoặc "Bài liên quan") → đọc trong khung; Ctrl/⌘/chuột giữa vẫn mở thẻ mới
  view.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('a[data-bai]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-  e.preventDefault();moBai(a.dataset.bai);
+  e.preventDefault();
+  // V8.6: bấm thẻ ở danh sách → đọc dạng cửa sổ (popup) ngay trên trang; trong trang đọc đầy đủ ("Bài liên quan") → mở tại chỗ
+  if(view.classList.contains('vs85-dang-doc')||typeof window.v21OpenCustomModal!=='function')moBai(a.dataset.bai);else moPopup(a.dataset.bai);
  });
 }
 function taiDuLieu(){
@@ -139,7 +142,12 @@ function open(dd){
  try{window.dispatchEvent(new CustomEvent('hls:bai-viet-su',{detail:{}}));}catch(_){}
 }
 /* ---------- Đọc bài trong khung ---------- */
-let soLan=0;
+let soLan=0;const boNho=new Map();
+function layBai(dd){
+ if(!boNho.has(dd))boNho.set(dd,fetch(API+'/'+encodeURIComponent(dd),{cache:'no-cache'})
+  .then(r=>r.status===404?{khong:1}:r.ok?r.json():null).catch(()=>null).then(b=>{if(!b)boNho.delete(dd);return b;}));
+ return boNho.get(dd);
+}
 function moBai(dd){
  dd=String(dd||'').replace(/^\/+|\/+$/g,'');if(!dd)return open();
  if(!hienMuc())return;
@@ -151,7 +159,7 @@ function moBai(dd){
  const loi=t=>{doc.innerHTML='<div class="vs85-trong"><span>'+ICON+'</span><p>'+t+'</p><a href="'+esc(GOC()+'bai-viet-su/')+'" data-vs85-ve>‹ Tất cả bài viết sử</a></div>';
   doc.querySelector('[data-vs85-ve]').onclick=e=>{e.preventDefault();open();};};
  if(!WEB)return loi('Bài viết sử cần kết nối máy chủ Học Lịch Sử.');
- fetch(API+'/'+encodeURIComponent(dd),{cache:'no-cache'}).then(r=>r.status===404?{khong:1}:r.ok?r.json():null).catch(()=>null).then(b=>{
+ layBai(dd).then(b=>{
   if(lan!==soLan)return;   // đã bấm sang bài khác
   if(!b)return loi('Chưa tải được bài viết, vui lòng tải lại trang sau ít phút.');
   if(b.khong)return loi('Không tìm thấy bài viết này. Có thể bài đã được đổi đường dẫn hoặc gỡ xuống.');
@@ -185,6 +193,46 @@ function wrap(){
  }
  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vs-exam-new]'))hide();},true);
  window.addEventListener('hls:bao-tang',hide);
+}
+
+/* ---------- Đọc bài dạng cửa sổ (popup) — cùng khung cửa sổ với hồ sơ nhân vật, triều đại (v21OpenCustomModal) ---------- */
+function thanBai(b,popup){
+ const cm=(b.chuyen_muc||[])[0];
+ return '<div class="vs85-pop">'
+  +'<div class="vs85-meta">'+(popup&&cm?'<b>'+esc(cm.ten)+'</b>':'')+'<span>'+esc(b.ngay)+'</span><span>'+(+b.phut_doc||1)+' phút đọc</span>'+(b.tac_gia?'<span>'+esc(b.tac_gia)+'</span>':'')+'</div>'
+  +(b.anh?'<img class="vs85-doc-anh" src="'+esc(b.anh)+'" alt="'+esc(b.tieu_de)+'">':'')
+  +(b.tom_tat?'<p class="vs85-doc-lede">'+esc(b.tom_tat)+'</p>':'')
+  +'<div class="hls-bai vs85-doc-bai"></div>'
+  +((b.the||[]).length?'<div class="vs85-doc-the">'+b.the.map(t=>'<span>#'+esc(t)+'</span>').join('')+'</div>':'')
+  +'</div>';
+}
+function moPopup(dd){
+ const lan=++soLan;
+ const mo=(tieu,than)=>{window.v21OpenCustomModal('BÀI VIẾT SỬ',tieu,than);};
+ if(!WEB)return moBai(dd);
+ mo('Đang tải bài viết…','<div class="vs85-cho">Đang tải bài viết…</div>');
+ // địa chỉ trỏ tới bài (chia sẻ được); đóng cửa sổ → v59-duong-dan.js đặt lại về /bai-viet-su/
+ try{const u=GOC()+'bai-viet-su/'+encodeURIComponent(dd)+'/';if(location.pathname!==u)history.pushState({hls:'bai-viet-su/'+dd+'/'},'',u);}catch(_){}
+ layBai(dd).then(b=>{
+  if(lan!==soLan)return;
+  const ov=$('overlay');if(!ov||!ov.classList.contains('show'))return;   // đã đóng trước khi tải xong
+  if(!b||b.khong){mo('Bài viết sử','<div class="vs85-trong"><span>'+ICON+'</span><p>'+(b?'Không tìm thấy bài viết này.':'Chưa tải được bài viết, vui lòng thử lại sau ít phút.')+'</p></div>');return;}
+  const cm=(b.chuyen_muc||[])[0];
+  mo(b.tieu_de,thanBai(b,true)
+   +'<div class="vs85-doc-cuoi"><button type="button" class="vs85-ve" data-vs85-toan>Đọc toàn trang ›</button>'
+   +(cm?'<button type="button" class="vs85-chia" data-vs85-cm="'+esc(cm.duong_dan)+'">Bài cùng chuyên mục: '+esc(cm.ten)+'</button>':'')+'</div>'
+   +((b.lien_quan||[]).length?'<h2 class="vs85-nhom">Bài liên quan</h2><div class="vs85-pop-lq">'+b.lien_quan.map(x=>'<button type="button" data-vs85-bai="'+esc(x.duong_dan)+'">'+esc(x.tieu_de)+'<small>'+esc(x.ngay)+'</small></button>').join('')+'</div>':''));
+  const mt=$('modtype');if(mt&&cm)mt.textContent='BÀI VIẾT SỬ · '+cm.ten.toUpperCase();
+  const body=$('modalbody'),than=body&&body.querySelector('.vs85-doc-bai');
+  if(than){than.innerHTML=b.noi_dung||'';try{window.HLS_NOI_DUNG&&window.HLS_NOI_DUNG.trangTri(than,'');}catch(e){console.warn(e);}}
+  if(body){
+   body.scrollTop=0;
+   const dong=()=>{if(typeof window.closeModal==='function')window.closeModal();};
+   const t=body.querySelector('[data-vs85-toan]');if(t)t.onclick=()=>{dong();moBai(dd);};
+   const c=body.querySelector('[data-vs85-cm]');if(c)c.onclick=()=>{dong();tab=c.dataset.vs85Cm;open();};
+   body.querySelectorAll('[data-vs85-bai]').forEach(x=>x.onclick=()=>moPopup(x.dataset.vs85Bai));
+  }
+ });
 }
 
 /* ---------- Menu điện thoại: 5 mục chính + "Thêm" ---------- */

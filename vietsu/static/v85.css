@@ -123,6 +123,17 @@ body.theme-light :is(.vs85-ve,.vs85-doc-cm){color:#a0702f}
  .vs85-lq{grid-template-columns:1fr}
 }
 
+/* V8.6: đọc dạng cửa sổ (khung #overlay chung của trang) */
+.vs85-pop{max-width:780px;margin:0 auto}
+.vs85-pop>.vs85-meta{margin:2px 0 14px;font-size:13px}
+#modalbody .vs85-doc-cuoi,#modalbody .vs85-nhom{max-width:780px;margin-left:auto;margin-right:auto}
+#modalbody .vs85-doc-cuoi{margin-top:24px}
+.vs85-pop-lq{display:flex;flex-direction:column;gap:8px;max-width:780px;margin:0 auto 10px}
+.vs85-pop-lq button{display:flex;justify-content:space-between;gap:12px;align-items:baseline;text-align:left;font:inherit;font-weight:700;font-size:15px;color:inherit;
+ background:var(--panel);border:1px solid var(--edge);border-radius:12px;padding:11px 14px;cursor:pointer}
+.vs85-pop-lq button:hover{border-color:var(--gold,#d6b16a)}
+.vs85-pop-lq small{flex:none;font-weight:500;font-size:12px;color:var(--muted)}
+
 /* ---------- Menu điện thoại gọn: 5 mục chính + "Thêm" ---------- */
 #mobileMore{display:none!important}
 html.vs85-gon .mobile-sections>button.vs85-ngoai{display:none!important}
