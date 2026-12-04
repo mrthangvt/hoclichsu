@@ -91,6 +91,38 @@ body.theme-light .vs85-tabs button.on small{background:rgba(255,248,236,.22);col
 
 }
 
+/* ---------- V8.6: đọc bài trong khung nội dung ---------- */
+#vs85Articles.vs85-dang-doc>:is(.vs85-head,.vs85-tabs,.vs85-ds){display:none!important}
+.vs85-doc[hidden]{display:none!important}
+.vs85-doc{display:block;max-width:820px;margin:0 auto}
+.vs85-ve{display:inline-flex;align-items:center;gap:4px;font-size:13.5px;font-weight:700;color:var(--gold,#d6b16a);text-decoration:none;
+ padding:6px 12px;border:1px solid var(--edge);border-radius:999px;background:var(--panel)}
+.vs85-ve:hover{border-color:var(--gold,#d6b16a)}
+.vs85-doc-dau{margin:22px 0 16px}
+.vs85-doc-cm{font:inherit;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold,#d6b16a);background:none;border:0;padding:0;cursor:pointer}
+.vs85-doc-dau h1{font-size:clamp(26px,3.4vw,40px)!important;line-height:1.22!important;margin:8px 0 10px!important;text-wrap:balance;font-weight:800}
+.vs85-doc-dau .vs85-meta{font-size:13px}
+.vs85-doc-anh{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:16px;margin:4px 0 18px;border:1px solid var(--edge)}
+.vs85-doc-lede{font-size:18px!important;line-height:1.7!important;font-weight:600;margin:0 0 10px;color:inherit;opacity:.92}
+.vs85-doc-bai{font-size:17px!important;line-height:1.85!important}
+.vs85-doc-the{display:flex;flex-wrap:wrap;gap:6px;margin:22px 0 0}
+.vs85-doc-the span{font-size:12.5px;padding:3px 10px;border-radius:999px;border:1px solid var(--edge);color:var(--muted)}
+.vs85-doc-cuoi{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:26px 0 6px;padding-top:18px;border-top:1px solid var(--edge)}
+.vs85-chia{font:inherit;font-size:13.5px;font-weight:700;color:inherit;background:var(--panel);border:1px solid var(--edge);border-radius:999px;padding:6px 14px;cursor:pointer}
+.vs85-chia:hover{border-color:var(--gold,#d6b16a)}
+.vs85-lq{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+.vs85-lq .vs85-tom{display:none}
+.crumb a[data-vs85-ds]{color:inherit!important;text-decoration:none!important}
+.crumb a[data-vs85-ds]:hover{text-decoration:underline!important}
+body.theme-light :is(.vs85-ve,.vs85-doc-cm){color:#a0702f}
+@media (max-width:700px){
+ .vs85-doc-dau{margin:16px 0 12px}
+ .vs85-doc-anh{border-radius:12px;margin-bottom:14px}
+ .vs85-doc-lede{font-size:16.5px!important}
+ .vs85-doc-bai{font-size:16px!important;line-height:1.8!important}
+ .vs85-lq{grid-template-columns:1fr}
+}
+
 /* ---------- Menu điện thoại gọn: 5 mục chính + "Thêm" ---------- */
 #mobileMore{display:none!important}
 html.vs85-gon .mobile-sections>button.vs85-ngoai{display:none!important}

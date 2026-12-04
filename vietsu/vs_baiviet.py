@@ -472,3 +472,27 @@ def bai_viet_su():
                     "phut_doc": max(1, round(len(chu.split()) / 220)), "chuyen_muc": cm})
     return JSONResponse({"chuyen_muc": [{**dict(c), "so_bai": dem.get(c["duong_dan"], 0)} for c in cms], "bai": bai},
                         headers={"Cache-Control": "public, max-age=120"})
+
+
+@router.get("/api/v6/bai-viet-su/{dd}")
+def mot_bai_viet_su(dd: str):
+    """Công khai (V8.6): một bài đã xuất bản để đọc ngay trong trang chính (mục Bài viết sử, cột menu bên trái giữ nguyên).
+    Nội dung đã làm sạch (lam_sach); ghi chú và tự liên kết do trình duyệt làm (HLS_NOI_DUNG.trangTri, v60-cms.js)."""
+    r = tim_bai_cong_khai(dd)
+    if not r:
+        raise HTTPException(404, "Không có bài viết này.")
+    with db() as con:
+        cms = con.execute("SELECT m.ten, m.duong_dan FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id WHERE c.bai_id=?", (r["id"],)).fetchall()
+        lq = con.execute(f"""SELECT DISTINCT b.tieu_de, b.duong_dan, b.anh_dai_dien, b.xuat_ban_luc FROM bai_viet b JOIN bai_viet_cm c ON c.bai_id=b.id
+                             WHERE {_cong_khai_dk()} AND b.id<>? AND c.cm_id IN (SELECT cm_id FROM bai_viet_cm WHERE bai_id=?)
+                             ORDER BY b.xuat_ban_luc DESC LIMIT 3""", (now(), r["id"], r["id"])).fetchall()
+    chu = chu_tron(r["noi_dung"])
+    nho = lambda a: a.replace(".webp", "-480.webp") if (a or "").startswith("/static/uploads/thu-vien/") and not a.endswith("-480.webp") else (a or "")
+    return JSONResponse({
+        "tieu_de": r["tieu_de"], "duong_dan": r["duong_dan"], "tom_tat": r["tom_tat"] or "", "tac_gia": r["tac_gia"] or "",
+        "ngay": _ngay(r["xuat_ban_luc"]) or _ngay(r["sua_luc"]), "anh": r["anh_dai_dien"] or "",
+        "phut_doc": max(1, round(len(chu.split()) / 220)), "noi_dung": lam_sach(r["noi_dung"]),
+        "the": json.loads(r["the"] or "[]"), "chuyen_muc": [dict(c) for c in cms],
+        "seo_tieu_de": r["seo_tieu_de"] or "", "mo_ta": r["seo_mo_ta"] or r["tom_tat"] or chu[:160],
+        "lien_quan": [{"tieu_de": x["tieu_de"], "duong_dan": x["duong_dan"], "anh_nho": nho(x["anh_dai_dien"]), "ngay": _ngay(x["xuat_ban_luc"])} for x in lq],
+    }, headers={"Cache-Control": "public, max-age=120"})

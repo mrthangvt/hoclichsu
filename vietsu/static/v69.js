@@ -30,7 +30,7 @@ const TEN='Học Lịch Sử',DUONG0=location.pathname;
 const OG=(document.querySelector('meta[property="og:title"]')||{}).content||'';
 const TEN_MUC={'dong-thoi-gian-su-viet':'Dòng thời gian sử Việt','nhan-vat-lich-su':'Nhân vật lịch sử','su-kien':'Sự kiện lịch sử',
  'chu-tich-ho-chi-minh':'Chủ tịch Hồ Chí Minh','khong-gian-lich-su':'Không gian lịch sử 3D','bao-tang-quan-su':'Bảo tàng quân sự',
- 'sach-giao-khoa-lich-su':'Sách giáo khoa Lịch sử','bo-de-on-su':'Bộ đề ôn Sử'};
+ 'sach-giao-khoa-lich-su':'Sách giáo khoa Lịch sử','bo-de-on-su':'Bộ đề ôn Sử','bai-viet-su':'Bài viết sử'};
 let hen=0;
 function datTieuDe(){
  hen=0;
@@ -39,6 +39,8 @@ function datTieuDe(){
  const ov=document.getElementById('overlay'),t=document.getElementById('modtitle');
  let ten='';
  if(ov&&ov.classList.contains('show')&&t){const n=t.querySelector('.v31-modal-name');ten=(n||t).textContent.replace(/\s+/g,' ').trim();}
+ // V8.6: đang đọc một bài trong mục Bài viết sử (v85.js) → tiêu đề bài
+ if(!ten){const h=document.querySelector('#vs85Articles.vs85-dang-doc:not([hidden]) .vs85-doc-dau h1');if(h)ten=h.textContent.trim();}
  if(!ten){const m=p.slice(goc.length).split('/')[0];ten=TEN_MUC[m]||'';}
  const moi=ten?ten+' – '+TEN:TEN+' – Dòng thời gian lịch sử Việt Nam và thế giới';
  if(document.title!==moi)document.title=moi;
