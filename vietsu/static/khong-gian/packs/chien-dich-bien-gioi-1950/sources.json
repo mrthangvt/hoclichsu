@@ -1,0 +1,85 @@
+{
+ "reconstruction": "Tái dựng mô phỏng; mốc ngày theo nguồn (16/9 nổ súng Đông Khê, 18/9 làm chủ Đông Khê, 3 – 8/10 Cốc Xá – 477, 14/10 kết thúc), vị trí, đội hình, số lượng là MINH HOẠ trừ khi ghi nguồn. Số liệu kết quả (hơn 8.000 quân bị loại khỏi vòng chiến đấu, hàng nghìn bị bắt) là tổng kết phía Việt Nam (S01, S02).",
+ "sources": [
+  {
+   "id": "S01",
+   "title": "Báo QĐND — Chiến dịch Biên giới (16/9 – 14/10/1950): Bước ngoặt cuộc kháng chiến",
+   "url": "https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/lich-su-quan-doi-nhan-dan-viet-nam/chien-dich-bien-gioi-16-9-14-10-1950-buoc-ngoat-cuoc-khang-chien-796808",
+   "used_for": "chiến dịch 16/9 – 14/10/1950, mục tiêu, kết quả"
+  },
+  {
+   "id": "S02",
+   "title": "Báo QĐND — Bộ Tổng Tham mưu chỉ đạo tác chiến trong Chiến dịch Biên giới 1950",
+   "url": "https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/bo-tong-tham-muu-chi-dao-tac-chien-trong-chien-dich-bien-gioi-1950-mot-so-bai-hoc-kinh-nghiem-lon-640249",
+   "used_for": "Bộ Tổng Tham mưu chỉ đạo tác chiến; số liệu tổng kết"
+  },
+  {
+   "id": "S03",
+   "title": "Báo QĐND, Lịch sử Hậu cần — Tổng cục Cung cấp trong Chiến dịch Biên giới",
+   "url": "https://hc.qdnd.vn/lich-su-hau-can/tong-cuc-cung-cap-trong-chien-dich-bien-gioi-481907",
+   "used_for": "Tổng cục Cung cấp, dân công, hậu cần (Trần Đăng Ninh)"
+  },
+  {
+   "id": "S04",
+   "title": "Báo QĐND — Nghệ thuật chỉ đạo chiến lược của Đảng trong Chiến dịch Biên giới",
+   "url": "https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/nghe-thuat-chi-dao-chien-luoc-cua-dang-trong-chien-dich-bien-gioi-744062",
+   "used_for": "chọn Đông Khê làm điểm đột phá; chỉ đạo chiến lược"
+  },
+  {
+   "id": "S05",
+   "title": "Báo QĐND — Nghệ thuật đánh điểm, diệt viện trong Chiến dịch Biên giới",
+   "url": "https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/nghe-thuat-danh-diem-diet-vien-trong-chien-dich-bien-gioi-793023",
+   "used_for": "nghệ thuật đánh điểm, diệt viện; trận Đông Khê 16 – 18/9"
+  },
+  {
+   "id": "S06",
+   "title": "Báo QĐND — Trận then chốt tạo đà đánh điểm, diệt viện",
+   "url": "https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/tran-then-chot-tao-da-danh-diem-diet-vien-qua-chien-dich-bien-gioi-592243",
+   "used_for": "trận then chốt Cốc Xá – 477"
+  },
+  {
+   "id": "S07",
+   "title": "Báo QĐND — Sự trưởng thành vượt bậc của quân đội ta",
+   "url": "https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/lich-su-quan-doi-nhan-dan-viet-nam/su-truong-thanh-vuot-bac-cua-quan-doi-ta-807945",
+   "used_for": "sự trưởng thành của quân đội; binh đoàn Le Page, Charton"
+  },
+  {
+   "id": "S08",
+   "title": "Báo QĐND — Chiến thuật vận động tiến công trong trận Cốc Xá – điểm cao 477",
+   "url": "https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/chien-thuat-van-dong-tien-cong-trong-tran-coc-xa-diem-cao-477-1017920",
+   "used_for": "chiến thuật vận động tiến công Cốc Xá – điểm cao 477 (3 – 8/10)"
+  },
+  {
+   "id": "S09",
+   "title": "Báo QĐND — Tổng cục Cung cấp trong Chiến dịch Biên giới",
+   "url": "https://hc.qdnd.vn/lich-su-hau-can/tong-cuc-cung-cap-trong-chien-dich-bien-gioi-481907",
+   "used_for": "cung cấp, vận tải chiến dịch"
+  },
+  {
+   "id": "M1",
+   "title": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org",
+   "used_for": "sông, đường (QL4A ≈ Đường số 4), bản hôm nay — © OpenStreetMap contributors (ODbL)"
+  },
+  {
+   "id": "M2",
+   "title": "AWS Terrain Tiles (Terrarium)",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used_for": "độ cao"
+  },
+  {
+   "id": "D1",
+   "title": "Địa điểm Chiến thắng Biên giới 1950 (Nà Lạn, xã Đức Long, Thạch An, Cao Bằng) — di tích quốc gia đặc biệt",
+   "url": "https://en.qdnd.vn/politics/news/pm-pays-tribute-to-president-ho-chi-minh-in-cao-bang-574462",
+   "used_for": "đài quan sát Nà Lạn ở xã Đức Long, huyện Thạch An"
+  }
+ ],
+ "viTri": {
+  "Cứ điểm Đông Khê": "Thị trấn Đông Khê 22,4295 B · 106,4317 Đ (OSM). Đồn chính đặt trên đồi ~480 m sát bắc thị trấn; ba vị trí phụ \"Yên Ngựa\", \"Phìa Khóa\", \"Cạm Phầy\" đặt trên các đồi quanh (chọn theo độ cao địa hình) — tên theo tư liệu phía Việt Nam, VỊ TRÍ MINH HOẠ, cần sơ đồ cứ điểm để chốt.",
+  "Đài quan sát Nà Lạn": "ƯỚC LƯỢNG 22,408 B · 106,464 Đ (xã Đức Long, đông nam Đông Khê; D1).",
+  "Thung lũng Cốc Xá, điểm cao 477": "ƯỚC LƯỢNG: Cốc Xá 22,400 B · 106,371 Đ (thung lũng ~250 m, tây nam Đông Khê); điểm cao 477 = đỉnh 475 m (DEM) tại 22,3929 B · 106,3443 Đ — chưa đối chiếu bản đồ lịch sử.",
+  "Nậm Nàng, đường mòn Quang Liệt": "ƯỚC LƯỢNG: điểm rời Đường số 4 cách Đông Khê ~10 km về phía Cao Bằng (22,4997 B · 106,3855 Đ); đường mòn xuống phía nam tới điểm cao 477 vẽ MINH HOẠ.",
+  "Na Pá": "ƯỚC LƯỢNG 22,385 B · 106,430 Đ trên Đường số 4 nam Đông Khê.",
+  "Sở chỉ huy chiến dịch, kho, trạm quân y, bãi tập, trận địa sơn pháo, cầu tạm": "MINH HOẠ quanh Đông Khê, không theo toạ độ thật."
+ }
+}

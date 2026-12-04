@@ -1,0 +1,10 @@
+import { createRequire } from 'module';
+const R = createRequire('/home/claude/.npm-global/lib/node_modules/@gltf-transform/cli/package.json');
+const { NodeIO } = R('@gltf-transform/core'), { ALL_EXTENSIONS } = R('@gltf-transform/extensions'), { dequantize } = R('@gltf-transform/functions');
+const { MeshoptDecoder } = R('meshoptimizer'); const draco3d = R('draco3dgltf');
+await MeshoptDecoder.ready;
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({ 'meshopt.decoder': MeshoptDecoder, 'draco3d.decoder': await draco3d.createDecoderModule() });
+const doc = await io.read(process.argv[2]);
+await doc.transform(dequantize());
+for (const e of doc.getRoot().listExtensionsUsed()) if (['EXT_meshopt_compression', 'KHR_mesh_quantization', 'KHR_draco_mesh_compression','EXT_texture_webp'].includes(e.extensionName)) e.dispose();
+await io.write(process.argv[3], doc); console.log('xong', process.argv[3]);

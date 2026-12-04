@@ -25,7 +25,8 @@ for pb in arm.pose.bones: pb.matrix_basis = Matrix()
 bpy.context.view_layer.update()
 mes = [o for o in bpy.data.objects if o.type == 'MESH' and any(m.type == 'ARMATURE' for m in o.modifiers)]   # thân có trọng số xương
 mes.sort(key=lambda o: -len(o.data.polygons)); me_o = mes[0]
-if os.environ.get('KHONG_SUNG') == '1':                                        # lính không cầm súng (kíp thao tác tên lửa, ĐBP trên không 26/11): bỏ súng gắn vào xương
+SUNG_CAM = os.environ.get('SUNG_CAM', '')                                     # V2 (Biên Giới 1950, anh Thắng 04/12): súng đặt theo hai bàn tay từng khung như sa bàn ĐBP (holdMAT) thay cho súng gắn cứng vào xương
+if os.environ.get('KHONG_SUNG') == '1' or SUNG_CAM:                                        # lính không cầm súng (kíp thao tác tên lửa, ĐBP trên không 26/11): bỏ súng gắn vào xương
     for o in list(bpy.data.objects):
         if o.type == 'MESH' and o.parent == arm and o.parent_type == 'BONE': bpy.data.objects.remove(o, do_unlink=True)
 PHU = []; PHU_U = float(os.environ.get('PHU_U', 264))                        # cột màu của đồ gắn xương trên dải phụ 64 px: 264 súng (gỗ sẫm), 232 cán tre / bao tải
@@ -106,6 +107,21 @@ for p in me.polygons:
         v = me.loops[li].vertex_index; u = tuple(round(c, 5) for c in uvl[li].uv); k = (v, u)
         if k not in key: key[k] = len(vid); vid.append(v); uv.append((u[0], u[1]))   # three: TextureLoader flipY → v Blender dùng thẳng
         idx.append(key[k])
+if SUNG_CAM:                                                                    # lưới súng (hệ súng: +X mũi, +Y nóc, +Z bên phải, gốc ở chỗ tay phải nắm) — ghép sau, đỉnh riêng, màu ở dải phụ
+    _sj = json.load(open(SUNG_CAM)); _sp = []; _su = []; _sn = []                 # nhóm: 'sung' (mặc định); đồ dân công: 'hop' (hòm vác vai), 'ganh' (đòn gánh hai hòm)
+    for _ph in _sj:
+        _p = np.array(_ph['p'], np.float64).reshape(-1, 3); _sp.append(_p); _sn += [_ph.get('nhom', 'sung')] * len(_p)
+        _x0 = {'thep': 290, 'go': 306, 'hom': 322, 'tre': 232}.get(_ph.get('mau', ''), 264)
+        if _ph.get('mau') == 'hai':                                             # súng trường: nòng thép trên, báng gỗ dưới (theo tâm tam giác)
+            _c = _p.reshape(-1, 3, 3).mean(1); _t = (_c[:, 1] > 0.035) & (_c[:, 0] > 0.12)
+            _su += [(290 if t_ else 306) for t_ in _t for _ in range(3)]
+        else: _su += [_x0] * len(_p)
+    SG = np.concatenate(_sp) * float(os.environ.get('SUNG_TL', '1')); n0 = len(vid) + 0
+    for i_ in range(len(SG)): idx.append(len(uv)); uv.append((_su[i_] / 512, 32 / 576))
+    _T = SG.reshape(-1, 3, 3); SGN = np.repeat(np.cross(_T[:, 1] - _T[:, 0], _T[:, 2] - _T[:, 0]), 3, 0); SGN /= np.linalg.norm(SGN, axis=1, keepdims=True) + 1e-12
+    SUNG_K = float(os.environ.get('SUNG_NGHIENG', '0.7'))
+    SG_N = np.array(_sn)
+SUNG_DANG = dict(x.split(':') for x in os.environ.get('SUNG_DANG', '').split(',') if ':' in x); DANG_HT = ['']
 vid = np.array(vid); print('tam giác', len(idx) // 3, 'đỉnh', len(vid), '(gốc', tri0, ')')
 # ảnh màu: ảnh đầu tiên của vật liệu
 img = next((n.image for m in me.materials if m and m.use_nodes for n in m.node_tree.nodes if n.type == 'TEX_IMAGE' and n.image), None)
@@ -114,6 +130,8 @@ if img:
     if True:
         A = np.array(img.pixels[:], np.float32).reshape(512, 512, 4); S = np.zeros((64, 512, 4), np.float32); S[..., 3] = 1
         S[:, 248:280] = (0.16, 0.13, 0.1, 1)                                                                   # súng: gỗ sẫm, thép
+        S[:, 284:298] = (0.20, 0.20, 0.19, 1); S[:, 300:314] = (0.30, 0.17, 0.08, 1)                          # súng cầm tay (SUNG_CAM): thép xám, gỗ báng
+        S[:, 316:328] = (0.30, 0.31, 0.19, 1)                                                                   # hòm đạn xanh ô liu (đồ dân công)
         yy, xx = np.mgrid[0:64, 0:512]
         S[(xx < 96) & (yy >= 32)] = (0.80, 0.08, 0.10, 1); S[(xx < 96) & (yy < 32)] = (0.05, 0.28, 0.72, 1)        # đỏ trên, xanh dưới (hàng 0 = đáy)
         ang = np.arctan2(yy - 32, xx - 48); rr = np.hypot(xx - 48, yy - 32)
@@ -131,7 +149,29 @@ sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
 def khung():
     dg.update(); ev = me_o.evaluated_get(dg); m = ev.to_mesh(); W = me_o.matrix_world
     P = np.array([W @ v.co for v in m.vertices]); N = np.array([(W.to_3x3() @ v.normal).normalized() for v in m.vertices]); ev.to_mesh_clear()
-    return P[vid], N[vid]
+    if not SUNG_CAM: return P[vid], N[vid]
+    Mw = arm.matrix_world; bn = lambda t: np.array(Mw @ arm.pose.bones['mixamorig:' + t].head)
+    R, RI, L, LI = bn('RightHand'), bn('RightHandIndex1'), bn('LeftHand'), bn('LeftHandIndex1')
+    g = R + (RI - R) * 0.6; Lc = L + (LI - L) * 0.5; f = Lc - g; dl = np.linalg.norm(f)
+    up_ = np.array([0, 0, 1.0]); vai = bn('LeftShoulder') - bn('RightShoulder'); vai[2] = 0
+    fw = np.cross(vai, up_); fw /= np.linalg.norm(fw) + 1e-9; tr = np.cross(up_, fw)       # mặt và bên trái theo vai (động tác quỳ, nằm có thể xoay thân khỏi gốc)
+    dang = SUNG_DANG.get(DANG_HT[0], 'ngam')
+    if dang in ('an', 'vai', 'ganh'):                                                  # đồ dân công đặt trên vai; nhóm khác thu về một điểm (ẩn)
+        nb = {'vai': 'hop', 'ganh': 'ganh'}.get(dang); co = bn('RightArm') * 0.7 + bn('Neck') * 0.3
+        g = co + up_ * (0.03 if dang == 'vai' else 0.01) + tr * (0.03 if dang == 'vai' else 0.05); M = np.stack([fw, up_, np.cross(fw, up_)], 1)
+        Q = SG @ M.T + g; Q[SG_N != nb] = g
+        return np.concatenate([P[vid], Q]), np.concatenate([N[vid], SGN @ M.T])
+    if dang == 'mang': f = tr * 0.55 + up_ * 0.8 + fw * 0.3                          # mang súng chéo trước ngực, mũi chếch lên vai trái
+    elif dang == 'thap': f = fw + tr * 0.45 + up_ * 0.35                             # chạy: súng chếch trước, mũi hơi ngẩng
+    elif dang == 'thang': f = up_ + fw * 0.15                                        # ngồi nghỉ: súng dựng đứng
+    elif dang == 'lung': g = bn('Spine2') - fw * 0.2; f = tr * 0.55 + up_ * 0.8      # khoác súng sau lưng (kéo, đẩy, khiêng)
+    elif dang == 'xuong': f = fw * 0.5 + tr * 0.3 - up_ * 0.8                        # xách súng chúc mũi xuống
+    elif 0.1 < dl < 0.78 and (f / dl) @ fw > -0.2: f = f / dl + fw * SUNG_K        # ngắm, bắn: theo hai bàn tay
+    else: f = fw + np.array([0, 0, -0.12])
+    f /= np.linalg.norm(f); u = np.array([0, 0, 1.0]) - f * f[2]
+    if u @ u < 0.03: u = fw - f * (fw @ f)
+    u /= np.linalg.norm(u); z = np.cross(f, u); M = np.stack([f, u, z], 1)
+    return np.concatenate([P[vid], SG @ M.T + g]), np.concatenate([N[vid], SGN @ M.T])
 # chiều cao: theo tư thế nghỉ
 P0, _ = khung()
 A1 = bpy.data.actions.get(CLIP[0][1])                                           # đo chiều cao theo khung đầu của động tác đầu (đứng): có mẫu (dân SG) động tác co giãn khác tư thế nghỉ
@@ -146,6 +186,7 @@ q = 0.001; clips = {}
 for ten, act, n, once in CLIP:
     A = bpy.data.actions.get(act)
     if not A: print('thiếu động tác', act); continue
+    DANG_HT[0] = ten
     arm.animation_data.action = A
     try:
         if not arm.animation_data.action_slot and len(A.slots): arm.animation_data.action_slot = A.slots[0]
@@ -161,6 +202,7 @@ for ten, act, n, once in CLIP:
             im = Image.new('RGB', (240, 240), 'white'); dd = ImageDraw.Draw(im); U2 = np.array(uv)
             for i_, p_ in enumerate(X[::3]): dd.point((120 + p_[2] * 100, 220 - p_[1] * 100), fill='red' if U2[i_ * 3][1] < 64 / 576 else 'black')
             im.save(os.environ['SOI'] + '-' + ten + '.png')
+        if os.environ.get('XEM') and f == fs[0]: np.savez(os.environ['XEM'] + '-' + ten + '.npz', X=X, N=Nn, idx=np.array(idx), uv=np.array(uv))
         XS.append(X); pos.append(base64.b64encode(np.round(X / q).astype(np.int16).tobytes()).decode())
         nor.append(base64.b64encode(np.clip(np.round(Nn * 127), -127, 127).astype(np.int8).tobytes()).decode())
     dur = max(0.2, (f1 - f0) / 24.0)
