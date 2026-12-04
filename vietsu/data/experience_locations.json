@@ -138,5 +138,25 @@
     "year": 1963,
     "category": "Trận đánh – sa bàn",
     "source_note": "Vị trí đại diện: ấp Bắc, xã Tân Phú (huyện Cai Lậy, Tiền Giang); vị trí Tân Thới, bãi đổ quân Mỹ Thành và các điểm khác trong sa bàn là ước lượng."
+  },
+  {
+    "id": "chien-dich-bien-gioi-1950",
+    "kind": "battle",
+    "lat": 22.4295,
+    "lon": 106.4317,
+    "name": "Đông Khê – Biên Giới",
+    "year": 1950,
+    "category": "Chiến dịch – sa bàn",
+    "source_note": "Vị trí đại diện: thị trấn Đông Khê (Thạch An, Cao Bằng), trận mở màn; vị trí cứ điểm phụ, Cốc Xá, điểm cao 477 và các điểm khác trong sa bàn là ước lượng."
+  },
+  {
+    "id": "chien-dich-binh-gia-1964",
+    "kind": "battle",
+    "lat": 10.646,
+    "lon": 107.2856,
+    "name": "Bình Giã",
+    "year": 1964,
+    "category": "Chiến dịch – sa bàn",
+    "source_note": "Vị trí đại diện: khu dân cư Bình Giã (Châu Đức, Bà Rịa – Vũng Tàu); vị trí ấp chiến lược, đồn, bãi đáp, Quảng Giới trong sa bàn là ước lượng."
   }
 ]
