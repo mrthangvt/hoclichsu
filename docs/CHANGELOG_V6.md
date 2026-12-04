@@ -540,3 +540,15 @@ Theo yêu cầu chủ dự án: thêm nơi chứa các bài viết nằm ngoài 
 - **Menu điện thoại (≤ 560 px)**: 5 mục chính + nút "Thêm" (chấm đỏ tới lần mở đầu tiên) mở ngăn kéo từ dưới lên (vuốt xuống / chạm nền / Esc để đóng) với các mục còn lại kèm mô tả ngắn. Nút gốc vẫn nằm trong thanh (ẩn bằng CSS) nên v52/v54/v59-duong-dan/v60-cms vẫn dùng được; mục ẩn trong CMS không hiện trong ngăn kéo; máy rộng hơn 560 px vẫn hiện đủ các mục.
 - Đường dẫn `/bai-viet-su/`: v59-duong-dan.js (MUC + sự kiện `hls:bai-viet-su`), build_v59.py (base, chống nháy, chân trang), build_seo.py (trang chuyên mục + 404), build_duong_dan.py (404).
 - CMS › Thanh menu: thêm mục `articles` (vs_noidung.py, quan-tri.js, v60-cms.js).
+
+## V8.6 (04/12/2026, nhánh `claude/doc-bai-trong-khung`) — Đọc bài viết sử trong khung nội dung
+
+Theo yêu cầu chủ dự án: bấm bài trong mục Bài viết sử thì bài vẫn nằm trong khung nội dung, cột menu bên trái như các trang khác.
+
+- `static/v85.js`: thẻ bài trỏ tới `bai-viet-su/<đường dẫn>/`; bấm (không giữ Ctrl/⌘) thì đọc ngay trong `#vs85Articles` (ẩn đầu mục, tab, danh sách): nút "‹ Bài viết sử", chuyên mục (bấm → danh sách tab đó), tiêu đề, ngày, phút đọc, tác giả, ảnh đại diện, tóm tắt, nội dung (`.hls-bai`, ghi chú + tự liên kết qua `HLS_NOI_DUNG.trangTri`), thẻ, nút Chia sẻ, "Bài liên quan". Breadcrumb: HỌC LỊCH SỬ / Bài viết sử / <tên bài>.
+- API công khai `GET /api/v6/bai-viet-su/{dd}` (vs_baiviet.py): bài đã xuất bản, nội dung đã làm sạch, chuyên mục, thẻ, 3 bài liên quan; 404 nếu không có.
+- `static/v59-duong-dan.js`: `dinhTuyen` truyền đường dẫn cho `MUC[...].mo(duong)`; `bai-viet-su/<bài>/` mở đúng bài; sự kiện `hls:bai-viet-su` mang `detail.bai` để đặt địa chỉ; đóng hồ sơ mở từ bài thì địa chỉ trở về bài.
+- `static/v69.js`: tiêu đề tab = tên bài khi đang đọc, "Bài viết sử – Học Lịch Sử" ở danh sách.
+- `/bai-viet/<đường dẫn>` (máy chủ dựng, có schema Article) giữ nguyên cho công cụ tìm kiếm và liên kết đã chia sẻ.
+- Đọc dạng cửa sổ (theo yêu cầu bổ sung): bấm thẻ bài ở danh sách → bài mở trong khung cửa sổ chung của trang (`v21OpenCustomModal`, cùng kiểu hồ sơ nhân vật; Vừa/Rộng/Full, Chia sẻ), địa chỉ đổi thành `bai-viet-su/<bài>/`, đóng cửa sổ hoặc Quay lại → về danh sách. Cuối cửa sổ: "Đọc toàn trang ›", "Bài cùng chuyên mục", Bài liên quan (mở tiếp trong cửa sổ). Bài đã tải được nhớ lại (không gọi API lần hai).
+- Tên người viết (theo yêu cầu): `ten_tac_gia()` trong vs_baiviet.py — bài do tài khoản **Quản trị** viết hiện "Học Lịch Sử" (schema Article: Organization), bài của Biên tập/thành viên hiện tên của họ, bài không rõ người viết hiện "Học Lịch Sử". Áp cho trang đọc trong app, cửa sổ, `/api/v6/bai-viet-su*` và trang `/bai-viet/<đường dẫn>`; không sửa dữ liệu đã lưu (10 bài SEO đăng bằng tài khoản anh Thắng hiện "Học Lịch Sử").

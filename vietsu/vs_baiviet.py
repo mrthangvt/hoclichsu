@@ -332,6 +332,20 @@ article blockquote{border-left:4px solid #c9a35a;margin:1.2em 0;padding:.3em 1em
 """
 
 
+TEN_TRANG = "Học Lịch Sử"
+
+
+def ten_tac_gia(con, r) -> str:
+    """Tên hiện trên bài (V8.6, theo yêu cầu chủ dự án): bài do tài khoản Quản trị viết → "Học Lịch Sử";
+    người khác (Biên tập, thành viên) → tên/nick của họ; bài không rõ người viết → "Học Lịch Sử"."""
+    tk = None
+    if r["tac_gia_id"]:
+        tk = con.execute("SELECT vai_tro FROM tai_khoan WHERE id=?", (r["tac_gia_id"],)).fetchone()
+    if tk and tk["vai_tro"] == "quan-tri":
+        return TEN_TRANG
+    return (r["tac_gia"] or "").strip() or TEN_TRANG
+
+
 def _ngay(s: str) -> str:
     try:
         return datetime.fromisoformat(s).astimezone().strftime("%d/%m/%Y")
@@ -381,6 +395,7 @@ def trang_danh_sach(cm_dd: str | None = None) -> HTMLResponse:
 def trang_bai(r, xem_truoc: bool = False) -> HTMLResponse:
     with db() as con:
         cms = con.execute("SELECT m.ten, m.duong_dan FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id WHERE c.bai_id=?", (r["id"],)).fetchall()
+        tac_gia = ten_tac_gia(con, r)
         lq = []
         if cms:
             lq = con.execute(f"""SELECT DISTINCT b.* FROM bai_viet b JOIN bai_viet_cm c ON c.bai_id=b.id
@@ -392,7 +407,7 @@ def trang_bai(r, xem_truoc: bool = False) -> HTMLResponse:
     anh = r["anh_mxh"] or r["anh_dai_dien"] or "/static/og/hoc-lich-su.jpg"
     schema = {"@context": "https://schema.org", "@type": "Article", "headline": r["tieu_de"], "description": mo_ta,
               "datePublished": r["xuat_ban_luc"], "dateModified": r["sua_luc"], "inLanguage": "vi",
-              "author": {"@type": "Person", "name": r["tac_gia"] or "Học Lịch Sử"}, "mainEntityOfPage": url,
+              "author": ({"@type": "Organization", "name": TEN_TRANG} if tac_gia == TEN_TRANG else {"@type": "Person", "name": tac_gia}), "mainEntityOfPage": url,
               "image": anh if anh.startswith("https://") else SITE_URL + anh,
               "publisher": {"@type": "Organization", "name": "Học Lịch Sử", "logo": {"@type": "ImageObject", "url": SITE_URL + "/static/favicon/icon-512.png"}}}
     body = (f'<style>{BAI_CSS}{TRANG_TRI_CSS}</style>'
@@ -400,7 +415,7 @@ def trang_bai(r, xem_truoc: bool = False) -> HTMLResponse:
             + '<div class="crumb"><a href="/">Học Lịch Sử</a> / <a href="/bai-viet/">Bài viết</a>'
             + (f' / <a href="/bai-viet/chuyen-muc/{esc(cms[0]["duong_dan"])}">{esc(cms[0]["ten"])}</a>' if cms else "") + "</div>"
             + f'<h1>{esc(r["tieu_de"])}</h1><div class="bv-meta">{esc(_ngay(r["xuat_ban_luc"]) or _ngay(r["sua_luc"]))}'
-            + (f' · {esc(r["tac_gia"])}' if r["tac_gia"] else "") + "</div>"
+            + f' · {esc(tac_gia)}' + "</div>"
             + (f'<img class="bv-anh" src="{esc(r["anh_dai_dien"])}" alt="{esc(r["tieu_de"])}">' if r["anh_dai_dien"] else "")
             + (f'<p class="lede">{esc(r["tom_tat"])}</p>' if r["tom_tat"] else "")
             + f'<article>{trang_tri(lam_sach(r["noi_dung"]))}</article>'
@@ -452,8 +467,9 @@ def bai_viet_su():
     Mỗi bài có tóm tắt ngắn, ảnh nhỏ, phút đọc và đường dẫn chuyên mục để trang chia tab không cần gọi thêm."""
     with db() as con:
         cms = con.execute("SELECT id, ten, duong_dan, mo_ta FROM chuyen_muc ORDER BY ten").fetchall()
-        rows = con.execute(f"""SELECT b.id, b.tieu_de, b.duong_dan, b.anh_dai_dien, b.tom_tat, b.noi_dung, b.tac_gia, b.xuat_ban_luc
+        rows = con.execute(f"""SELECT b.id, b.tieu_de, b.duong_dan, b.anh_dai_dien, b.tom_tat, b.noi_dung, b.tac_gia, b.tac_gia_id, b.xuat_ban_luc
                                FROM bai_viet b WHERE {_cong_khai_dk()} ORDER BY b.xuat_ban_luc DESC LIMIT 300""", (now(),)).fetchall()
+        tg = {r["id"]: ten_tac_gia(con, r) for r in rows}
         theo_bai: dict[int, list[str]] = {}
         for r in con.execute("SELECT c.bai_id, m.duong_dan FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id"):
             theo_bai.setdefault(r["bai_id"], []).append(r["duong_dan"])
@@ -467,8 +483,33 @@ def bai_viet_su():
         for d in cm:
             dem[d] = dem.get(d, 0) + 1
         bai.append({"tieu_de": r["tieu_de"], "duong_dan": r["duong_dan"], "anh": anh, "anh_nho": nho,
-                    "tom_tat": (r["tom_tat"] or chu[:220]).strip(), "tac_gia": r["tac_gia"] or "",
+                    "tom_tat": (r["tom_tat"] or chu[:220]).strip(), "tac_gia": tg[r["id"]],
                     "ngay": _ngay(r["xuat_ban_luc"]), "xuat_ban_luc": r["xuat_ban_luc"],
                     "phut_doc": max(1, round(len(chu.split()) / 220)), "chuyen_muc": cm})
     return JSONResponse({"chuyen_muc": [{**dict(c), "so_bai": dem.get(c["duong_dan"], 0)} for c in cms], "bai": bai},
                         headers={"Cache-Control": "public, max-age=120"})
+
+
+@router.get("/api/v6/bai-viet-su/{dd}")
+def mot_bai_viet_su(dd: str):
+    """Công khai (V8.6): một bài đã xuất bản để đọc ngay trong trang chính (mục Bài viết sử, cột menu bên trái giữ nguyên).
+    Nội dung đã làm sạch (lam_sach); ghi chú và tự liên kết do trình duyệt làm (HLS_NOI_DUNG.trangTri, v60-cms.js)."""
+    r = tim_bai_cong_khai(dd)
+    if not r:
+        raise HTTPException(404, "Không có bài viết này.")
+    with db() as con:
+        cms = con.execute("SELECT m.ten, m.duong_dan FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id WHERE c.bai_id=?", (r["id"],)).fetchall()
+        tac_gia = ten_tac_gia(con, r)
+        lq = con.execute(f"""SELECT DISTINCT b.tieu_de, b.duong_dan, b.anh_dai_dien, b.xuat_ban_luc FROM bai_viet b JOIN bai_viet_cm c ON c.bai_id=b.id
+                             WHERE {_cong_khai_dk()} AND b.id<>? AND c.cm_id IN (SELECT cm_id FROM bai_viet_cm WHERE bai_id=?)
+                             ORDER BY b.xuat_ban_luc DESC LIMIT 3""", (now(), r["id"], r["id"])).fetchall()
+    chu = chu_tron(r["noi_dung"])
+    nho = lambda a: a.replace(".webp", "-480.webp") if (a or "").startswith("/static/uploads/thu-vien/") and not a.endswith("-480.webp") else (a or "")
+    return JSONResponse({
+        "tieu_de": r["tieu_de"], "duong_dan": r["duong_dan"], "tom_tat": r["tom_tat"] or "", "tac_gia": tac_gia,
+        "ngay": _ngay(r["xuat_ban_luc"]) or _ngay(r["sua_luc"]), "anh": r["anh_dai_dien"] or "",
+        "phut_doc": max(1, round(len(chu.split()) / 220)), "noi_dung": lam_sach(r["noi_dung"]),
+        "the": json.loads(r["the"] or "[]"), "chuyen_muc": [dict(c) for c in cms],
+        "seo_tieu_de": r["seo_tieu_de"] or "", "mo_ta": r["seo_mo_ta"] or r["tom_tat"] or chu[:160],
+        "lien_quan": [{"tieu_de": x["tieu_de"], "duong_dan": x["duong_dan"], "anh_nho": nho(x["anh_dai_dien"]), "ngay": _ngay(x["xuat_ban_luc"])} for x in lq],
+    }, headers={"Cache-Control": "public, max-age=120"})

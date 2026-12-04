@@ -20,7 +20,8 @@ const MUC={
  'khong-gian-lich-su':{ten:'Không gian lịch sử',mo:()=>showSpaces()},
  'bo-de-on-su':{ten:'Bộ đề ôn Sử',mo:()=>{const b=document.querySelector('[data-vs-exam-new]');if(b)b.click();}},
  'bao-tang-quan-su':{ten:'Bảo tàng quân sự',mo:()=>{if(typeof window.hlsMoBaoTang==='function')window.hlsMoBaoTang();else window.hlsMoBaoTangCho=true;}},
- 'bai-viet-su':{ten:'Bài viết sử',mo:()=>{if(typeof window.hlsMoBaiVietSu==='function')window.hlsMoBaiVietSu();else window.hlsMoBaiVietSuCho=true;}},
+ // V8.6: /bai-viet-su/<đường dẫn bài>/ → đọc bài ngay trong trang (v85.js)
+ 'bai-viet-su':{ten:'Bài viết sử',mo:d=>{const bai=String(d||'').split('/')[1]||'';if(typeof window.hlsMoBaiVietSu==='function')window.hlsMoBaiVietSu(bai);else window.hlsMoBaiVietSuCho=bai||true;}},
  'sach-giao-khoa-lich-su':{ten:'Sách giáo khoa Lịch sử',mo:()=>showSchool()},
  'su-kien':{ten:'Sự kiện lịch sử',mo:()=>showSection('main')},
 };
@@ -71,7 +72,7 @@ function caiBoc(){
  if(typeof dong==='function')window.closeModal=function(){const r=dong.apply(this,arguments);datDiaChi(duongMuc());return r;};
  window.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vs-exam-new]')){mucHienTai='bo-de-on-su';setTimeout(()=>datDiaChi('bo-de-on-su/'),0);}},true);
  window.addEventListener('hls:bao-tang',()=>{mucHienTai='bao-tang-quan-su';datDiaChi('bao-tang-quan-su/');});
- window.addEventListener('hls:bai-viet-su',()=>{mucHienTai='bai-viet-su';datDiaChi('bai-viet-su/');});
+ window.addEventListener('hls:bai-viet-su',e=>{const bai=e.detail&&e.detail.bai;mucHienTai='bai-viet-su'+(bai?'/'+encodeURIComponent(bai):'');datDiaChi('bai-viet-su/'+(bai?encodeURIComponent(bai)+'/':''));});
  // Bỏ cách ghi #ho-so=… cũ (vẫn đọc được liên kết cũ khi mở trang).
  try{window.v24WriteHash=function(){};}catch(_){}
  try{v24WriteHash=function(){};}catch(_){}
@@ -93,8 +94,8 @@ function dinhTuyen(duong){
   if(!phan.length){showSection('main');mucHienTai='dong-thoi-gian-su-viet';return true;}
   const muc=MUC[phan[0]];if(!muc)return false;
   const muc0=phan[0]==='su-kien'?'dong-thoi-gian-su-viet':phan[0];
-  if(phan[0]==='sach-giao-khoa-lich-su'&&/^lop-(\d+)$/.test(phan[1]||'')){showSchool(+phan[1].slice(4));}else muc.mo();
-  mucHienTai=muc0;
+  if(phan[0]==='sach-giao-khoa-lich-su'&&/^lop-(\d+)$/.test(phan[1]||'')){showSchool(+phan[1].slice(4));}else muc.mo(duong);
+  mucHienTai=phan[0]==='bai-viet-su'&&phan[1]?'bai-viet-su/'+phan[1]:muc0;
   if(phan.length>=2&&!(phan[0]==='sach-giao-khoa-lich-su'&&phan.length===2)){
    const m=bang().theoDuong[duong];
    if(m){
