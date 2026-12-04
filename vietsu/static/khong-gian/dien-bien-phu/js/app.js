@@ -51,11 +51,11 @@ const sun=new THREE.DirectionalLight(0xfff1dc,2.6);scene.add(sun,sun.target);
 const flashLight=new THREE.PointLight(0xffa050,0,6000,1.1);scene.add(flashLight);
 
 /* ---------------- tải tài nguyên ---------------- */
-const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',haotex:'tex/hao_atlas.webp',haon:'tex/hao_atlas_n.webp',duongtex:'tex/duong_atlas.webp',duongn:'tex/duong_atlas_n.webp',lua:'models/lua.glb',luaxanh:'tex/lua_xanh_nen.webp',luachin:'tex/lua_chin_nen.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
+const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',haotex:'tex/hao_atlas.webp',haon:'tex/hao_atlas_n.webp',duongtex:'tex/duong_atlas.webp',duongn:'tex/duong_atlas_n.webp',lua:'models/lua.glb',nvbodoi:'models/nv_bodoi_1954.glb',nvbodoimoi:'models/nv_bodoi_1954_khungmoi.glb',nvphap:'models/nv_phap_1954.glb',luaxanh:'tex/lua_xanh_nen.webp',luachin:'tex/lua_chin_nen.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
   cay:'data/cay.bin',dat:'tex/dat.webp',datn:'tex/dat_n.webp',chim:'audio/chim-buoi-sang.mp3',xuan:'audio/nhac-xuan-ve-tren-ban-mong.mp3',gp:'audio/nhac-giai-phong-dien-bien.mp3',caymeta:'data/cay.json',matdat:MOBILE?'tex/matdat_2k.jpg':'tex/matdat_4k.jpg',draco:'vendor/three/addons/libs/draco/',dracoType:'wasm'},window.ASSETS||{});
 const draco=new DRACOLoader();draco.setDecoderPath(ASSETS.draco);draco.setDecoderConfig({type:ASSETS.dracoType});
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);loader.setMeshoptDecoder(MeshoptDecoder);   /* mẫu kho khí tài: meshopt + ảnh webp */
-const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,haotex:.005,haon:.005,duongtex:.005,duongn:.005,lua:.01,luaxanh:.003,luachin:.003,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
+const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,haotex:.005,haon:.005,duongtex:.005,duongn:.005,lua:.01,nvbodoi:.02,nvbodoimoi:.02,nvphap:.02,luaxanh:.003,luachin:.003,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
 function setProg(k,v){prog[k]=v;let s=0;for(const q in W8)s+=(prog[q]||0)*W8[q];$('fill').style.width=(s*100).toFixed(0)+'%'}
 function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpRequest();const b64=url.endsWith('.txt');x.open('GET',url);x.responseType=b64?'text':'arraybuffer';
   x.onprogress=e=>{if(e.total)setProg(key,e.loaded/e.total)};x.onerror=()=>rej(new Error('Không tải được '+url));
@@ -64,7 +64,7 @@ function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpReq
 const parse=buf=>new Promise((res,rej)=>loader.parse(buf,'',res,rej));
 const json=u=>fetch(u).then(r=>r.json());
 const imgTex=(buf,type='image/jpeg')=>new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([buf],{type}));new THREE.TextureLoader().load(url,t=>{URL.revokeObjectURL(url);res(t)},undefined,rej)});
-const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47,gC2,TIMP,THAO,THAON,TDUONG,TDUONGN,gLUA,TLUAX,TLUAC]=await Promise.all([
+const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47,gC2,TIMP,THAO,THAON,TDUONG,TDUONGN,gLUA,TLUAX,TLUAC,gNV1,gNV2,gNV3]=await Promise.all([
   fetchBuf(ASSETS.static,'static').then(parse),fetchBuf(ASSETS.mau,'mau').then(parse),fetchBuf(ASSETS.nhanvat,'nhanvat').then(parse),fetchBuf(ASSETS.linh,'linh').then(parse),fetchBuf(ASSETS.phap,'phap').then(parse),fetchBuf(ASSETS.giap,'giap').then(parse),fetchBuf(ASSETS.xucdat,'xucdat').then(parse),fetchBuf(ASSETS.caymau,'caymau').then(parse),fetchBuf(ASSETS.hq,'hq').then(parse),
   fetchBuf(ASSETS.matdat,'matdat').then(imgTex),fetchBuf(ASSETS.dat,'dat').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.datn,'datn').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.cay,'cay').then(b=>new Int16Array(b)),json(ASSETS.caymeta),
   json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json'),
@@ -72,7 +72,8 @@ const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCEN
   ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null})),
   fetchBuf(ASSETS.caylod2,'caylod2').then(parse),fetchBuf(ASSETS.cayimp,'cayimp').then(b=>imgTex(b,'image/webp')),
   ...['haotex','haon','duongtex','duongn'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp'))),
-  fetchBuf(ASSETS.lua,'lua').then(parse).catch(e=>{console.warn('ruộng lúa',e);return null}),...['luaxanh','luachin'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp')).catch(()=>null))
+  fetchBuf(ASSETS.lua,'lua').then(parse).catch(e=>{console.warn('ruộng lúa',e);return null}),...['luaxanh','luachin'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp')).catch(()=>null)),
+  ...['nvbodoi','nvbodoimoi','nvphap'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('nhân vật MPFB',k,e);return null}))
 ]).catch(e=>{$('loadtxt').textContent=e.message;throw e});
 $('loadtxt').textContent='Đang dựng sa bàn…';
 
@@ -353,6 +354,18 @@ if(kJEEP){const w=new THREE.Group();w.name='XeJeep_Kho';w.add(kJEEP.scene.clone(
 if(kC47){const c=kC47.scene;c.name='MayBay_C47_Kho';c.rotation.set(0,Math.PI/2,0);const w=new THREE.Group();w.name='MayBay_C47_Kho';w.add(c);MAU.MayBay_C47_Kho=w;}   /* C-47 kho: mũi +X như mẫu máy bay cũ */
 if(KT.KT_Phao_M2A1_105)MAU.Phao_M101_105=KT.KT_Phao_M2A1_105;
 function mau(name){const o=MAU[name];if(!o)return new THREE.Group();const c=o.clone(true);c.position.set(0,0,0);c.rotation.set(0,0,0);c.scale.set(1,1,1);return c}
+// 05/12/2026 (đợt 14): lưới người của bộ đội và lính Pháp thay bằng nhân vật MPFB mặc trang phục ĐBP 1954 (nhan-vat-mpfb/trang-phuc-1954-v2).
+// Lưới đã khớp sẵn vào tư thế nghỉ của khung xương cũ trong Blender (/opt/tp/khop_rig.py: trùng khớp, kéo dài xương tay chân,
+// ngón giữa/áp út/út gộp vào ngón trỏ, ngón cái vào bàn tay) → ở đây chỉ gắn lại vào xương cũ theo tên; động tác, súng (GUNFIX) giữ nguyên.
+function thayLuoi(gC,gM,ten,rig){if(!gC||!gM)return;const cu=gC.scene.getObjectByName(ten),moi=gM.scene.getObjectByName(ten),rC=gC.scene.getObjectByName(rig),rM=gM.scene.getObjectByName(rig);
+  if(!cu||!moi||!rC||!rM){console.warn('thayLuoi: thiếu',ten,!!cu,!!moi,!!rC,!!rM);return}
+  gC.scene.updateMatrixWorld(true);gM.scene.updateMatrixWorld(true);
+  const L=rM.matrixWorld.clone().invert().multiply(moi.matrixWorld);cu.parent.remove(cu);rC.add(moi);L.decompose(moi.position,moi.quaternion,moi.scale);gC.scene.updateMatrixWorld(true);
+  let thieu=0;moi.traverse(m=>{if(!m.isSkinnedMesh)return;const bones=m.skeleton.bones.map(b=>{const x=gC.scene.getObjectByName(b.name);if(!x)thieu++;return x||rC});
+    m.bind(new THREE.Skeleton(bones),new THREE.Matrix4());m.castShadow=true;   // đỉnh glTF da đã ở không gian gắn xương (bỏ qua biến đổi nút lưới) → gắn với ma trận đơn vị như GLTFLoader
+    const ms=Array.isArray(m.material)?m.material:[m.material];for(const q of ms){q.transparent=false;q.depthWrite=true;q.alphaTest=/eyebrow|eyelash|short|hair|toc/i.test(q.name)?.5:0;q.side=THREE.FrontSide;q.needsUpdate=true}});   // MPFB xuất mọi vật liệu BLEND → chỉ lông mày, lông mi, tóc cắt theo alpha
+  if(thieu)console.warn('thayLuoi: xương thiếu',ten,thieu)}
+thayLuoi(gL0,gNV1,'QDND_V2_Nguoi','Rig_QDND_V2');thayLuoi(gL,gNV2,'QDND_V2_Nguoi','Rig_QDND_V2');thayLuoi(gP,gNV3,'VNCH_V2_Nguoi','Rig_VNCH_V2');
 const CLIPS={};for(const c of gN.animations)CLIPS[c.name]=c;
 const CLIPS_L={};for(const c of gL.animations)CLIPS_L[c.name]=c;
 // 02/12/2026: bộ đội mới (Tripo, hình tượng ĐBP 1954) gắn vào khung xương Thành cổ đã khớp lại theo người mới — hông thấp hơn khung cũ
