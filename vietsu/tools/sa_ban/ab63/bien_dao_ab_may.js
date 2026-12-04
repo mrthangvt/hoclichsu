@@ -23,7 +23,7 @@
   // ---- Hồi 1
   C['C01-01'] = (u) => [cao(Pm(-2400 + u * 900, -800 + u * 300), 60 - u * 20), ab.clone().setY(ab.y + 10), 46];
   C['C01-02'] = sauHao(HB.S, 0.35, () => Pm(-150, -700), 2.2, 1.4, 44);
-  C['C01-03'] = l19(0);
+  C['C01-03'] = l19(1);
   C['C01-04'] = canTruc(() => TR.c2v[0], 4);
   C['C01-05'] = truoc(HB.S, 0.55, () => Pm(-150, -700), 6, 1.4, 44);
   C['C01-06'] = (u) => [cao(Pm(-420 + u * 60, -420), 3.5), Pm(-300, -190).setY(ab.y + 2), 46];
@@ -129,20 +129,20 @@
   KS.amPlan = (id, t) => { const w = TW(t), sung = dangDanh(w) ? 0.34 : 0;
     if (id === 'C01') return { gio: 0.28 };
     if (id === 'C02' || id === 'C03' || id === 'C10') return { gio: 0.3 };
-    if (id === 'C09') return { gio: 0.22, ak47: 0.02 };
-    return { gio: 0.14, ak47: sung }; };
-  KS.amThem = (p, cp) => { let uh = 0, uhG = 0, xe = 0, mb = 0;
+    if (id === 'C09') return { gio: 0.22, tieulien: 0.02 };
+    return { gio: 0.14, tieulien: sung }; };
+  KS.amThem = (p, cp) => { let uh = 0, uhG = 0, xe = 0, xd = 0, mb = 0, lq = 0;
     for (const X of XE) { if (!X.o || !X.o.visible) continue; const d = cp.distanceTo(X.o.position);
       if (X.ma === 'uh34d' || X.ma === 'uh1b') { if (X.r && (!X.r.dat || X.o.userData.quayCanh) && !X.r.hong) { uh = Math.max(uh, clamp(1.15 - d / 2600, 0, 1)); uhG = Math.max(uhG, clamp(1 - d / 600, 0, 1)); } }
-      else if (X.ma === 'm113') { if (X.dang && !(X.r && X.r.hong)) xe = Math.max(xe, clamp(1 - d / 450, 0, 1)); }
+      else if (X.ma === 'm113') { if (!(X.r && X.r.hong)) { if (X.dang) xe = Math.max(xe, clamp(1 - d / 450, 0, 1)); else xd = Math.max(xd, clamp(1 - d / 250, 0, 1)); } }
       else if (X.ma === 'c47') mb = Math.max(mb, clamp(1.2 - d / 3000, 0, 1)); }
-    if (L19.visible) mb = Math.max(mb, 0.6 * clamp(1.2 - cp.distanceTo(L19.position) / 2500, 0, 1));
+    if (L19.visible) lq = clamp(1.2 - cp.distanceTo(L19.position) / 1800, 0, 1);
     const song = (appMode === 'film' && playing) || appMode === 'explore', bay = performance.now() / 1000;
     for (const X of XE) { if (X.ma !== 'uh34d' && X.ma !== 'uh1b') continue; if (!X.o || !X.o.visible || !X.r || X.r.dat) { X._bg = false; X._d0 = undefined; continue; }
       const d = cp.distanceTo(X.o.position), v = X._d0 !== undefined && bay > X._t0 ? (X._d0 - d) / (bay - X._t0) : 0;
       if (song && !X._bg && d < 230 && v > 12 && v < 400) { X._bg = true; amShot('baygan', clamp(1.25 - d / 260, 0.3, 1) * 0.85); }
       if (d > 420) X._bg = false; X._d0 = d; X._t0 = bay; }
-    p.trucan = Math.max(p.trucan || 0, 0.9 * uh * uhG); p.trucanxa = Math.max(p.trucanxa || 0, 0.85 * uh * (1 - uhG)); p.xetang = Math.max(p.xetang || 0, 0.75 * xe); p.maybaynb = Math.max(p.maybaynb || 0, 0.7 * mb); };
+    p.trucan = Math.max(p.trucan || 0, 0.9 * uh * uhG); p.trucanxa = Math.max(p.trucanxa || 0, 0.85 * uh * (1 - uhG)); p.xetang = Math.max(p.xetang || 0, 0.75 * xe); p.xedung = Math.max(p.xedung || 0, 0.6 * xd); p.c47 = Math.max(p.c47 || 0, 0.75 * mb); p.canhquat = Math.max(p.canhquat || 0, 0.7 * lq); };
   KS.amMoc = () => { const L = [], cp = camera.position, vol = (p, r) => clamp(1.15 - cp.distanceTo(p) / r, 0, 1), w = TW(T), dw = w - T;
     for (const e of NO) { if (Math.abs(e.w - w) > 30) continue; const v = vol(e.p, 3500); if (v > 0.06 && L.length < 300) L.push([e.w + Math.min(2, cp.distanceTo(e.p) / 340) - dw, 'no', 0.6 * v]); }
     for (const b of BAN) { if (Math.abs(b.w - w) > 30) continue; const r = b.X.lich(b.w); if (!r) continue; const p = V3(r.x, hG(r.x, r.z), r.z), v = vol(p, 5000); if (v > 0.05 && L.length < 400) L.push([b.w + Math.min(3, cp.distanceTo(p) / 340) - dw, 'pao_' + (1 + (Math.floor(b.w * 7) % 4)), 0.7 * v]); }

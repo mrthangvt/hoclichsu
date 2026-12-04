@@ -81,9 +81,19 @@ khoi('const NHAC_KS = {', '};', """const NHAC_KS = { C01: ['vi-thanh', 0, 0.3], 
   C07: ['giua-tran', 30, 0.34], C08: ['ke-thu', 30, 0.32], C09: ['tro-ve', 0, 0.3], C10: ['hiep-si', 0, 0.4] };""")
 # ---- 6. bảng khí tài kho (props/khi-tai/<mã>.glb)
 a = s.index('const KHO_KT = '); b = s.index(';\n', a)
-s = s[:a] + 'const KHO_KT = ' + json.dumps({f'data/khi-tai/{m}.glb': m for m in ['m113', 'uh1b', 'uh34d', 'c47', 'm2a1']}) + s[b:]
+s = s[:a] + 'const KHO_KT = ' + json.dumps({f'data/khi-tai/{m}.glb': m for m in ['m113', 'uh1b', 'uh34d', 'c47', 'm2a1', 'l19']}) + s[b:]
 rep("const SG = LL(MOC.ap[0], MOC.ap[1], 0);", "const SG = LL(MOC.apbac[0], MOC.apbac[1], 0);")
 s = s.replace("console.error('dàn cảnh Bình Giã'", "console.error('dàn cảnh Ấp Bắc'")
 assert 'Bình Giã' not in s.split('//@@ s')[0] or True
 rep("dongNap('ktA', 'linh-kt-a', 'linh-kt-a', 300); dongNap('ktB', 'linh-kt-b', 'linh-kt-b', 300);", '')   # mẫu 'kt' không dùng (dongDat đổi 'kt' thành 'qgp')
+# ---- 7. âm thanh mới anh Thắng gửi 04/12 (nhac-nen): trực thăng, máy bay cánh quạt, C-47, tiểu liên, xe nổ máy đứng
+rep("const HCM_BED = ['xetang', 'gio', 'ak47', 'maybay', 'oto', 'trucan', 'trucanxa', 'lua', 'maybaynb']",
+    "const HCM_BED = ['xetang', 'gio', 'ak47', 'maybay', 'oto', 'trucan', 'trucanxa', 'lua', 'maybaynb', 'canhquat', 'c47', 'tieulien', 'xedung']")
+# ---- 8. máy bay ở xa vẫn quay cánh (không đổi sang lưới gộp đứng yên), cánh quạt máy bay quay chậm lại cho mắt thấy (2600 vòng/phút nhấp nháy như đứng yên)
+rep("const gan = !K.gop || cam.distanceTo(KHO._p) < 150 * s + 40;", "const gan = !K.gop || cam.distanceTo(KHO._p) < (KHO.xa[K.ma] || 150) * s + 40;")
+rep("KHO.la = (o) => !!(o && o.__kho);", "KHO.la = (o) => !!(o && o.__kho); KHO.xa = { c47: 3000, l19: 3000, uh1b: 2000, uh34d: 2000 };")
+rep("Q.push([n, n.quaternion.clone(), u.truc_xoay || 'Y', (u.vong_phut || 360) / 60]);", "Q.push([n, n.quaternion.clone(), u.truc_xoay || 'Y', Math.min(7, (u.vong_phut || 360) / 60)]);")
+# ---- 9. xích M113: quãng đường hình xích mỗi khung ≤ 0,06 m (xe 5 m/s ở 30–60 khung/giây nhảy hơn nửa mắt xích → mắt nhìn như xích đứng yên / chạy lùi)
+rep("K.d += (dx * KHO._f.x + dz * KHO._f.z) / s; } }", "const dd = (dx * KHO._f.x + dz * KHO._f.z) / s; K.d += dd; K.dx = (K.dx || 0) + Math.max(-0.06, Math.min(0.06, dd)); } }")
+rep("const u = ((K.d / b) % 2 + 2) % 2;", "const u = (((K.dx || 0) / b) % 2 + 2) % 2;")
 dst.write_text(s); print('ok', len(s), 'ký tự')

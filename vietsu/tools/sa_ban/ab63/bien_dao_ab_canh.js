@@ -45,18 +45,12 @@
   for (const L of XT.lan) chanDuong([[L.A.x, L.A.z], [L.B.x, L.B.z]], 7, 6);
   NHA.xong(); xongBao(); xongCoc();
 
-  // ================================================================== KHÍ TÀI: trực thăng (H-21 chưa có mẫu → dùng tạm H-34), UH-1 vũ trang, M113, C-47, pháo 105 mm, L-19 (dựng bằng mã)
+  // ================================================================== KHÍ TÀI: trực thăng (H-21 chưa có mẫu → dùng tạm H-34), UH-1 vũ trang, M113, C-47, pháo 105 mm, L-19
   /*@@CHEP:bay@@*/
-  Object.assign(KICH, { c47: [14, 9], m2a1: [1.2, 3] });
-  /* L-19 Bird Dog (dựng bằng mã, giản lược: thân, cánh trên, đuôi, cánh quạt) — MINH HOẠ, chưa có mẫu kho */
-  const L19 = (() => { const g = new THREE.Group(), m = mat(0x7d8270), m2 = mat(0x3a3a36);
-    const than_ = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.25, 7.6, 8).rotateX(Math.PI / 2), m); than_.position.set(0, 1.4, 0); g.add(than_);
-    const canh = new THREE.Mesh(new THREE.BoxGeometry(11, 0.12, 1.6), m); canh.position.set(0, 2.15, 0.8); g.add(canh);
-    const duoi = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.08, 0.9), m); duoi.position.set(0, 1.5, -3.6); g.add(duoi);
-    const lai = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.2, 1.0), m); lai.position.set(0, 2.0, -3.6); g.add(lai);
-    const kinh = new THREE.Mesh(new THREE.BoxGeometry(0.85, 0.6, 1.6), mat(0x9fb4bf)); kinh.position.set(0, 1.85, 1.2); g.add(kinh);
-    const quat = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.16, 0.06), m2); quat.position.set(0, 1.4, 3.9); g.add(quat); g.userData.quat = quat;
-    g.visible = false; scene.add(g); return g; })();
+  Object.assign(KICH, { c47: [14, 9], m2a1: [1.2, 3], l19: [5.5, 4] });
+  /* L-19 Bird Dog: mẫu kho anh Thắng vẽ lại 04/12 (khi-tai/maybay-L19-BirdDog/dung_l19.py, xuất bằng xuat_l19.py, tư thế bay, bỏ giá rocket) */
+  const L19 = new THREE.Group(); L19.visible = false; scene.add(L19);
+  khoG('l19').then((g) => { const o = g.scene.clone(true); o.userData.quayCanh = true; o.traverse((c) => { if (c.isMesh) c.frustumCulled = false; }); L19.add(o); }).catch((e) => console.warn('khí tài l19', e));
   const L19_bay = (w) => { if (w > H('C08').t1 || w < 4) return null; const c = Pm(-300, 500), r = 1500, a = w * 38 / r, x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r;
     return { x, y: 320 + Math.sin(w * 0.05) * 20, z, yaw: a + Math.PI / 2, roll: -0.25 }; };
   /* đợt trực thăng vận 1 (Hồi 4): từ hướng đông (sân bay Thân Cửu Nghĩa — ngoài sa bàn) xuống bãi Mỹ Thành (ƯỚC LƯỢNG) */
@@ -107,7 +101,7 @@
   const duViTri = (n, w) => { const t = w - n.te; if (t < 0) return null; const h0 = n.p0.y, fall = t < 2 ? 4.9 * t * t : 19.6 + (t - 2) * DU_TOC, k = clamp(t / 14, 0, 1);
     const x = n.p0.x + (n.p1.x - n.p0.x) * k, z = n.p0.z + (n.p1.z - n.p0.z) * k, g = hG(x, z), y = Math.max(g, h0 - fall); return { x, y, z, dat: y <= g + 0.01, mo: t > 1.6, t }; };
   /* L-19 cập nhật mỗi khung (không qua khiTai) */
-  const l19Cap = (w) => { const r = L19_bay(w); L19.visible = !!r; if (!r) return; L19.position.set(r.x, r.y, r.z); L19.rotation.set(0, r.yaw, r.roll, 'YXZ'); L19.userData.quat.rotation.z = w * 60; L19.userData.r = r; };
+  const l19Cap = (w) => { const r = L19_bay(w); L19.visible = !!r; if (!r) return; L19.position.set(r.x, r.y, r.z); L19.rotation.set(0, r.yaw, r.roll, 'YXZ'); L19.userData.r = r; };
   /* bùn bắn lên sau xích M113 (ruộng nước) */
   function bun(X, w, r) { if (!r || r.hong || r.bay) return; const p = X.o.position; if (!X.pt) { X.pt = p.clone(); X.dang = false; return; } const v = p.distanceTo(X.pt); X.pt.copy(p); X.dang = v > 0.02; if (!X.dang || !ganMay(p.x, p.z, 900)) return;
     const f = V3(Math.sin(r.yaw), 0, Math.cos(r.yaw)); for (let j = 0; j < 3; j++) { const u = (w * 1.3 + j / 3 + (X.ph || 0)) % 1, s = j % 2 ? 1 : -1;
@@ -248,7 +242,7 @@
     kt([...TR.c4, ...TR.c5, ...TR.c2], 'Trực thăng chở quân (mẫu H-34 dùng tạm — trận Ấp Bắc là H-21 "trực thăng chuối", chưa có mẫu)', true, 3000);
     kt([...TR.vt, ...TR.vt8], 'Trực thăng vũ trang UH-1 (quân đội Mỹ)', true, 3000); kt(XT.X, 'Xe bọc thép M113 (quân đội Sài Gòn)', true, 1600); kt(XC2, 'Xe bọc thép M113 (minh hoạ thiết xa vận)', true, 1200);
     kt(DU.X, 'Máy bay vận tải C-47 thả dù', true, 4000); kt(PB.X, 'Pháo 105 mm của đối phương (vị trí MINH HOẠ)', true, 1500);
-    gx('Máy bay trinh sát L-19 (mẫu dựng tạm)', () => (L19.visible ? L19.position : null), 4, 3000, 'hero ly dich');
+    gx('Máy bay trinh sát L-19 Bird Dog', () => (L19.visible ? L19.position : null), 4, 3000, 'hero ly dich');
     for (const h of HAO) if (h.ten) { const q = haoDiem(h.pts, 0.5); const L = gx(h.ten, () => V3(q.x, hG(q.x, q.z), q.z), 3, 900); L.show = () => appMode !== 'film'; }
     const NHO = new Set(['lz2', 'dz', 'lzMT', 'phao']);
     for (const [k, A] of anchors) if (A.label) { A.label.maxDist = NHO.has(k) ? 7000 : 9e5; A.label.show = () => appMode !== 'film' || /Đại toàn|Toàn/.test(shotAt(T).size || ''); } });
