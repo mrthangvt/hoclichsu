@@ -334,11 +334,33 @@ def doi_mat_khau(item: DoiMatKhauIn, request: Request):
 
 
 @router.get("/api/v6/tai-khoan")
-def ds_tai_khoan(request: Request):
+def ds_tai_khoan(request: Request, kem: str = ""):
+    """Danh sách tài khoản cho quản trị. ?kem=exp (V8.8, trang Quản lý thành viên): trả về
+    {"tai_khoan": [...], "cap": [...]} — mỗi tài khoản kèm EXP, cấp bậc, số việc đã học, lần học gần nhất,
+    biệt danh, hạng trên bảng xếp hạng; "cap" là thang 10 cấp bậc để lọc. Chỉ đọc, không đổi dữ liệu."""
     can_vai_tro(request, "quan-tri")
     with db() as con:
         rows = con.execute("SELECT id, email, ten, vai_tro, trang_thai, tao_luc, dang_nhap_luc FROM tai_khoan ORDER BY id").fetchall()
-    return JSONResponse([dict(r) for r in rows], headers={"Cache-Control": "no-store"})
+        if kem != "exp":
+            return JSONResponse([dict(r) for r in rows], headers={"Cache-Control": "no-store"})
+        hoc = {r["tai_khoan_id"]: r for r in con.execute(
+            "SELECT tai_khoan_id, SUM(exp) s, COUNT(*) n, MAX(luc) l FROM tien_do GROUP BY tai_khoan_id")}
+        bd = {r["tai_khoan_id"]: r for r in con.execute("SELECT tai_khoan_id, an, biet_danh FROM xep_hang_cai_dat")}
+    import vs_tien_do   # nhập muộn: vs_tien_do cũng nhập mô-đun này
+    B = vs_tien_do.bang()
+    vi_tri = vs_tien_do._xep_hang()["vi_tri"]
+    ds = []
+    for r in rows:
+        h, c = hoc.get(r["id"]), bd.get(r["id"])
+        exp = int(h["s"] or 0) if h else 0
+        cap = vs_tien_do.cap_cua(exp, B)
+        ds.append({**dict(r), "exp": exp, "so_viec": h["n"] if h else 0, "hoc_luc": h["l"] if h else None,
+                   "cap": {"bac": cap["bac"], "ma": cap["ma"], "ten": cap["ten"], "anh": cap["anh"]},
+                   "biet_danh": c["biet_danh"] if c else None, "an_ten": bool(c and c["an"]),
+                   "hang": vi_tri.get(r["id"])})
+    cap_ds = [{"bac": i + 1, "ma": c["ma"], "ten": c["ten"], "exp": c["exp"], "anh": c.get("anh", "")}
+              for i, c in enumerate(B.get("cap") or [])]
+    return JSONResponse({"tai_khoan": ds, "cap": cap_ds}, headers={"Cache-Control": "no-store"})
 
 
 @router.post("/api/v6/tai-khoan")
