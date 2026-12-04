@@ -363,7 +363,7 @@ function thayLuoi(gC,gM,ten,rig){if(!gC||!gM)return;const cu=gC.scene.getObjectB
   const L=rM.matrixWorld.clone().invert().multiply(moi.matrixWorld);cu.parent.remove(cu);rC.add(moi);L.decompose(moi.position,moi.quaternion,moi.scale);gC.scene.updateMatrixWorld(true);
   let thieu=0;moi.traverse(m=>{if(!m.isSkinnedMesh)return;const bones=m.skeleton.bones.map(b=>{const x=gC.scene.getObjectByName(b.name);if(!x)thieu++;return x||rC});
     m.bind(new THREE.Skeleton(bones),new THREE.Matrix4());m.castShadow=true;   // đỉnh glTF da đã ở không gian gắn xương (bỏ qua biến đổi nút lưới) → gắn với ma trận đơn vị như GLTFLoader
-    const ms=Array.isArray(m.material)?m.material:[m.material];for(const q of ms){q.transparent=false;q.depthWrite=true;q.alphaTest=/eyebrow|eyelash|short|hair|toc/i.test(q.name)?.5:0;q.side=THREE.FrontSide;q.needsUpdate=true}});   // MPFB xuất mọi vật liệu BLEND → chỉ lông mày, lông mi, tóc cắt theo alpha
+    const ms=Array.isArray(m.material)?m.material:[m.material];for(const q of ms){q.transparent=false;q.depthWrite=true;q.alphaTest=.5;q.side=THREE.FrontSide;q.needsUpdate=true}});   // một ảnh ghép cho cả nhân vật: ô da/quần áo alpha 1, ô tóc/lông mày/lông mi cắt theo alpha
   if(thieu)console.warn('thayLuoi: xương thiếu',ten,thieu)}
 thayLuoi(gL0,gNV1,'QDND_V2_Nguoi','Rig_QDND_V2');thayLuoi(gL,gNV2,'QDND_V2_Nguoi','Rig_QDND_V2');thayLuoi(gP,gNV3,'VNCH_V2_Nguoi','Rig_VNCH_V2');
 const CLIPS={};for(const c of gN.animations)CLIPS[c.name]=c;

@@ -70,6 +70,42 @@ with bpy.context.temp_override(active_object=M1[0], selected_editable_objects=M1
 N = M1[0]
 N.matrix_world = N.matrix_world.copy()
 
+# gộp mọi vật liệu thành MỘT ảnh ghép (atlas 4×4, ô 512) → mỗi nhân vật một lệnh vẽ trên web
+import numpy as np
+from PIL import Image
+def anh_cua(m):
+    if not m or not m.use_nodes: return None
+    for nd in m.node_tree.nodes:
+        if nd.type == 'TEX_IMAGE' and nd.image and any(l.to_socket.name == 'Base Color' for l in nd.outputs['Color'].links): return nd.image
+    for nd in m.node_tree.nodes:
+        if nd.type == 'TEX_IMAGE' and nd.image: return nd.image
+    return None
+mats = list(N.data.materials); n = len(mats); C = 4 if n > 9 else 3; T = 512; AT = np.zeros((C * T, C * T, 4), np.uint8)
+for i, m in enumerate(mats):
+    im = anh_cua(m)
+    if im:
+        w, h = im.size; px = np.empty(w * h * 4, np.float32); im.pixels.foreach_get(px)
+        a8 = (np.clip(px.reshape(h, w, 4), 0, 1) * 255).astype(np.uint8)[::-1]
+    else:
+        col = m.diffuse_color if m else (0.5, 0.5, 0.5, 1); a8 = np.full((4, 4, 4), [int(c * 255) for c in col], np.uint8)
+    t = np.array(Image.fromarray(a8, 'RGBA').resize((T, T), Image.LANCZOS))
+    if not any(k in (m.name if m else '') for k in ('eyebrow', 'eyelash', 'short', 'hair')): t[..., 3] = 255
+    r, c = divmod(i, C); AT[r * T:(r + 1) * T, c * T:(c + 1) * T] = t
+uvl = N.data.uv_layers.active.data; e = 4 / T
+for po in N.data.polygons:
+    r, c = divmod(po.material_index, C)
+    for li in po.loop_indices:
+        u, v = uvl[li].uv; u = min(max(u, 0), 1); v = min(max(v, 0), 1)
+        uvl[li].uv = ((c + e + u * (1 - 2 * e)) / C, 1 - (r + e + (1 - v) * (1 - 2 * e)) / C)
+img = bpy.data.images.new('NhanVat_Atlas', C * T, C * T, alpha=True)
+img.pixels.foreach_set((AT[::-1].astype(np.float32) / 255).ravel()); img.pack()
+mat = bpy.data.materials.new('NhanVat_Atlas'); mat.use_nodes = True
+bs = mat.node_tree.nodes['Principled BSDF']; tx = mat.node_tree.nodes.new('ShaderNodeTexImage'); tx.image = img
+mat.node_tree.links.new(tx.outputs['Color'], bs.inputs['Base Color']); mat.node_tree.links.new(tx.outputs['Alpha'], bs.inputs['Alpha'])
+bs.inputs['Roughness'].default_value = 0.85
+N.data.materials.clear(); N.data.materials.append(mat)
+for po in N.data.polygons: po.material_index = 0
+
 # gộp nhóm đỉnh
 ten0 = {b.name for b in A0.data.bones}
 def dich(n):
