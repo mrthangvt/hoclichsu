@@ -10,6 +10,7 @@ import {createAudio} from './audio.js';
 import {startDirector} from './director.js';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {dungHaoVaDuong} from './hao.js';
+import {RuongLua} from './ruong-lua.js';
 import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 
 const $=id=>document.getElementById(id);
@@ -50,11 +51,11 @@ const sun=new THREE.DirectionalLight(0xfff1dc,2.6);scene.add(sun,sun.target);
 const flashLight=new THREE.PointLight(0xffa050,0,6000,1.1);scene.add(flashLight);
 
 /* ---------------- tải tài nguyên ---------------- */
-const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',haotex:'tex/hao_atlas.webp',haon:'tex/hao_atlas_n.webp',duongtex:'tex/duong_atlas.webp',duongn:'tex/duong_atlas_n.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
+const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',haotex:'tex/hao_atlas.webp',haon:'tex/hao_atlas_n.webp',duongtex:'tex/duong_atlas.webp',duongn:'tex/duong_atlas_n.webp',lua:'models/lua.glb',luaxanh:'tex/lua_xanh_nen.webp',luachin:'tex/lua_chin_nen.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
   cay:'data/cay.bin',dat:'tex/dat.webp',datn:'tex/dat_n.webp',chim:'audio/chim-buoi-sang.mp3',xuan:'audio/nhac-xuan-ve-tren-ban-mong.mp3',gp:'audio/nhac-giai-phong-dien-bien.mp3',caymeta:'data/cay.json',matdat:MOBILE?'tex/matdat_2k.jpg':'tex/matdat_4k.jpg',draco:'vendor/three/addons/libs/draco/',dracoType:'wasm'},window.ASSETS||{});
 const draco=new DRACOLoader();draco.setDecoderPath(ASSETS.draco);draco.setDecoderConfig({type:ASSETS.dracoType});
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);loader.setMeshoptDecoder(MeshoptDecoder);   /* mẫu kho khí tài: meshopt + ảnh webp */
-const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,haotex:.005,haon:.005,duongtex:.005,duongn:.005,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
+const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,haotex:.005,haon:.005,duongtex:.005,duongn:.005,lua:.01,luaxanh:.003,luachin:.003,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
 function setProg(k,v){prog[k]=v;let s=0;for(const q in W8)s+=(prog[q]||0)*W8[q];$('fill').style.width=(s*100).toFixed(0)+'%'}
 function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpRequest();const b64=url.endsWith('.txt');x.open('GET',url);x.responseType=b64?'text':'arraybuffer';
   x.onprogress=e=>{if(e.total)setProg(key,e.loaded/e.total)};x.onerror=()=>rej(new Error('Không tải được '+url));
@@ -63,14 +64,15 @@ function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpReq
 const parse=buf=>new Promise((res,rej)=>loader.parse(buf,'',res,rej));
 const json=u=>fetch(u).then(r=>r.json());
 const imgTex=(buf,type='image/jpeg')=>new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([buf],{type}));new THREE.TextureLoader().load(url,t=>{URL.revokeObjectURL(url);res(t)},undefined,rej)});
-const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47,gC2,TIMP,THAO,THAON,TDUONG,TDUONGN]=await Promise.all([
+const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47,gC2,TIMP,THAO,THAON,TDUONG,TDUONGN,gLUA,TLUAX,TLUAC]=await Promise.all([
   fetchBuf(ASSETS.static,'static').then(parse),fetchBuf(ASSETS.mau,'mau').then(parse),fetchBuf(ASSETS.nhanvat,'nhanvat').then(parse),fetchBuf(ASSETS.linh,'linh').then(parse),fetchBuf(ASSETS.phap,'phap').then(parse),fetchBuf(ASSETS.giap,'giap').then(parse),fetchBuf(ASSETS.xucdat,'xucdat').then(parse),fetchBuf(ASSETS.caymau,'caymau').then(parse),fetchBuf(ASSETS.hq,'hq').then(parse),
   fetchBuf(ASSETS.matdat,'matdat').then(imgTex),fetchBuf(ASSETS.dat,'dat').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.datn,'datn').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.cay,'cay').then(b=>new Int16Array(b)),json(ASSETS.caymeta),
   json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json'),
   fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),json('data/clips_ngoi.json').catch(()=>[]),fetchBuf(ASSETS.linhmoi,'linhmoi').then(parse),
   ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null})),
   fetchBuf(ASSETS.caylod2,'caylod2').then(parse),fetchBuf(ASSETS.cayimp,'cayimp').then(b=>imgTex(b,'image/webp')),
-  ...['haotex','haon','duongtex','duongn'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp')))
+  ...['haotex','haon','duongtex','duongn'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp'))),
+  fetchBuf(ASSETS.lua,'lua').then(parse).catch(e=>{console.warn('ruộng lúa',e);return null}),...['luaxanh','luachin'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp')).catch(()=>null))
 ]).catch(e=>{$('loadtxt').textContent=e.message;throw e});
 $('loadtxt').textContent='Đang dựng sa bàn…';
 
@@ -291,6 +293,44 @@ for(const o of CAT.routes)world.remove(o);CAT.routes.length=0;for(const r of HAO
       if(hit){mC.setMatrixAt(i,zero);mT.setMatrixAt(i,zero);ch=true;n++}}if(ch)mC.instanceMatrix.needsUpdate=mT.instanceMatrix.needsUpdate=true}
   HAO.thongKe.cayDon=n}
 console.info('[DBP] hầm hào/đường đất',HAO.thongKe,'khí tài đổi',KT_DOI);
+
+
+/* ---------------- ruộng lúa quanh các bản trong lòng chảo (js/ruong-lua.js, mô-đun dùng chung) ----------------
+   05/12/2026 (đợt 14). Thửa sinh theo quy tắc, không phải bản đồ địa chính 1954: lưới thửa ~30 × 20 m quanh mỗi bản ở đáy thung lũng,
+   bỏ chỗ dốc, sông, hào, đường, cứ điểm và công trình. Tháng 3–5/1954 là vụ chiêm → phần lớn lúa xanh, ít thửa đã chín. */
+let RUONG=null;
+if(gLUA&&TLUAX&&TLUAC){(function(){
+  const CS=20,BAN=new Map(),key=(x,y)=>Math.floor(x/CS)+':'+Math.floor(y/CS);
+  const cam=(x,y,r)=>{for(let u=-r;u<=r;u+=CS)for(let v=-r;v<=r;v+=CS)BAN.set(key(x+u,y+v),1)};
+  // sông (đỉnh lưới Song_*), hào, đường đất
+  gS.scene.traverse(o=>{if(!o.isMesh||!/^Song_|NuocSong/.test(o.name+(o.parent?o.parent.name:'')))return;const p=o.geometry.attributes.position,v=new THREE.Vector3();o.updateWorldMatrix(true,false);
+    for(let i=0;i<p.count;i+=3){v.fromBufferAttribute(p,i).applyMatrix4(o.matrixWorld);cam(v.x,-v.z,CS)}});
+  for(const k of['fr','vn'])for(const c of HAOJ[k])for(const p of c)cam(p[0],p[1],CS);
+  for(const k in HAOJ.ct)for(const c of HAOJ.ct[k])for(const p of c)cam(p[0],p[1],CS);
+  for(const r of HAO.roads)for(const p of r.poly)cam(p[0],p[1],CS);
+  const hop=[];for(const o of CAT.fortifications){const b=new THREE.Box3().setFromObject(o);if(!b.isEmpty())hop.push([b.min.x-30,-b.max.z-30,b.max.x+30,-b.min.z+30])}
+  const cam2=(x,y)=>{if(BAN.has(key(x,y)))return true;for(const s of SC.cu_diem)if(Math.hypot(x-s.x,y-s.y)<s.r+60)return true;
+    for(const b of hop)if(x>b[0]&&x<b[2]&&y>b[1]&&y<b[3])return true;return false};
+  let sd=97;const rnd=()=>((sd=(sd*1664525+1013904223)>>>0)/4294967296);
+  const thua=[],TRAN=MOBILE?20000:60000;let dt=0;
+  const bans=SC.ban.filter(v=>v.z<12).sort((a,b)=>Math.hypot(a.x,a.y)-Math.hypot(b.x,b.y));
+  for(const v of bans){const dtB=dt+TRAN/bans.length;const a=rnd()*Math.PI,ca=Math.cos(a),sa=Math.sin(a),RB=230,LU=30,LV=20;
+    for(let u=-RB;u<RB;u+=LU)for(let w=-RB;w<RB;w+=LV){if(dt>dtB)break;
+      const cx=v.x+ca*(u+LU/2)-sa*(w+LV/2),cy=v.y+sa*(u+LU/2)+ca*(w+LV/2),dd=Math.hypot(cx-v.x,cy-v.y);if(dd<55||dd>RB||rnd()<.25)continue;
+      const g=[[u,w],[u+LU,w],[u+LU,w+LV],[u,w+LV]].map(([p,q])=>{const j=()=>(rnd()-.5)*2.4;const x=v.x+ca*p-sa*q+j(),y=v.y+sa*p+ca*q+j();return[x,y]});
+      const h0=hAt(cx,cy);let ok=!cam2(cx,cy);for(const [x,y] of g)if(ok&&(cam2(x,y)||Math.abs(hAt(x,y)-h0)>.9))ok=false;if(!ok)continue;
+      // co 0,5 m mỗi phía → khe giữa hai thửa là bờ ruộng (đất nền)
+      const P=g.map(([x,y])=>{const dx=cx-x,dy=cy-y,l=Math.hypot(dx,dy);return[x+dx/l*.5,-(y+dy/l*.5)]});
+      thua.push({giong:rnd()<.25?'chin':'xanh',diem:P,bo:.3});dt+=LU*LV}}
+  if(!thua.length)return;
+  // dọn cây đứng trong ruộng
+  const TB=new Set();for(const t of thua){const xs=t.diem.map(p=>p[0]),ys=t.diem.map(p=>-p[1]);for(let x=Math.min(...xs);x<=Math.max(...xs)+CS;x+=CS/2)for(let y=Math.min(...ys);y<=Math.max(...ys)+CS;y+=CS/2)TB.add(key(x,y))}
+  const m4=new THREE.Matrix4(),p=new THREE.Vector3(),zero=new THREE.Matrix4().makeScale(0,0,0);
+  for(let t=0;t<TREES.length;t+=2){const mC=TREES[t],mT=TREES[t+1];let ch=false;for(let i=0;i<mC.count;i++){mC.getMatrixAt(i,m4);p.setFromMatrixPosition(m4);
+      if(TB.has(key(p.x,-p.z))){mC.setMatrixAt(i,zero);mT.setMatrixAt(i,zero);ch=true}}if(ch)mC.instanceMatrix.needsUpdate=mT.instanceMatrix.needsUpdate=true}
+  RuongLua.tao(THREE,{gltf:gLUA,nen:{xanh:TLUAX,chin:TLUAC},thua,dat:(x,z)=>hAt(x,-z),chiaNho:4,nang:.12,mauNen:0x8a8a7c,banKinh:MOBILE?{lod0:5,lod1:12,lod2:35}:{lod0:7,lod1:18,lod2:55},gio:{huong:[.8,.6],manh:.8}})
+    .then(R=>{R.nhom.name='RuongLua';for(const G of Object.values(R.giong))for(const im of G.lod)im.material.color.setScalar(.72);   // nắng mùa khô gắt: hạ sáng cây lúa cho khớp nền
+      scene.add(R.nhom);RUONG=R;console.info('[DBP] ruộng lúa',{thua:thua.length,ha:(dt/1e4).toFixed(1),cum:R.tong})}).catch(e=>console.warn('ruộng lúa',e))})()}
 
 /* ---------------- Sở Chỉ huy Mường Phăng (bối cảnh riêng, đặt ngoài khung sa bàn ở x=30000) ---------------- */
 const hq=gH.scene;scene.add(hq);hq.visible=false;
@@ -543,6 +583,6 @@ const API={THREE,scene,camera,controls,renderer,B,hAt,hT,PEAK,safeEye,world,grou
 window.__DBP=API;
 await startDirector(API);
 const clock=new THREE.Clock();let fN=0,fT=0;
-renderer.setAnimationLoop(()=>{const dt=Math.min(.1,clock.getDelta());NUOC_U.uT.value+=dt;if(scene.fog&&scene.fog.color)NUOC_U.uSky.value.copy(scene.fog.color).lerp(NUOC_TROI,.5);treeLOD(camera.position);HAO.tick(camera.position);for(const f of API.tick)f(dt);
+renderer.setAnimationLoop(()=>{const dt=Math.min(.1,clock.getDelta());NUOC_U.uT.value+=dt;if(scene.fog&&scene.fog.color)NUOC_U.uSky.value.copy(scene.fog.color).lerp(NUOC_TROI,.5);treeLOD(camera.position);HAO.tick(camera.position);if(RUONG)RUONG.capNhat(camera,clock.elapsedTime);for(const f of API.tick)f(dt);
   fN++;fT+=dt;if(fT>1){$('fps').textContent=fN+' fps';fN=0;fT=0}});
 $('load').classList.add('done');
