@@ -335,6 +335,7 @@ CHAN_TRANG=('<footer class="hls-chan" aria-label="Chân trang"><div class="hls-c
  '<li><a href="chu-tich-ho-chi-minh/" data-app="chu-tich-ho-chi-minh/">Chủ tịch Hồ Chí Minh</a></li>'
  '<li><a href="khong-gian-lich-su/" data-app="khong-gian-lich-su/">Không gian lịch sử 3D</a></li>'
  '<li><a href="bao-tang-quan-su/" data-app="bao-tang-quan-su/">Bảo tàng quân sự</a></li>'
+ '<li><a href="bai-viet-su/" data-app="bai-viet-su/">Bài viết sử</a></li>'
  '<li><a href="sach-giao-khoa-lich-su/" data-app="sach-giao-khoa-lich-su/" data-vs-exam-linked="1">Sách giáo khoa Lịch sử</a></li>'
  '<li><a href="bo-de-on-su/" data-app="bo-de-on-su/">Bộ đề ôn Sử</a></li></ul></div>'
  '<div><h2>Về chúng tôi</h2><ul>'
@@ -354,13 +355,13 @@ def build():
     n=du_lieu()
     source=(STATIC/"Viet_Su_Timeline_V5.8_Offline.html").read_text(encoding="utf-8")
     # V6.8: mã đo lường Google Analytics / Tag Manager (mã nhập trong /admin › Đo lường, xem vs_do_luong.py)
-    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css"><link rel="stylesheet" href="static/v70.css"><link rel="stylesheet" href="static/v75.css"><link rel="stylesheet" href="static/v83.css"><link rel="stylesheet" href="static/v84.css">'
-    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script><script defer src="khong-gian/chung/tien-do.js"></script><script defer src="static/v70.js"></script><script defer src="static/v71.js"></script><script defer src="static/v75.js"></script><script defer src="static/v83.js"></script><script defer src="static/v84.js"></script>'
+    css='<script async src="khong-gian/chung/do-luong.js"></script><link rel="stylesheet" href="static/v59.css"><link rel="stylesheet" href="static/v61.css"><link rel="stylesheet" href="static/v62.css"><link rel="stylesheet" href="static/v63.css"><link rel="stylesheet" href="static/v64.css"><link rel="stylesheet" href="static/v65.css"><link rel="stylesheet" href="static/v67.css"><link rel="stylesheet" href="static/v69.css"><link rel="stylesheet" href="static/v70.css"><link rel="stylesheet" href="static/v75.css"><link rel="stylesheet" href="static/v83.css"><link rel="stylesheet" href="static/v84.css"><link rel="stylesheet" href="static/v85.css">'
+    js='<script defer src="static/v59-data.js"></script><script defer src="static/v59.js"></script><script defer src="static/v59-duong-dan.js"></script><script defer src="static/v60-cms.js"></script><script defer src="static/v61.js"></script><script defer src="static/v62.js"></script><script defer src="static/v63.js"></script><script defer src="static/v65.js"></script><script defer src="static/v66.js"></script><script defer src="static/v67.js"></script><script defer src="static/v69.js"></script><script defer src="khong-gian/chung/tien-do.js"></script><script defer src="static/v70.js"></script><script defer src="static/v71.js"></script><script defer src="static/v75.js"></script><script defer src="static/v83.js"></script><script defer src="static/v84.js"></script><script defer src="static/v85.js"></script>'
     if source.count("</head>")!=1 or source.count("</body>")!=1:
         raise AssertionError("Không đúng cấu trúc V5.8")
     if "static/v59" in source:
         raise AssertionError("V5.8 không được chứa mã V5.9")
-    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js","v70.css","v70.js","v75.css","v75.js","v70/bang-exp.json","khong-gian/chung/tien-do.js","v71.js","v71/sgk/muc-luc.json","v83.css","v83.js","v83/nhan-vat.json","v84.css","v84.js"]:
+    for f in ["v59.css","v59.js","v59-data.js","v59-duong-dan.js","v60-cms.js","v61.css","v61.js","v62.css","v62.js","v63.css","v63.js","v64.css","v65.css","v65.js","v66.js","v66/chuyen-de/muc-luc.json","v67.css","v67.js","v67/lovefilm.woff2","v67/trong-dong.webp","khong-gian/chung/do-luong.js","v69.css","v69.js","v70.css","v70.js","v75.css","v75.js","v70/bang-exp.json","khong-gian/chung/tien-do.js","v71.js","v71/sgk/muc-luc.json","v83.css","v83.js","v83/nhan-vat.json","v84.css","v84.js","v85.css","v85.js"]:
         if not (STATIC/f).is_file():
             raise AssertionError("Thiếu tệp "+f)
     result=source.replace("</head>",css+"</head>",1).replace("</body>",js+"</body>",1)
@@ -369,7 +370,7 @@ def build():
     # Đường dẫn rõ ràng (25/11/2026): đặt <base> theo thư mục gốc của trang để tài nguyên tương đối
     # vẫn đúng khi địa chỉ đổi thành /nhan-vat-lich-su/... (xem static/v59-duong-dan.js).
     goc=('<script>(function(){var p=location.pathname,m=p.match(/^(.*?\\/)(?:dong-thoi-gian-su-viet|chu-tich-ho-chi-minh|'
-         'nhan-vat-lich-su|khong-gian-lich-su|sach-giao-khoa-lich-su|bo-de-on-su|bao-tang-quan-su|su-kien|'
+         'nhan-vat-lich-su|khong-gian-lich-su|sach-giao-khoa-lich-su|bo-de-on-su|bao-tang-quan-su|bai-viet-su|su-kien|'
          'gioi-thieu|nguon-va-phuong-phap|lien-he|chinh-sach-bao-mat|dieu-khoan-su-dung)(?:\\/|$)/);'
          'var b=m?m[1]:p.replace(/[^\\/]*$/,"");window.HLS_GOC=b;'
          'if(/^https?:$/.test(location.protocol))document.write(\'<base href="\'+b+\'">\');})();</script>')
@@ -390,7 +391,7 @@ def build():
          # V7.5: mở thẳng một MỤC (Không gian, Nhân vật, HCM, Bảo tàng, Bộ đề, SGK) bằng đường dẫn hoặc ?p= → giấu nội dung trang chủ
          # tới khi v59-duong-dan.js chuyển xong (trước đây trang chủ hiện ra rồi mới nhảy sang mục — "nháy").
          'try{var dd=location.pathname+(new URLSearchParams(location.search).get("p")||"");'
-         'if(/(bao-tang-quan-su|bo-de-on-su|chu-tich-ho-chi-minh|khong-gian-lich-su|nhan-vat-lich-su|sach-giao-khoa-lich-su)\/(lop-\d+\/)?$/.test(dd)){'
+         'if(/(bao-tang-quan-su|bai-viet-su|bo-de-on-su|chu-tich-ho-chi-minh|khong-gian-lich-su|nhan-vat-lich-su|sach-giao-khoa-lich-su)\/(lop-\d+\/)?$/.test(dd)){'
          'c.add("hls-cho-muc");setTimeout(function(){c.remove("hls-cho-muc")},6000)}}catch(e){}}})();</script>')
     result=result.replace('<head><meta charset="utf-8">','<head><meta charset="utf-8">'+goc+cho,1)
     # Nạp sớm chữ thư pháp cho tiêu đề lớn (v67.css).

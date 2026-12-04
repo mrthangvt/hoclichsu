@@ -20,6 +20,7 @@ const MUC={
  'khong-gian-lich-su':{ten:'Không gian lịch sử',mo:()=>showSpaces()},
  'bo-de-on-su':{ten:'Bộ đề ôn Sử',mo:()=>{const b=document.querySelector('[data-vs-exam-new]');if(b)b.click();}},
  'bao-tang-quan-su':{ten:'Bảo tàng quân sự',mo:()=>{if(typeof window.hlsMoBaoTang==='function')window.hlsMoBaoTang();else window.hlsMoBaoTangCho=true;}},
+ 'bai-viet-su':{ten:'Bài viết sử',mo:()=>{if(typeof window.hlsMoBaiVietSu==='function')window.hlsMoBaiVietSu();else window.hlsMoBaiVietSuCho=true;}},
  'sach-giao-khoa-lich-su':{ten:'Sách giáo khoa Lịch sử',mo:()=>showSchool()},
  'su-kien':{ten:'Sự kiện lịch sử',mo:()=>showSection('main')},
 };
@@ -70,6 +71,7 @@ function caiBoc(){
  if(typeof dong==='function')window.closeModal=function(){const r=dong.apply(this,arguments);datDiaChi(duongMuc());return r;};
  window.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-vs-exam-new]')){mucHienTai='bo-de-on-su';setTimeout(()=>datDiaChi('bo-de-on-su/'),0);}},true);
  window.addEventListener('hls:bao-tang',()=>{mucHienTai='bao-tang-quan-su';datDiaChi('bao-tang-quan-su/');});
+ window.addEventListener('hls:bai-viet-su',()=>{mucHienTai='bai-viet-su';datDiaChi('bai-viet-su/');});
  // Bỏ cách ghi #ho-so=… cũ (vẫn đọc được liên kết cũ khi mở trang).
  try{window.v24WriteHash=function(){};}catch(_){}
  try{v24WriteHash=function(){};}catch(_){}
