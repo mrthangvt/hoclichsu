@@ -28,6 +28,11 @@ if(SGK&&typeof V21_LESSONS==='object'){
     curriculum:'Theo SGK '+sach.sach.split(' (')[0]+' (Kết nối tri thức với cuộc sống), tr. '+b.trang.join('–'),
     source_url:'',source_type:'biên soạn lại, không sao chép nguyên văn',toc_verified:true};
   });
+  // V8.6 (04/12/2026): khoá mục lục KNTT. Mã cũ v38.js (loadTextbook) tải /api/textbook/catalog — mục lục đề cương
+  // cũ g6-b1… trong CSDL máy chủ — rồi ghi đè V21_LESSONS[g]; khi máy chủ Python chạy lại thì cả mục Sách giáo khoa
+  // quay về đề cương cũ "Đang biên tập", mất toàn bộ bài đầy đủ (v71). Bỏ qua mọi lần ghi đè các lớp đã có trong v58-sgk.js.
+  const ds=V21_LESSONS[g];
+  try{Object.defineProperty(V21_LESSONS,g,{get:()=>ds,set:()=>{},enumerable:true,configurable:false});}catch(e){console.warn('V5.8 khoá mục lục',e);}
  }
 }
 
