@@ -15,6 +15,7 @@ Làm việc chung với Claude qua repo này.
 - Nếu cần cập nhật giao diện theo yêu cầu, đối chiếu trước/sau trên desktop & mobile và xác nhận thay đổi có chủ đích. Xem `docs/CHANGELOG_V4.7.md`.
 
 **Quy tắc bắt buộc**
+- Sa bàn: nhân vật đám đông (`units/*.nvz`) chỉ dùng mẫu đã duyệt trong `vietsu/tools/sa_ban/nhan_vat_chuan.json` (tay cầm súng: tay phải ở tay cầm có cò, tay trái đỡ ốp lót; dân đứng thẳng); chạy `kiem_tra_goi.py` trước khi mở PR — xem `docs/KHUNG_SA_BAN.md` mục 58–63.
 - Làm trên nhánh `gpt/<ten-viec>`, mở Pull Request, không đẩy thẳng lên `main`.
 - Không sửa file trong `vietsu/static/khong-gian/thanh-co-quang-tri/models/` bằng tay (đó là GLB xuất từ Blender).
 - Giữ three.js đúng phiên bản 0.160 (importmap trong `vietsu/static/khong-gian/thanh-co-quang-tri/index.html`; three.js đã tự host trong `vendor/three/`).

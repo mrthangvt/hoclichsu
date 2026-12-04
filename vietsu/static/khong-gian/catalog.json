@@ -117,6 +117,16 @@
       "year": 1975,
       "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-tay-nguyen-1975",
       "status": "thu-nghiem"
+    },
+    {
+      "id": "tran-ap-bac-1963",
+      "version": "0.1.2",
+      "kind": "battle",
+      "title": "Trận Ấp Bắc 1963",
+      "period": "vndcch",
+      "year": 1963,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=tran-ap-bac-1963",
+      "status": "thu-nghiem"
     }
   ]
 }

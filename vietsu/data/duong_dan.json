@@ -263,6 +263,24 @@
 "anh": "static/assets/hcm_stages/05_chong_phap.webp"
 },
 {
+"duong": "chu-tich-ho-chi-minh/1947-tu-chua-mot-mai-len-viet-bac/",
+"ten": "Từ chùa Một Mái lên Việt Bắc",
+"phu": "2/2/1947",
+"mo_ta": "Sau Tết Đinh Hợi ở xã Cần Kiệm, chiều tối 2/2/1947 Người chủ tọa họp Hội đồng Chính phủ ở Quốc Oai rồi chuyển đến chùa Một Mái (Sài Sơn, Quốc Oai). Người đặt bàn làm việc trong hang đá cạnh chùa và nói vui: “Bây giờ,…",
+"loai": "hcm",
+"nhan": "Chủ tịch Hồ Chí Minh",
+"anh": "static/assets/hcm_stages/05_chong_phap.webp"
+},
+{
+"duong": "chu-tich-ho-chi-minh/1948-o-chien-khu-viet-bac/",
+"ten": "Ở chiến khu Việt Bắc",
+"phu": "20/1/1948",
+"mo_ta": "Ngày 20/1/1948, Người kí Sắc lệnh số 110/SL phong quân hàm Đại tướng cho Võ Nguyên Giáp – vị Đại tướng đầu tiên của Quân đội nhân dân Việt Nam. Ngày 1/5/1948 Người chuyển đến trại Nà Lọm (Định Hóa, Thái Nguyên) và…",
+"loai": "hcm",
+"nhan": "Chủ tịch Hồ Chí Minh",
+"anh": "static/assets/hcm_stages/05_chong_phap.webp"
+},
+{
 "duong": "chu-tich-ho-chi-minh/1950-ngoai-giao-pha-the-bao-vay/",
 "ten": "Ngoại giao phá thế bao vây",
 "phu": "1/1950",
@@ -357,6 +375,15 @@
 "ten": "UNESCO tôn vinh",
 "phu": "1987",
 "mo_ta": "Năm 1987, UNESCO ra nghị quyết tôn vinh Hồ Chí Minh là Anh hùng giải phóng dân tộc Việt Nam và nhà văn hóa kiệt xuất, khuyến nghị kỉ niệm 100 năm ngày sinh của Người. Năm 1990, nhiều nước trên thế giới tổ chức kỉ…",
+"loai": "hcm",
+"nhan": "Chủ tịch Hồ Chí Minh",
+"anh": "static/assets/hcm_stages/07_di_san.webp"
+},
+{
+"duong": "chu-tich-ho-chi-minh/2006-hoc-tap-va-lam-theo-tam-guong-ho-chi-minh/",
+"ten": "Học tập và làm theo tấm gương Hồ Chí Minh",
+"phu": "7/11/2006",
+"mo_ta": "Ngày 7/11/2006, Bộ Chính trị khóa X ban hành Chỉ thị 06-CT/TW tổ chức Cuộc vận động “Học tập và làm theo tấm gương đạo đức Hồ Chí Minh” trong toàn Đảng, toàn dân; cuộc vận động triển khai rộng khắp từ năm 2007. Ngày…",
 "loai": "hcm",
 "nhan": "Chủ tịch Hồ Chí Minh",
 "anh": "static/assets/hcm_stages/07_di_san.webp"
@@ -533,7 +560,7 @@
 "duong": "dong-thoi-gian-su-viet/nha-le-le-trung-hung-2/",
 "ten": "nhà Lê (Lê Trung hưng)",
 "phu": "1533 – 1656",
-"mo_ta": "Bản PDF đang có kết thúc giữa một câu vào năm 1656; chưa đủ thời kỳ sau đó.",
+"mo_ta": "Thời Lê trung hưng kéo dài đến năm 1789; các diễn biến từ giữa thế kỷ XVII trở đi xem thêm Việt Nam sử lược.",
 "loai": "trieu-dai",
 "nhan": "Triều đại · Thời kỳ",
 "anh": ""
@@ -542,7 +569,7 @@
 "duong": "dong-thoi-gian-su-viet/nha-le-le-trung-hung/",
 "ten": "nhà Lê (Lê Trung hưng)",
 "phu": "1533 – 1656",
-"mo_ta": "Bản PDF đang có kết thúc giữa một câu vào năm 1656; chưa đủ thời kỳ sau đó.",
+"mo_ta": "Thời Lê trung hưng kéo dài đến năm 1789; các diễn biến từ giữa thế kỷ XVII trở đi xem thêm Việt Nam sử lược.",
 "loai": "trieu-dai",
 "nhan": "Triều đại · Thời kỳ",
 "anh": ""
@@ -842,6 +869,15 @@
 "anh": ""
 },
 {
+"duong": "khong-gian-lich-su/chien-dich-tay-nguyen-1975/",
+"ten": "Chiến dịch Tây Nguyên 1975",
+"phu": "4 – 24/3/1975",
+"mo_ta": "Sa bàn Chiến dịch Tây Nguyên (4 – 24/3/1975): nghi binh ở Kon Tum, Pleiku, cắt các đường 14, 19, 21, đòn quyết định vào Buôn Ma Thuột 10 – 11/3, đánh bại cuộc phản kích ở Phước An, truy kích Quân đoàn II rút chạy…",
+"loai": "khong-gian",
+"nhan": "Không gian lịch sử",
+"anh": ""
+},
+{
 "duong": "khong-gian-lich-su/dien-bien-phu-tren-khong-1972/",
 "ten": "Hà Nội – Điện Biên Phủ trên không 1972",
 "phu": "18 – 29/12/1972",
@@ -914,19 +950,19 @@
 "anh": ""
 },
 {
-"duong": "khong-gian-lich-su/tran-da-nang-1858/",
-"ten": "Liên quân Pháp – Tây Ban Nha đánh Đà Nẵng 1858",
-"phu": "1858 – 1860",
-"mo_ta": "Sa bàn trận Đà Nẵng 1858 – 1860: chiến hạm liên quân Pháp – Tây Ban Nha nổ súng sáng 1/9/1858, thành Điện Hải, An Hải và các đồn ven vịnh thất thủ; Nguyễn Tri Phương đắp hệ thống đồn lũy Liên Trì – Thạc Gián – Nại…",
+"duong": "khong-gian-lich-su/tran-ap-bac-1963/",
+"ten": "Trận Ấp Bắc 1963",
+"phu": "2/1/1963",
+"mo_ta": "Sa bàn trận Ấp Bắc (2/1/1963, Mỹ Tho): lực lượng vũ trang giải phóng trong hệ thống hào, bờ kênh Ấp Bắc – Tân Thới đánh bại cuộc càn có trực thăng, xe bọc thép M113, pháo binh và lính dù yểm trợ của quân đội Sài Gòn…",
 "loai": "khong-gian",
 "nhan": "Không gian lịch sử",
 "anh": ""
 },
 {
-"duong": "khong-gian-lich-su/chien-dich-tay-nguyen-1975/",
-"ten": "Chiến dịch Tây Nguyên 1975",
-"phu": "4 – 24/3/1975",
-"mo_ta": "Sa bàn Chiến dịch Tây Nguyên (4 – 24/3/1975): nghi binh ở Kon Tum, Pleiku, cắt các đường 14, 19, 21, đòn quyết định vào Buôn Ma Thuột 10 – 11/3, đánh bại cuộc phản kích ở Phước An, truy kích Quân đ…",
+"duong": "khong-gian-lich-su/tran-da-nang-1858/",
+"ten": "Liên quân Pháp – Tây Ban Nha đánh Đà Nẵng 1858",
+"phu": "1858 – 1860",
+"mo_ta": "Sa bàn trận Đà Nẵng 1858 – 1860: chiến hạm liên quân Pháp – Tây Ban Nha nổ súng sáng 1/9/1858, thành Điện Hải, An Hải và các đồn ven vịnh thất thủ; Nguyễn Tri Phương đắp hệ thống đồn lũy Liên Trì – Thạc Gián – Nại…",
 "loai": "khong-gian",
 "nhan": "Không gian lịch sử",
 "anh": ""
@@ -950,7 +986,7 @@
 "duong": "nhan-vat-lich-su/ai-vuong-trieu-hung/",
 "ten": "Ai Vương – Triệu Hưng",
 "phu": "113–112 TCN · Vua thứ 4 · Nhà Triệu (Nam Việt)",
-"mo_ta": "Lên ngôi khi còn nhỏ; mẹ là Cù thị muốn đem Nam Việt nội thuộc nhà Hán, bị thừa tướng Lữ Gia giết cùng vua. Trị vì: 113–112 TCN. Nguồn: Đại Việt sử ký toàn thư, tr. 10–19; Việt Nam sử lược.",
+"mo_ta": "Lên ngôi khi còn nhỏ; mẹ là Cù thị muốn đem Nam Việt nội thuộc nhà Hán, bị thừa tướng Lữ Gia giết cùng vua. Trị vì: 113–112 TCN. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 10–19; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -962,13 +998,13 @@
 "mo_ta": "Ngoại kỷ quyển I ghi Thục Phán thôn tính Văn Lang, đổi quốc hiệu thành Âu Lạc và xây thành Cổ Loa. Văn bản kể về rùa vàng, nỏ thần, cuộc xung đột với Triệu Đà và bi kịch Mỵ Châu – Trọng Thủy. Toàn thư chép thời gian…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/anh-tong-le-bang/",
 "ten": "Anh Tông – Lê Bang",
 "phu": "1556–1573 · Vua thứ 3 · Nhà Lê trung hưng",
-"mo_ta": "Được Trịnh Kiểm tìm lập năm 1556; sau mâu thuẫn với Trịnh Tùng, bị giết năm 1573. Trị vì: 1556–1573. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Được Trịnh Kiểm tìm lập năm 1556; sau mâu thuẫn với Trịnh Tùng, bị giết năm 1573. Trị vì: 1556–1573. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -977,7 +1013,7 @@
 "duong": "nhan-vat-lich-su/anh-tong-ly-thien-to/",
 "ten": "Anh Tông – Lý Thiên Tộ",
 "phu": "1138–1175 · Vua thứ 6 · Nhà Lý",
-"mo_ta": "Lên ngôi khi mới 3 tuổi (1138); việc nước nhờ các đại thần, nổi bật là Tô Hiến Thành. Trị vì: 1138–1175. Nguồn: Đại Việt sử ký toàn thư, tr. 80–158; Việt Nam sử lược.",
+"mo_ta": "Lên ngôi khi mới 3 tuổi (1138); việc nước nhờ các đại thần, nổi bật là Tô Hiến Thành. Trị vì: 1138–1175. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 80–158; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -986,7 +1022,7 @@
 "duong": "nhan-vat-lich-su/anh-tong-tran-thuyen/",
 "ten": "Anh Tông – Trần Thuyên",
 "phu": "1293–1314 · Vua thứ 4 · Nhà Trần",
-"mo_ta": "Ở ngôi 1293–1314, thời đất nước yên bình sau chiến tranh; năm 1306 gả công chúa Huyền Trân cho vua Chiêm Thành, nhận hai châu Ô, Lý. Trị vì: 1293–1314. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1293–1314, thời đất nước yên bình sau chiến tranh; năm 1306 gả công chúa Huyền Trân cho vua Chiêm Thành, nhận hai châu Ô, Lý. Trị vì: 1293–1314. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1043,7 +1079,7 @@
 "mo_ta": "Bao Chửng (Bao Công) là quan lại nổi tiếng về sự liêm chính dưới thời Tống Nhân Tông. Bao Thanh Thiên là hình tượng quen thuộc qua phim ảnh, sân khấu và truyện công án; không nên coi mọi vụ án trong phim là sự kiện…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/be-van-dan/",
@@ -1058,7 +1094,7 @@
 "duong": "nhan-vat-lich-su/bui-thi-xuan/",
 "ten": "Bùi Thị Xuân",
 "phu": "1790 · Nữ tướng Tây Sơn",
-"mo_ta": "Bùi Thị Xuân là nữ tướng gắn với phong trào Tây Sơn, được truyền tụng về khả năng chỉ huy quân đội trong các chiến dịch. Sự nghiệp của bà cần được phân biệt giữa tư liệu biên niên và những chi tiết được kể lại ở các…",
+"mo_ta": "Bùi Thị Xuân là nữ tướng gắn với phong trào Tây Sơn, được truyền tụng về khả năng chỉ huy quân đội trong các chiến dịch.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1097,7 +1133,7 @@
 "mo_ta": "Trong câu chuyện xây thành Cổ Loa, Cao Lỗ được ghi là người làm chiếc nỏ đặc biệt cho An Dương Vương. Toàn thư cũng chép các dị bản liên quan tên gọi Cao Thông. Nên trình bày vai trò nhân vật theo cách ghi của sử cổ,…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/cao-thang/",
@@ -1112,7 +1148,7 @@
 "duong": "nhan-vat-lich-su/cao-tong-ly-long-can/",
 "ten": "Cao Tông – Lý Long Cán",
 "phu": "1175–1210 · Vua thứ 7 · Nhà Lý",
-"mo_ta": "Lên ngôi năm 1175 khi còn nhỏ, Tô Hiến Thành phụ chính. Về cuối đời triều chính rối ren, giặc giã nổi lên, nhà Lý suy yếu. Trị vì: 1175–1210. Nguồn: Đại Việt sử ký toàn thư, tr. 80–158; Việt Nam sử lược.",
+"mo_ta": "Lên ngôi năm 1175 khi còn nhỏ, Tô Hiến Thành phụ chính. Về cuối đời triều chính rối ren, giặc giã nổi lên, nhà Lý suy yếu. Trị vì: 1175–1210. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 80–158; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1121,7 +1157,7 @@
 "duong": "nhan-vat-lich-su/chan-tong-le-duy-huu/",
 "ten": "Chân Tông – Lê Duy Hựu",
 "phu": "1643–1649 · Vua thứ 7 · Nhà Lê trung hưng",
-"mo_ta": "Con Lê Thần Tông, ở ngôi 1643–1649 trong lúc vua cha làm Thái thượng hoàng. Trị vì: 1643–1649. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Con Lê Thần Tông, ở ngôi 1643–1649 trong lúc vua cha làm Thái thượng hoàng. Trị vì: 1643–1649. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1139,7 +1175,7 @@
 "duong": "nhan-vat-lich-su/chieu-thong-man-de-le-duy-ky/",
 "ten": "Chiêu Thống (Mẫn Đế) – Lê Duy Kỳ",
 "phu": "1786–1789 · Vua thứ 16 · Nhà Lê trung hưng",
-"mo_ta": "Vua cuối cùng nhà Lê (1786–1789); cầu viện nhà Thanh, sau thất bại năm 1789 theo quân Thanh sang Trung Quốc và mất ở đó năm 1793. Trị vì: 1786–1789. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Vua cuối cùng nhà Lê (1786–1789); cầu viện nhà Thanh, sau thất bại năm 1789 theo quân Thanh sang Trung Quốc và mất ở đó năm 1793. Trị vì: 1786–1789. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1148,7 +1184,7 @@
 "duong": "nhan-vat-lich-su/chieu-tong-le-y/",
 "ten": "Chiêu Tông – Lê Y",
 "phu": "1516–1522 · Vua thứ 9 · Nhà Lê sơ",
-"mo_ta": "Ở ngôi 1516–1522 giữa lúc các phe quân sự tranh quyền; bỏ kinh thành chạy khỏi sự kiểm soát của Mạc Đăng Dung, sau bị giết. Trị vì: 1516–1522. Nguồn: Đại Việt sử ký toàn thư, tr. 360–592; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1516–1522 giữa lúc các phe quân sự tranh quyền; bỏ kinh thành chạy khỏi sự kiểm soát của Mạc Đăng Dung, sau bị giết. Trị vì: 1516–1522. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 360–592; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1160,7 +1196,7 @@
 "mo_ta": "Người sáng lập nhà Minh sau khi lật đổ nhà Nguyên. Hình tượng này thường xuất hiện trong các phim dã sử về giai đoạn cuối Nguyên – đầu Minh.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/chu-van-an/",
@@ -1184,7 +1220,7 @@
 "duong": "nhan-vat-lich-su/cung-hoang-le-xuan/",
 "ten": "Cung Hoàng – Lê Xuân",
 "phu": "1522–1527 · Vua thứ 10 · Nhà Lê sơ",
-"mo_ta": "Được Mạc Đăng Dung lập lên năm 1522; năm 1527 bị ép nhường ngôi cho Mạc Đăng Dung, nhà Lê sơ chấm dứt. Trị vì: 1522–1527. Nguồn: Đại Việt sử ký toàn thư, tr. 360–592; Việt Nam sử lược.",
+"mo_ta": "Được Mạc Đăng Dung lập lên năm 1522; năm 1527 bị ép nhường ngôi cho Mạc Đăng Dung, nhà Lê sơ chấm dứt. Trị vì: 1522–1527. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 360–592; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1268,7 +1304,7 @@
 "mo_ta": "Đinh Bộ Lĩnh gây dựng lực lượng tại Hoa Lư, từng bước chấm dứt tình trạng cát cứ của các sứ quân. Năm 968, ông lên ngôi, đặt quốc hiệu Đại Cồ Việt và xây dựng trung tâm quyền lực tại Hoa Lư. Sự nghiệp của ông thể…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/dinh-cong-trang/",
@@ -1337,7 +1373,7 @@
 "duong": "nhan-vat-lich-su/du-tong-le-duy-duong/",
 "ten": "Dụ Tông – Lê Duy Đường",
 "phu": "1705–1729 · Vua thứ 11 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1705–1729. Trị vì: 1705–1729. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1705–1729. Trị vì: 1705–1729. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1364,7 +1400,7 @@
 "duong": "nhan-vat-lich-su/due-tong-tran-kinh/",
 "ten": "Duệ Tông – Trần Kính",
 "phu": "1372–1377 · Vua thứ 9 · Nhà Trần",
-"mo_ta": "Ở ngôi 1372–1377; thân chinh đánh Chiêm Thành và tử trận ở thành Đồ Bàn năm 1377. Trị vì: 1372–1377. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1372–1377; thân chinh đánh Chiêm Thành và tử trận ở thành Đồ Bàn năm 1377. Trị vì: 1372–1377. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1385,7 +1421,7 @@
 "mo_ta": "Dương Đình Nghệ tập hợp lực lượng đánh đuổi quân Nam Hán, chiếm lại Giao Châu năm 931. Ông từng là tướng trong mạng lưới quyền lực họ Khúc. Ông bị Kiều Công Tiễn sát hại, một biến cố có quan hệ trực tiếp với cuộc…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/duong-tu-minh/",
@@ -1394,7 +1430,7 @@
 "mo_ta": "Nhân vật có ảnh hưởng tại vùng biên phía Bắc dưới thời Lý, được nhắc trong lịch sử địa phương và các câu chuyện bảo vệ biên cương.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/duong-van-nga/",
@@ -1418,7 +1454,7 @@
 "duong": "nhan-vat-lich-su/gia-tong-le-duy-hoi/",
 "ten": "Gia Tông – Lê Duy Hợi",
 "phu": "1672–1675 · Vua thứ 9 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1672–1675. Trị vì: 1672–1675. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1672–1675. Trị vì: 1672–1675. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1454,7 +1490,7 @@
 "duong": "nhan-vat-lich-su/hien-tong-le-duy-dieu/",
 "ten": "Hiển Tông – Lê Duy Diêu",
 "phu": "1740–1786 · Vua thứ 15 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi lâu nhất nhà Lê (1740–1786); năm 1786 Nguyễn Huệ ra Bắc diệt họ Trịnh, vua gả công chúa Ngọc Hân cho Nguyễn Huệ. Trị vì: 1740–1786. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi lâu nhất nhà Lê (1740–1786); năm 1786 Nguyễn Huệ ra Bắc diệt họ Trịnh, vua gả công chúa Ngọc Hân cho Nguyễn Huệ. Trị vì: 1740–1786. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1463,7 +1499,7 @@
 "duong": "nhan-vat-lich-su/hien-tong-le-tranh-le-huy/",
 "ten": "Hiến Tông – Lê Tranh (Lê Huy)",
 "phu": "1497–1504 · Vua thứ 5 · Nhà Lê sơ",
-"mo_ta": "Con Lê Thánh Tông, ở ngôi 1497–1504; tiếp nối đường lối của vua cha, được sử cũ khen là trị nước yên ổn. Trị vì: 1497–1504. Nguồn: Đại Việt sử ký toàn thư, tr. 360–592; Việt Nam sử lược.",
+"mo_ta": "Con Lê Thánh Tông, ở ngôi 1497–1504; tiếp nối đường lối của vua cha, được sử cũ khen là trị nước yên ổn. Trị vì: 1497–1504. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 360–592; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1472,7 +1508,7 @@
 "duong": "nhan-vat-lich-su/hien-tong-mac-phuc-hai/",
 "ten": "Hiến Tông – Mạc Phúc Hải",
 "phu": "1540–1546 · Vua thứ 3 · Nhà Mạc",
-"mo_ta": "Ở ngôi 1540–1546, giữa lúc lực lượng phù Lê ở Thanh Hóa ngày càng mạnh. Trị vì: 1540–1546. Nguồn: Đại Việt sử ký toàn thư, tr. 591–619; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1540–1546, giữa lúc lực lượng phù Lê ở Thanh Hóa ngày càng mạnh. Trị vì: 1540–1546. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 591–619; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1481,7 +1517,7 @@
 "duong": "nhan-vat-lich-su/hien-tong-tran-vuong/",
 "ten": "Hiến Tông – Trần Vượng",
 "phu": "1329–1341 · Vua thứ 6 · Nhà Trần",
-"mo_ta": "Lên ngôi năm 1329 khi còn nhỏ, việc nước do Thượng hoàng Minh Tông quyết định; mất năm 1341. Trị vì: 1329–1341. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Lên ngôi năm 1329 khi còn nhỏ, việc nước do Thượng hoàng Minh Tông quyết định; mất năm 1341. Trị vì: 1329–1341. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1502,13 +1538,13 @@
 "mo_ta": "Chủ tịch Hồ Chí Minh (19/5/1890 – 2/9/1969), lúc nhỏ tên Nguyễn Sinh Cung, khi đi học tên Nguyễn Tất Thành, nhiều năm hoạt động cách mạng lấy tên Nguyễn Ái Quốc; quê làng Kim Liên, huyện Nam Đàn, tỉnh Nghệ An. Năm…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ho-han-thuong/",
 "ten": "Hồ Hán Thương",
 "phu": "1401–1407 · Vua thứ 2 · Nhà Hồ",
-"mo_ta": "Con Hồ Quý Ly, ở ngôi 1401–1407 nhưng quyền lớn vẫn ở cha; định quan chế, hình luật, phát hành tiền giấy. Bị quân Minh bắt năm 1407. Trị vì: 1401–1407. Nguồn: Đại Việt sử ký toàn thư, tr. 296–309; Việt Nam sử lược.",
+"mo_ta": "Con Hồ Quý Ly, ở ngôi 1401–1407 nhưng quyền lớn vẫn ở cha; định quan chế, hình luật, phát hành tiền giấy. Bị quân Minh bắt năm 1407. Trị vì: 1401–1407. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 296–309; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1529,7 +1565,7 @@
 "mo_ta": "Cuối Kỷ nhà Trần và phần chuyển tiếp sang nhà Hồ ghi các hoạt động của Hồ Quý Ly trong giai đoạn chính trị nhiều biến động. Năm 1400, nhà Hồ thay nhà Trần; năm 1407, triều Hồ thất bại trước cuộc tấn công của nhà…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ho-tung-mau/",
@@ -1592,7 +1628,7 @@
 "mo_ta": "Tên thật Hoàng Văn Xiêm, quê Tiền Hải (Thái Bình), hoạt động cách mạng từ những năm 1930. Năm 1945 ông là Tổng Tham mưu trưởng đầu tiên của Quân đội nhân dân Việt Nam, tham mưu cho các chiến dịch lớn như Biên giới,…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/hoang-van-thu/",
@@ -1616,7 +1652,7 @@
 "duong": "nhan-vat-lich-su/hon-duc-cong-le-duy-phuong/",
 "ten": "Hôn Đức Công – Lê Duy Phường",
 "phu": "1729–1732 · Vua thứ 12 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1729–1732, bị chúa Trịnh Giang phế làm Hôn Đức Công. Trị vì: 1729–1732. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1729–1732, bị chúa Trịnh Giang phế làm Hôn Đức Công. Trị vì: 1729–1732. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1628,13 +1664,13 @@
 "mo_ta": "Người sáng lập nhà Nguyên năm 1271, đứng đầu chính quyền tiến hành các cuộc xâm lược Đại Việt thời Trần.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/hue-tong-ly-hao-sam/",
 "ten": "Huệ Tông – Lý Hạo Sảm",
 "phu": "1210–1224 · Vua thứ 8 · Nhà Lý",
-"mo_ta": "Ở ngôi 1210–1224 trong lúc quyền hành dần rơi vào tay họ Trần; cuối cùng nhường ngôi cho con gái là Phật Kim rồi đi tu. Trị vì: 1210–1224. Nguồn: Đại Việt sử ký toàn thư, tr. 80–158; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1210–1224 trong lúc quyền hành dần rơi vào tay họ Trần; cuối cùng nhường ngôi cho con gái là Phật Kim rồi đi tu. Trị vì: 1210–1224. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 80–158; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1646,7 +1682,7 @@
 "mo_ta": "Toàn thư chép việc Hùng Vương đóng đô tại Phong Châu, đặt quốc hiệu Văn Lang và tổ chức các bộ, Lạc hầu, Lạc tướng. Phần kể về Phù Đổng, Sơn Tinh – Thủy Tinh nằm trong cùng kỷ. Văn bản thể hiện cách các sử gia trung…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/huyen-quang/",
@@ -1661,7 +1697,7 @@
 "duong": "nhan-vat-lich-su/huyen-tong-le-duy-vu/",
 "ten": "Huyền Tông – Lê Duy Vũ",
 "phu": "1663–1671 · Vua thứ 8 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1663–1671. Trị vì: 1663–1671. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1663–1671. Trị vì: 1663–1671. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1691,13 +1727,13 @@
 "mo_ta": "Quê Tiên Phước (Quảng Nam), đỗ Hội nguyên năm 1904, cùng Phan Châu Trinh, Trần Quý Cáp cổ động phong trào Duy tân. Năm 1908 ông bị bắt vì phong trào chống thuế, bị đày Côn Đảo 13 năm. Ra tù, ông làm Viện trưởng Viện…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/hy-tong-le-duy-hop/",
 "ten": "Hy Tông – Lê Duy Hợp",
 "phu": "1676–1705 · Vua thứ 10 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1676–1705, thời gian ở ngôi dài; năm 1697 Toàn thư được khắc in (bản Chính Hòa). Trị vì: 1676–1705. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1676–1705, thời gian ở ngôi dài; năm 1697 Toàn thư được khắc in (bản Chính Hòa). Trị vì: 1676–1705. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1718,16 +1754,16 @@
 "mo_ta": "Nhiều khán giả nhớ nhà Thanh qua các phim như Khang Hy vi hành, Hoàn Châu Cách Cách hoặc các tác phẩm xoay quanh Càn Long. Đây là chất liệu gợi nhớ phổ thông để liên hệ tới bối cảnh Trung Quốc thời cận đại.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/khuc-hao/",
 "ten": "Khúc Hạo",
 "phu": "Đầu thế kỷ X · Nhà cải cách hành chính đầu thế kỷ X",
-"mo_ta": "Khúc Hạo tiếp tục sự nghiệp họ Khúc và tiến hành những điều chỉnh về tổ chức lộ, phủ, châu, xã. Sử ghi việc giảm nhẹ sưu dịch, thay đổi cách thuế khóa và củng cố quyền quản lý của chính quyền. Hồ sơ nên đặt cạnh Khúc…",
+"mo_ta": "Khúc Hạo tiếp tục sự nghiệp họ Khúc và tiến hành những điều chỉnh về tổ chức lộ, phủ, châu, xã. Sử ghi việc giảm nhẹ sưu dịch, thay đổi cách thuế khóa và củng cố quyền quản lý của chính quyền.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/khuc-thua-du/",
@@ -1736,7 +1772,7 @@
 "mo_ta": "Khi nhà Đường suy yếu, Khúc Thừa Dụ nắm quyền Tiết độ sứ tại Giao Châu và được lực lượng địa phương ủng hộ. Ông không xưng hoàng đế nhưng việc kiểm soát chính quyền có ý nghĩa lớn. Đây là bước chuyển từ nền cai trị…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/kien-phuc-nguyen-phuc-ung-dang/",
@@ -1763,13 +1799,13 @@
 "mo_ta": "Toàn thư kể Kinh Dương Vương tên là Lộc Tục, được trao quyền cai quản phương Nam và gắn với nước Xích Quỷ. Ông được xem là cha của Lạc Long Quân trong mạch truyện nguồn gốc dân tộc. Nội dung thuộc truyền thuyết được…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/kinh-tong-le-duy-tan/",
 "ten": "Kính Tông – Lê Duy Tân",
 "phu": "1600–1619 · Vua thứ 5 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1600–1619; bị Trịnh Tùng ép tự tử sau một âm mưu chống họ Trịnh. Trị vì: 1600–1619. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1600–1619; bị Trịnh Tùng ép tự tử sau một âm mưu chống họ Trịnh. Trị vì: 1600–1619. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1781,7 +1817,7 @@
 "mo_ta": "Theo Ngoại kỷ quyển I, Lạc Long Quân tên là Sùng Lãm, con Kinh Dương Vương. Câu chuyện kết duyên với Âu Cơ và chia các con theo cha, theo mẹ trở thành một huyền thoại nguồn gốc quan trọng. Sách kể người con trưởng…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/lang-son-vuong-le-nghi-dan/",
@@ -1817,7 +1853,7 @@
 "mo_ta": "Lê Hoàn giữ vai trò chỉ huy quân đội thời nhà Đinh, được suy tôn làm vua năm 980 khi Đại Cồ Việt đứng trước nguy cơ bị quân Tống tiến đánh. Ông tổ chức kháng chiến năm 981, sau đó vừa củng cố triều chính vừa duy trì…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/le-hong-phong/",
@@ -1835,7 +1871,7 @@
 "mo_ta": "Hải Thượng Lãn Ông nổi bật với việc hệ thống hóa tri thức y học cổ truyền, để lại di sản sách thuốc có ảnh hưởng lâu dài.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/le-lai/",
@@ -1853,13 +1889,13 @@
 "mo_ta": "Bản kỷ quyển IX và X ghi khởi nghĩa Lam Sơn, những biến chuyển quân sự dẫn đến việc chấm dứt sự cai trị của nhà Minh. Sau khi thắng lợi, Lê Lợi lên ngôi năm 1428, mở đầu thời Lê sơ. Các sự kiện Lam Sơn có thể tổ chức…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/le-ngoa-trieu-le-long-dinh/",
 "ten": "Lê Ngọa Triều – Lê Long Đĩnh",
 "phu": "1005–1009 · Vua thứ 3 · Nhà Tiền Lê",
-"mo_ta": "Ở ngôi 1005–1009, sử cũ chép là vua tàn bạo, vì bệnh phải nằm khi thiết triều nên gọi là Ngọa Triều. Sau khi ông mất, triều thần tôn Lý Công Uẩn lên ngôi. Trị vì: 1005–1009. Nguồn: Đại Việt sử ký toàn thư, tr. …",
+"mo_ta": "Ở ngôi 1005–1009, sử cũ chép là vua tàn bạo, vì bệnh phải nằm khi thiết triều nên gọi là Ngọa Triều. Sau khi ông mất, triều thần tôn Lý Công Uẩn lên ngôi. Trị vì: 1005–1009. Nguồn: Đại Việt sử ký toàn thư, tr. PDF…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1880,7 +1916,7 @@
 "mo_ta": "Công thần thời Lý, gắn với việc bảo vệ triều đình và góp phần ổn định bộ máy đầu thời Lý.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/le-quy-don/",
@@ -1889,7 +1925,7 @@
 "mo_ta": "Học giả lớn thế kỷ XVIII, để lại các công trình nghiên cứu về lịch sử, văn hóa, địa lý và kinh tế.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/le-thanh-tong/",
@@ -1898,7 +1934,7 @@
 "mo_ta": "Các quyển thời Lê sơ ghi giai đoạn dài dưới triều Lê Thánh Tông, gắn với hệ thống pháp luật, tổ chức chính quyền, học thuật và quản lý lãnh thổ. Đây là giai đoạn nên chia thành nhiều mục thay vì một thẻ đơn: tổ chức…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/le-trung-dinh/",
@@ -1913,7 +1949,7 @@
 "duong": "nhan-vat-lich-su/le-trung-tong-le-long-viet/",
 "ten": "Lê Trung Tông – Lê Long Việt",
 "phu": "1005 · Vua thứ 2 · Nhà Tiền Lê",
-"mo_ta": "Con Lê Đại Hành, được lập làm thái tử; lên ngôi năm 1005 chỉ được 3 ngày thì bị em là Long Đĩnh giết. Trị vì: 1005. Ở ngôi 3 ngày. Nguồn: Đại Việt sử ký toàn thư, tr. 65–79; Việt Nam sử lược.",
+"mo_ta": "Con Lê Đại Hành, được lập làm thái tử; lên ngôi năm 1005 chỉ được 3 ngày thì bị em là Long Đĩnh giết. Trị vì: 1005. Ở ngôi 3 ngày. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 65–79; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -1952,7 +1988,7 @@
 "mo_ta": "Nhân vật nổi bật trong khoa cử và quan trường nhà Lý, liên hệ với sự phát triển của nền giáo dục và tổ chức chính quyền.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/lieu-thang/",
@@ -1997,7 +2033,7 @@
 "mo_ta": "Hai nhân vật thường được nhắc đến trong các phim, tiểu thuyết về thời Sở Hán tranh hùng. Lưu Bang lập ra nhà Hán; Hạng Vũ là đối thủ lớn cuối thời Tần.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/luu-huu-phuoc/",
@@ -2015,7 +2051,7 @@
 "mo_ta": "Nhà Đường nổi bật trong ký ức văn hóa bởi thơ Đường. Các tên tuổi như Lý Bạch, Đỗ Phủ, Bạch Cư Dị giúp gợi nhớ thời kỳ phát triển mạnh của văn học Trung Hoa.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ly-bi-ly-nam-de/",
@@ -2024,7 +2060,7 @@
 "mo_ta": "Lý Bí lãnh đạo phong trào chống nhà Lương, giành thế chủ động tại Giao Châu, xưng đế năm 544 và đặt quốc hiệu Vạn Xuân. Tên nước thể hiện khát vọng về một chính quyền tự chủ lâu dài. Sau khi quân Lương tiến sang, ông…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ly-chieu-hoang/",
@@ -2042,7 +2078,7 @@
 "mo_ta": "Lý Công Uẩn lên ngôi năm 1009 và chuyển kinh đô về Đại La năm 1010, đổi tên thành Thăng Long. Đây là bước ngoặt về tổ chức không gian chính trị của Đại Việt. Triều đầu nhà Lý tiếp tục củng cố bộ máy, đặt nền cho…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ly-dao-thanh/",
@@ -2060,7 +2096,7 @@
 "mo_ta": "Thời kỳ trị vì dài và nhiều đổi mới về văn hóa – giáo dục, diễn ra cuộc kháng chiến chống Tống ở thế kỷ XI.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ly-phat-tu-hau-ly-nam-de/",
@@ -2069,7 +2105,7 @@
 "mo_ta": "Lý Phật Tử thuộc lực lượng họ Lý trong giai đoạn sau Lý Nam Đế. Ông tranh chấp quyền lực với Triệu Quang Phục, rồi giành quyền năm 571. Đến năm 602, trước quân nhà Tùy tiến sang, Lý Phật Tử đầu hàng. Chính quyền Vạn…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ly-thuong-kiet/",
@@ -2078,7 +2114,7 @@
 "mo_ta": "Lý Thường Kiệt giữ vai trò đặc biệt trong cuộc chiến chống nhà Tống giai đoạn 1075–1077. Sử nhắc đến chiến dịch tiến công chủ động và việc tổ chức tuyến phòng thủ sông Như Nguyệt. Ông là điểm nối quan trọng giữa các…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ly-tu-trong/",
@@ -2111,10 +2147,10 @@
 "duong": "nhan-vat-lich-su/mac-dang-dung/",
 "ten": "Mạc Đăng Dung",
 "phu": "1483–1541 · Người lập nhà Mạc",
-"mo_ta": "Trong giai đoạn cuối Lê sơ, nhà Mạc thiết lập chính quyền mới tại Thăng Long năm 1527. Các quyển tiếp theo cho thấy sự tồn tại đồng thời của thế lực Mạc và Lê Trung hưng. Cần tránh chia thời kỳ 1527–1592 chỉ thành…",
+"mo_ta": "Trong giai đoạn cuối Lê sơ, nhà Mạc thiết lập chính quyền mới tại Thăng Long năm 1527. Các quyển tiếp theo cho thấy sự tồn tại đồng thời của thế lực Mạc và Lê Trung hưng.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/mac-dinh-chi/",
@@ -2138,7 +2174,7 @@
 "duong": "nhan-vat-lich-su/mac-mau-hop/",
 "ten": "Mạc Mậu Hợp",
 "phu": "1562–1592 · Vua thứ 5 · Nhà Mạc",
-"mo_ta": "Ở ngôi 1562–1592; năm 1592 quân Trịnh Tùng chiếm Thăng Long, Mạc Mậu Hợp bị bắt và bị giết. Trị vì: 1562–1592. Mất Thăng Long năm 1592. Nguồn: Đại Việt sử ký toàn thư, tr. 591–619; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1562–1592; năm 1592 quân Trịnh Tùng chiếm Thăng Long, Mạc Mậu Hợp bị bắt và bị giết. Trị vì: 1562–1592. Mất Thăng Long năm 1592. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 591–619; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -2168,7 +2204,7 @@
 "mo_ta": "Mai Thúc Loan tập hợp lực lượng chống chính quyền nhà Đường trong thế kỷ VIII, xây dựng căn cứ ở Hoan Châu. Việt Nam Sử Lược kể việc ông liên hệ với một số lực lượng bên ngoài để tăng thế chống đối. Cuộc khởi nghĩa…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/mai-xuan-thuong/",
@@ -2195,13 +2231,13 @@
 "mo_ta": "Minh Mạng tiếp tục củng cố quyền lực trung ương và cải cách hệ thống hành chính của nhà Nguyễn. Các quyết định về tỉnh thành, quan chế và quan hệ đối ngoại để lại dấu ấn sâu sắc trong lịch sử chính trị thế kỷ XIX.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/minh-tong-tran-manh/",
 "ten": "Minh Tông – Trần Mạnh",
 "phu": "1314–1329 · Vua thứ 5 · Nhà Trần",
-"mo_ta": "Ở ngôi 1314–1329, rồi làm Thái thượng hoàng lâu năm; thời ông có nhiều nho thần như Chu Văn An, Trương Hán Siêu, Nguyễn Trung Ngạn. Trị vì: 1314–1329. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1314–1329, rồi làm Thái thượng hoàng lâu năm; thời ông có nhiều nho thần như Chu Văn An, Trương Hán Siêu, Nguyễn Trung Ngạn. Trị vì: 1314–1329. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -2210,7 +2246,7 @@
 "duong": "nhan-vat-lich-su/minh-vuong-trieu-anh-te/",
 "ten": "Minh Vương – Triệu Anh Tề",
 "phu": "125–113 TCN · Vua thứ 3 · Nhà Triệu (Nam Việt)",
-"mo_ta": "Con Triệu Hồ, từng sang ở kinh đô nhà Hán làm con tin trước khi về nối ngôi. Trị vì: 125–113 TCN. Nguồn: Đại Việt sử ký toàn thư, tr. 10–19; Việt Nam sử lược.",
+"mo_ta": "Con Triệu Hồ, từng sang ở kinh đô nhà Hán làm con tin trước khi về nối ngôi. Trị vì: 125–113 TCN. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 10–19; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -2228,7 +2264,7 @@
 "duong": "nhan-vat-lich-su/nam-tan-vuong-ngo-xuong-van/",
 "ten": "Nam Tấn Vương – Ngô Xương Văn",
 "phu": "950–965 · Vua thứ 3 · Nhà Ngô",
-"mo_ta": "Con thứ Ngô Quyền, lật đổ Dương Tam Kha năm 950, xưng Nam Tấn Vương; tử trận năm 965 khi đi đánh dẹp ở Thái Bình, mở đầu loạn mười hai sứ quân. Trị vì: 950–965. Nguồn: Đại Việt sử ký toàn thư, tr. 53–57; Việt Nam…",
+"mo_ta": "Con thứ Ngô Quyền, lật đổ Dương Tam Kha năm 950, xưng Nam Tấn Vương; tử trận năm 965 khi đi đánh dẹp ở Thái Bình, mở đầu loạn mười hai sứ quân. Trị vì: 950–965. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 53–57; Việt Nam…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -2237,7 +2273,7 @@
 "duong": "nhan-vat-lich-su/nghe-tong-tran-phu/",
 "ten": "Nghệ Tông – Trần Phủ",
 "phu": "1370–1372 · Vua thứ 8 · Nhà Trần",
-"mo_ta": "Lấy lại ngôi từ Dương Nhật Lễ năm 1370; về sau làm Thái thượng hoàng, tin dùng Lê Quý Ly (Hồ Quý Ly). Trị vì: 1370–1372. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Lấy lại ngôi từ Dương Nhật Lễ năm 1370; về sau làm Thái thượng hoàng, tin dùng Lê Quý Ly (Hồ Quý Ly). Trị vì: 1370–1372. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -2276,7 +2312,7 @@
 "mo_ta": "Ngô Quyền tổ chức phòng thủ trên sông Bạch Đằng, tận dụng địa hình và thủy triều để đánh bại quân Nam Hán. Chiến thắng góp phần chấm dứt thời kỳ lệ thuộc trực tiếp kéo dài nhiều thế kỷ. Năm 939 ông xưng vương, đóng…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ngo-si-lien/",
@@ -2303,7 +2339,7 @@
 "mo_ta": "Ngô Thì Nhậm phục vụ chính quyền Tây Sơn, nổi bật trong các hoạt động ngoại giao, chính trị và văn chương cuối thế kỷ XVIII. Ông phù hợp với chuỗi bài học về giải quyết hậu quả chiến tranh, bang giao với nhà Thanh và…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ngo-thi-si/",
@@ -2312,7 +2348,7 @@
 "mo_ta": "Ngô Thì Sĩ là một học giả nổi bật thế kỷ XVIII, có nhiều trước tác về sử học, văn học và chính trị. Ông hoạt động trong bối cảnh xã hội Đại Việt thời Lê Trung hưng và các chúa Trịnh.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ngo-van-so/",
@@ -2339,7 +2375,7 @@
 "mo_ta": "Nguyễn Ánh trải qua thời kỳ dài tranh chấp với Tây Sơn, cuối cùng lên ngôi năm 1802 và thống nhất quyền lực dưới triều Nguyễn. Ông tổ chức hệ thống quan lại, quân đội và lựa chọn Huế làm kinh đô, đồng thời duy trì…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/nguyen-bac/",
@@ -2348,7 +2384,7 @@
 "mo_ta": "Nguyễn Bặc là người góp sức trong quá trình Đinh Bộ Lĩnh thống nhất đất nước, được giao trọng trách trong triều đình mới. Khi Đinh Tiên Hoàng qua đời, ông tham gia tranh chấp quyền lực với lực lượng của Lê Hoàn, phản…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/nguyen-bieu/",
@@ -2366,7 +2402,7 @@
 "mo_ta": "Học giả thế kỷ XVI, được nhớ đến qua hoạt động dạy học, thơ văn và vai trò trong đời sống tư tưởng thời Mạc.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/nguyen-chi-thanh/",
@@ -2624,10 +2660,10 @@
 "duong": "nhan-vat-lich-su/nguyen-trai/",
 "ten": "Nguyễn Trãi",
 "phu": "1380–1442 · Nhà chính trị, văn thần và tác gia",
-"mo_ta": "Trong phần ghi kết thúc kháng chiến chống Minh, Toàn thư nhắc Nguyễn Trãi là người soạn Bình Ngô đại cáo. Ông là nhân vật quan trọng trong hệ thống văn kiện và hoạt động chính trị thời Lê đầu triều. Cần liên kết với…",
+"mo_ta": "Trong phần ghi kết thúc kháng chiến chống Minh, Toàn thư nhắc Nguyễn Trãi là người soạn Bình Ngô đại cáo. Ông là nhân vật quan trọng trong hệ thống văn kiện và hoạt động chính trị thời Lê đầu triều.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/nguyen-tri-phuong/",
@@ -2636,7 +2672,7 @@
 "mo_ta": "Nguyễn Tri Phương giữ nhiều chức vụ quân sự quan trọng dưới triều Nguyễn và tham gia tổ chức chống quân Pháp tại một số chiến trường. Hồ sơ cần trình bày diễn biến từng chiến dịch theo nguồn tin tương ứng, tránh gộp…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/nguyen-trung-ngan/",
@@ -2759,7 +2795,7 @@
 "duong": "nhan-vat-lich-su/nhan-tong-le-bang-co/",
 "ten": "Nhân Tông – Lê Bang Cơ",
 "phu": "1442–1459 · Vua thứ 3 · Nhà Lê sơ",
-"mo_ta": "Lên ngôi năm 1442 khi chưa đầy 2 tuổi, Thái hậu Nguyễn Thị Anh nhiếp chính; bị anh là Lê Nghi Dân giết năm 1459. Trị vì: 1442–1459. Nguồn: Đại Việt sử ký toàn thư, tr. 360–592; Việt Nam sử lược.",
+"mo_ta": "Lên ngôi năm 1442 khi chưa đầy 2 tuổi, Thái hậu Nguyễn Thị Anh nhiếp chính; bị anh là Lê Nghi Dân giết năm 1459. Trị vì: 1442–1459. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 360–592; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -2780,7 +2816,7 @@
 "mo_ta": "Danh họa Tây Ban Nha, một trong những người tiên phong của nghệ thuật lập thể. Ông sống cùng thời với giai đoạn chủ nghĩa đế quốc châu Âu, hai cuộc thế chiến và chiến tranh Việt Nam; không nên xem ông là nhân vật đại…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/pham-banh/",
@@ -2795,10 +2831,10 @@
 "duong": "nhan-vat-lich-su/pham-cu-luong/",
 "ten": "Phạm Cự Lượng",
 "phu": "980 · Tướng lĩnh thời Đinh – Tiền Lê",
-"mo_ta": "Phạm Cự Lượng được nhắc đến trong biến cố chuyển giao giữa nhà Đinh và nhà Tiền Lê. Khi quân Tống có ý định tiến đánh, ông cùng nhiều tướng sĩ ủng hộ việc tôn Lê Hoàn lên ngôi. Nhân vật cần được đặt trong quan hệ…",
+"mo_ta": "Phạm Cự Lượng được nhắc đến trong biến cố chuyển giao giữa nhà Đinh và nhà Tiền Lê. Khi quân Tống có ý định tiến đánh, ông cùng nhiều tướng sĩ ủng hộ việc tôn Lê Hoàn lên ngôi.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/pham-hong-thai/",
@@ -2861,7 +2897,7 @@
 "mo_ta": "Phạm Tu được Việt Nam Sử Lược nhắc đến như tướng võ trong lực lượng của Lý Bí. Ông tham gia chống lực lượng từ Lâm Ấp và góp phần vào việc bảo vệ chính quyền Vạn Xuân thời kỳ đầu. Khi trình bày nên nối ông với Lý Nam…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/pham-van-dong/",
@@ -2870,7 +2906,7 @@
 "mo_ta": "Quê Mộ Đức (Quảng Ngãi), tham gia Hội Việt Nam Cách mạng Thanh niên, bị tù Côn Đảo từ 1929 đến 1936. Năm 1954 ông là Trưởng đoàn Việt Nam Dân chủ Cộng hòa tại Hội nghị Giơ-ne-vơ. Ông làm Thủ tướng hơn 30 năm, qua các…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/phan-boi-chau/",
@@ -2879,7 +2915,7 @@
 "mo_ta": "Hiệu Sào Nam, quê Nam Đàn (Nghệ An), đỗ Giải nguyên năm 1900. Năm 1904 ông lập Duy Tân hội, năm 1905 sang Nhật khởi xướng phong trào Đông Du đưa thanh niên sang học. Năm 1912 lập Việt Nam Quang phục hội ở Trung Quốc,…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/phan-chau-trinh/",
@@ -2966,7 +3002,7 @@
 "duong": "nhan-vat-lich-su/phe-de-tran-hien/",
 "ten": "Phế Đế – Trần Hiện",
 "phu": "1377–1388 · Vua thứ 10 · Nhà Trần",
-"mo_ta": "Ở ngôi 1377–1388; bị Thượng hoàng Nghệ Tông phế làm Linh Đức Vương rồi bức tử. Trị vì: 1377–1388. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1377–1388; bị Thượng hoàng Nghệ Tông phế làm Linh Đức Vương rồi bức tử. Trị vì: 1377–1388. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -2987,7 +3023,7 @@
 "mo_ta": "Phùng Hưng xuất thân từ vùng Đường Lâm, tập hợp lực lượng tiến đánh trung tâm cai trị của nhà Đường tại Giao Châu. Việc chiếm được phủ thành cho thấy khả năng huy động nguồn lực địa phương. Ông được dân gian tôn Bố…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/phung-khac-khoan/",
@@ -2996,7 +3032,7 @@
 "mo_ta": "Nhân vật giai đoạn Lê Trung hưng, có đóng góp trên lĩnh vực ngoại giao, văn chương và đời sống tri thức.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/quang-trung-nguyen-hue/",
@@ -3005,7 +3041,7 @@
 "mo_ta": "Nhân vật chủ chốt của phong trào Tây Sơn; chỉ huy cuộc hành quân và chiến thắng quân Thanh năm 1789.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/sam-nghi-dong/",
@@ -3023,7 +3059,7 @@
 "mo_ta": "Ngoại kỷ quyển III dành riêng Kỷ Sĩ Vương cho Sĩ Nhiếp, người cai quản Giao Châu trong thời loạn cuối Hán. Sách ghi nhận việc ông trọng người học, duy trì trật tự địa phương và có quan hệ với chính quyền phương Bắc.…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/ta-quang-buu/",
@@ -3041,7 +3077,7 @@
 "mo_ta": "Giai đoạn Tam Quốc phổ biến rộng nhờ tiểu thuyết Tam Quốc diễn nghĩa và nhiều bản phim truyền hình. Đây là cửa ngõ tốt để gợi nhớ thời Đông Hán muộn – Tam Quốc, nhưng cần phân biệt văn học với lịch sử.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tan-da/",
@@ -3059,7 +3095,7 @@
 "mo_ta": "Hoàng đế đầu tiên thống nhất nhiều nước chư hầu Trung Hoa thành một đế chế tập quyền. Trong văn hóa đại chúng, ông là hình tượng quen thuộc qua phim ảnh và các tác phẩm dã sử.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/thai-duc-hoang-de-nguyen-nhac/",
@@ -3083,7 +3119,7 @@
 "duong": "nhan-vat-lich-su/thai-tong-le-nguyen-long/",
 "ten": "Thái Tông – Lê Nguyên Long",
 "phu": "1433–1442 · Vua thứ 2 · Nhà Lê sơ",
-"mo_ta": "Con Lê Lợi, lên ngôi năm 1433 khi 11 tuổi; năm 1442 mở khoa thi tiến sĩ, cùng năm đột ngột mất ở Lệ Chi Viên, dẫn tới vụ án oan của Nguyễn Trãi. Trị vì: 1433–1442. Nguồn: Đại Việt sử ký toàn thư, tr. 360–592;…",
+"mo_ta": "Con Lê Lợi, lên ngôi năm 1433 khi 11 tuổi; năm 1442 mở khoa thi tiến sĩ, cùng năm đột ngột mất ở Lệ Chi Viên, dẫn tới vụ án oan của Nguyễn Trãi. Trị vì: 1433–1442. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 360–592;…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3092,7 +3128,7 @@
 "duong": "nhan-vat-lich-su/thai-tong-ly-phat-ma/",
 "ten": "Thái Tông – Lý Phật Mã",
 "phu": "1028–1054 · Vua thứ 2 · Nhà Lý",
-"mo_ta": "Con Lý Thái Tổ, nhiều lần cầm quân dẹp loạn và đánh Chiêm Thành; năm 1042 ban hành bộ Hình thư, năm 1049 dựng chùa Diên Hựu (chùa Một Cột). Trị vì: 1028–1054. Nguồn: Đại Việt sử ký toàn thư, tr. 80–158; Việt Nam…",
+"mo_ta": "Con Lý Thái Tổ, nhiều lần cầm quân dẹp loạn và đánh Chiêm Thành; năm 1042 ban hành bộ Hình thư, năm 1049 dựng chùa Diên Hựu (chùa Một Cột). Trị vì: 1028–1054. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 80–158; Việt Nam…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3101,7 +3137,7 @@
 "duong": "nhan-vat-lich-su/thai-tong-mac-dang-doanh/",
 "ten": "Thái Tông – Mạc Đăng Doanh",
 "phu": "1530–1540 · Vua thứ 2 · Nhà Mạc",
-"mo_ta": "Ở ngôi 1530–1540, sử cũ ghi những năm đầu được mùa, đường sá yên ổn; vẫn đều đặn mở khoa thi. Trị vì: 1530–1540. Nguồn: Đại Việt sử ký toàn thư, tr. 591–619; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1530–1540, sử cũ ghi những năm đầu được mùa, đường sá yên ổn; vẫn đều đặn mở khoa thi. Trị vì: 1530–1540. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 591–619; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3113,7 +3149,7 @@
 "mo_ta": "Người có vai trò trong kháng chiến chống Tống thời Lý, thường được nhắc ở vùng biên giới phía Bắc.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/than-nhan-trung/",
@@ -3128,7 +3164,7 @@
 "duong": "nhan-vat-lich-su/than-tong-le-duy-ky/",
 "ten": "Thần Tông – Lê Duy Kỳ",
 "phu": "1619–1643; 1649–1662 · Vua thứ 6 · Nhà Lê trung hưng",
-"mo_ta": "Hai lần ở ngôi (1619–1643 và 1649–1662); thời ông chiến tranh Trịnh – Nguyễn diễn ra nhiều đợt. Trị vì: 1619–1643; 1649–1662. Hai lần ở ngôi. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Hai lần ở ngôi (1619–1643 và 1649–1662); thời ông chiến tranh Trịnh – Nguyễn diễn ra nhiều đợt. Trị vì: 1619–1643; 1649–1662. Hai lần ở ngôi. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3137,7 +3173,7 @@
 "duong": "nhan-vat-lich-su/than-tong-ly-duong-hoan/",
 "ten": "Thần Tông – Lý Dương Hoán",
 "phu": "1128–1138 · Vua thứ 5 · Nhà Lý",
-"mo_ta": "Cháu gọi Lý Nhân Tông bằng bác, được lập làm con nuôi rồi nối ngôi năm 1128, ở ngôi khoảng 10 năm. Trị vì: 1128–1138. Nguồn: Đại Việt sử ký toàn thư, tr. 80–158; Việt Nam sử lược.",
+"mo_ta": "Cháu gọi Lý Nhân Tông bằng bác, được lập làm con nuôi rồi nối ngôi năm 1128, ở ngôi khoảng 10 năm. Trị vì: 1128–1138. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 80–158; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3149,7 +3185,7 @@
 "mo_ta": "Người sáng lập đế quốc Mông Cổ. Trong phim ảnh và tư liệu đại chúng, ông được nhớ đến như nhân vật đưa quân chinh phạt trên phạm vi rất rộng từ Á sang Âu.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/thanh-giong-phu-dong-thien-vuong/",
@@ -3182,7 +3218,7 @@
 "duong": "nhan-vat-lich-su/thanh-tong-tran-hoang/",
 "ten": "Thánh Tông – Trần Hoảng",
 "phu": "1258–1278 · Vua thứ 2 · Nhà Trần",
-"mo_ta": "Vua thứ hai nhà Trần (1258–1278); làm Thái thượng hoàng cùng Trần Nhân Tông lãnh đạo kháng chiến chống Nguyên lần hai và lần ba. Trị vì: 1258–1278. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Vua thứ hai nhà Trần (1258–1278); làm Thái thượng hoàng cùng Trần Nhân Tông lãnh đạo kháng chiến chống Nguyên lần hai và lần ba. Trị vì: 1258–1278. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3191,7 +3227,7 @@
 "duong": "nhan-vat-lich-su/the-tong-le-duy-dam/",
 "ten": "Thế Tông – Lê Duy Đàm",
 "phu": "1573–1599 · Vua thứ 4 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1573–1599; năm 1592 Trịnh Tùng chiếm lại Thăng Long, vua trở về kinh đô cũ. Trị vì: 1573–1599. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1573–1599; năm 1592 Trịnh Tùng chiếm lại Thăng Long, vua trở về kinh đô cũ. Trị vì: 1573–1599. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3203,13 +3239,13 @@
 "mo_ta": "Thi Sách được ghi nhận là chồng của Trưng Trắc, thuộc tầng lớp thủ lĩnh địa phương. Câu chuyện về ông thường được sử cũ đặt trong bối cảnh sự xung đột với thái thú Tô Định. Đây là một nhân vật quan trọng trong mạch…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/thien-sach-vuong-ngo-xuong-ngap/",
 "ten": "Thiên Sách Vương – Ngô Xương Ngập",
 "phu": "951–954 · Vua thứ 2 · Nhà Ngô",
-"mo_ta": "Con trưởng Ngô Quyền, xưng Thiên Sách Vương, cùng em Ngô Xương Văn trị vì; mất năm 954. Trị vì: 951–954. Cùng em trị vì. Nguồn: Đại Việt sử ký toàn thư, tr. 53–57; Việt Nam sử lược.",
+"mo_ta": "Con trưởng Ngô Quyền, xưng Thiên Sách Vương, cùng em Ngô Xương Văn trị vì; mất năm 954. Trị vì: 951–954. Cùng em trị vì. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 53–57; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3221,13 +3257,13 @@
 "mo_ta": "Được nhắc đến với vai trò quan trọng trong bối cảnh nhà Lý hình thành, gắn với Lý Công Uẩn và Phật giáo thời đầu tự chủ.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/thieu-de-tran-an/",
 "ten": "Thiếu Đế – Trần An",
 "phu": "1398–1400 · Vua thứ 12 · Nhà Trần",
-"mo_ta": "Con Thuận Tông, cháu ngoại Hồ Quý Ly, lên ngôi năm 1398 khi còn rất nhỏ; năm 1400 bị phế, Hồ Quý Ly lập nhà Hồ. Trị vì: 1398–1400. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Con Thuận Tông, cháu ngoại Hồ Quý Ly, lên ngôi năm 1398 khi còn rất nhỏ; năm 1400 bị phế, Hồ Quý Ly lập nhà Hồ. Trị vì: 1398–1400. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3245,7 +3281,7 @@
 "duong": "nhan-vat-lich-su/thuan-tong-le-duy-tuong/",
 "ten": "Thuần Tông – Lê Duy Tường",
 "phu": "1732–1735 · Vua thứ 13 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1732–1735. Trị vì: 1732–1735. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1732–1735. Trị vì: 1732–1735. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3254,7 +3290,7 @@
 "duong": "nhan-vat-lich-su/thuan-tong-tran-ngung/",
 "ten": "Thuận Tông – Trần Ngung",
 "phu": "1388–1398 · Vua thứ 11 · Nhà Trần",
-"mo_ta": "Ở ngôi 1388–1398, quyền hành nằm trong tay Hồ Quý Ly; bị ép nhường ngôi rồi bị giết năm 1399. Trị vì: 1388–1398. Nguồn: Đại Việt sử ký toàn thư, tr. 159–296; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1388–1398, quyền hành nằm trong tay Hồ Quý Ly; bị ép nhường ngôi rồi bị giết năm 1399. Trị vì: 1388–1398. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 159–296; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3263,7 +3299,7 @@
 "duong": "nhan-vat-lich-su/thuat-duong-vuong-trieu-kien-duc/",
 "ten": "Thuật Dương Vương – Triệu Kiến Đức",
 "phu": "112–111 TCN · Vua thứ 5 · Nhà Triệu (Nam Việt)",
-"mo_ta": "Được Lữ Gia lập lên năm 112 TCN; năm 111 TCN quân Hán do Lộ Bác Đức chỉ huy chiếm Phiên Ngung, nhà Triệu chấm dứt. Trị vì: 112–111 TCN. Nguồn: Đại Việt sử ký toàn thư, tr. 10–19; Việt Nam sử lược.",
+"mo_ta": "Được Lữ Gia lập lên năm 112 TCN; năm 111 TCN quân Hán do Lộ Bác Đức chỉ huy chiếm Phiên Ngung, nhà Triệu chấm dứt. Trị vì: 112–111 TCN. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 10–19; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3272,7 +3308,7 @@
 "duong": "nhan-vat-lich-su/tiet-do-su-khuc-thua-my/",
 "ten": "Tiết độ sứ – Khúc Thừa Mỹ",
 "phu": "917–930 · Vua thứ 3 · Họ Khúc – Dương Đình Nghệ",
-"mo_ta": "Con Khúc Hạo, nối giữ quyền tự chủ ở Giao Châu; năm 930 bị quân Nam Hán đánh bắt đưa về Quảng Châu. Trị vì: 917–930. Nguồn: Đại Việt sử ký toàn thư, tr. 51–53; Việt Nam sử lược.",
+"mo_ta": "Con Khúc Hạo, nối giữ quyền tự chủ ở Giao Châu; năm 930 bị quân Nam Hán đánh bắt đưa về Quảng Châu. Trị vì: 917–930. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 51–53; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3299,10 +3335,10 @@
 "duong": "nhan-vat-lich-su/to-hien-thanh/",
 "ten": "Tô Hiến Thành",
 "phu": "1175 · Văn thần phụ chính thời Lý",
-"mo_ta": "Tô Hiến Thành là nhân vật chính trị nổi bật cuối thời Lý, gắn với việc duy trì nền nếp triều chính và bảo vệ trật tự kế vị. Các câu chuyện về ông thường được dùng để thảo luận sự liêm chính và trách nhiệm của quan…",
+"mo_ta": "Tô Hiến Thành là nhân vật chính trị nổi bật cuối thời Lý, gắn với việc duy trì nền nếp triều chính và bảo vệ trật tự kế vị.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/to-hieu/",
@@ -3416,10 +3452,10 @@
 "duong": "nhan-vat-lich-su/tran-hung-dao/",
 "ten": "Trần Hưng Đạo – Trần Quốc Tuấn",
 "phu": "1228–1300 · Quốc công Tiết chế thời Trần",
-"mo_ta": "Trần Quốc Tuấn là một trong những người chỉ huy chủ chốt của các cuộc kháng chiến chống Mông – Nguyên, nổi bật trong các năm 1285 và 1287–1288. Chiến thắng Bạch Đằng năm 1288 và tư tưởng quân sự của ông là chủ đề học…",
+"mo_ta": "Trần Quốc Tuấn là một trong những người chỉ huy chủ chốt của các cuộc kháng chiến chống Mông – Nguyên, nổi bật trong các năm 1285 và 1287–1288.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-huy-lieu/",
@@ -3455,7 +3491,7 @@
 "mo_ta": "Bản kỷ có riêng Kỷ Hậu Trần ghi quá trình kháng chiến chống Minh sau khi nhà Hồ mất. Trần Ngỗi được lực lượng khởi nghĩa tôn lập, là một trong những đại diện của nỗ lực phục hồi nhà Trần. Không nên gộp hoàn toàn Hậu…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-nguyen-han/",
@@ -3473,7 +3509,7 @@
 "mo_ta": "Trần Nhân Tông trị vì trong những năm Đại Việt chống nhà Nguyên, phối hợp cùng Thượng hoàng Trần Thánh Tông và triều đình lãnh đạo kháng chiến. Sau khi nhường ngôi, ông tiếp tục có ảnh hưởng về tư tưởng Phật giáo. Hồ…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-nhat-duat/",
@@ -3482,7 +3518,7 @@
 "mo_ta": "Trần Nhật Duật tham gia chỉ huy lực lượng trong cuộc kháng chiến chống Nguyên năm 1285, gắn với thắng lợi ở Hàm Tử. Ông là một trong những nhân vật tiêu biểu cho khả năng phối hợp quân sự giữa nhiều lực lượng trong…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-phu/",
@@ -3500,7 +3536,7 @@
 "mo_ta": "Trần Quang Diệu là tướng lĩnh có vai trò nổi bật trong những chiến dịch của Tây Sơn giai đoạn cuối thế kỷ XVIII và đầu XIX. Ông gắn với các cuộc chiến ở miền Trung và những biến động khi triều Tây Sơn suy yếu; chi…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-quang-khai/",
@@ -3509,7 +3545,7 @@
 "mo_ta": "Trần Quang Khải được nhắc đến trong các chiến dịch lớn chống quân Nguyên, đặc biệt thắng lợi ở Chương Dương năm 1285. Hồ sơ cần kết nối ông với Trần Nhân Tông, Trần Quốc Tuấn và hệ thống địa danh sông Hồng.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-quoc-toan/",
@@ -3536,7 +3572,7 @@
 "mo_ta": "Toàn thư tiếp tục Kỷ Hậu Trần với Trần Quý Khoáng, người được tôn làm Trùng Quang Đế, tiếp nối kháng chiến chống quân Minh. Bài viết gắn với thế đối đầu không cân xứng và các cuộc vận động lực lượng địa phương trước…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-tan/",
@@ -3563,7 +3599,7 @@
 "mo_ta": "Bản kỷ quyển V mở đầu Kỷ nhà Trần với Trần Thái Tông. Việc chuyển ngôi từ Lý Chiêu Hoàng sang Trần Cảnh năm 1225 được ghi trong bối cảnh vai trò của Trần Thủ Độ. Triều Trần tiếp tục củng cố chính quyền và quân đội;…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-thu-do/",
@@ -3572,7 +3608,7 @@
 "mo_ta": "Trần Thủ Độ là nhân vật chủ chốt trong quá trình đưa Trần Cảnh lên ngôi năm 1225 và xây dựng cơ cấu quyền lực triều Trần. Vai trò của ông gây nhiều tranh luận về phương pháp nắm quyền và cách đối xử với họ Lý, nhưng…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/tran-trong-kim/",
@@ -3614,7 +3650,7 @@
 "duong": "nhan-vat-lich-su/trang-tong-le-ninh/",
 "ten": "Trang Tông – Lê Ninh",
 "phu": "1533–1548 · Vua thứ 1 · Nhà Lê trung hưng",
-"mo_ta": "Được Nguyễn Kim tìm và lập làm vua ở Ai Lao (1533), mở đầu nhà Lê trung hưng. Trị vì: 1533–1548. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Được Nguyễn Kim tìm và lập làm vua ở Ai Lao (1533), mở đầu nhà Lê trung hưng. Trị vì: 1533–1548. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3626,7 +3662,7 @@
 "mo_ta": "Ngoại kỷ quyển II gọi Triệu Đà là Vũ Đế và chép việc ông lập nước Nam Việt trong lúc nhà Tần suy yếu, định đô tại Phiên Ngung, giao thiệp với nhà Hán. Sách đặt họ Triệu thành một kỷ riêng. Chú giải của chính bản dịch…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/trieu-quang-phuc-trieu-viet-vuong/",
@@ -3635,7 +3671,7 @@
 "mo_ta": "Triệu Quang Phục tiếp tục chống quân Lương, nổi bật với việc dựa vào đầm Dạ Trạch để tổ chức tác chiến linh hoạt. Lối đánh ẩn hiện trên sông đầm là nội dung có thể dựng thành bài học địa hình. Ông giành lại thế chủ…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/trinh-hoai-duc/",
@@ -3671,7 +3707,7 @@
 "mo_ta": "Các quyển thời Lê Trung hưng nhiều lần ghi Trịnh Tùng trong hoạt động quân sự, chính trị và quá trình kiểm soát Thăng Long. Hồ sơ được gắn vào mô hình đồng tồn tại Lê – Trịnh – Mạc – Nguyễn thay vì phân chia thành…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/7f4bbf8483adcdb1.webp"
 },
 {
 "duong": "nhan-vat-lich-su/trinh-van-can-doi-can/",
@@ -3695,7 +3731,7 @@
 "duong": "nhan-vat-lich-su/trung-tong-le-huyen/",
 "ten": "Trung Tông – Lê Huyên",
 "phu": "1548–1556 · Vua thứ 2 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1548–1556, thời Trịnh Kiểm nắm binh quyền; mất không có con nối. Trị vì: 1548–1556. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1548–1556, thời Trịnh Kiểm nắm binh quyền; mất không có con nối. Trị vì: 1548–1556. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3767,7 +3803,7 @@
 "duong": "nhan-vat-lich-su/tuc-tong-le-thuan/",
 "ten": "Túc Tông – Lê Thuần",
 "phu": "1504 · Vua thứ 6 · Nhà Lê sơ",
-"mo_ta": "Lên ngôi năm 1504 và mất sau khoảng 6 tháng. Trị vì: 1504. Ở ngôi 6 tháng. Nguồn: Đại Việt sử ký toàn thư, tr. 360–592; Việt Nam sử lược.",
+"mo_ta": "Lên ngôi năm 1504 và mất sau khoảng 6 tháng. Trị vì: 1504. Ở ngôi 6 tháng. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 360–592; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3794,7 +3830,7 @@
 "duong": "nhan-vat-lich-su/tuong-duc-de-le-oanh/",
 "ten": "Tương Dực Đế – Lê Oanh",
 "phu": "1509–1516 · Vua thứ 8 · Nhà Lê sơ",
-"mo_ta": "Ở ngôi 1509–1516; xây dựng nhiều cung điện tốn kém, sứ nhà Minh gọi là \"vua lợn\". Bị Trịnh Duy Sản giết. Trị vì: 1509–1516. Nguồn: Đại Việt sử ký toàn thư, tr. 360–592; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1509–1516; xây dựng nhiều cung điện tốn kém, sứ nhà Minh gọi là \"vua lợn\". Bị Trịnh Duy Sản giết. Trị vì: 1509–1516. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 360–592; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3803,7 +3839,7 @@
 "duong": "nhan-vat-lich-su/tuyen-tong-mac-phuc-nguyen/",
 "ten": "Tuyên Tông – Mạc Phúc Nguyên",
 "phu": "1546–1561 · Vua thứ 4 · Nhà Mạc",
-"mo_ta": "Lên ngôi năm 1546 khi còn nhỏ, Mạc Kính Điển giúp chính sự và cầm quân chống Nam triều. Trị vì: 1546–1561. Nguồn: Đại Việt sử ký toàn thư, tr. 591–619; Việt Nam sử lược.",
+"mo_ta": "Lên ngôi năm 1546 khi còn nhỏ, Mạc Kính Điển giúp chính sự và cầm quân chống Nam triều. Trị vì: 1546–1561. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 591–619; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3812,7 +3848,7 @@
 "duong": "nhan-vat-lich-su/uy-muc-de-le-tuan/",
 "ten": "Uy Mục Đế – Lê Tuấn",
 "phu": "1505–1509 · Vua thứ 7 · Nhà Lê sơ",
-"mo_ta": "Ở ngôi 1505–1509, sử cũ chép là vua tàn ác, gọi là \"vua quỷ\"; bị Lê Oanh lật đổ. Trị vì: 1505–1509. Nguồn: Đại Việt sử ký toàn thư, tr. 360–592; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1505–1509, sử cũ chép là vua tàn ác, gọi là \"vua quỷ\"; bị Lê Oanh lật đổ. Trị vì: 1505–1509. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 360–592; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3839,7 +3875,7 @@
 "duong": "nhan-vat-lich-su/van-vuong-trieu-ho/",
 "ten": "Văn Vương – Triệu Hồ",
 "phu": "137–125 TCN · Vua thứ 2 · Nhà Triệu (Nam Việt)",
-"mo_ta": "Cháu nội Triệu Đà, nối ngôi khi Triệu Đà mất. Sử cũ chép thời ông Nam Việt bắt đầu lệ thuộc nhà Hán nhiều hơn, phải sai thái tử sang làm con tin. Trị vì: 137–125 TCN. Nguồn: Đại Việt sử ký toàn thư, tr. 10–19;…",
+"mo_ta": "Cháu nội Triệu Đà, nối ngôi khi Triệu Đà mất. Sử cũ chép thời ông Nam Việt bắt đầu lệ thuộc nhà Hán nhiều hơn, phải sai thái tử sang làm con tin. Trị vì: 137–125 TCN. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 10–19;…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -3860,7 +3896,7 @@
 "mo_ta": "Quê Lệ Thủy (Quảng Bình), học Quốc học Huế, cử nhân Luật, từng dạy sử ở trường Thăng Long (Hà Nội). Ngày 22/12/1944 ông chỉ huy Đội Việt Nam Tuyên truyền Giải phóng quân. Năm 1948 được phong Đại tướng; ông là Tổng…",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
-"anh": ""
+"anh": "static/v69/anh/08251fbb5b295500.webp"
 },
 {
 "duong": "nhan-vat-lich-su/vo-thi-sau/",
@@ -3920,7 +3956,7 @@
 "duong": "nhan-vat-lich-su/y-tong-le-duy-than/",
 "ten": "Ý Tông – Lê Duy Thận",
 "phu": "1735–1740 · Vua thứ 14 · Nhà Lê trung hưng",
-"mo_ta": "Ở ngôi 1735–1740, thời các cuộc khởi nghĩa nông dân bùng nổ ở Đàng Ngoài. Trị vì: 1735–1740. Nguồn: Đại Việt sử ký toàn thư, tr. 597–739; Việt Nam sử lược.",
+"mo_ta": "Ở ngôi 1735–1740, thời các cuộc khởi nghĩa nông dân bùng nổ ở Đàng Ngoài. Trị vì: 1735–1740. Nguồn: Đại Việt sử ký toàn thư, tr. PDF 597–739; Việt Nam sử lược.",
 "loai": "nhan-vat",
 "nhan": "Nhân vật lịch sử",
 "anh": ""
@@ -4526,7 +4562,7 @@
 "duong": "sach-giao-khoa-lich-su/lop-6/bai-9-trung-quoc-co-dai/",
 "ten": "Bài 9: Trung Quốc cổ đại",
 "phu": "Lịch sử lớp 6 · Chương 3. Xã hội cổ đại",
-"mo_ta": "Văn minh Trung Quốc hình thành ở lưu vực Hoàng Hà và Trường Giang. Năm 221 TCN, Tần Thuỷ Hoàng thống nhất Trung Quốc; các triều đại tiếp theo để lại nhiều thành tựu lớn.",
+"mo_ta": "Văn minh Trung Quốc hình thành ở lưu vực Hoàng Hà rồi mở rộng xuống Trường Giang; trải qua các thời Hạ, Thương, Chu, Xuân Thu – Chiến Quốc, đến năm 221 TCN nhà Tần thống nhất Trung Quốc. Người Trung Quốc cổ đại để…",
 "loai": "bai-hoc",
 "nhan": "Sách giáo khoa Lịch sử",
 "anh": ""

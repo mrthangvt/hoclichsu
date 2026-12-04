@@ -128,5 +128,15 @@
     "year": 1975,
     "category": "Chiến dịch – sa bàn",
     "source_note": "Vị trí đại diện: thị xã Buôn Ma Thuột (Đắk Lắk), nơi diễn ra trận then chốt; vị trí sở chỉ huy Sư đoàn 23, kho Mai Hắc Đế, chốt Chư Cúc và các điểm khác trong sa bàn là ước lượng."
+  },
+  {
+    "id": "tran-ap-bac-1963",
+    "kind": "battle",
+    "lat": 10.4363,
+    "lon": 106.1905,
+    "name": "Ấp Bắc",
+    "year": 1963,
+    "category": "Trận đánh – sa bàn",
+    "source_note": "Vị trí đại diện: ấp Bắc, xã Tân Phú (huyện Cai Lậy, Tiền Giang); vị trí Tân Thới, bãi đổ quân Mỹ Thành và các điểm khác trong sa bàn là ước lượng."
   }
 ]

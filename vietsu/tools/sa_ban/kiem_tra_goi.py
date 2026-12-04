@@ -5,6 +5,7 @@
 - Mọi tệp gói nhắc tới đều có thật.
 - Mỗi loại quân trong placement.json có khai báo trong pack.json › units (và ngược lại báo loại thừa).
 - Quy tắc phe: cờ lấy theo phe của loại quân; mỗi phe trong sides phải có ảnh cờ nếu có nhóm cầm cờ.
+- Nhân vật đám đông units/*.nvz: mẫu ghi LỖI trong nhan_vat_chuan.json (tay không cầm súng, dáng đứng xấu…) → lỗi; mẫu cầm súng chưa duyệt → cảnh báo.
 - Ước lượng dung lượng tải lần đầu (đã nén gzip, không tính âm thanh, không tính tệp khai báo trong pack.json › taiSau) so với ngân sách 15 MB:
   bộ máy + three.js + pack.json + địa hình + kịch bản + bố trí + loại quân xuất hiện ở 2 cảnh đầu.
 
@@ -21,6 +22,22 @@ def gz(p: Path) -> int:
     b = p.read_bytes()
     if b[:2] == b"\x1f\x8b" or p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".glb", ".ktx2", ".mp3", ".nvz"): return len(b)
     return len(gzip.compress(b, 6))
+
+def nhan_vat(D, loi, canh):
+    """anh Thắng 04/12/2026: tay bộ đội không cầm súng lặp lại ở nhiều trận vì mẫu lỗi bị chép từ gói này sang gói khác.
+    Sổ nhan_vat_chuan.json ghi sha256 mẫu đã soi: 'loi' → không cho qua; mẫu có súng (dải màu phụ của nuong_nvz.py) chưa 'duyet' → cảnh báo."""
+    import hashlib, struct
+    S = json.loads((Path(__file__).with_name("nhan_vat_chuan.json")).read_text(encoding="utf-8"))
+    for f in sorted((D / "units").glob("*.nvz")) if (D / "units").is_dir() else []:
+        h = hashlib.sha256(f.read_bytes()).hexdigest()
+        if h in S["loi"]: loi.append(f"units/{f.name}: mẫu đã biết lỗi — {S['loi'][h]['loi']} (dùng mẫu trong nhan_vat_chuan.json › duyet, xem KHUNG_SA_BAN mục 58–63)"); continue
+        if h in S["duyet"]: continue
+        try:
+            b = gzip.open(f).read(); n = struct.unpack("<I", b[4:8])[0]; Hd = json.loads(b[8:8 + n]); o = 8 + n; o += (-o) % 4
+            u0, u1 = Hd["uv"]; uv = struct.unpack(f"<{u1 // 4}f", b[o + u0:o + u0 + u1]); co_sung = sum(1 for i in range(0, len(uv), 2) if abs(uv[i] - 264 / 512) < 3e-3 and uv[i + 1] < 64 / 576) > 20
+        except Exception: co_sung = False
+        if co_sung: canh.append(f"units/{f.name}: mẫu cầm súng CHƯA DUYỆT tay cầm súng — soi bằng nhan_vat_lai/soi_nvz.py rồi ghi vào nhan_vat_chuan.json")
+        else: canh.append(f"units/{f.name}: mẫu chưa có trong nhan_vat_chuan.json (soi dáng đứng, đi trước khi dùng)")
 
 def main():
     arg = sys.argv[1] if len(sys.argv) > 1 else "ngoc-hoi-dong-da"
@@ -46,6 +63,8 @@ def main():
         print(f"  Tải lần đầu (gzip, không tính âm thanh): {(eng + goi)/1e6:.1f} MB (bộ máy {eng/1e6:.1f} + gói {goi/1e6:.1f}) · ngân sách {ns} MB · âm thanh {am:.1f} MB")
         if sau: print(f"  Tải sau khi đã hiện (taiSau, {len(sau)} tệp): {goi_sau/1e6:.1f} MB")
         if (eng + goi) / 1e6 > ns: loi.append("vượt ngân sách tải lần đầu")
+        canh = []; nhan_vat(D, loi, canh)
+        for c in canh: print("  ⚠", c)
         for l in loi: print("  ✗", l)
         if not loi: print("  ✓ Gói hợp lệ")
         sys.exit(1 if loi else 0)
@@ -118,6 +137,7 @@ def main():
     print(f"  Tải lần đầu (gzip, không tính âm thanh): {tong:.1f} MB  (bộ máy {tong_eng/1e6:.1f} + gói {tong_goi/1e6:.1f}) · ngân sách {ns} MB")
     print(f"  Toàn gói (gzip, không tính âm thanh): {tat_ca:.1f} MB · âm thanh {am:.1f} MB")
     if tong > ns: loi.append(f"tải lần đầu {tong:.1f} MB vượt ngân sách {ns} MB")
+    nhan_vat(D, loi, canh)
     for c in canh: print("  ⚠", c)
     for l in loi: print("  ✗", l)
     if not loi: print("  ✓ Gói hợp lệ")

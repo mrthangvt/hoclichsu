@@ -1,0 +1,93 @@
+{
+ "_ghi_chu": "Sổ mẫu nhân vật đám đông (.nvz) đã soi bằng mắt (nhan_vat_lai/soi_nvz.py). kiem_tra_goi.py: mẫu trong 'loi' → LỖI, mẫu có súng chưa có trong 'duyet' → cảnh báo. Thêm mẫu mới: nướng → soi_nvz.py (cận tay + súng, các động tác dung, di, ngam, ban, quy, chay) → anh Thắng / Claude xem ảnh → ghi sha256 vào đây. Quy tắc: docs/KHUNG_SA_BAN.md mục 58–63.",
+ "duyet": {
+  "bc02321bacef3cf0a64c63045cadd6bb5f8465307a559b552162bebacbb507d5": {
+   "mau": "bộ đội mũ tai bèo cầm AK (mẫu Mậu Thân mtb nướng lại 04/12/2026, 4.745 tam giác)",
+   "ngay": "2026-12-04",
+   "soi": "tay phải nắm tay cầm có cò, tay trái đỡ ốp lót ở dung, di, chay, xung, quy; ngam/ban ghép thân trên của quy (ghep_than_tren.py), báng tì vai"
+  },
+  "11025de48cf12dfd0db2e3bd0e924079c3ea1604a46b87271169ef4a6718e26d": {
+   "mau": "như trên, lưới thưa 2.245 tam giác (xa máy)",
+   "ngay": "2026-12-04",
+   "soi": "tay phải nắm tay cầm có cò, tay trái đỡ ốp lót ở dung, di, chay, xung, quy; ngam/ban ghép thân trên của quy (ghep_than_tren.py), báng tì vai"
+  },
+  "2562bc0d305d34b49d497893232c6e3d1aaededa08560d7b2e40c5c4e47f92fa": {
+   "mau": "dân Nam Bộ (mẫu bảo tàng, lam_dan_nam_bo.py --khong-bao)",
+   "ngay": "2026-12-04",
+   "soi": "dung: đứng thẳng, nhìn thẳng, tay đưa nhẹ; di: đi bộ"
+  },
+  "3c314ce8712797cf0099f6848b7f73eff7a308998477b74ed1e16ce8d0608bdf": {
+   "mau": "dân công vác bao gạo vai phải (lam_dan_nam_bo.py)",
+   "ngay": "2026-12-04",
+   "soi": "di: tay phải giữ đầu bao, tay trái đánh theo bước"
+  },
+  "a6fb7c9e97493e8d043942ad5e6d44176869f67b14b8f02cc90d73965d8b73e0": {
+   "mau": "bộ đội mũ tai bèo cầm AK, Bình Giã V0.3 (mtb + \"rifle run\" Shooter Pack cho chay/xung, ngam/ban từ quy) — linh-qgp-a.nvz",
+   "ngay": "2026-12-04",
+   "soi": "dung, di: tay phải nắm tay cầm có cò, tay trái đỡ ốp lót; chay/xung/ban/quy: súng lên vai, tay phải ở tay cầm, tay trái phía trước ốp lót; chạy 3,0 m/s nhịp 0,73 s"
+  },
+  "4f801d5b08bdce2d6d432e8d169bffeb15c32606cb6f5b860290c244c07dacc9": {
+   "mau": "như linh-qgp-a, bản xa (ít tam giác) — linh-qgp-a-x.nvz",
+   "ngay": "2026-12-04",
+   "soi": "như linh-qgp-a"
+  },
+  "93e7c790459cb854608f7d9c5ce9ba128d45dee5a4cc24710aeafe35def77922": {
+   "mau": "lính VNCH mũ sắt cầm M16, Bình Giã V0.3 (rig bảo tàng + động tác mtb, M16 chỉnh theo quy, tay trái IK lên ốp lót ở dung/di — tay_trai_op_lot.py) — linh-vnch.nvz",
+   "ngay": "2026-12-04",
+   "soi": "dung, di: tay phải tay cầm, tay trái ốp lót; chay, ban: súng lên vai, hai tay đúng chỗ"
+  },
+  "d57b96e4976725bd74625c75eb9c17a2f175de47b1fa8f483dacd2c0b968c11b": {
+   "mau": "như linh-vnch, bản xa — linh-vnch-x.nvz",
+   "ngay": "2026-12-04",
+   "soi": "như linh-vnch"
+  },
+  "1a83fd58ec20e696f47a3b693333a3210d98f2f4bc85b690efbbccbbe49ad416": {
+   "mau": "dân công Nam Bộ vác bao gạo trên vai phải (lam_dan_nam_bo.py V0.3) — dan-cong.nvz",
+   "ngay": "2026-12-04",
+   "soi": "tay phải đưa lên giữ bao, tư thế cánh tay giữ cố định mọi khung (hết nhấp nháy)"
+  },
+  "ad4097432c9e8c2bf2eb395a7b50511a1d07703b078a1388ca19f8995d651d1d": {
+   "mau": "tổ cối 3 người không súng (lam_to_coi.py): ngamcoi quỳ ngắm, napcoi nạp đạn, chihuy giơ tay chỉ mục tiêu / phất lệnh — to-coi.nvz",
+   "ngay": "2026-12-04",
+   "soi": "không cầm AK; tổ trưởng không chắp tay sau lưng"
+  }
+ },
+ "loi": {
+  "d8a71a49ebb95f3cae3f891f5c91059f37afbae2ece20a03d1a3c1ac2d262628": {
+   "mau": "bộ đội Thành cổ a (mũ tai bèo), các gói 1965–1975 trước 04/12/2026",
+   "loi": "TAY TRÁI KHÔNG CẦM SÚNG: bàn tay trái xoè lơ lửng trước ngực ở dung, di, ngam, ban; súng thõng theo tay phải"
+  },
+  "3aadd90ed43851ab3bd84f8afb41be63e37a8840a71b3a7430507be955834254": {
+   "mau": "như trên, lưới thưa",
+   "loi": "TAY TRÁI KHÔNG CẦM SÚNG: bàn tay trái xoè lơ lửng trước ngực ở dung, di, ngam, ban; súng thõng theo tay phải"
+  },
+  "d2919e95986cb6c7fc5d556720f029866c053d235b9ec3b4d65496cd9ae50af6": {
+   "mau": "bộ đội Thành cổ b (đầu trần)",
+   "loi": "TAY TRÁI KHÔNG CẦM SÚNG: bàn tay trái xoè lơ lửng trước ngực ở dung, di, ngam, ban; súng thõng theo tay phải"
+  },
+  "78ec08872353e2d418841a9cc6a3d06fd7c2320477ff0375df42a7585614b157": {
+   "mau": "như trên, lưới thưa",
+   "loi": "TAY TRÁI KHÔNG CẦM SÚNG: bàn tay trái xoè lơ lửng trước ngực ở dung, di, ngam, ban; súng thõng theo tay phải"
+  },
+  "fb8bfe8bd25b88a6eaf8a5f412b42fad1259c46a706055796865088c65ce5854": {
+   "mau": "bộ đội mtb gốc (Mậu Thân 1968)",
+   "loi": "đứng ngắm / đứng bắn: súng trước ngực, tay trái không đỡ ốp lót (dung, di, chay, quy đạt) — dùng bản nướng lại của gói Bình Giã"
+  },
+  "ec1c1f6f6d3adbb1bbfda77342a2069fb3e7781e8c145a03ff0fdef7d4ed1d0f": {
+   "mau": "như trên, lưới thưa",
+   "loi": "đứng ngắm / đứng bắn: súng trước ngực, tay trái không đỡ ốp lót (dung, di, chay, quy đạt) — dùng bản nướng lại của gói Bình Giã"
+  },
+  "85c4d0e168b79f2fe663f3c798533153e041a66371eb7753fddde5fdd91102a3": {
+   "mau": "dân Nam Bộ cũ (Rạch Gầm) 1",
+   "loi": "dáng đứng dang chân, ngả người như thế võ (anh Thắng 04/12: \"dáng đứng rất xấu\"); dung2 chắp tay sau lưng"
+  },
+  "63d8e00962e3a96009440602773a5caec157dc57466f6d38280c4307f8030f00": {
+   "mau": "dân Nam Bộ cũ 2",
+   "loi": "dáng đứng dang chân, ngả người như thế võ (anh Thắng 04/12: \"dáng đứng rất xấu\"); dung2 chắp tay sau lưng"
+  },
+  "b17d8f2635db9d0d7ebb89e892b7dc1f2445552603e9d99d00ba3573b480bd70": {
+   "mau": "dân Nam Bộ cũ 3",
+   "loi": "dáng đứng dang chân, ngả người như thế võ (anh Thắng 04/12: \"dáng đứng rất xấu\"); dung2 chắp tay sau lưng"
+  }
+ }
+}

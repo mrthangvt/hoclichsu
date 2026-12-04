@@ -1,0 +1,1635 @@
+{
+ "khop": 0.9742,
+ "dai": 983.4,
+ "canh": [
+  {
+   "id": "C01",
+   "ten": "MỞ ĐẦU – 25 GIÂY GIỮA LẰN ĐẠN",
+   "cau": [
+    [
+     0,
+     0,
+     "Trực thăng gầm rú trên bầu trời Bình Giã!",
+     0
+    ],
+    [
+     0,
+     0,
+     "Xe bọc thép M một trăm mười ba cuốn bụi trên Đường số Hai.",
+     0
+    ],
+    [
+     0,
+     0,
+     "Lính đổ bộ tràn xuống cánh đồng.",
+     0
+    ],
+    [
+     0,
+     0,
+     "Pháo nổ.",
+     0
+    ],
+    [
+     0,
+     0,
+     "Súng vang!",
+     0
+    ],
+    [
+     0,
+     0,
+     "Nhưng hỏa lực hiện đại không khuất phục được quân ta!",
+     0
+    ],
+    [
+     0,
+     0,
+     "Hãy quay ngược về năm một nghìn chín trăm sáu mươi tư, chứng kiến cuộc đọ sức làm rung chuyển miền Đông Nam Bộ!",
+     0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C01-01",
+     "co": "Đại toàn",
+     "dien": "Trực thăng vận bay sát cánh đồng Bình Giã, chia lớp trước sau",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C01-02",
+     "co": "Đặc tả",
+     "dien": "Cánh quạt và cụm rotor quay, cửa cabin, dây đai, giày lính đổ bộ",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C01-03",
+     "co": "Cận",
+     "dien": "Xích M113, bánh dẫn hướng, thân giáp và bụi đất bắn lên",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C01-04",
+     "co": "Trung",
+     "dien": "Chiến sĩ quân ta trong công sự nổ súng đánh trả",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C01-05",
+     "co": "Đại toàn",
+     "dien": "Bản đồ chiến trường từ khói lửa chuyển về mốc 1964",
+     "moc": "",
+     "kt": ""
+    }
+   ],
+   "khongThu": true
+  },
+  {
+   "id": "C02",
+   "ten": "MIỀN ĐÔNG NAM BỘ TRƯỚC GIỜ NỔ SÚNG",
+   "cau": [
+    [
+     0.0,
+     1.85,
+     "Cuối năm một nghìn chín trăm sáu mươi tư.",
+     1.0
+    ],
+    [
+     2.82,
+     9.9,
+     "Trên chiến trường miền Nam, chiến lược Chiến tranh đặc biệt của Mỹ và chính quyền Sài Gòn đang gặp những khó khăn ngày càng lớn.",
+     1.0
+    ],
+    [
+     10.78,
+     13.8,
+     "Những ấp chiến lược được dựng lên để kiểm soát dân cư.",
+     1.0
+    ],
+    [
+     14.04,
+     21.75,
+     "Những cuộc hành quân càn quét, trực thăng vận và thiết xa vận liên tục được tổ chức nhằm tìm diệt lực lượng cách mạng.",
+     1.0
+    ],
+    [
+     23.63,
+     31.14,
+     "Ở miền Đông Nam Bộ, vùng đất Bà Rịa có những tuyến đường nối các căn cứ quân sự với Sài Gòn và những vùng rừng núi rộng lớn.",
+     0.93
+    ],
+    [
+     31.38,
+     35.68,
+     "Từ Bà Rịa, Đường số Hai chạy lên Đức Thạnh.",
+     0.8
+    ],
+    [
+     35.68,
+     43.15,
+     "Chung quanh là những cánh đồng, rừng cao su, xóm ấp và các khu vực thuận lợi cho bộ đội tổ chức cơ động, phục kích.",
+     1.0
+    ],
+    [
+     45.16,
+     51.98,
+     "Bình Giã, một ấp chiến lược nằm trong vùng phòng thủ của quân đội Sài Gòn, trở thành điểm khởi đầu của một kế hoạch táo bạo.",
+     0.96
+    ],
+    [
+     53.03,
+     55.56,
+     "Quân ta không chỉ tìm cách tiến công một cứ điểm.",
+     1.0
+    ],
+    [
+     56.72,
+     64.48,
+     "Mục tiêu lớn hơn là buộc đối phương phải đưa lực lượng cơ động đến ứng cứu, rồi đánh vào chính những đơn vị ấy trên địa hình đã lựa chọn.",
+     1.0
+    ],
+    [
+     66.33,
+     74.22,
+     "Một cuộc đọ sức mới đang đến gần, nơi nghệ thuật tổ chức chiến dịch sẽ đối đầu trực tiếp với ưu thế trực thăng và xe thiết giáp.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C02-01",
+     "co": "Đại toàn",
+     "dien": "Bản đồ miền Đông với Bà Rịa, Bình Giã, Đức Thạnh và các trục đường",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C02-02",
+     "co": "Cận",
+     "dien": "Cận mặt đường số Hai, xe quân sự và cột mốc",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C02-03",
+     "co": "Trung",
+     "dien": "Trực thăng hoạt động trên vùng đồn điền",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C02-04",
+     "co": "Cận",
+     "dien": "Đội hình M113 chuyển qua con đường đất",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C02-05",
+     "co": "Toàn",
+     "dien": "Cận mô hình hàng rào ấp chiến lược, chòi canh và trạm gác",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C02-06",
+     "co": "Đại toàn",
+     "dien": "Pullback bản đồ các điểm chiến trường",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "ten": "THẾ TRẬN ĐÁNH ĐIỂM – DIỆT VIỆN",
+   "cau": [
+    [
+     74.86,
+     85.28,
+     "Đầu tháng Mười một năm một nghìn chín trăm sáu mươi tư, Bộ Chỉ huy Miền quyết định mở chiến dịch tiến công tại khu vực Bình Giã, Đức Thạnh và Đường số Hai.",
+     0.97
+    ],
+    [
+     86.33,
+     88.58,
+     "Hướng chính tập trung ở Bà Rịa – Long Khánh.",
+     0.89
+    ],
+    [
+     88.86,
+     96.1,
+     "Các hướng phối hợp được tổ chức tại những địa bàn lân cận, nhằm phân tán sự đối phó của địch và mở rộng thế chủ động.",
+     1.0
+    ],
+    [
+     97.71,
+     106.52,
+     "Lực lượng nòng cốt gồm các trung đoàn chủ lực 761 và 762, phối hợp với bộ đội địa phương, dân quân du kích.",
+     1.0
+    ],
+    [
+     107.72,
+     113.43,
+     "Đại đội 445 của Bà Rịa được giao nhiệm vụ quan trọng trong các trận đánh mở màn.",
+     0.91
+    ],
+    [
+     115.36,
+     124.05,
+     "Trong những khu rừng và vườn cây, bộ đội nghiên cứu địa hình, tổ chức trận địa phục kích, chuẩn bị đường cơ động và những vị trí đánh xe bọc thép.",
+     1.0
+    ],
+    [
+     125.17,
+     131.08,
+     "Các tổ hỏa lực quan sát đường bay, hướng đổ quân và những bãi trống mà trực thăng có thể sử dụng.",
+     0.95
+    ],
+    [
+     133.01,
+     137.39,
+     "Phía sau trận tuyến, nhân dân góp sức chuyển gạo, thuốc men và đạn dược.",
+     0.93
+    ],
+    [
+     138.31,
+     142.13,
+     "Những đoàn dân công đi trong đêm, đưa hàng đến các kho dã chiến.",
+     0.93
+    ],
+    [
+     143.97,
+     151.04,
+     "Tất cả hướng tới một phương châm: đánh vào vị trí buộc địch phải cứu, rồi tập trung lực lượng tiêu diệt quân viện binh ngoài công sự.",
+     1.0
+    ],
+    [
+     151.24,
+     156.22,
+     "Trên bản đồ quân sự, Bình Giã trở thành nơi bắt đầu một thế trận liên hoàn.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C03-01",
+     "co": "Đại toàn",
+     "dien": "Bàn bản đồ kế hoạch với các mũi quân ta",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C03-02",
+     "co": "Cận",
+     "dien": "Trung đoàn chủ lực cơ động qua rừng cao su",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C03-03",
+     "co": "Trung",
+     "dien": "Cận trang bị người lính: dây đeo, súng, túi đạn",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C03-04",
+     "co": "Cận",
+     "dien": "Trinh sát quan sát tuyến đường và bãi đáp",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C03-05",
+     "co": "Toàn",
+     "dien": "Dân công vận chuyển gạo đạn trong rừng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C03-06",
+     "co": "Đại toàn",
+     "dien": "Topdown bản đồ thế trận đánh điểm diệt viện",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "ten": "NGÀY 2 THÁNG 12 – TIẾNG SÚNG MỞ MÀN",
+   "cau": [
+    [
+     158.11,
+     162.09,
+     "Rạng sáng ngày mùng Hai tháng Mười hai năm một nghìn chín trăm sáu mươi tư.",
+     1.0
+    ],
+    [
+     163.85,
+     169.04,
+     "Giữa đêm tối ở Bình Giã, Đại đội 445 nổ súng tiến công ấp chiến lược.",
+     0.95
+    ],
+    [
+     170.16,
+     178.96,
+     "Cùng lúc, một bộ phận bộ binh và súng cối của Trung đoàn 761 bao vây, kiềm chế chi khu Đức Thạnh.",
+     0.96
+    ],
+    [
+     178.96,
+     182.18,
+     "Tiếng súng vang lên trong những xóm nhà và tuyến phòng thủ.",
+     1.0
+    ],
+    [
+     182.42,
+     186.2,
+     "Quân địch từ các vị trí bên trong tổ chức chống trả.",
+     1.0
+    ],
+    [
+     187.33,
+     192.19,
+     "Trận đánh diễn ra quyết liệt, nhưng quân ta chưa thể làm chủ toàn bộ ấp như dự kiến.",
+     1.0
+    ],
+    [
+     193.24,
+     196.94,
+     "Khi trời gần sáng, lực lượng tiến công chủ động rút ra ngoài.",
+     1.0
+    ],
+    [
+     197.14,
+     203.61,
+     "Ngày hôm sau, đối phương sử dụng trực thăng đưa lực lượng biệt động quân đến giải tỏa.",
+     1.0
+    ],
+    [
+     204.61,
+     209.92,
+     "Những chiếc máy bay hạ thấp độ cao, thả quân xuống khu vực gần Đức Thạnh.",
+     0.81
+    ],
+    [
+     209.92,
+     214.02,
+     "Từ các hướng, quân địch dò tìm những đơn vị vừa tiến công Bình Giã.",
+     0.93
+    ],
+    [
+     214.3,
+     218.28,
+     "Trận mở màn chưa đạt được tất cả mục tiêu.",
+     1.0
+    ],
+    [
+     219.25,
+     227.17,
+     "Nhưng qua cuộc giao tranh, quân ta có thêm điều kiện nhận diện phản ứng của đối phương, những tuyến đường tiếp viện và cách sử dụng lực lượng cơ động.",
+     1.0
+    ],
+    [
+     228.82,
+     230.15,
+     "Chiến dịch vẫn tiếp tục.",
+     1.0
+    ],
+    [
+     231.15,
+     233.44,
+     "Và trận đánh quyết định còn ở phía trước.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C04-01",
+     "co": "Đại toàn",
+     "dien": "Bình Giã lúc gần sáng nhìn từ trên cao",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C04-02",
+     "co": "Cận",
+     "dien": "Cận chiến sĩ Đại đội 445 áp sát hàng rào",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C04-03",
+     "co": "Trung",
+     "dien": "Cận vũ khí, tín hiệu tiến công, họng súng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C04-04",
+     "co": "Cận",
+     "dien": "Trung cảnh các vị trí phòng thủ giao chiến",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C04-05",
+     "co": "Toàn",
+     "dien": "Trực thăng chở quân tăng viện theo hướng Đức Thạnh",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C04-06",
+     "co": "Đại toàn",
+     "dien": "Map tiến trình 2-3 tháng 12 và vị trí rút quân",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "ten": "ĐƯỜNG SỐ HAI – NHỮNG CHIẾC M113 TIẾN VÀO TRẬN ĐỊA",
+   "cau": [
+    [
+     235.33,
+     236.97,
+     "Ngày mùng Chín tháng Mười hai.",
+     1.0
+    ],
+    [
+     237.89,
+     248.09,
+     "Trước sức ép trên địa bàn Bình Giã, Đức Thạnh và Đất Đỏ, quân đội Sài Gòn mở cuộc hành quân Bình Tuy Ba Mươi Ba, điều Chi đoàn thiết giáp số Ba tiến dọc Đường số Hai.",
+     0.97
+    ],
+    [
+     249.82,
+     256.78,
+     "Trên con đường đất giữa những đồn điền và khu dân cư, các xe bọc thép M một trăm mười ba nối nhau tiến lên.",
+     1.0
+    ],
+    [
+     257.9,
+     261.48,
+     "Súng máy trên nóc xe quét qua những khu vực nghi có quân Giải phóng.",
+     1.0
+    ],
+    [
+     261.72,
+     266.62,
+     "Máy bay yểm trợ lượn trên không, tìm cách bảo vệ đội hình cơ giới.",
+     0.93
+    ],
+    [
+     268.55,
+     273.41,
+     "Nhưng Đường số Hai cũng là nơi quân ta đã nghiên cứu địa hình, bố trí lực lượng chặn đánh.",
+     1.0
+    ],
+    [
+     274.37,
+     279.8,
+     "Khi đội hình xe tiến vào khu vực giao chiến, hỏa lực từ các vị trí phục kích bất ngờ khai hỏa.",
+     1.0
+    ],
+    [
+     281.57,
+     283.5,
+     "Tiếng nổ dội lên giữa rừng cây.",
+     1.0
+    ],
+    [
+     284.54,
+     287.76,
+     "Những chiếc xe phải tìm đường thoát khỏi khu vực bị khống chế.",
+     1.0
+    ],
+    [
+     288.81,
+     293.91,
+     "Các đơn vị của ta phối hợp chặn đầu, đánh vào từng bộ phận và ngăn lực lượng hỗ trợ.",
+     0.95
+    ],
+    [
+     295.64,
+     306.52,
+     "Qua các trận chiến đấu trên tuyến đường này, một điều dần trở nên rõ ràng: ưu thế thiết giáp không bảo đảm an toàn khi đội hình cơ giới phải đi qua địa hình bị đối phương lựa chọn và khống chế.",
+     1.0
+    ],
+    [
+     306.76,
+     313.11,
+     "Đường số Hai trở thành một trong những trục giao chiến quan trọng nhất của chiến dịch.",
+     0.82
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C05-01",
+     "co": "Đại toàn",
+     "dien": "Toàn cảnh Đường số Hai và đường cong giữa cây xanh",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C05-02",
+     "co": "Cận",
+     "dien": "Cận xích và bánh chịu lực xe M113 đang chạy",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C05-03",
+     "co": "Trung",
+     "dien": "Cận súng máy nắp tháp M113, chốt cửa, thân giáp",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C05-04",
+     "co": "Cận",
+     "dien": "Trung cảnh tổ phục kích bám ven đường",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C05-05",
+     "co": "Toàn",
+     "dien": "Toàn cảnh xung đột trên đoạn đường đánh chặn",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C05-06",
+     "co": "Đại toàn",
+     "dien": "Bản đồ hướng tiến quân thiết giáp và điểm giao chiến",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "ten": "NHỮNG NGÀY CHUẨN BỊ CHO ĐỢT HAI",
+   "cau": [
+    [
+     314.88,
+     319.54,
+     "Sau đợt chiến đấu đầu tiên, chiến trường Bình Giã bước vào những ngày chuẩn bị khẩn trương.",
+     0.94
+    ],
+    [
+     320.51,
+     325.65,
+     "Các đơn vị quân ta bổ sung lực lượng, điều chỉnh đội hình và củng cố các vị trí đã chọn.",
+     1.0
+    ],
+    [
+     327.42,
+     330.67,
+     "Trinh sát tiếp tục bám đường, nắm hoạt động của quân địch.",
+     1.0
+    ],
+    [
+     331.51,
+     338.46,
+     "Các đơn vị chủ lực luyện tập cách phối hợp khi một cánh quân tiến công ấp chiến lược, còn lực lượng khác chờ đánh quân ứng cứu.",
+     0.96
+    ],
+    [
+     338.46,
+     343.12,
+     "Những trận địa hỏa lực phòng không được tổ chức để chống trực thăng đổ quân.",
+     1.0
+    ],
+    [
+     345.21,
+     350.11,
+     "Trong các khu rừng, dân công chuyển lương thực, thuốc men và đạn dược tới đơn vị.",
+     1.0
+    ],
+    [
+     350.92,
+     355.54,
+     "Những con đường nhỏ trở thành mạch nối giữa hậu phương tại chỗ và trận tuyến.",
+     1.0
+    ],
+    [
+     355.82,
+     365.15,
+     "Cũng trong tháng Mười hai, các tuyến vận tải bí mật từ miền Bắc bằng đường biển tiếp tục bổ sung vũ khí cho chiến trường miền Nam.",
+     1.0
+    ],
+    [
+     366.19,
+     371.82,
+     "Sự chuẩn bị ấy góp phần tăng sức chiến đấu cho lực lượng chủ lực đang bước vào trận quyết định.",
+     1.0
+    ],
+    [
+     371.98,
+     378.46,
+     "Đêm ngày Hai mươi bảy tháng Mười hai, các mũi tiến công lại hướng về Bình Giã.",
+     0.94
+    ],
+    [
+     378.94,
+     384.61,
+     "Lần này, họ mang theo kinh nghiệm của những trận đánh trước và một thế trận đã được tổ chức chặt chẽ hơn.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C06-01",
+     "co": "Đại toàn",
+     "dien": "Toàn cảnh nơi đóng quân trong rừng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C06-02",
+     "co": "Cận",
+     "dien": "Cận binh sĩ vệ sinh súng và kiểm tra đạn",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C06-03",
+     "co": "Trung",
+     "dien": "Cận họng súng máy phòng không trên giá súng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C06-04",
+     "co": "Cận",
+     "dien": "Trinh sát đánh dấu bãi đổ quân trên bản đồ",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C06-05",
+     "co": "Toàn",
+     "dien": "Nhân dân chuyển hàng tiếp tế tại kho dã chiến",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C06-06",
+     "co": "Đại toàn",
+     "dien": "Topdown hướng chuyển quân chuẩn bị đợt 2",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "ten": "ĐÊM 27 THÁNG 12 – BÌNH GIÃ BỊ TIẾN CÔNG",
+   "cau": [
+    [
+     385.98,
+     390.2,
+     "Đêm Hai mươi bảy tháng Mười hai năm một nghìn chín trăm sáu mươi tư.",
+     1.0
+    ],
+    [
+     392.01,
+     399.5,
+     "Hai đại đội thuộc Trung đoàn 761 phối hợp cùng Đại đội 445 bất ngờ tiến công ấp chiến lược Bình Giã.",
+     1.0
+    ],
+    [
+     400.3,
+     405.04,
+     "Các mũi chiến đấu vượt qua những vị trí phòng thủ, đánh vào các mục tiêu trong ấp.",
+     1.0
+    ],
+    [
+     406.85,
+     411.23,
+     "Giữa tiếng súng và ánh chớp của hỏa lực, quân ta từng bước chiếm lĩnh trận địa.",
+     0.94
+    ],
+    [
+     412.2,
+     417.34,
+     "Đến khi cuộc tiến công kết thúc, Bình Giã nằm trong sự kiểm soát của lực lượng quân Giải phóng.",
+     1.0
+    ],
+    [
+     417.58,
+     424.93,
+     "Ngay sau đó, các đơn vị tổ chức chốt giữ, sẵn sàng đối phó với cuộc phản kích.",
+     0.83
+    ],
+    [
+     425.25,
+     427.14,
+     "Những lối vào quan trọng được quan sát.",
+     1.0
+    ],
+    [
+     428.14,
+     430.35,
+     "Các tổ hỏa lực chuyển đến vị trí đã định.",
+     1.0
+    ],
+    [
+     431.4,
+     434.81,
+     "Bên ngoài ấp, lực lượng chủ lực đón chờ những đợt viện binh.",
+     0.92
+    ],
+    [
+     434.81,
+     440.57,
+     "Tin Bình Giã bị tiến công nhanh chóng truyền về các căn cứ quân đội Sài Gòn.",
+     0.88
+    ],
+    [
+     440.57,
+     443.06,
+     "Lệnh điều quân được phát ra.",
+     0.83
+    ],
+    [
+     444.19,
+     448.13,
+     "Máy bay trực thăng chuẩn bị cất cánh, bộ binh cơ động hướng tới Đức Thạnh.",
+     0.94
+    ],
+    [
+     449.98,
+     457.14,
+     "Cuộc chiến bước sang một thời khắc mới: từ tiến công vào ấp chiến lược, quân ta chuyển sang đón đánh các lực lượng ứng cứu.",
+     0.96
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C07-01",
+     "co": "Đại toàn",
+     "dien": "Toàn ấp Bình Giã buổi đêm",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C07-02",
+     "co": "Cận",
+     "dien": "Cận hàng rào, cọc gỗ và hướng đột nhập",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C07-03",
+     "co": "Trung",
+     "dien": "Trung cảnh Đại đội 445 và hai đại đội 761 tiến công",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C07-04",
+     "co": "Cận",
+     "dien": "Toàn đội hình di chuyển qua đường trong ấp",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C07-05",
+     "co": "Toàn",
+     "dien": "Cận chiến sĩ chốt giữ và trang bị bộ binh",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C07-06",
+     "co": "Đại toàn",
+     "dien": "Bản đồ hiện các cánh quân ứng cứu được báo động",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "ten": "NGÀY 28 THÁNG 12 – TRỰC THĂNG VẬN DƯỚI HỎA LỰC",
+   "cau": [
+    [
+     458.91,
+     460.96,
+     "Sáng ngày Hai mươi tám tháng Mười hai.",
+     1.0
+    ],
+    [
+     461.16,
+     467.87,
+     "Những chiếc trực thăng chở Tiểu đoàn Biệt động quân Ba Mươi từ Bà Rịa tiến về khu vực Đức Thạnh.",
+     0.9
+    ],
+    [
+     467.87,
+     471.93,
+     "Bộ binh đổ xuống Trảng Trống, rồi chia thành các hướng tiến về Bình Giã.",
+     0.93
+    ],
+    [
+     473.93,
+     477.55,
+     "Nhưng trên những tuyến tiếp cận, quân ta đã bố trí lực lượng chặn đánh.",
+     1.0
+    ],
+    [
+     478.51,
+     484.65,
+     "Các mũi tiến quân bị hỏa lực khống chế, phải thay đổi đội hình và tìm cách rút về khu vực La Vân.",
+     1.0
+    ],
+    [
+     484.65,
+     493.44,
+     "Trưa cùng ngày, một đợt trực thăng vận khác đưa Tiểu đoàn Biệt động quân Ba Mươi Ba từ Biên Hòa đến phía đông bắc Bình Giã.",
+     0.96
+    ],
+    [
+     493.72,
+     499.71,
+     "Đội hình bay có máy bay vũ trang yểm trợ, tìm cách mở bãi đáp thuận lợi cho bộ binh.",
+     0.9
+    ],
+    [
+     501.64,
+     504.01,
+     "Hỏa lực phòng không quân ta lập tức đánh trả.",
+     1.0
+    ],
+    [
+     505.02,
+     509.56,
+     "Các máy bay phải chuyển hướng, đưa quân xuống vùng đồng trũng ở phía đông nam ấp.",
+     1.0
+    ],
+    [
+     509.72,
+     515.88,
+     "Vừa đặt chân xuống đất, những người lính biệt động đã phải đối mặt với một thế trận phục kích.",
+     1.0
+    ],
+    [
+     517.0,
+     522.47,
+     "Từ nhiều hướng, bộ đội chủ lực tiến công, chia cắt đội hình và đánh vào từng bộ phận.",
+     1.0
+    ],
+    [
+     523.76,
+     525.97,
+     "Cuộc giao tranh kéo dài nhiều giờ.",
+     1.0
+    ],
+    [
+     527.06,
+     534.34,
+     "Trong tiếng động cơ, đạn nổ và tiếng súng bộ binh, những nỗ lực giải tỏa Bình Giã của đối phương bị đánh trả dữ dội.",
+     1.0
+    ],
+    [
+     535.71,
+     544.39,
+     "Theo tổng kết của phía Việt Nam, quân ta đánh thiệt hại nặng Tiểu đoàn Ba Mươi và tiêu diệt phần lớn Tiểu đoàn Ba Mươi Ba trong những trận đánh then chốt này.",
+     1.0
+    ],
+    [
+     546.15,
+     553.02,
+     "Bình Giã đã trở thành nơi thử thách trực tiếp chiến thuật trực thăng vận mà Mỹ và quân đội Sài Gòn đặt nhiều kỳ vọng.",
+     0.96
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C08-01",
+     "co": "Đại toàn",
+     "dien": "Đại toàn đội hình trực thăng vận đến Trảng Trống",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C08-02",
+     "co": "Cận",
+     "dien": "Cận bộ phận rotor, thân vỏ, khoang chở quân của trực thăng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C08-03",
+     "co": "Trung",
+     "dien": "Trung cảnh biệt động quân 30 đổ quân và dàn hàng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C08-04",
+     "co": "Cận",
+     "dien": "Bản đồ chuyển vị trí bãi đổ của tiểu đoàn 33",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C08-05",
+     "co": "Toàn",
+     "dien": "Cận súng máy quân ta đánh trả trực thăng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C08-06",
+     "co": "Đại toàn",
+     "dien": "Toàn cảnh các mũi bộ binh đánh vào khu vực đông nam Bình Giã",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "ten": "NGÀY 30 THÁNG 12 – THỦY QUÂN LỤC CHIẾN ĐỔ BỘ",
+   "cau": [
+    [
+     553.26,
+     556.4,
+     "Ngày Ba mươi tháng Mười hai.",
+     1.0
+    ],
+    [
+     557.24,
+     564.24,
+     "Trước những tổn thất của lực lượng biệt động quân, quân đội Sài Gòn tiếp tục đưa Tiểu đoàn Thủy quân lục chiến số Bốn đến chiến trường.",
+     0.93
+    ],
+    [
+     566.17,
+     571.28,
+     "Từ các sân bay, trực thăng nối nhau cất cánh, chở quân xuống khu vực đông nam ấp La Vân.",
+     1.0
+    ],
+    [
+     572.37,
+     577.48,
+     "Đây là lực lượng cơ động được giao nhiệm vụ phối hợp phản kích, tìm cách giành lại Bình Giã.",
+     0.95
+    ],
+    [
+     579.45,
+     586.72,
+     "Những người lính mang theo súng trường, súng máy và trang bị cá nhân, nhanh chóng rời bãi đáp, tổ chức đội hình hành quân.",
+     0.96
+    ],
+    [
+     588.57,
+     594.84,
+     "Trong khi ấy, các đơn vị Trung đoàn 761 vẫn bí mật theo dõi chuyển động của đối phương.",
+     1.0
+    ],
+    [
+     595.4,
+     602.96,
+     "Những rặng cây cao su, bờ ruộng và con đường xuyên qua vùng đất Quảng Giới trở thành những điểm mốc của trận đánh sắp tới.",
+     1.0
+    ],
+    [
+     604.73,
+     611.04,
+     "Chiều hôm đó, một trực thăng Mỹ bị bắn rơi tại khu vực Quảng Giới, khiến những người trên máy bay thiệt mạng.",
+     1.0
+    ],
+    [
+     611.2,
+     618.52,
+     "Cuộc tìm kiếm xác người và chiếc máy bay bị bắn rơi trở thành một trong những nhiệm vụ của lực lượng thủy quân lục chiến.",
+     1.0
+    ],
+    [
+     620.45,
+     625.2,
+     "Nhưng trên con đường dẫn đến địa điểm ấy, quân ta đã sẵn sàng đón đánh.",
+     0.94
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C09-01",
+     "co": "Đại toàn",
+     "dien": "Đại toàn bãi đáp gần La Vân",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C09-02",
+     "co": "Cận",
+     "dien": "Cận rotor và càng trực thăng chuẩn bị hạ cánh",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C09-03",
+     "co": "Trung",
+     "dien": "Cận binh sĩ thủy quân lục chiến nhảy xuống bãi đáp",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C09-04",
+     "co": "Cận",
+     "dien": "Trung cảnh đội hình di chuyển qua đồn điền",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C09-05",
+     "co": "Toàn",
+     "dien": "Toàn trực thăng trúng đạn khu vực Quảng Giới nhìn từ xa",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C09-06",
+     "co": "Đại toàn",
+     "dien": "Cận bản đồ và đội hình chiến đấu trước 31 tháng 12",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "ten": "NGÀY 31 THÁNG 12 – TRẬN QUẢNG GIỚI",
+   "cau": [
+    [
+     625.2,
+     630.35,
+     "Chiều ngày Ba mươi mốt tháng Mười hai năm một nghìn chín trăm sáu mươi tư.",
+     1.0
+    ],
+    [
+     632.28,
+     635.46,
+     "Tiểu đoàn Thủy quân lục chiến số Bốn tiến đến khu vực Quảng Giới.",
+     0.93
+    ],
+    [
+     636.54,
+     641.61,
+     "Đội hình đang cơ động giữa địa hình có rừng cây, đồn điền và những khoảng đất trống.",
+     1.0
+    ],
+    [
+     643.3,
+     648.77,
+     "Khoảng hai giờ ba mươi phút chiều, quân ta bất ngờ nổ súng.",
+     0.85
+    ],
+    [
+     648.77,
+     652.64,
+     "Từ những vị trí đã bố trí trước, hỏa lực đánh vào đội hình đối phương.",
+     1.0
+    ],
+    [
+     653.24,
+     660.47,
+     "Trung đoàn 761 triển khai lực lượng bao vây, chia cắt, không để các bộ phận dễ dàng hỗ trợ cho nhau.",
+     1.0
+    ],
+    [
+     662.28,
+     663.93,
+     "Tiếng súng dồn dập vang lên.",
+     1.0
+    ],
+    [
+     664.85,
+     670.11,
+     "Những tổ bộ binh tiến qua các khoảng trống, đánh vào những vị trí đối phương đang chống giữ.",
+     0.95
+    ],
+    [
+     671.15,
+     675.53,
+     "Binh lính thủy quân lục chiến phải chiến đấu giữa thế trận bị khống chế từ nhiều phía.",
+     1.0
+    ],
+    [
+     677.62,
+     680.43,
+     "Trên không, những đợt máy bay tìm cách yểm trợ.",
+     0.9
+    ],
+    [
+     681.56,
+     687.66,
+     "Dưới mặt đất, các đơn vị quân Giải phóng tiếp tục áp sát, chặn đường cơ động và đánh vào từng nhóm quân.",
+     1.0
+    ],
+    [
+     687.66,
+     691.68,
+     "Cuộc chiến kéo dài cho đến chiều tối.",
+     0.88
+    ],
+    [
+     692.56,
+     701.84,
+     "Theo tổng kết của phía Việt Nam, đến khoảng sáu giờ chiều, quân ta làm chủ trận địa và đánh thiệt hại đặc biệt nặng Tiểu đoàn Thủy quân lục chiến số Bốn.",
+     0.94
+    ],
+    [
+     701.64,
+     707.23,
+     "Trận Quảng Giới trở thành một trong những trận then chốt của Chiến dịch Bình Giã.",
+     1.0
+    ],
+    [
+     708.32,
+     715.36,
+     "Sức mạnh của lực lượng cơ động tinh nhuệ đã bị đặt trước một cách đánh có chuẩn bị, trên địa hình quân ta làm chủ thế trận.",
+     1.0
+    ],
+    [
+     715.68,
+     721.42,
+     "Ngày cuối cùng của năm một nghìn chín trăm sáu mươi tư khép lại giữa tiếng súng.",
+     1.0
+    ],
+    [
+     722.47,
+     725.16,
+     "Nhưng ảnh hưởng của trận đánh ấy sẽ còn vang xa.",
+     0.91
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C10-01",
+     "co": "Đại toàn",
+     "dien": "Đại toàn vùng Quảng Giới với các đường tiến quân",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C10-02",
+     "co": "Cận",
+     "dien": "Cận binh sĩ quân ta nằm chờ trong công sự",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C10-03",
+     "co": "Trung",
+     "dien": "Trung cảnh loạt hỏa lực mở trận",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C10-04",
+     "co": "Cận",
+     "dien": "Cận thiết bị súng máy, nòng súng và đạn tiếp tế",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C10-05",
+     "co": "Toàn",
+     "dien": "Toàn cảnh quân ta cơ động bao vây các nhóm đối phương",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C10-06",
+     "co": "Đại toàn",
+     "dien": "Topdown trạng thái 14:30–18:00 ngày 31 tháng 12",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "ten": "ĐẦU NĂM 1965 – CUỘC HÀNH QUÂN GIẢI TỎA",
+   "cau": [
+    [
+     727.21,
+     730.42,
+     "Ngày mùng Một tháng Giêng năm một nghìn chín trăm sáu mươi lăm.",
+     0.92
+    ],
+    [
+     730.54,
+     739.29,
+     "Quân đội Sài Gòn tiếp tục tổ chức một cuộc hành quân lớn nhằm giải tỏa Đức Thạnh và giành lại thế chủ động quanh Bình Giã.",
+     0.93
+    ],
+    [
+     740.5,
+     748.41,
+     "Khoảng hai nghìn quân được huy động, có các lực lượng dù, thủy quân lục chiến và biệt động quân tham gia, cùng sự yểm trợ của không quân.",
+     0.97
+    ],
+    [
+     750.13,
+     755.91,
+     "Các đội hình đổ quân, cơ động dọc những tuyến đường và tìm kiếm các vị trí của quân Giải phóng.",
+     1.0
+    ],
+    [
+     757.0,
+     763.9,
+     "Nhưng sau những trận giao tranh quyết liệt trước đó, đối phương không còn đối mặt với một vài toán quân hoạt động lẻ tẻ.",
+     0.96
+    ],
+    [
+     763.9,
+     769.61,
+     "Trên chiến trường là các trung đoàn chủ lực đã từng bước trưởng thành trong tác chiến tập trung.",
+     1.0
+    ],
+    [
+     769.61,
+     777.26,
+     "Quân ta tiếp tục vận dụng thế trận cơ động, tổ chức đánh trả và bảo toàn lực lượng khi cần thiết.",
+     0.95
+    ],
+    [
+     777.9,
+     784.45,
+     "Đến ngày mùng Ba tháng Giêng năm một nghìn chín trăm sáu mươi lăm, Chiến dịch Bình Giã kết thúc.",
+     0.9
+    ],
+    [
+     785.54,
+     792.78,
+     "Trên những con đường, đồn điền và xóm ấp miền Đông Nam Bộ, một bước chuyển quan trọng của cuộc kháng chiến đã được ghi dấu.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C11-01",
+     "co": "Đại toàn",
+     "dien": "Topdown hướng cuộc hành quân Hùng Vương 2",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C11-02",
+     "co": "Cận",
+     "dien": "Cận xe M113 và chi tiết giáp",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C11-03",
+     "co": "Trung",
+     "dien": "Trung cảnh quân dù và các đơn vị cơ động",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C11-04",
+     "co": "Cận",
+     "dien": "Toàn trực thăng vận yểm trợ giải tỏa",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C11-05",
+     "co": "Toàn",
+     "dien": "Trung cảnh quân ta quan sát, cơ động trong rừng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C11-06",
+     "co": "Đại toàn",
+     "dien": "Toàn bản đồ khóa kết thúc chiến dịch ngày 3/1/1965",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "ten": "NHỮNG CON SỐ SAU MỘT THÁNG CHIẾN ĐẤU",
+   "cau": [
+    [
+     793.02,
+     805.49,
+     "Hơn một tháng chiến đấu, từ ngày mùng Hai tháng Mười hai năm một nghìn chín trăm sáu mươi tư đến ngày mùng Ba tháng Giêng năm một nghìn chín trăm sáu mươi lăm, đã để lại những kết quả có ý nghĩa lớn.",
+     0.98
+    ],
+    [
+     806.98,
+     815.99,
+     "Theo tổng kết của phía Việt Nam, quân ta loại khỏi vòng chiến đấu hơn một nghìn bảy trăm quân đối phương, trong đó có hai trăm chín mươi ba người bị bắt.",
+     0.97
+    ],
+    [
+     816.8,
+     820.05,
+     "Nhiều đơn vị cơ động của quân đội Sài Gòn chịu tổn thất nặng.",
+     1.0
+    ],
+    [
+     820.98,
+     826.24,
+     "Bốn mươi lăm xe quân sự bị phá hủy hoặc hư hỏng, phần lớn là xe bọc thép.",
+     1.0
+    ],
+    [
+     827.32,
+     831.02,
+     "Năm mươi sáu máy bay bị bắn rơi, bắn cháy hoặc bắn hỏng.",
+     1.0
+    ],
+    [
+     832.14,
+     839.61,
+     "Quân ta thu được hơn một nghìn khẩu súng và gần một trăm máy thông tin các loại, theo bộ số liệu tổng kết chiến dịch được công bố.",
+     1.0
+    ],
+    [
+     841.26,
+     844.43,
+     "Những con số phản ánh mức độ quyết liệt của các cuộc đụng độ.",
+     1.0
+    ],
+    [
+     845.35,
+     851.86,
+     "Nhưng phía sau đó còn là sự hy sinh của cán bộ, chiến sĩ và những người dân đã góp sức cho chiến dịch.",
+     1.0
+    ],
+    [
+     852.02,
+     855.47,
+     "Bình Giã không chỉ là một trận đánh.",
+     0.88
+    ],
+    [
+     856.51,
+     863.94,
+     "Đó là dấu mốc trưởng thành của lực lượng chủ lực miền Nam, của khả năng tổ chức những cuộc tiến công hiệp đồng trên chiến trường rộng lớn.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C12-01",
+     "co": "Đại toàn",
+     "dien": "Máy quay qua những khẩu súng, thiết bị thu được không gán số hiệu",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C12-02",
+     "co": "Cận",
+     "dien": "Cận vết đạn trên thân M113 và xích hỏng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C12-03",
+     "co": "Trung",
+     "dien": "Trung cảnh binh sĩ chăm sóc thương binh",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C12-04",
+     "co": "Cận",
+     "dien": "Toàn cảnh trực thăng hỏng và chiến trường sau giao tranh",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C12-05",
+     "co": "Toàn",
+     "dien": "Map thống kê riêng theo nguồn Việt Nam",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C12-06",
+     "co": "Đại toàn",
+     "dien": "Cận người lính và biểu tượng ký ức chiến trường",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C13",
+   "ten": "TỪ BÌNH GIÃ ĐẾN NHỮNG CHIẾN TRƯỜNG MỚI",
+   "cau": [
+    [
+     865.94,
+     871.68,
+     "Thắng lợi Bình Giã góp phần làm suy yếu chiến lược Chiến tranh đặc biệt của Mỹ và chính quyền Sài Gòn.",
+     1.0
+    ],
+    [
+     871.96,
+     882.67,
+     "Những biện pháp cơ động bằng trực thăng và xe thiết giáp, từng được kỳ vọng tạo ưu thế áp đảo, đã gặp sự kháng cự mạnh mẽ của quân Giải phóng trên chiến trường miền Đông Nam Bộ.",
+     1.0
+    ],
+    [
+     884.32,
+     893.79,
+     "Đặc biệt, những trận đánh quân ứng cứu cho thấy bộ đội chủ lực của ta đã tiến thêm một bước trong khả năng nắm thời cơ, tổ chức lực lượng và phối hợp hỏa lực.",
+     1.0
+    ],
+    [
+     895.6,
+     904.37,
+     "Từ các căn cứ rừng núi đến những cánh đồng quanh Bình Giã, từ chiến trường Đường số Hai đến trận Quảng Giới, bao người đã góp sức tạo nên thắng lợi.",
+     1.0
+    ],
+    [
+     905.62,
+     907.71,
+     "Những người lính trực tiếp chiến đấu.",
+     1.0
+    ],
+    [
+     908.76,
+     910.93,
+     "Những trinh sát bám đường, bám địch.",
+     1.0
+    ],
+    [
+     911.97,
+     915.67,
+     "Những dân công mang gạo, đạn, thuốc men vượt qua đêm tối.",
+     0.75
+    ],
+    [
+     916.68,
+     920.38,
+     "Những người dân địa phương che chở, giúp đỡ bộ đội giữa vòng vây.",
+     1.0
+    ],
+    [
+     920.66,
+     927.16,
+     "Đầu năm một nghìn chín trăm sáu mươi lăm, cục diện chiến trường miền Nam tiếp tục chuyển biến.",
+     1.0
+    ],
+    [
+     928.16,
+     932.5,
+     "Những trận đánh lớn khác sẽ nối tiếp, đưa cuộc kháng chiến bước vào giai đoạn mới.",
+     0.94
+    ],
+    [
+     934.39,
+     941.97,
+     "Và Bình Giã sẽ còn được nhớ đến như một mốc son của nghệ thuật đánh điểm, diệt viện và sự trưởng thành của quân chủ lực miền Nam.",
+     0.93
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C13-01",
+     "co": "Đại toàn",
+     "dien": "Bản đồ kết nối Bình Giã với miền Đông Nam Bộ",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C13-02",
+     "co": "Cận",
+     "dien": "Toàn cảnh bộ đội chủ lực cơ động trong rừng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C13-03",
+     "co": "Trung",
+     "dien": "Cận trang thiết bị 1964 và đạn dược",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C13-04",
+     "co": "Cận",
+     "dien": "Trung cảnh dân công chuyển lương thực",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C13-05",
+     "co": "Toàn",
+     "dien": "Máy quay dọc Đường số Hai lúc bình minh",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C13-06",
+     "co": "Đại toàn",
+     "dien": "Toàn sa bàn khu vực từ chiến trường ra các căn cứ",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  },
+  {
+   "id": "C14",
+   "ten": "KẾT – DẤU ẤN BÌNH GIÃ",
+   "cau": [
+    [
+     944.02,
+     947.63,
+     "Ngày nay, trên vùng đất Bình Giã, cuộc sống đã đổi thay.",
+     1.0
+    ],
+    [
+     948.63,
+     956.06,
+     "Những con đường từng vang tiếng xe thiết giáp, những cánh đồng từng chứng kiến các đợt trực thăng đổ quân giờ trở lại với nhịp sống bình yên.",
+     1.0
+    ],
+    [
+     957.71,
+     963.58,
+     "Nhưng lịch sử vẫn còn đó, trong những địa danh, những dấu tích và ký ức của nhiều thế hệ.",
+     1.0
+    ],
+    [
+     965.51,
+     969.86,
+     "Bình Giã, một nghìn chín trăm sáu mươi tư – một nghìn chín trăm sáu mươi lăm.",
+     1.0
+    ],
+    [
+     970.3,
+     974.72,
+     "Một chiến dịch của ý chí, trí tuệ và lòng quả cảm.",
+     0.92
+    ],
+    [
+     976.65,
+     982.32,
+     "Một bước trưởng thành quan trọng của quân Giải phóng miền Nam trong cuộc kháng chiến chống Mỹ, cứu nước.",
+     1.0
+    ]
+   ],
+   "cu": [
+    {
+     "id": "C14-01",
+     "co": "Đại toàn",
+     "dien": "Toàn cảnh Bình Giã ngày nay dạng tái dựng tượng trưng",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C14-02",
+     "co": "Cận",
+     "dien": "Cận kỷ vật lịch sử và tên địa danh",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C14-03",
+     "co": "Trung",
+     "dien": "Toàn địa hình lịch sử phủ lên bản đồ hiện đại",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C14-04",
+     "co": "Cận",
+     "dien": "Cận biểu tượng Sử Việt trên sa bàn",
+     "moc": "",
+     "kt": ""
+    },
+    {
+     "id": "C14-05",
+     "co": "Toàn",
+     "dien": "Đại toàn khu vực chiến dịch và tiêu đề kết phim",
+     "moc": "",
+     "kt": ""
+    }
+   ]
+  }
+ ]
+}
