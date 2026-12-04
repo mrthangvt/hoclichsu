@@ -50,11 +50,11 @@ const sun=new THREE.DirectionalLight(0xfff1dc,2.6);scene.add(sun,sun.target);
 const flashLight=new THREE.PointLight(0xffa050,0,6000,1.1);scene.add(flashLight);
 
 /* ---------------- tải tài nguyên ---------------- */
-const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_mau.glb',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
+const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
   cay:'data/cay.bin',dat:'tex/dat.webp',datn:'tex/dat_n.webp',chim:'audio/chim-buoi-sang.mp3',xuan:'audio/nhac-xuan-ve-tren-ban-mong.mp3',gp:'audio/nhac-giai-phong-dien-bien.mp3',caymeta:'data/cay.json',matdat:MOBILE?'tex/matdat_2k.jpg':'tex/matdat_4k.jpg',draco:'vendor/three/addons/libs/draco/',dracoType:'wasm'},window.ASSETS||{});
 const draco=new DRACOLoader();draco.setDecoderPath(ASSETS.draco);draco.setDecoderConfig({type:ASSETS.dracoType});
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);loader.setMeshoptDecoder(MeshoptDecoder);   /* mẫu kho khí tài: meshopt + ảnh webp */
-const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
+const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
 function setProg(k,v){prog[k]=v;let s=0;for(const q in W8)s+=(prog[q]||0)*W8[q];$('fill').style.width=(s*100).toFixed(0)+'%'}
 function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpRequest();const b64=url.endsWith('.txt');x.open('GET',url);x.responseType=b64?'text':'arraybuffer';
   x.onprogress=e=>{if(e.total)setProg(key,e.loaded/e.total)};x.onerror=()=>rej(new Error('Không tải được '+url));
@@ -63,12 +63,13 @@ function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpReq
 const parse=buf=>new Promise((res,rej)=>loader.parse(buf,'',res,rej));
 const json=u=>fetch(u).then(r=>r.json());
 const imgTex=(buf,type='image/jpeg')=>new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([buf],{type}));new THREE.TextureLoader().load(url,t=>{URL.revokeObjectURL(url);res(t)},undefined,rej)});
-const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47]=await Promise.all([
+const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47,gC2,TIMP]=await Promise.all([
   fetchBuf(ASSETS.static,'static').then(parse),fetchBuf(ASSETS.mau,'mau').then(parse),fetchBuf(ASSETS.nhanvat,'nhanvat').then(parse),fetchBuf(ASSETS.linh,'linh').then(parse),fetchBuf(ASSETS.phap,'phap').then(parse),fetchBuf(ASSETS.giap,'giap').then(parse),fetchBuf(ASSETS.xucdat,'xucdat').then(parse),fetchBuf(ASSETS.caymau,'caymau').then(parse),fetchBuf(ASSETS.hq,'hq').then(parse),
   fetchBuf(ASSETS.matdat,'matdat').then(imgTex),fetchBuf(ASSETS.dat,'dat').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.datn,'datn').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.cay,'cay').then(b=>new Int16Array(b)),json(ASSETS.caymeta),
   json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json'),
   fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),json('data/clips_ngoi.json').catch(()=>[]),fetchBuf(ASSETS.linhmoi,'linhmoi').then(parse),
-  ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null}))
+  ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null})),
+  fetchBuf(ASSETS.caylod2,'caylod2').then(parse),fetchBuf(ASSETS.cayimp,'cayimp').then(b=>imgTex(b,'image/webp'))
 ]).catch(e=>{$('loadtxt').textContent=e.message;throw e});
 $('loadtxt').textContent='Đang dựng sa bàn…';
 
@@ -246,16 +247,29 @@ ground.material=groundMat;ground.renderOrder=-3;   // mặt đất vẽ trước
 
 /* ---------------- rừng cây (từ data/cay.bin) ---------------- */
 // 03/12/2026: data/cay.bin đã lọc còn ≈44 nghìn cây (bỏ cây khuất sau núi, thưa dần ra xa lòng chảo, cây xa tán to hơn) — máy tính vẽ đủ, điện thoại 1/3
+// 05/12/2026 (đợt 14): mọi cây dùng mẫu "Cây tán rộng" đã duyệt (_KHO-CHUNG/vat-dung/CayTanRong). Xa: ảnh cây (impostor) gồm
+// 2 tấm đứng chéo + 1 tấm nhìn từ trên (tex/cay_tan_rong_impostor.webp, chụp từ chính mẫu); gần: lưới thật LOD1/LOD2 (treeLOD).
+// Kích thước mỗi loại cây trong data/cay.json được giữ nguyên (co giãn mẫu 11,5 × 10,8 m theo rộng/cao của loại).
+const CTR={W:11.52,H:10.85,S:11.75};
 const TREES=[],TPER=[];(function(){const step=MOBILE?3:1,N=CAY.length/5,types=CAYM.loai,dims=CAYM.kich_thuoc;
-  const cols=[0x2f4a1f,0x3a5524,0x284219,0x46602a,0x324d20,0x3d5a26,0x2b461c];const per=types.map(()=>[]);
+  const tints=[0xffffff,0xe8f0dc,0xd8e4c8,0xf4f0d8,0xdce8d0,0xeaf2e2,0xd4dcc0];const per=types.map(()=>[]);
   for(let i=0;i<N;i+=step){const t=Math.floor(CAY[i*5+4]/100);if(per[t])per[t].push(i)}
-  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),sc=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);const bark=new THREE.MeshLambertMaterial({color:0x3a2a1c});
+  TIMP.colorSpace=THREE.SRGBColorSpace;TIMP.anisotropy=4;
+  const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),sc=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
+  // ảnh cây đã có sáng tối sẵn (chụp màu gốc + dải sáng) → vật liệu không chiếu sáng để mặt sau tấm không bị đen
+  const impMat=new THREE.MeshBasicMaterial({map:TIMP,alphaTest:.45,side:THREE.DoubleSide});
+  const noTrunk=new THREE.BufferGeometry();noTrunk.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,0,0,0,0,0,0],3));
+  function impGeo(W,H){const sx=W/CTR.W,sy=H/CTR.H,hw=CTR.S*sx/2,h=CTR.S*sy,tw=CTR.W*1.02*sx/2,ty=H*.8;const P=[],U=[],Nn=[],I=[];
+    const quad=(a,b,c,d,ua,ub,nrm)=>{const k=P.length/3;P.push(...a,...b,...c,...d);U.push(ua[0],ua[1],ub[0],ua[1],ub[0],ub[1],ua[0],ub[1]);for(let i=0;i<4;i++)Nn.push(...nrm);I.push(k,k+1,k+2,k,k+2,k+3)};
+    for(const a of[0,Math.PI/2]){const c=Math.cos(a)*hw,d=Math.sin(a)*hw;quad([-c,0,-d],[c,0,d],[c,h,d],[-c,h,-d],[0,0],[.5,1],[.35,.85,.35])}
+    quad([-tw,ty,tw],[tw,ty,tw],[tw,ty,-tw],[-tw,ty,-tw],[.5,0],[1,1],[0,1,0]);
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));
+    g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setIndex(I);g.computeBoundingSphere();return g}
   types.forEach((name,t)=>{const d=dims[name]||[7,7,12],H=d[2],W=(d[0]+d[1])/2;
-    const crown=new THREE.IcosahedronGeometry(.5,0);crown.scale(W*.85,H*.62,W*.85);crown.translate(0,H*.6,0);
-    const trunk=new THREE.CylinderGeometry(H*.012,H*.02,H*.45,5,1,true);trunk.translate(0,H*.225,0);
-    const mC=new THREE.InstancedMesh(crown,new THREE.MeshLambertMaterial({color:cols[t%cols.length],flatShading:true}),per[t].length),mT=new THREE.InstancedMesh(trunk,bark,per[t].length);
+    const mat=impMat.clone();mat.color.setHex(tints[t%tints.length]).multiplyScalar(1.3);
+    const mC=new THREE.InstancedMesh(impGeo(W,H),mat,per[t].length),mT=new THREE.InstancedMesh(noTrunk,impMat,per[t].length);mT.visible=false;
     per[t].forEach((i,k)=>{const o=i*5;p.copy(B(CAY[o]/4,CAY[o+1]/4,CAY[o+2]/10));q.setFromAxisAngle(up,CAY[o+3]/1000);const s=(CAY[o+4]%100)/30;sc.set(s,s,s);m4.compose(p,q,sc);mC.setMatrixAt(k,m4);mT.setMatrixAt(k,m4)});
-    mC.userData.idx=per[t];scene.add(mC,mT);TREES.push(mC,mT);TPER.push({name,mC,mT})})})();
+    mC.userData.idx=per[t];mC.userData.kich=[W/CTR.W,H/CTR.H];scene.add(mC,mT);TREES.push(mC,mT);TPER.push({name,mC,mT})})})();
 function clearTreesNear(polys,rad){const m4=new THREE.Matrix4(),p=new THREE.Vector3(),zero=new THREE.Matrix4().makeScale(0,0,0);
   for(let k=0;k<TREES.length;k+=2){const mC=TREES[k],mT=TREES[k+1];let ch=false;for(let i=0;i<mC.count;i++){mC.getMatrixAt(i,m4);p.setFromMatrixPosition(m4);const x=p.x,y=-p.z;
     for(const P of polys){let hit=false;for(let j=0;j<P.length-1;j++){const a=P[j],b=P[j+1];const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy||1;const u=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/L));
@@ -505,18 +519,23 @@ for(const k of['c02_phao_dai','c03_quyet_dinh','c04_keo_phao','c05_mo_man','c06_
 audio.fileSrc.reo=ASSETS.reo||'audio/nhac/reo_ho.mp3';
 clearTreesNear(Object.values(SC.duong),26);
 // cây thật (model CayTT_ từ Blender) thay khối cây trong bán kính gần camera
-const treeLOD=(()=>{const NEAR=MOBILE?260:520,CAP=MOBILE?350:1400;const src={};gC.scene.traverse(o=>{if(/^CayM_/.test(o.name)&&!src[o.name])src[o.name]=o});
-  const L=TPER.map(({name,mC,mT})=>{const s=src[name.replace('CayTT_','CayM_')];if(!s)return null;const n=mC.count;const orig=new Float32Array(n*16),xy=new Float32Array(n*2),ok=new Uint8Array(n);const m4=new THREE.Matrix4();
+const treeLOD=(()=>{const GAN1=MOBILE?90:170,GAN2=MOBILE?260:520,CAP1=MOBILE?120:450,CAP2=MOBILE?450:2000;
+  const mk=(g,cap)=>{const L=[];g.scene.traverse(o=>{if(o.isMesh){const mat=o.material.clone();mat.side=THREE.DoubleSide;mat.alphaTest=Math.max(mat.alphaTest||0,.5);mat.transparent=false;
+      const im=new THREE.InstancedMesh(o.geometry,mat,cap);im.count=0;im.frustumCulled=false;im.castShadow=false;scene.add(im);L.push(im)}});return L};
+  const P1=mk(gC,CAP1),P2=mk(gC2,CAP2);
+  const L=TPER.map(({mC,mT})=>{const n=mC.count;const orig=new Float32Array(n*16),xy=new Float32Array(n*2),ok=new Uint8Array(n);const m4=new THREE.Matrix4();
     for(let i=0;i<n;i++){mC.getMatrixAt(i,m4);m4.toArray(orig,i*16);xy[i*2]=orig[i*16+12];xy[i*2+1]=orig[i*16+14];ok[i]=Math.abs(orig[i*16])+Math.abs(orig[i*16+2])>1e-6?1:0}
-    const parts=[];s.traverse(o=>{if(o.isMesh){const mat=o.material.clone();mat.side=THREE.DoubleSide;const im=new THREE.InstancedMesh(o.geometry,mat,CAP);im.count=0;im.frustumCulled=false;scene.add(im);parts.push(im)}});
-    return{mC,mT,orig,xy,ok,parts,hid:[]}}).filter(Boolean);
+    const [kx,ky]=mC.userData.kich;return{mC,mT,orig,xy,ok,K:new THREE.Matrix4().makeScale(kx,ky,kx),hid:[]}});
   const m4=new THREE.Matrix4(),zero=new THREE.Matrix4().makeScale(0,0,0);let lx=1e9,lz=1e9,last=0;
   return(cam,force)=>{const now=performance.now();if(!force&&now-last<350&&Math.hypot(cam.x-lx,cam.z-lz)<25)return;last=now;lx=cam.x;lz=cam.z;
-    const far=cam.y-hAt(cam.x,-cam.z)>NEAR*1.6;
-    for(const T of L){for(const i of T.hid){m4.fromArray(T.orig,i*16);T.mC.setMatrixAt(i,m4);T.mT.setMatrixAt(i,m4)}const hadHid=T.hid.length>0;T.hid=[];let k=0;
-      if(!far&&T.mC.visible){const n=T.xy.length/2;for(let i=0;i<n&&k<CAP;i++){if(!T.ok[i])continue;const dx=T.xy[i*2]-cam.x,dz=T.xy[i*2+1]-cam.z;if(dx*dx+dz*dz>NEAR*NEAR)continue;
-        m4.fromArray(T.orig,i*16);for(const im of T.parts)im.setMatrixAt(k,m4);T.mC.setMatrixAt(i,zero);T.mT.setMatrixAt(i,zero);T.hid.push(i);k++}}
-      for(const im of T.parts){im.count=k;im.visible=T.mC.visible;im.instanceMatrix.needsUpdate=true}if(k||hadHid){T.mC.instanceMatrix.needsUpdate=T.mT.instanceMatrix.needsUpdate=true}}}})();
+    const far=cam.y-hAt(cam.x,-cam.z)>GAN2*1.6;let k1=0,k2=0,vis=true,ch=false;
+    for(const T of L){for(const i of T.hid){m4.fromArray(T.orig,i*16);T.mC.setMatrixAt(i,m4)}const hadHid=T.hid.length>0;T.hid=[];vis=vis&&T.mC.visible;
+      if(!far&&T.mC.visible){const n=T.xy.length/2;for(let i=0;i<n;i++){if(!T.ok[i])continue;const dx=T.xy[i*2]-cam.x,dz=T.xy[i*2+1]-cam.z,d2=dx*dx+dz*dz;if(d2>GAN2*GAN2)continue;
+        const lv1=d2<GAN1*GAN1&&k1<CAP1;if(!lv1&&k2>=CAP2)continue;m4.fromArray(T.orig,i*16).multiply(T.K);
+        if(lv1){for(const im of P1)im.setMatrixAt(k1,m4);k1++}else{for(const im of P2)im.setMatrixAt(k2,m4);k2++}
+        T.mC.setMatrixAt(i,zero);T.hid.push(i)}}
+      if(T.hid.length||hadHid){T.mC.instanceMatrix.needsUpdate=true}}
+    for(const im of P1){im.count=k1;im.visible=vis;im.instanceMatrix.needsUpdate=true}for(const im of P2){im.count=k2;im.visible=vis;im.instanceMatrix.needsUpdate=true}}})();
 const API={THREE,scene,camera,controls,renderer,B,hAt,hT,PEAK,safeEye,world,ground,groundMat,GU,CAT,REV_FR,REV_VN,KC_MAX,TREES,hq,mapCard,mini,HAO,KT,MAU,earthify,
   mau,makeChar,FIRE,SMOKE,T_DOT,rain,SKY,hemi,sun,flashLight,SC,PLACES,PL,EV,EVENTS,SCENES,SOURCES,STATE_COL,STATE_VI,stateAt,setPlaceVis,labels,LAY,SECT,
   updLabels,audio,MOBILE,ts,RAINSCR,ASSETS,CLOUDS,inRunway,RW,HAOJ,onHotspot:()=>{},tick:[]};
