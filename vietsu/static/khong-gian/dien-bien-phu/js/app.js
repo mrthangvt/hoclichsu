@@ -50,11 +50,11 @@ const sun=new THREE.DirectionalLight(0xfff1dc,2.6);scene.add(sun,sun.target);
 const flashLight=new THREE.PointLight(0xffa050,0,6000,1.1);scene.add(flashLight);
 
 /* ---------------- tải tài nguyên ---------------- */
-const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
+const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',haotex:'tex/hao_atlas.webp',haon:'tex/hao_atlas_n.webp',duongtex:'tex/duong_atlas.webp',duongn:'tex/duong_atlas_n.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
   cay:'data/cay.bin',dat:'tex/dat.webp',datn:'tex/dat_n.webp',chim:'audio/chim-buoi-sang.mp3',xuan:'audio/nhac-xuan-ve-tren-ban-mong.mp3',gp:'audio/nhac-giai-phong-dien-bien.mp3',caymeta:'data/cay.json',matdat:MOBILE?'tex/matdat_2k.jpg':'tex/matdat_4k.jpg',draco:'vendor/three/addons/libs/draco/',dracoType:'wasm'},window.ASSETS||{});
 const draco=new DRACOLoader();draco.setDecoderPath(ASSETS.draco);draco.setDecoderConfig({type:ASSETS.dracoType});
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);loader.setMeshoptDecoder(MeshoptDecoder);   /* mẫu kho khí tài: meshopt + ảnh webp */
-const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
+const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,haotex:.005,haon:.005,duongtex:.005,duongn:.005,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
 function setProg(k,v){prog[k]=v;let s=0;for(const q in W8)s+=(prog[q]||0)*W8[q];$('fill').style.width=(s*100).toFixed(0)+'%'}
 function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpRequest();const b64=url.endsWith('.txt');x.open('GET',url);x.responseType=b64?'text':'arraybuffer';
   x.onprogress=e=>{if(e.total)setProg(key,e.loaded/e.total)};x.onerror=()=>rej(new Error('Không tải được '+url));
@@ -63,13 +63,14 @@ function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpReq
 const parse=buf=>new Promise((res,rej)=>loader.parse(buf,'',res,rej));
 const json=u=>fetch(u).then(r=>r.json());
 const imgTex=(buf,type='image/jpeg')=>new Promise((res,rej)=>{const url=URL.createObjectURL(new Blob([buf],{type}));new THREE.TextureLoader().load(url,t=>{URL.revokeObjectURL(url);res(t)},undefined,rej)});
-const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47,gC2,TIMP]=await Promise.all([
+const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47,gC2,TIMP,THAO,THAON,TDUONG,TDUONGN]=await Promise.all([
   fetchBuf(ASSETS.static,'static').then(parse),fetchBuf(ASSETS.mau,'mau').then(parse),fetchBuf(ASSETS.nhanvat,'nhanvat').then(parse),fetchBuf(ASSETS.linh,'linh').then(parse),fetchBuf(ASSETS.phap,'phap').then(parse),fetchBuf(ASSETS.giap,'giap').then(parse),fetchBuf(ASSETS.xucdat,'xucdat').then(parse),fetchBuf(ASSETS.caymau,'caymau').then(parse),fetchBuf(ASSETS.hq,'hq').then(parse),
   fetchBuf(ASSETS.matdat,'matdat').then(imgTex),fetchBuf(ASSETS.dat,'dat').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.datn,'datn').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.cay,'cay').then(b=>new Int16Array(b)),json(ASSETS.caymeta),
   json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json'),
   fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),json('data/clips_ngoi.json').catch(()=>[]),fetchBuf(ASSETS.linhmoi,'linhmoi').then(parse),
   ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null})),
-  fetchBuf(ASSETS.caylod2,'caylod2').then(parse),fetchBuf(ASSETS.cayimp,'cayimp').then(b=>imgTex(b,'image/webp'))
+  fetchBuf(ASSETS.caylod2,'caylod2').then(parse),fetchBuf(ASSETS.cayimp,'cayimp').then(b=>imgTex(b,'image/webp')),
+  ...['haotex','haon','duongtex','duongn'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp')))
 ]).catch(e=>{$('loadtxt').textContent=e.message;throw e});
 $('loadtxt').textContent='Đang dựng sa bàn…';
 
@@ -277,7 +278,7 @@ function clearTreesNear(polys,rad){const m4=new THREE.Matrix4(),p=new THREE.Vect
     if(ch){mC.instanceMatrix.needsUpdate=mT.instanceMatrix.needsUpdate=true}}}
 
 /* ---------------- hầm hào, hầm vòm tôn, đường đất (js/hao.js) ---------------- */
-const HAO=dungHaoVaDuong({THREE,B,hAt,world,patch,earthify,SC,HAO:HAOJ,MOBILE,mergeGeometries});
+const HAO=dungHaoVaDuong({THREE,B,hAt,world,patch,earthify,SC,HAO:HAOJ,MOBILE,mergeGeometries,TEXHAO:[THAO,THAON],TEXDUONG:[TDUONG,TDUONGN]});
 world.add(HAO.FR.grp,HAO.VN.grp);CAT.trench_fr=HAO.FR.grp;CAT.trench_vn=HAO.VN.grp;REV_FR.push(...HAO.FR.U);REV_VN.push(...HAO.VN.U);KC_MAX=HAO.KC_MAX;
 for(const o of CAT.routes)world.remove(o);CAT.routes.length=0;for(const r of HAO.roads){world.add(r.mesh);CAT.routes.push(r.mesh)}
 // dọn cây trên mặt đường đất (lưới ô 40 m để chạy nhanh)
