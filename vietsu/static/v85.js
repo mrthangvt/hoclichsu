@@ -2,8 +2,8 @@
    1) Mục menu "Bài viết sử" ngay sau "Bảo tàng quân sự" (thanh bên + menu dưới điện thoại), đường dẫn /bai-viet-su/.
       Trang mục chứa các bài viết CMS (/admin › Bài viết) nằm ngoài dòng thời gian và hồ sơ nhân vật,
       chia tab theo chuyên mục đã tạo trong CMS. Dữ liệu: GET /api/v6/bai-viet-su (vs_baiviet.py). Nền trống đồng chung (v67.css).
-      Ba phương án bố trí để chủ dự án chọn: A "Tạp chí" (bài nổi bật + lưới), B "Lưới thẻ", C "Dòng tin" (danh sách + cột bên).
-      Xem thử phương án: thêm ?bo-cuc=a|b|c vào địa chỉ — hiện thanh chọn phương án (chỉ trong phiên đó).
+      Bố trí "Tạp chí" (anh Thắng chọn 04/12/2026 trong 3 phương án A Tạp chí / B Lưới thẻ / C Dòng tin):
+      bài mới nhất nổi bật ảnh lớn + 2 bài bên + lưới "Bài viết khác"; điện thoại: bài nổi bật + hàng gọn ảnh nhỏ.
    2) Điện thoại (≤ 560 px): thanh dưới giữ 5 mục chính (Dòng thời gian, Hồ Chí Minh, Nhân vật, Không gian, Bảo tàng)
       + nút "Thêm" mở ngăn kéo các mục còn lại (Bài viết sử, Bộ đề ôn Sử, Sách giáo khoa…). Đang ở một mục trong ngăn kéo
       thì nút "Thêm" đổi thành biểu tượng + tên mục đó. Mục bị ẩn trong CMS không hiện trong ngăn kéo. Các nút gốc vẫn nằm
@@ -16,18 +16,8 @@ const API='/api/v6/bai-viet-su';
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9.5L19 7v13.5H6z"/><path d="M15.5 3.5V7H19"/><path d="M9 10.5h7M9 13.5h7M9 16.5h4.5"/></svg>';
 const ICON_THEM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><circle cx="16.75" cy="16.75" r="3.3"/></svg>';
 const SECTIONS=['mainHistory','hcmHistory','schoolHistory','spacesHistory','charactersHistory','vs52ExamView','vs65Museum'];
-const MAC_DINH='a';   // phương án bố trí mặc định — đổi khi chủ dự án chọn
-const PHUONG_AN={a:'A · Tạp chí',b:'B · Lưới thẻ',c:'C · Dòng tin'};
-let view=null,duLieu=null,tab='tat-ca',boCuc=MAC_DINH;
+let view=null,duLieu=null,tab='tat-ca';
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
-/* ---------- Phương án bố trí (xem thử) ---------- */
-function docBoCuc(){
- let q=null;try{q=new URLSearchParams(location.search).get('bo-cuc');}catch(_){}
- if(q&&PHUONG_AN[q.toLowerCase()]){try{sessionStorage.setItem('vs85_bo_cuc',q.toLowerCase());}catch(_){}}
- let s=null;try{s=sessionStorage.getItem('vs85_bo_cuc');}catch(_){}
- return s&&PHUONG_AN[s]?{bc:s,xem:true}:{bc:MAC_DINH,xem:false};
-}
 
 /* ---------- Nút menu ---------- */
 function makeButton(src,id,nhan){
@@ -56,7 +46,6 @@ function prepare(){
  view=document.createElement('section');view.id='vs85Articles';view.hidden=true;
  view.innerHTML='<div class="vs85-head"><div class="eyebrow">HỌC LỊCH SỬ · CHUYÊN KHẢO · GÓC NHÌN</div><h1>Bài viết sử</h1>'
   +'<p>Những bài viết ngoài khuôn khổ dòng thời gian và hồ sơ nhân vật: chuyên khảo, góc nhìn, di tích – di sản, kinh nghiệm học sử và tin tức của Học Lịch Sử.</p></div>'
-  +'<div class="vs85-chon" id="vs85Chon" hidden></div>'
   +'<div class="vs85-tabs" id="vs85Tabs" role="tablist" aria-label="Chuyên mục bài viết"></div>'
   +'<div class="vs85-ds" id="vs85Ds" aria-live="polite"><div class="vs85-cho">Đang tải bài viết…</div></div>';
  host.insertAdjacentElement('afterend',view);
@@ -66,12 +55,6 @@ function taiDuLieu(){
  if(!WEB){duLieu=Promise.resolve(null);return duLieu;}
  duLieu=fetch(API,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(!d)duLieu=null;return d;});
  return duLieu;
-}
-function veChon(xem){
- const box=$('vs85Chon');if(!box)return;box.hidden=!xem;if(!xem)return;
- box.innerHTML='<span>Bản xem thử — chọn phương án bố trí:</span>'+Object.entries(PHUONG_AN).map(([k,t])=>
-  '<button type="button" data-bc="'+k+'"'+(k===boCuc?' class="on" aria-pressed="true"':' aria-pressed="false"')+'>'+esc(t)+'</button>').join('');
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>{boCuc=b.dataset.bc;try{sessionStorage.setItem('vs85_bo_cuc',boCuc);}catch(_){}veChon(true);veDs();});
 }
 function veTabs(d){
  const box=$('vs85Tabs');
@@ -98,11 +81,11 @@ function meta(b,dayDu){
 }
 const tom=(b,n)=>{const t=String(b.tom_tat||'');return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t;};
 function the(b,kieu){
- // kieu: noi (nổi bật), phu (bên cạnh nổi bật), thuong (ô trong lưới), dong (hàng danh sách), gon (hàng nhỏ cột bên)
+ // kieu: noi (nổi bật), phu (bên cạnh nổi bật), thuong (ô trong lưới)
  const lon=kieu==='noi';
- return '<a class="vs85-the vs85-'+kieu+'" href="'+esc(lienKet(b))+'">'+(kieu==='gon'?'':anh(b,lon))
-  +'<span class="vs85-chu">'+(kieu==='gon'?'':meta(b,lon))+'<b class="vs85-td">'+esc(b.tieu_de)+'</b>'
-  +(kieu==='gon'?'<span class="vs85-meta"><span>'+esc(b.ngay)+'</span></span>':'<span class="vs85-tom">'+esc(tom(b,lon?260:kieu==='dong'?200:140))+'</span>')
+ return '<a class="vs85-the vs85-'+kieu+'" href="'+esc(lienKet(b))+'">'+anh(b,lon)
+  +'<span class="vs85-chu">'+meta(b,lon)+'<b class="vs85-td">'+esc(b.tieu_de)+'</b>'
+  +'<span class="vs85-tom">'+esc(tom(b,lon?260:140))+'</span>'
   +(lon?'<em>Đọc bài ›</em>':'')+'</span></a>';
 }
 function veDs(){
@@ -116,25 +99,14 @@ function veDs(){
   duLieu.__d=d;
   if(!$('vs85Tabs').children.length)veTabs(d);
   const ds=(d.bai||[]).filter(b=>tab==='tat-ca'||(b.chuyen_muc||[]).includes(tab));
-  box.className='vs85-ds vs85-bc-'+boCuc;
+  box.className='vs85-ds vs85-bc-a';
   if(!ds.length){
    box.innerHTML='<div class="vs85-trong"><span>'+ICON+'</span><p>Chuyên mục này chưa có bài viết. Bài mới sẽ xuất hiện ở đây ngay khi ban biên tập đăng.</p></div>';
    return;
   }
-  if(boCuc==='a'){
    const [dau,...sau]=ds;const phu=sau.slice(0,2),con=sau.slice(2);
    box.innerHTML='<div class="vs85-a-tren">'+the(dau,'noi')+(phu.length?'<div class="vs85-a-phu">'+phu.map(b=>the(b,'phu')).join('')+'</div>':'')+'</div>'
     +(con.length?'<h2 class="vs85-nhom">Bài viết khác</h2><div class="vs85-luoi">'+con.map(b=>the(b,'thuong')).join('')+'</div>':'');
-  }else if(boCuc==='b'){
-   box.innerHTML='<div class="vs85-luoi">'+ds.map(b=>the(b,'thuong')).join('')+'</div>';
-  }else{
-   const cms=(d.chuyen_muc||[]).filter(c=>c.so_bai>0);
-   box.innerHTML='<div class="vs85-c"><div class="vs85-c-ds">'+ds.map(b=>the(b,'dong')).join('')+'</div>'
-    +'<aside class="vs85-c-ben"><h2 class="vs85-nhom">Mới đăng</h2>'+(d.bai||[]).slice(0,5).map(b=>the(b,'gon')).join('')
-    +(cms.length?'<h2 class="vs85-nhom">Chuyên mục</h2><div class="vs85-c-cm">'+cms.map(c=>'<button type="button" data-tab="'+esc(c.duong_dan)+'">'+esc(c.ten)+' <small>'+c.so_bai+'</small></button>').join('')+'</div>':'')
-    +'</aside></div>';
-   box.querySelectorAll('.vs85-c-cm button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;veTabs(d);veDs();$('vs85Tabs').scrollIntoView({behavior:'smooth',block:'start'});});
-  }
  });
 }
 function open(){
@@ -142,7 +114,6 @@ function open(){
  for(const id of SECTIONS){const e=$(id);if(e)e.hidden=true;}
  view.hidden=false;markNav(true);
  const crumb=document.querySelector('.crumb');if(crumb)crumb.innerHTML='HỌC LỊCH SỬ <b>/</b> Bài viết sử';
- const x=docBoCuc();boCuc=x.bc;veChon(x.xem);
  taiDuLieu().then(d=>{if(d)veTabs(d);veDs();});
  window.scrollTo({top:0,behavior:'smooth'});
  try{window.dispatchEvent(new CustomEvent('hls:bai-viet-su'));}catch(_){}
@@ -230,7 +201,6 @@ function dongNgan(ngay){
 function apGon(){document.documentElement.classList.toggle('vs85-gon',!!GON.matches);if(!GON.matches)dongNgan(true);}
 
 function init(){
- docBoCuc();   // đọc ?bo-cuc= ngay khi tải (trước khi bộ định tuyến đổi địa chỉ)
  prepare();addButtons();datPhu();apGon();
  try{GON.addEventListener('change',apGon);}catch(_){}
  // Menu có thể được vẽ lại hoặc thêm nút muộn (Bộ đề, Bảo tàng, CMS đổi tên/thứ tự): gắn lại nút, đánh dấu mục phụ.

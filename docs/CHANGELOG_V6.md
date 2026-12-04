@@ -536,7 +536,7 @@ Theo yêu cầu chủ dự án: thêm nơi chứa các bài viết nằm ngoài 
 - `static/v85.js`, `static/v85.css` (nạp sau v84 trong `build_v59.py`, `pages.yml`).
 - **Bài viết sử**: nút trên thanh bên (sau Bảo tàng quân sự) và menu dưới; trang mục `#vs85Articles` có tab "Tất cả" + mỗi chuyên mục CMS (kèm số bài), thẻ bài có ảnh đại diện (thiếu ảnh → nền trống đồng), chuyên mục, ngày, phút đọc, tóm tắt; bấm mở `/bai-viet/<đường dẫn>`.
 - API công khai `GET /api/v6/bai-viet-su` (vs_baiviet.py): chuyên mục + tối đa 300 bài đã xuất bản, lưu đệm 120 s.
-- Ba phương án bố trí để chọn: **A Tạp chí** (bài nổi bật ảnh lớn + 2 bài bên + lưới), **B Lưới thẻ** (thẻ đều; điện thoại 2 cột), **C Dòng tin** (danh sách hàng ngang + cột "Mới đăng"/"Chuyên mục"; điện thoại kiểu báo điện tử). Xem thử: thêm `?bo-cuc=a|b|c` vào địa chỉ (hiện thanh chọn trong phiên). Chọn xong: đặt `MAC_DINH` trong v85.js.
+- Bố trí **Tạp chí** (anh Thắng chọn 04/12/2026 trong 3 phương án A Tạp chí / B Lưới thẻ / C Dòng tin; B, C đã bỏ): bài mới nhất nổi bật ảnh lớn + 2 bài bên + lưới "Bài viết khác"; điện thoại: bài nổi bật rồi các hàng gọn ảnh nhỏ bên trái.
 - **Menu điện thoại (≤ 560 px)**: 5 mục chính + nút "Thêm" (chấm đỏ tới lần mở đầu tiên) mở ngăn kéo từ dưới lên (vuốt xuống / chạm nền / Esc để đóng) với các mục còn lại kèm mô tả ngắn. Nút gốc vẫn nằm trong thanh (ẩn bằng CSS) nên v52/v54/v59-duong-dan/v60-cms vẫn dùng được; mục ẩn trong CMS không hiện trong ngăn kéo; máy rộng hơn 560 px vẫn hiện đủ các mục.
 - Đường dẫn `/bai-viet-su/`: v59-duong-dan.js (MUC + sự kiện `hls:bai-viet-su`), build_v59.py (base, chống nháy, chân trang), build_seo.py (trang chuyên mục + 404), build_duong_dan.py (404).
 - CMS › Thanh menu: thêm mục `articles` (vs_noidung.py, quan-tri.js, v60-cms.js).
