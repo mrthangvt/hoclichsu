@@ -1,11 +1,13 @@
 """Chụp sa bàn Biên Giới 1950 tại các mốc t (giây phim) — đọc tệp thẳng từ đĩa qua page.route (không cần máy chủ).
-python3 chup.py <thư mục ra> t1 t2 ... [--cao] [--js "<mã>"]"""
+python3 chup.py <thư mục ra> t1 t2 ... [--cao] [--js "<mã>"] [--may "<mã JS trả [[x,y,z],[x,y,z],fov]>"] — --may: đặt máy quay soi (đám đông đặt theo máy soi)"""
 import asyncio, sys, os, mimetypes
 from pathlib import Path
 from playwright.async_api import async_playwright
 GOC = Path(__file__).resolve().parents[3] / 'static'
 RA = sys.argv[1]; args = sys.argv[2:]; JS = ''
 if '--js' in args: i = args.index('--js'); JS = args[i + 1]; args = args[:i] + args[i + 2:]
+MAY = ''
+if '--may' in args: i = args.index('--may'); MAY = args[i + 1]; args = args[:i] + args[i + 2:]
 TS = [a for a in args if not a.startswith('--')]; CAO = '--cao' in args
 os.makedirs(RA, exist_ok=True)
 mimetypes.add_type('text/javascript', '.js'); mimetypes.add_type('application/wasm', '.wasm'); mimetypes.add_type('image/webp', '.webp')
@@ -33,6 +35,7 @@ async def main():
             try:
                 await pg.evaluate(f"(() => {{ const s = window.__sa; s.seek({t - 0.6}); s.buoc(0.3); s.buoc(0.3); }})()")
                 await pg.wait_for_timeout(300); await pg.evaluate("(() => { window.__sa.buoc(0.02); })()"); await pg.wait_for_timeout(200)
+                if MAY: await pg.evaluate("(() => { const S = window.__sa, B = window.__bg50, V = (a) => new S.THREE.Vector3(...a); const dat = () => { const [p, l, f] = (" + MAY + "); S.camera.position.copy(V(p)); S.camera.lookAt(V(l)); if (f) { S.camera.fov = f; S.camera.updateProjectionMatrix(); } }; dat(); S.tinh(); dat(); S.ve(); })()")
             except Exception as e: log.append('ERR ' + str(e)[:300])
             try: await pg.screenshot(path=f'{RA}/t{t:07.1f}.jpg', quality=78, type='jpeg', timeout=180000)
             except Exception as e: log.append('SHOT ' + str(e)[:120])

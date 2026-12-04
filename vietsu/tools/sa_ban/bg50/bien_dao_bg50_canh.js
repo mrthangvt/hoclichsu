@@ -92,6 +92,60 @@
   XP.c1.forEach((X) => { const l0 = X.lich; X.lich = (w) => { const r = l0(w); if (r) r.yaw += Math.PI; return r; }; });   /* đi ngược chiều đường (về phía Cao Bằng) */
   XP.c2 = Array.from({ length: 3 }, (_, i) => khiTai(i === 1 ? 'jeep_mb' : 'gmc_cckw', (w) => { if (!trong(w, 'C02')) return null; const s = sDK + 300 + (w - H('C02').t0) * 6 - i * 26; return trenDuong(Q4, () => s, 0, 0)(w); }, { cap: bui, ph: i * 0.3 }));
   XP.c10 = Array.from({ length: 6 }, (_, i) => khiTai(i % 3 === 0 ? 'jeep_mb' : 'gmc_cckw', (w) => { if (!trong(w, 'C10')) return null; const s = Math.min(Q4.L - 30, sTK - 80 + (w - H('C10').t0) * 7) - i * 26; return trenDuong(Q4, () => s, 0, 0)(w); }, { cap: bui, ph: i * 0.15 }));
+  /* V0.2 (anh Thắng 04/12): xe có người lái ngồi trong cabin; thùng Jeep chở lính cầm súng; thùng GMC (bỏ mui bạt) có hòm đồ và lính đứng.
+     Chỗ ngồi đo bằng tia chiếu xuống mẫu kho: ghế cabin GMC cao 1,0 m (z +0,3…+1,1), sàn thùng 0,89 m (z −3,7…0); ghế Jeep 0,71 m (trước z −0,25, sau z −1,15).
+     Dáng 'ngoighe'/'lai' (nướng V0.2): mông cao 0,77 m trên gốc → gốc người = mặt ghế − 0,77. Hệ xe: mũi +z, trái +x. */
+  const NGOI_Y = 0.77;
+  const CHO_XE = { gmc_cckw: [[0.45, 1.0 - NGOI_Y, 0.42, 'lai', 0], [-0.45, 1.0 - NGOI_Y, 0.42, 'ngoighe', 0],
+      [-0.55, 0.89, -2.25, 'dung', 0.5], [0.55, 0.89, -2.4, 'dung', -0.5], [0, 0.89, -2.85, 'dung', 0], [-0.5, 0.89, -3.3, 'dung', 1.4], [0.5, 0.89, -3.25, 'dung', -1.5]],
+    jeep_mb: [[0.3, 0.71 - NGOI_Y, -0.32, 'lai', 0], [-0.3, 0.71 - NGOI_Y, -0.32, 'ngoighe', 0], [0.3, 0.71 - NGOI_Y, -1.18, 'ngoighe', 0], [-0.3, 0.71 - NGOI_Y, -1.18, 'ngoighe', 0]] };
+  /* hòm đồ trong thùng GMC (nửa trước thùng): hòm gỗ lớn, hòm đạn chồng hai tầng, can xăng */
+  const HOM_GMC = (() => { const L = [], Y = 0.89;
+    for (const x of [-0.6, 0, 0.6]) L.push([VT.hop(0.55, 0.62, 0.8).translate(x, Y + 0.31, -0.55), 0x6a5a3a], [VT.hop(0.57, 0.04, 0.82).translate(x, Y + 0.62, -0.55), 0x54472e]);
+    for (const x of [-0.62, 0, 0.62]) L.push([VT.hop(0.58, 0.22, 0.34).translate(x, Y + 0.75, -0.4), 0x4b4a2e], [VT.hop(0.58, 0.22, 0.34).translate(x, Y + 0.75, -0.76), 0x3f3e27]);   /* lớp hòm đạn trên cùng nhô khỏi thành thùng */
+    L.push([VT.hop(1.3, 0.3, 0.6).translate(0, Y + 1.0, -0.58), 0x6b6a4a]);                                                                                   /* bạt phủ, bó lại */
+    for (let k = 0; k < 6; k++) L.push([VT.hop(0.6, 0.22, 0.32).translate(-0.62 + (k % 3) * 0.62, Y + 0.11 + Math.floor(k / 3) * 0.23, -1.25), k % 2 ? 0x4b4a2e : 0x3f3e27]);
+    for (const x of [-0.7, -0.45, 0.45, 0.7]) L.push([VT.hop(0.17, 0.46, 0.33).translate(x, Y + 0.23, -1.7), 0x3c4a2c]);
+    return VT.gop(L); })();
+  const _e = new THREE.Euler(), _q = new THREE.Quaternion(), _m = new THREE.Matrix4(), _p = V3(0, 0, 0), _s = V3(1, 1, 1);
+  /* vị trí, hướng xe ở giờ w — tính như xeCap (độ cao đất, chúc ngóc theo dốc) để người ngồi khớp xe ngay trong khung hình */
+  const xeLuc = (X, w) => { let r = null; try { r = X.lich(w); } catch (e) { r = null; } if (!r || (X.an && X.an(w))) return null; const fx = Math.sin(r.yaw), fz = Math.cos(r.yaw);
+    const pitch = Math.atan2(hG(r.x + fx * 3, r.z + fz * 3) - hG(r.x - fx * 3, r.z - fz * 3), 6); return { p: V3(r.x, hG(r.x, r.z) + (r.dy || 0), r.z), q: new THREE.Quaternion().setFromEuler(_e.set(-pitch, r.yaw, 0, 'YXZ')), yaw: r.yaw }; };
+  const nguoiXe = (L, w, j0) => L.forEach((X, k) => { if (X.o && !X.xep) { X.xep = 1; if (X.ma === 'gmc_cckw') X.o.add(new THREE.Mesh(HOM_GMC, VT.vc)); }
+    const v = xeLuc(X, w); if (!v || !ganMay(v.p.x, v.p.z, 700)) return;
+    (CHO_XE[X.ma] || []).forEach(([lx, ly, lz, clip, dy], i) => { const q = V3(lx, ly, lz).applyQuaternion(v.q).add(v.p); dongDat('my', clip, w, ph(i + k), q.x, q.y, q.z, v.yaw + dy, 1, j0 + k * 8 + i); }); });
+  /* ĐỒ VẬT nhân bản (một lần vẽ mỗi loại): cáng tre khiêng hòm đạn, cáng thương binh, xe đạp thồ */
+  const DV = { L: {} };
+  DV.tao = (ten, geo, max) => { const m = new THREE.InstancedMesh(geo, VT.vc, max); m.count = 0; m.frustumCulled = false; m.userData.max = max; scene.add(m); DV.L[ten] = m; };
+  DV.dat = () => { for (const m of Object.values(DV.L)) { m.count = 0; m.instanceMatrix.needsUpdate = true; } };
+  DV.them = (ten, x, y, z, yaw, pitch = 0) => { const m = DV.L[ten]; if (!m || m.count >= m.userData.max) return; _q.setFromEuler(_e.set(-pitch, yaw, 0, 'YXZ')); _m.compose(_p.set(x, y, z), _q, _s); m.setMatrixAt(m.count++, _m); m.instanceMatrix.needsUpdate = true; };
+  { const tre = 0x9c8656, hom = 0x4b4a2e, CANG_Y = 0.72;
+    const cang = [...[-0.26, 0.26].map((x) => [VT.tru(0.022, 0.022, 2.9, 6).rotateX(Math.PI / 2).translate(x, 0, 0), tre]), ...[-0.62, 0, 0.62].map((z) => [VT.hop(0.56, 0.03, 0.04).translate(0, -0.01, z), tre])];
+    DV.tao('cang', VT.gop([...cang, [VT.hop(0.5, 0.25, 0.32).translate(0, 0.14, -0.36), hom], [VT.hop(0.5, 0.25, 0.32).translate(0, 0.14, 0.36), hom], [VT.hop(0.5, 0.2, 0.3).translate(0, 0.37, 0), 0x3f3e27]]).translate(0, CANG_Y, 0), 160);
+    DV.tao('cangtb', VT.gop([...cang, [VT.hop(0.52, 0.02, 1.9).translate(0, 0.02, 0), 0x7a6e52], [VT.hop(0.42, 0.2, 1.3).translate(0, 0.13, -0.15), 0x55603e], [VT.hop(0.3, 0.12, 0.3).translate(0, 0.1, 0.62), 0x6a6448],   /* thương binh đắp chăn, nằm ngửa */
+      [new THREE.SphereGeometry(0.11, 8, 6).translate(0, 0.17, 0.66), 0xa07850], [new THREE.SphereGeometry(0.15, 8, 5, 0, 6.3, 0, 1.5).scale(1, 0.5, 1).translate(0, 0.24, 0.66), 0x5b6142]]).translate(0, CANG_Y, 0), 40);
+    const banh = (z) => [new THREE.TorusGeometry(0.33, 0.028, 5, 14).rotateY(Math.PI / 2).translate(0, 0.35, z), 0x1c1c1a], sat = 0x2c2e2a;
+    DV.tao('xedap', VT.gop([banh(0.55), banh(-0.55), [VT.hop(0.035, 0.035, 0.9).translate(0, 0.62, 0.02), sat], [VT.hop(0.035, 0.5, 0.035).rotateX(-0.3).translate(0, 0.55, 0.45), sat], [VT.hop(0.035, 0.45, 0.035).translate(0, 0.55, -0.2), sat],
+      [VT.hop(0.55, 0.03, 0.03).translate(0, 0.98, 0.5), sat], [VT.tru(0.018, 0.018, 1.15, 5).rotateZ(1.2).translate(0.5, 0.82, 0.38), tre],                     /* ghi đông, cây đòn tre buộc ghi đông bên trái (ga đông) */
+      [VT.hop(0.42, 0.06, 0.7).translate(0, 0.8, -0.3), 0x6a5a3a], [VT.hop(0.4, 0.32, 0.6).translate(0, 1.0, -0.3), 0xb8a67a], [VT.hop(0.36, 0.26, 0.5).translate(0, 1.29, -0.3), hom],   /* bao gạo, hòm đạn trên giá */
+      [VT.hop(0.16, 0.42, 0.5).translate(0.3, 0.6, -0.3), 0xa89a70], [VT.hop(0.16, 0.42, 0.5).translate(-0.3, 0.6, -0.3), 0xa89a70]]), 120); }   /* hai bao treo hai bên */
+  /* đống súng tù binh bỏ lại (điểm cao 477): súng trường xếp chéo trên đất */
+  { const L = []; for (let k = 0; k < 14; k++) { const a = (k % 2 ? 0.5 : -0.5) + (k * 0.37) % 0.4, y = 0.04 + Math.floor(k / 2) * 0.05;
+      L.push([VT.hop(0.05, 0.05, 1.0).rotateY(a).translate((k % 4) * 0.12 - 0.2, y, 0), 0x3a2c1e], [VT.hop(0.03, 0.03, 0.5).rotateY(a).translate((k % 4) * 0.12 - 0.2 + Math.sin(a) * 0.45, y + 0.03, Math.cos(a) * 0.45), 0x1e1e1c]); }
+    DV.tao('sungbo', VT.gop(L), 4); }
+  /* ĐOÀN DÂN CÔNG trên đường Q (đi xuôi chiều s tăng; người sau ở s nhỏ hơn): xen kẽ vác hòm trên vai, gánh hai hòm, khiêng cáng hai người (trước – sau), đẩy xe đạp thồ */
+  const MAU_DC = ['vac', 'ganh', 'cang', 'xedap', 'ganh', 'vac', 'cang', 'xedap', 'ganh', 'vac', 'cang'];
+  const doanDC = (Q, sDau, n, gian, w, j0, lech = 0.9, tb = false) => { let s = sDau;
+    for (let i = 0; i < n; i++) { const k = MAU_DC[(i + j0) % MAU_DC.length], dai = k === 'cang' ? gian + 2.3 : k === 'xedap' ? gian + 1.2 : gian, sc = s - dai / 2; s -= dai; if (sc < 2 || sc > Q.L - 2) continue;
+      const q = diemS(Q, sc), y = huongS(Q, sc), fx = Math.sin(y), fz = Math.cos(y), tx = Math.cos(y), tz = -Math.sin(y), oo = k === 'cang' ? 0 : (i % 2 ? 1 : -1) * lech, x = q.x + tx * oo, z = q.z + tz * oo;
+      if (!ganMay(x, z, 600)) continue;
+      if (k === 'cang') { const yA = hG(x + fx * 1.15, z + fz * 1.15), yB = hG(x - fx * 1.15, z - fz * 1.15), hoTb = tb && i % 2 === 0;
+        dongDat('dan', 'khieng', w, ph(i + j0), x + fx * 1.15, yA, z + fz * 1.15, y, 1, j0 + i); dongDat('dan', 'khieng', w, ph(i + j0) + 0.5, x - fx * 1.15, yB, z - fz * 1.15, y, 1, j0 + i + 400);
+        DV.them(hoTb ? 'cangtb' : 'cang', x, (yA + yB) / 2, z, y, Math.atan2(yA - yB, 2.3));
+      }
+      else if (k === 'xedap') { const bx = x - tx * 0.55 + fx * 0.2, bz = z - tz * 0.55 + fz * 0.2, yA = hG(bx + fx * 0.55, bz + fz * 0.55), yB = hG(bx - fx * 0.55, bz - fz * 0.55);
+        dongDat('dan', 'xedap', w, ph(i + j0), x, hG(x, z), z, y, 1, j0 + i); DV.them('xedap', bx, (yA + yB) / 2, bz, y, Math.atan2(yA - yB, 1.1)); }
+      else dongDat('dan', k, w, ph(i + j0), x, hG(x, z), z, y, 1, j0 + i); } };
   /* cối 82 mm quân ta quanh Cốc Xá (Hồi 8) */
   const COI = { X: [] }; { const c = P.cocxa, v = c.clone().add(V3(-650, 0, -380)); lenDat(v); KHONG_CAY.push([v.x, v.z, 20]); COI.c = v; const W = []; for (let w = M('C08', 4); w < M('C08', 10); w += 2.6) W.push(w);
     COI.X = [0, 1].map((k) => { const x = v.x + (k - 0.5) * 8, z = v.z, X = khiTai('coi82', dungYen(x, z, huongTo(V3(x, 0, z), c), 5), { cap: banNong }); X.an = (w) => !trong(w, 'C08');
@@ -126,7 +180,9 @@
   const BP = {}; { const c = P.napa.clone().add(V3(40, 0, -30)); lenDat(c); c.y = hG(c.x, c.z); KHONG_CAY.push([c.x, c.z, 16]); BP.c = c; BP.ban = banDo(true); BP.ban.position.copy(c); scene.add(BP.ban); const r = VT.vatDung('radio'); r.position.set(c.x + 0.6, c.y + 0.93, c.z - 0.35); scene.add(r); }
 
   DAM.push((t) => { const w = TW(t), id = sceneAt(t).id, sh = shotAt(t).id;
-    const T0 = H(id).t0;
+    const T0 = H(id).t0; DV.dat();
+    // ---- người trên xe Pháp (lái, ngồi, đứng thùng) — đặt thẳng (không đẩy ra khỏi hộp xe như người đi bộ)
+    if (id === 'C01') nguoiXe(XP.c1, w, 4800); if (id === 'C02') nguoiXe(XP.c2, w, 4850); if (id === 'C10') nguoiXe(XP.c10, w, 4880);
     // ---- lính Pháp gác chốt trên Đường số 4 (Hồi 1, 2), tuần tra
     if (id === 'C01' || id === 'C02') { const p = ben(Q4, sDK - 1500, 6); nhom('my', p, [[0, 0, 'dung', 0.4], [2.2, 1.0, 'dung', 2.6], [-1.6, 2.0, 'dung', -1.3]], w, 0, 0, 5000);
       nhom('my', P.dongkhe, [[0, 6, 'dung', 0], [4, -3, 'dung', 2], [-5, -2, 'dung', -2], [8, 8, 'dung', 0.7]], w, 0, 0, 5010); vongDi(P.dongkhe, 20, 4, w, 5020, 0, 'my');
@@ -139,7 +195,7 @@
     // ---- bộ đội hành quân trên đường mòn (Hồi 2, 7, 11) — đi đúng tốc độ bước
     if (id === 'C02' || id === 'C11') { const s0 = (w - T0) * TOC_DI + 30; theoQ('qgp', MON_TA, Math.min(MON_TA.L - 2, s0), 30, 2.6, s0 < MON_TA.L - 2 ? 'di' : 'dung', w, 5200, 0.9); }
     // ---- HỒI 3: dân công gùi gạo, tải đạn (hàng dọc), công binh ở cầu, kéo pháo, kho, quân y, bãi tập
-    if (id === 'C03' || id === 'C11' || id === 'C10') { theoQ('dan', DC, KS.sDC(w, T0), 36, 3.4, 'di', w, 5300, 0.9);
+    if (id === 'C03' || id === 'C11' || id === 'C10') { doanDC(DC, KS.sDC(w, T0), 30, 3.4, w, 5300, 0.9, id === 'C11');
       for (let i = 0; i < 4; i++) quaLai(P.kho.clone().add(V3(-6 + i * 3, 0, 4)), P.kho.clone().add(V3(-14 + i * 5, 0, 18)), w, 5340 + i, 0, 'dan'); }
     if (id === 'C03' || id === 'C11') { const c = P.cau; nhom('qgp', c, [[2.2, 2, 'dung', -1.6], [-2.3, 1.6, 'dung', 1.6], [2.4, -2.2, 'dung', -1.5], [-2, -2.6, 'dung', 1.4]], w, 0, 0, 5400);
       /* kéo pháo: tốp người đi trước khẩu pháo, động tác kéo dây (đi đúng tốc độ khẩu pháo) */
@@ -152,7 +208,7 @@
     // ---- HỒI 4: Nà Lạn (nhóm người quan sát — không dựng chân dung), bộ đội vào trận địa đêm, chuyển đạn
     if (id === 'C04') { const c = P.nalan; nhom('qgp', c, [[0, 0, 'dung', huongTo(c, P.dongkhe)], [1.5, -0.8, 'dung', huongTo(c, P.dongkhe)], [-1.3, -1.0, 'dung', huongTo(c, P.dongkhe) + 0.2], [0.8, 3, 'dung', 2.8]], w, 0, 0, 5500);
       if (w > M('C04', 7) - 1) { const s0 = (w - M('C04', 7) + 1) * TOC_DI; theoQ('qgp', TC, Math.min(TC.L - 2, s0 + 40), 34, 2.4, s0 + 40 < TC.L - 2 ? 'di' : 'dung', w, 5520, 0.8); }
-      if (w > M('C04', 10)) { theoQ('dan', MON_TA, Math.min(MON_TA.L - 4, (w - M('C04', 10)) * TOC_DI + 260), 14, 3.2, 'di', w, 5560, 0.9);
+      if (w > M('C04', 10)) { doanDC(MON_TA, Math.min(MON_TA.L - 4, (w - M('C04', 10)) * TOC_DI + 260), 12, 3.2, w, 5560, 0.9);
         for (const k of ['phao1', 'phao2']) nhom('qgp', P[k], [[-7, -2.6, 'dung', 0], [-5.4, -3.0, 'dung', 0], [7, -2.6, 'dung', 0], [8.6, -3.0, 'dung', 0]], w, 0, huongTo(P[k], P.dongkhe), 5580 + (k === 'phao2') * 4); } }
     // ---- HỒI 5: rạng sáng 16/9 — pháo bắn, bộ binh vượt rào, bộc phá, đánh lô cốt; lính Pháp trong công sự bắn chặn; đêm giành giật
     if (id === 'C05') { const danh = w > M('C05', 4) - 1;
@@ -163,7 +219,7 @@
         muc.forEach(([p, v], g) => { const A = p.clone().add(v), B_ = p.clone().add(v.clone().multiplyScalar(0.22)); xungPhong('qgp', A, B_, M('C05', 4) - 0.5 + g * 1.4, w, 12, 6200 + g * 12, p, 36); });
         /* tổ bộc phá: 3 người chạy tới hàng rào, đặt bộc phá, lùi lại; nổ ở câu 7 */
         { const p = P.dongkhe, A = p.clone().add(V3(60, 0, -95)), B_ = p.clone().add(V3(30, 0, -54)); if (w < M('C05', 7) + 3) xungPhong('qgp', A, B_, M('C05', 6), w, 3, 6260, p, 6); } }
-      if (w > M('C05', 11)) { const p = P.phao1.clone().add(V3(-40, 0, 30)); nhom('qgp', p, [[0, 0, '!nam', 1.57], [1.8, 0.4, '!quy', -1.6], [-1.6, -0.2, '!quy', 1.6]], w, 0, 0, 6280); theoQ('dan', MON_TA, MON_TA.L - 30, 8, 3, 'di', w, 6290, 0.9); } }
+      if (w > M('C05', 11)) { const p = P.phao1.clone().add(V3(-40, 0, 30)); nhom('qgp', p, [[0, 0, '!nam', 1.57], [1.8, 0.4, '!quy', -1.6], [-1.6, -0.2, '!quy', 1.6]], w, 0, 0, 6280); doanDC(MON_TA, MON_TA.L - 30, 7, 3, w, 6290, 0.9); } }
     // ---- HỒI 6: 18/9 — làm chủ Đông Khê: cờ, bộ đội trong công sự, thu vũ khí; đơn vị cơ động rời cứ điểm (đi về nam)
     if (id === 'C06' || id === 'C12' || id === 'C11') { const c = P.dongkhe; nhom('qgp', c, [[3, 1, 'dung', 1], [-3, 1.4, 'dung', -1], [0.5, 4, 'dung', 3], [5, -4, 'dung', 0.5], [-6, -5, 'dung', -2.5]], w, 0, 0, 6400); vongDi(c, 18, 5, w, 6410);
       nhom('qgp', KS.sungThu, [[0, 3, 'dung', 3.1], [1.6, 2.8, 'dung', 3.3], [-1.8, 2.6, 'dung', 2.9], [3.5, 0, 'dung', -1.6]], w, 0, 0, 6420);
@@ -190,8 +246,17 @@
     if (id === 'C09') { const c = P.d477, danh = w > M('C09', 2), tan = w > M('C09', 10);
       if (!danh) theoQ('my', QL, QL.L - 20 - Math.max(0, M('C09', 2) - w) * TOC_DI, 34, 3, 'di', w, 9000, 0.9);
       else if (!tan) { for (let g = 0; g < 4; g++) { const q = diemS(QL, QL.L - 40 - g * 70); vongNguoi('my', V3(q.x, 0, q.z), 7 + g * 2, 9, w, ['!ban', '!quy', '!nup'], 9000 + g * 9); } }
-      else { const q = diemS(QL, QL.L - 60); vongNguoi('my', V3(q.x, 0, q.z), 6, 18, w, ['dung'], 9040, true); vongNguoi('qgp', V3(q.x, 0, q.z), 16, 12, w, ['dung'], 9060, true);
-        if (w > M('C09', 11)) { const A = V3(q.x, 0, q.z), B_ = A.clone().add(V3(260, 0, 260)); for (let i = 0; i < 14; i++) diToi(i % 4 === 3 ? 'qgp' : 'my', A.clone().add(V3((i % 2) * 2, 0, -i * 2.6)), B_.clone().add(V3((i % 2) * 2, 0, -i * 2.6)), M('C09', 11) + 0.5, w, 9080 + i, TOC_DI, 'di', 'dung'); } }
+      else { /* V0.2 (anh Thắng 04/12: quân ta, quân Pháp đứng lẫn cạnh nhau là bất hợp lý): tù binh tách riêng — bỏ súng thành đống, quỳ tay trên đầu ở giữa;
+             bộ đội đứng gác vòng ngoài cách 9–12 m quay vào; khi dẫn đi: tù binh đi hai hàng ở giữa (tay trên đầu), bộ đội đi kèm hai bên cách 4 m và đi đầu, đi cuối */
+        const q = diemS(QL, QL.L - 60), c = V3(q.x, 0, q.z), di_ = w > M('C09', 11) + 0.5;
+        DV.them('sungbo', c.x + 7, hG(c.x + 7, c.z - 2), c.z - 2, 0.4);
+        if (!di_) { for (let i = 0; i < 16; i++) { const r_ = (i % 4) * 1.5, col = Math.floor(i / 4) * 1.5 - 2.2, x = c.x + col, z = c.z + r_ - 2.2; if (!ganMay(x, z, 600)) continue; dd('my', 'ngoitb', w, ph(i), x, hG(x, z), z, Math.PI * 0.25, 1, 9040 + i); }
+          vongNguoi('qgp', c, 11, 10, w, ['dung'], 9060, true); }
+        else { const huong = V3(0.707, 0, 0.707), ben = V3(0.707, 0, -0.707), k = (w - M('C09', 11) - 0.5) * TOC_DI, yaw = Math.atan2(huong.x, huong.z);
+          for (let i = 0; i < 16; i++) { const hang = Math.floor(i / 2), b_ = (i % 2 ? 1 : -1) * 0.8, d = k - hang * 1.8, x = c.x + huong.x * d + ben.x * b_, z = c.z + huong.z * d + ben.z * b_; if (!ganMay(x, z, 600)) continue;
+            dd('my', 'tubinh', w, ph(i), x, hG(x, z), z, yaw, 1, 9040 + i); }
+          for (let i = 0; i < 10; i++) { const vt = i < 8 ? [Math.floor(i / 2) * 4.2 - 2, (i % 2 ? 1 : -1) * 4.2] : [i === 8 ? -4 : 17, 0], d = k - vt[0], x = c.x + huong.x * d + ben.x * vt[1], z = c.z + huong.z * d + ben.z * vt[1]; if (!ganMay(x, z, 600)) continue;
+            dd('qgp', 'di', w, ph(i + 3), x, hG(x, z), z, yaw, 1, 9060 + i); } } }
       DQ.cum.forEach((p, k) => nhom('qgp', p, [[0, 0, danh && !tan ? '!ban' : 'dung', huongTo(p, c)], [1.4, 0.6, danh && !tan ? '!quy' : 'dung', huongTo(p, c)], [-1.3, 0.7, danh && !tan ? '!ban' : 'dung', huongTo(p, c)]], w, 0, 0, 9100 + k * 3));
       if (w > M('C09', 3) && !tan) DQ.cum.slice(0, 3).forEach((p, g) => { const q = diemS(QL, QL.L - 40 - g * 70); xungPhong('qgp', p.clone().lerp(V3(q.x, 0, q.z), 0.2), p.clone().lerp(V3(q.x, 0, q.z), 0.75), M('C09', 3) + 1 + g * 1.5, w, 10, 9120 + g * 10, V3(q.x, 0, q.z), 24); }); }
     // ---- HỒI 10: Pháp rút khỏi Thất Khê xuống nam; bộ đội, du kích kiểm soát đường; bản làng yên bình

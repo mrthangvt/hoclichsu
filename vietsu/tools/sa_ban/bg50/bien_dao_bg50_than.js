@@ -47,11 +47,15 @@
   // động tác chiến đấu (chạy cúi, bắn, quỳ bắn, ngã) phải ghi rõ bằng dấu '!' ở mã cảnh: dd('qgp', '!chay', …). Dân: đi, đứng (không 'dung2' — dáng chắp tay sau lưng).
   const DI_BO = new Set(['di', 'chay', 'xung', 'truon', 'nhay', 'khom', 'di2']);
   const DANH_OK = new Set(['chay', 'xung', 'ban', 'quy', 'ngam', 'nem', 'nga', 'nam', 'nap', 'nup', 'khom', 'truon']);
+  /* V0.2 (anh Thắng 04/12): dân công vác hòm đạn trên vai ('vac'), gánh hai hòm ('ganh'), khiêng cáng hai người ('khieng'), đẩy xe đạp thồ ('xedap');
+     lính ngồi ghế xe ('ngoighe'), lái xe ('lai'); tù binh Pháp đi tay đặt trên đầu ('tubinh'), quỳ tay trên đầu ('ngoitb') — không cầm súng */
+  const DAN_OK = new Set(['di', 'di2', 'keo', 'day', 'chay', 'vac', 'ganh', 'khieng', 'xedap']);
+  const NGOI_OK = new Set(['ngoighe', 'lai', 'tubinh', 'ngoitb']);
   { const _dongDat = dongDat; dongDat = (ten, clip, ...a) => {
-      if (ten === 'dan') clip = clip === 'di2' || clip === 'di' || clip === 'keo' || clip === 'day' || clip === 'chay' ? clip : 'dung';
+      if (ten === 'dan') clip = DAN_OK.has(clip) ? clip : 'dung';
       else if (clip === 'keo' || clip === 'day') { if (ten === 'kt') ten = 'qgp'; }
       else if (typeof clip === 'string' && clip[0] === '!') { clip = clip.slice(1); if (!DANH_OK.has(clip)) clip = 'dung'; if (ten === 'kt') ten = 'qgp'; }
-      else if (ten === 'qgp' || ten === 'kt' || ten === 'my') { if (ten === 'kt') ten = 'qgp'; clip = clip === 'ngoiXe' || clip === 'ngoi' ? 'ngoi' : DI_BO.has(clip) ? 'di' : 'dung'; }
+      else if (ten === 'qgp' || ten === 'kt' || ten === 'my') { if (ten === 'kt') ten = 'qgp'; clip = NGOI_OK.has(clip) ? clip : clip === 'ngoiXe' || clip === 'ngoi' ? 'ngoi' : DI_BO.has(clip) ? 'di' : 'dung'; }
       else if (ten === 'giap') clip = clip === 'chi' ? 'chi' : DI_BO.has(clip) ? 'di' : 'dung';
       return _dongDat(ten, clip, ...a); }; }
   const TOC_DI = 1.0, TOC_CHAY = 3.3;   /* m/s — nhịp bước đo khi nướng (nuong_nvz.py): bộ đội 'di' 1,0 m/s, 'chay' 3,3 m/s — người không trượt */

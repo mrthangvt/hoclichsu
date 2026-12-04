@@ -19,7 +19,7 @@ for f in (BG / 'audio').iterdir():
 for f in (BG / 'audio/nhac').iterdir(): cp(f, 'audio/nhac/' + f.name)
 TP = json.load(open(BG / 'pack.json'))
 pack = {
- 'id': 'chien-dich-bien-gioi-1950', 'version': '0.1.0', 'engine': '^2.2', 'kind': 'battle',
+ 'id': 'chien-dich-bien-gioi-1950', 'version': '0.2.0', 'engine': '^2.2', 'kind': 'battle',
  'title': 'Chiến dịch Biên Giới Thu – Đông 1950', 'subtitle': '16/9 – 14/10/1950 · Đường số 4: Cao Bằng – Đông Khê – Thất Khê, Cốc Xá, điểm cao 477 · đánh điểm, diệt viện',
  'label': 'Tái dựng mô phỏng lịch sử – đối chiếu tư liệu', 'period': 'vndcch', 'year': 1950, 'storyLabel': 'Kịch bản 12 hồi', 'script': 'rieng.js',
  'coords': {'system': 'blender', 'note': 'MỘT sa bàn liền: nền tâm 22,461 B · 106,367 Đ, R 27 km (Cao Bằng – Đông Khê – Thất Khê) + hai mảnh chi tiết terrain/vung/: dong-khe (tâm 22,418 B · 106,440 Đ, R 5 km: cứ điểm Đông Khê, Nà Lạn, sở chỉ huy, kho, trận địa pháo MINH HOẠ) và coc-xa (22,392 B · 106,358 Đ, R 3,2 km: thung lũng Cốc Xá, điểm cao 477). Dựng bằng tools/sa_ban/bg50/dung_dia_hinh_bg50.py. Vị trí Cốc Xá, điểm cao 477, Nà Lạn, Na Pá, Nậm Nàng, đường mòn Quang Liệt, các vị trí phụ của cứ điểm Đông Khê là ƯỚC LƯỢNG — xem sources.json › viTri.'},
