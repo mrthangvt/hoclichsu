@@ -12,10 +12,12 @@ Ra (mono 44,1 kHz, mp3 96 kb/s):
   no        nổ ngắn vang dội (tệp gốc), nongan = cùng tiếng nhưng xa (lọc trầm + vọng)
   bomroi    bom rơi và nổ
   xetang    tiếng xe xích chạy 24 s vòng liền
-  trucan    tiếng trực thăng 6 s vòng liền: cánh quạt đập ~14,7 lần/s (UH-34: 4 cánh × 220 vòng/phút), máy nổ
-            (chất tiếng động cơ cánh quạt thật lấy từ đoạn 1,6–4,2 s tệp "máy bay ném bom" — đoạn chưa có bom rít / nổ), gió cánh quạt
-  baygan    trực thăng lướt qua gần máy quay 10 s (to dần, đỉnh giây 3, Doppler) — phát khi trực thăng sắp bay ngang máy quay
-Kho không có bản ghi trực thăng thật: tiếng cánh quạt là tổng hợp, ghi rõ trong pack.json.
+  trucan    tiếng trực thăng gần, 12 s vòng liền — BẢN GHI THẬT (tieng_may_bay_truc_thang_keu, anh Thắng thêm 04/12), cắt khớp nhịp cánh
+  trucanxa  trực thăng ở xa: cùng bản ghi, lọc còn tiếng đập trầm + vọng
+  baygan    trực thăng lướt qua gần máy quay 10 s (bản ghi thật, to dần, đỉnh giây 3, Doppler)
+  cq        máy bay cánh quạt yểm trợ bay qua (ngoài khung hình), bản ghi thật
+  tl_1..3   từng loạt tiểu liên (bản ghi thật) — trộn với loạt AK khi giao tranh
+  oto       xe tải / jeep nổ máy 8 s vòng liền (bản ghi thật) — thay tiếng xe tổng hợp
 """
 import subprocess, sys, os, tempfile
 import numpy as np
@@ -94,7 +96,9 @@ def main(nguon, ra):
         'ak': 'tieng_sung_ak_47-www_tiengdong_com.mp3', 'trung': 'tieng_sung_no_khi_trung_vao_muc_tieu-www_tiengdong_com.mp3',
         'phao': 'tieng_sung_Dai_bac-www_tiengdong_com.mp3', 'no': 'tieng_no_ngan_vang_doi-www_tiengdong_com.mp3',
         'bom': 'tieng_bom_roi_va_no-www_tiengdong_com.mp3', 'xt': 'tieng_xe_tang_chay-www_tiengdong_com.mp3',
-        'mb': 'Am_thanh_tieng_may_bay_nem_bom-www_tiengdong_com (1).mp3'}.items()}
+        'mb': 'Am_thanh_tieng_may_bay_nem_bom-www_tiengdong_com (1).mp3',
+        'tt': 'tieng_may_bay_truc_thang_keu-www_tiengdong_com.mp3', 'cq': 'tieng_may_bay_canh_quat_bay_tren_bau_troi-www_tiengdong_com.mp3',
+        'tl': 'tieng_sung_tieu_lien-www_tiengdong_com.mp3', 'oto': 'tieng_Dong_co_xe_tai_chay_khong_tai-www_tiengdong_com.mp3'}.items()}
     for v in f.values():
         assert os.path.exists(v), v
     os.makedirs(ra, exist_ok=True); o = lambda n: os.path.join(ra, n + '.mp3')
@@ -138,33 +142,48 @@ def main(nguon, ra):
     # --- xe xích
     xt = doc(f['xt']); ghi(chuan(vong_lien(xt[int(1 * SR):int(26.5 * SR)], 1.5), 0.8), o('xetang'))
 
-    # --- trực thăng (tệp "máy bay ném bom": 0–4,2 s chỉ có tiếng động cơ cánh quạt; 4,2–8,4 s tiếng bom rít, 8,7–11,5 s tiếng nổ → KHÔNG dùng đoạn đó)
-    mb = doc(f['mb']); seg = mb[int(1.6 * SR):int(4.2 * SR)]
-    def hat(dai):
-        """tiếng động cơ liền mạch: chồng các mẩu 0,3 s (cửa sổ Hann, chồng 50%) lấy ngẫu nhiên trong đoạn sạch"""
-        n = int(dai * SR); w = int(0.3 * SR); hop = w // 2; out = np.zeros(n + w); win = np.hanning(w + 1)[:-1]
-        for i in range(0, n, hop):
-            k = RNG.integers(0, len(seg) - w); out[i:i + w] += seg[k:k + w] * win
-        out = loc(out[:n], lo=50, hi=2200); return out / (np.sqrt(np.mean(out ** 2)) + 1e-9)
-    rms = lambda v: v / (np.sqrt(np.mean(v ** 2)) + 1e-9)
-    fb = 88 / 6   # 88 nhịp đúng trong 6 s → vòng lặp không lệch nhịp cánh (UH-34: 4 cánh × 220 vòng/phút ≈ 14,7 nhịp/s)
-    def truc(dai, dap_them=1.0):
-        n = int(dai * SR); tt = np.arange(n) / SR; pha = (tt * fb) % 1.0
-        dap = np.exp(-pha * 13) * (1 + 0.12 * np.sin(2 * np.pi * tt / 3))
-        slap = loc(RNG.standard_normal(n), lo=180, hi=1400) * dap ** 1.5                        # tiếng "phạch" mút cánh
-        thump = loc(RNG.standard_normal(n), hi=120) * (0.5 + dap)                               # gió cánh trầm, nén theo nhịp
-        gio = loc(RNG.standard_normal(n), lo=1500, hi=6000)
-        return dap_them * rms(slap) + 0.9 * rms(thump) + 0.45 * hat(dai) * (0.75 + 0.25 * dap) + 0.05 * rms(gio)
-    tc = vong_lien(truc(6.8), 0.8)                                                              # 6,8 s → nối 0,8 s đuôi vào đầu = 6 s vòng liền
+    # --- trực thăng: BẢN GHI THẬT (anh Thắng bổ sung 04/12 chiều: tieng_may_bay_truc_thang_keu, 372 s, cánh đập đều 11,9 nhịp/s)
+    tt = doc(f['tt']); fb = 11.95
+    def vong_nhip(x, t0, dai, tron=0.6):
+        """vòng lặp liền từ bản ghi: cắt ở điểm cuối sao cho nhịp cánh khớp (tương quan bao hình quanh độ dài mong muốn), nối 0,6 s"""
+        a = int(t0 * SR); n = int(dai * SR); k = int(tron * SR)
+        e = np.convolve(np.abs(loc(x[a:a + n + 2 * SR], lo=150, hi=2000)), np.ones(220) / 220, 'same')
+        mau = e[:k]; tot = None
+        for d in range(-int(SR / fb), int(SR / fb), 20):
+            c = np.dot(mau - mau.mean(), e[n + d:n + d + k] - e[n + d:n + d + k].mean())
+            if tot is None or c > tot[0]: tot = (c, d)
+        n2 = n + tot[1]; seg = x[a:a + n2 + k]
+        return vong_lien(seg, tron)
+    tc = vong_nhip(tt, 20, 12)
     ghi(tc / (np.sqrt(np.mean(tc ** 2)) + 1e-9) * 10 ** (-14 / 20), o('trucan'))
+    # trực thăng ở xa: chỉ còn tiếng đập trầm (lọc < 700 Hz) + vọng nhẹ
+    xa = loc(vong_nhip(tt, 180, 12), hi=700); xa = xa + 0.35 * cuon(xa, vong(0.8, 700))[:len(xa)]
+    ghi(xa / (np.sqrt(np.mean(xa ** 2)) + 1e-9) * 10 ** (-15 / 20), o('trucanxa'))
+    # lướt qua gần máy quay 10 s: đoạn thật 60–71 s, to dần – đỉnh giây 3 – nhỏ dần, Doppler, xa thì mất tần cao
+    D = 10.0; src = tt[int(60 * SR):int(72 * SR)]; m = int(D * SR); t2 = np.arange(m) / SR; tcn = 3.0
+    toc = 1 + 0.08 * -np.tanh((t2 - tcn) / 0.8); phi = np.cumsum(toc)
+    y = np.interp(phi, np.arange(len(src)), src); bao = 1 / (1 + ((t2 - tcn) / 1.1) ** 2) ** 0.9
+    gan = loc(y, hi=6000) * bao; xa_ = loc(y, hi=900) * (1 - bao) * 0.25
+    ghi(chuan(mo(gan + xa_, 0.05, 2.0), 0.85), o('baygan'))
 
-    # bay ngang gần máy quay 10 s: to dần – đỉnh ở giây 3 – nhỏ dần, hiệu ứng Doppler (cao → trầm khi lướt qua), cánh đập rõ nhất lúc gần
-    D = 10.0; src = truc(D + 1.5, 1.4); m = int(D * SR); t2 = np.arange(m) / SR; tcn = 3.0
-    toc = 1 + 0.09 * -np.tanh((t2 - tcn) / 0.8); phi = np.cumsum(toc) / SR * SR                # vị trí đọc (mẫu) theo Doppler
-    y = np.interp(phi, np.arange(len(src)), src)
-    bao = 1 / (1 + ((t2 - tcn) / 1.1) ** 2) ** 0.9; bao = np.maximum(bao, 0) * np.where(t2 < tcn, 1, 1)
-    y = y * bao; y = loc(y, hi=5000)
-    ghi(chuan(mo(y, 0.05, 2.0), 0.85), o('baygan'))
+    # --- máy bay cánh quạt yểm trợ (ngoài khung hình): bản ghi thật 8,6 s, mở / tắt mềm
+    cq = doc(f['cq']); ghi(chuan(mo(cq, 1.2, 2.5), 0.8), o('cq'))
+    # --- tiểu liên (thêm vào các loạt bắn): cắt từng loạt ở chỗ lặng
+    tl = doc(f['tl']); env = np.convolve(np.abs(tl), np.ones(441) / 441, 'same'); thr = 0.02; on = env > thr; loat_tl = []; i = 0
+    while i < len(on):
+        if on[i]:
+            j = i
+            while j < len(on) and on[j:j + int(0.15 * SR)].any(): j += int(0.05 * SR)
+            if (j - i) / SR > 0.3: loat_tl.append(tl[max(0, i - 200):min(len(tl), j)])
+            i = j
+        i += 220
+    loat_tl = sorted(loat_tl, key=len, reverse=True)[:3]
+    for k, x in enumerate(loat_tl):
+        x = x[:int(1.8 * SR)]; y = np.concatenate([mo(x, 0.002, 0.05), np.zeros(int(0.9 * SR))]); y = y + 0.55 * cuon(y, V)[:len(y)]
+        ghi(chuan(mo(y, 0.002, 0.25), 0.85), o(f'tl_{k + 1}'))
+    print('  tiểu liên:', len(loat_tl), 'loạt', [round(len(x) / SR, 2) for x in loat_tl])
+    # --- xe tải / jeep nổ máy (bản ghi thật, 8 s vòng liền) — thay tiếng xe tổng hợp
+    ot = doc(f['oto']); ghi(chuan(vong_lien(ot[int(0.3 * SR):int(8.9 * SR)], 0.6), 0.8), o('oto'))
 
 
 if __name__ == '__main__':

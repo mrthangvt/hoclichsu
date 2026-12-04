@@ -127,7 +127,7 @@
   "dir": "audio/",
   "voice": "audio/voice.mp3",
   "music": "audio/nhac/",
-  "credits": "Lời dẫn: bản voice anh Thắng làm (Vbee, 03/12/2026) theo KICH_BAN_CLAUDE_CAMERA_14_CANH.md; phim bắt đầu từ Hồi 2 của kịch bản (bỏ Hồi 1, 04/12). Nhạc nền: _KHO-CHUNG/nhac-nen (Epidemic Sound). Tiếng súng AK, đạn trúng, đại bác, nổ, bom, xe xích: tệp tiengdong.com trong _KHO-CHUNG/nhac-nen, cắt / trộn bằng tools/sa_ban/bg64/lam_am_thanh.py (04/12/2026). Kho chưa có bản ghi trực thăng: tiếng trực thăng (trucan, baygan) tổng hợp — nhịp cánh quạt đập tạo bằng mã, chất tiếng động cơ lấy từ đoạn đầu tệp “tiếng máy bay ném bom” (tiengdong.com)."
+  "credits": "Lời dẫn: bản voice anh Thắng làm (Vbee, 03/12/2026) theo KICH_BAN_CLAUDE_CAMERA_14_CANH.md; phim bắt đầu từ Hồi 2 của kịch bản (bỏ Hồi 1, 04/12). Nhạc nền: _KHO-CHUNG/nhac-nen (Epidemic Sound). Tiếng súng AK, tiểu liên, đạn trúng, đại bác, nổ, bom, xe xích, xe tải, trực thăng (bản ghi thật 372 s), máy bay cánh quạt: tệp tiengdong.com trong _KHO-CHUNG/nhac-nen, cắt / trộn bằng tools/sa_ban/bg64/lam_am_thanh.py (04/12/2026)."
  },
  "budget": {
   "firstLoadMB": 15

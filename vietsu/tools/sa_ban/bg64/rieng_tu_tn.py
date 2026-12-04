@@ -68,8 +68,12 @@ s = s[:a] + 'const KHO_KT = ' + json.dumps({f'data/khi-tai/{m}.glb': m for m in 
 #    (trucan nay là tệp: cánh đập 14,7 nhịp/s + chất động cơ cánh quạt thật), thêm từng loạt AK, đạn trúng, từng phát đại bác, trực thăng lướt qua
 a = s.index('  trucan: (ctx) => {'); b = s.index('return b; },', a) + len('return b; },')
 s = s[:a].rstrip(' ') + s[b:].lstrip('\n')
+a = s.index('  oto: (ctx) => {'); b = s.index('return b; } };', a) + len('return b; }')   # xe: bản ghi thật (tệp oto.mp3) thay tiếng tổng hợp
+s = s[:a].rstrip(' ').rstrip(',').rstrip() + '\n' + s[b:].lstrip(' ')
 R_ = ("HCM_ONE = ['no', 'daibac', 'lua', 'vut', 'coi', 'dang', 'bomroi', 'nongan'];",
-      "HCM_ONE = ['no', 'daibac', 'lua', 'vut', 'coi', 'dang', 'bomroi', 'nongan', 'dan_1', 'dan_2', 'dan_3', 'dan_4', 'trung', 'pao_1', 'pao_2', 'pao_3', 'pao_4', 'baygan'];")
+      "HCM_ONE = ['no', 'daibac', 'lua', 'vut', 'coi', 'dang', 'bomroi', 'nongan', 'dan_1', 'dan_2', 'dan_3', 'dan_4', 'trung', 'pao_1', 'pao_2', 'pao_3', 'pao_4', 'baygan', 'cq', 'tl_1', 'tl_2', 'tl_3'];")
+assert s.count(R_[0]) == 1; s = s.replace(*R_)
+R_ = ("const HCM_BED = ['xetang', 'gio', 'ak47', 'maybay', 'oto', 'trucan', 'lua', 'maybaynb'],", "const HCM_BED = ['xetang', 'gio', 'ak47', 'maybay', 'oto', 'trucan', 'trucanxa', 'lua', 'maybaynb'],")
 assert s.count(R_[0]) == 1; s = s.replace(*R_)
 s = s.replace("const SG = LL(MOC.bmt[0], MOC.bmt[1], 0);", "const SG = LL(MOC.ap[0], MOC.ap[1], 0);")
 s = s.replace("console.error('dàn cảnh Tây Nguyên'", "console.error('dàn cảnh Bình Giã'")

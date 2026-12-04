@@ -2515,9 +2515,9 @@ const VT = {};
     if (id === 'C10') return { gio: 0.08, ak47: w > M('C10', 3) && w < M('C10', 12) ? 0.38 : 0.03 };
     if (id === 'C11') return { gio: 0.2 };
     return { gio: 0.2 }; };
-  KS.amThem = (p, cp) => { let uh = 0, xe = 0, oto = 0;
+  KS.amThem = (p, cp) => { let uh = 0, uhG = 0, xe = 0, oto = 0;   /* uhG: trực thăng gần (< ~600 m) nghe đủ tiếng rít cánh; xa chỉ còn tiếng đập trầm (trucanxa) */
     for (const X of XE) { if (!X.o || !X.o.visible) continue; const d = cp.distanceTo(X.o.position);
-      if (X.ma === 'uh34d' || X.ma === 'uh1b') { if (X.r && (!X.r.dat || X.o.userData.quayCanh) && !(X.r.hong && X.r.y !== undefined && X.r.y - hG(X.r.x, X.r.z) < 2)) uh = Math.max(uh, clamp(1.15 - d / (X.r && X.r.dat ? 500 : 1600), 0, 1)); }
+      if (X.ma === 'uh34d' || X.ma === 'uh1b') { if (X.r && (!X.r.dat || X.o.userData.quayCanh) && !(X.r.hong && X.r.y !== undefined && X.r.y - hG(X.r.x, X.r.z) < 2)) { uh = Math.max(uh, clamp(1.15 - d / (X.r && X.r.dat ? 500 : 2200), 0, 1)); uhG = Math.max(uhG, clamp(1.25 - d / 550, 0, 1)); } }
       else if (X.ma === 'm113') { if (X.dang && !(X.r && X.r.hong)) xe = Math.max(xe, clamp(1 - d / 420, 0, 1)); }
       else if (X.ma === 'gmc_cckw' || X.ma === 'jeep_mb' || X.ma === 'm35a2') { if (X.dang) oto = Math.max(oto, clamp(1 - d / 380, 0, 1)); } }
     /* V0.3: trực thăng lướt ngang gần máy quay (đang tiến lại nhanh > 12 m/s, cách < 230 m) → tiếng "baygan" (to dần, Doppler) một lần mỗi lượt */
@@ -2526,17 +2526,19 @@ const VT = {};
       const d = cp.distanceTo(X.o.position), v = X._d0 !== undefined && bay > X._t0 ? (X._d0 - d) / (bay - X._t0) : 0;
       if (song && !X._bg && d < 230 && v > 12 && v < 400) { X._bg = true; amShot('baygan', clamp(1.25 - d / 260, 0.3, 1) * 0.85); }
       if (d > 420) X._bg = false; X._d0 = d; X._t0 = bay; }
-    p.trucan = Math.max(p.trucan || 0, 0.9 * uh); p.xetang = Math.max(p.xetang || 0, 0.75 * xe); p.oto = Math.max(p.oto || 0, 0.8 * oto); return p; };
+    p.trucan = Math.max(p.trucan || 0, 0.9 * uh * uhG); p.trucanxa = Math.max(p.trucanxa || 0, 0.85 * uh * (1 - uhG)); p.xetang = Math.max(p.xetang || 0, 0.75 * xe); p.oto = Math.max(p.oto || 0, 0.8 * oto); return p; };
   KS.amMoc = () => { const L = [], cp = camera.position, vol = (p, r) => clamp(1.15 - cp.distanceTo(p) / r, 0, 1), w = TW(T), dw = w - T;
     for (const e of NO) { if (Math.abs(e.w - w) > 30) continue; const v = vol(e.p, 3500); if (v > 0.06 && L.length < 300) L.push([e.w + Math.min(2, cp.distanceTo(e.p) / 340) - dw, 'no', 0.6 * v]); }
     for (const b of BAN) { if (Math.abs(b.w - w) > 30) continue; const r = b.X.lich(b.w); if (!r) continue; const p = V3(r.x, hG(r.x, r.z), r.z), v = vol(p, 2500); if (v > 0.05 && L.length < 400) L.push([b.w + Math.min(2, cp.distanceTo(p) / 340) - dw, b.X.ma === 'coi82' ? 'coi' : b.X.ma === 'dshk' ? 'dan_' + (1 + (Math.round(b.w * 7) % 4)) : 'pao_' + (1 + (Math.round(b.w * 13) % 4)), (b.X.ma === 'dshk' ? 0.55 : 0.8) * v]); }
     if (Math.abs(TR.W_ROI - w) < 30) L.push([TR.W_ROI - dw, 'no', 0.5], [TR.W_ROI + 7 - dw, 'no', 0.7]);
+    /* máy bay cánh quạt yểm trợ bay qua (ngoài khung hình) đúng câu đọc: C05 "Máy bay yểm trợ lượn trên không", C10 "Trên không, những đợt máy bay tìm cách yểm trợ" */
+    for (const [m, v] of [[M('C05', 4) + 0.4, 0.55], [M('C05', 4) + 5.5, 0.35], [M('C10', 9) + 0.3, 0.55], [M('C10', 9) + 6, 0.35]]) if (Math.abs(m - w) < 30) L.push([m - dw, 'cq', v]);
     return L; };
   /* giao tranh (V0.3): ngoài tiếng nổ, có từng loạt AK gần / xa và tiếng đạn trúng bắn ngẫu nhiên; cảnh cận, trung to hơn cảnh toàn */
   const coCanh = () => { const c = STORY.scenes.find((c) => T >= c.t0 && T < c.t1), s = c && c.shots.find((s) => T >= s.t0 && T < s.t1), z = s ? s.size : '';
     return z === 'Cận' ? 1.3 : z === 'Trung' ? 1.12 : z === 'Đại toàn' ? 0.55 : 0.8; };
   const CHIEN = () => [[M('C04', 1), M('C04', 6)], [W_PK, H('C05').t1], [M('C07', 1), M('C07', 5)], [M('C08', 3), M('C08', 5)], [M('C08', 9), H('C08').t1], [M('C10', 3), M('C10', 12)]];
-  const loat = () => 'dan_' + (1 + Math.floor(Math.random() * 4));
+  const loat = () => (Math.random() < 0.3 ? 'tl_' + (1 + Math.floor(Math.random() * 3)) : 'dan_' + (1 + Math.floor(Math.random() * 4)));   /* AK + tiểu liên (bản ghi thật) */
   KS.amLap = () => { const f = coCanh(); return [[W_PK, H('C05').t1, 'no', 0.2, 1.8, 2.4], [M('C07', 1), M('C07', 5), 'no', 0.14, 2.2, 3], [M('C08', 9), H('C08').t1, 'no', 0.18, 1.8, 2.6], [M('C10', 3), M('C10', 12), 'no', 0.2, 1.6, 2.4],
     ...CHIEN().flatMap(([a, b]) => [[a, b, loat(), 0.34 * f, 0.45, 1.3], [a, b, loat(), 0.15 * f, 0.3, 0.9], [a, b, 'trung', 0.2 * f, 1.4, 2.6], [a, b, 'nongan', 0.12, 4, 5]])]; };
 
@@ -2715,7 +2717,7 @@ async function fillDocs() {
 }
 //@@ s49
 // âm thanh nền, hiệu ứng (kho _KHO-CHUNG/nhac-nen: tiengdong.com; Epidemic Sound; tiếng pháo "daibac" dùng lại của gói Ngọc Hồi – Đống Đa)
-const HCM_BED = ['xetang', 'gio', 'ak47', 'maybay', 'oto', 'trucan', 'lua', 'maybaynb'], HCM_ONE = ['no', 'daibac', 'lua', 'vut', 'coi', 'dang', 'bomroi', 'nongan', 'dan_1', 'dan_2', 'dan_3', 'dan_4', 'trung', 'pao_1', 'pao_2', 'pao_3', 'pao_4', 'baygan'];   // Khe Sanh: chỉ các tệp có trong gói
+const HCM_BED = ['xetang', 'gio', 'ak47', 'maybay', 'oto', 'trucan', 'trucanxa', 'lua', 'maybaynb'], HCM_ONE = ['no', 'daibac', 'lua', 'vut', 'coi', 'dang', 'bomroi', 'nongan', 'dan_1', 'dan_2', 'dan_3', 'dan_4', 'trung', 'pao_1', 'pao_2', 'pao_3', 'pao_4', 'baygan', 'cq', 'tl_1', 'tl_2', 'tl_3'];   // Khe Sanh: chỉ các tệp có trong gói
 // bản Artifact: AudioContext, bộ đệm tiếng, vòng lặp nền, hai thẻ nhạc nằm ở trang khung ngoài → nhạc, hiệu ứng chạy liền khi đổi tầng (iframe thay mới)
 const KHUNG = (() => { try { return window.parent !== window && window.parent.__voxA ? window.parent : null; } catch (e) { return null; } })();
 // bản Artifact: tầng địa hình kế tiếp được nạp sẵn trong một khung ẩn (#cho=1) ~35 s trước khi đổi tầng → đổi tầng không còn màn tải (anh Thắng 24/11)
@@ -2758,10 +2760,7 @@ const AM_TONG = {
     for (let i = 0; i < n; i++) { const w = Math.random() * 2 - 1; l1 += 0.06 * (w - l1); l2 += 0.5 * (w - l2); const t = i / sr;
       d[i] = (l1 * 2.6 + (w - l2) * 0.35 + Math.sin(2 * Math.PI * (2900 + 40 * Math.sin(t * 3)) * t) * 0.05) * 0.8; }
     for (let i = 0; i < 2000; i++) { const k = i / 2000; d[i] = d[i] * k + d[n - 2000 + i] * (1 - k); } return b; },
-  oto: (ctx) => { const sr = ctx.sampleRate, n = sr * 3, b = ctx.createBuffer(1, n, sr), d = b.getChannelData(0); let br = 0, lp = 0;
-    for (let i = 0; i < n; i++) { const t = i / sr, w = Math.random() * 2 - 1; br = (br + 0.02 * w) * 0.995; const f = 36, ph = (t * f) % 1;
-      const x = (ph * 2 - 1) * 0.5 + Math.sin(2 * Math.PI * f * 2 * t) * 0.3 + br * 6; lp += 0.08 * (x - lp); d[i] = lp * (0.75 + 0.25 * Math.sin(2 * Math.PI * 9 * t)) * 0.9; }
-    return b; } };
+};
 async function amLoad() {
   const S = window.__amChung(); if (S && S.ready) { AM.ready = true; return; }
   for (const n of Object.keys(AM_TONG)) AM.buf[n] = AM_TONG[n](AM.ctx);
