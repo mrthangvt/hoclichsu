@@ -297,7 +297,7 @@ async function trangSua(v,loai,ma){
 }
 
 /* ---------- Menu & trang chủ ---------- */
-const MUC_MENU=[['main','Dòng thời gian sử Việt'],['hcm','Chủ tịch Hồ Chí Minh'],['characters','Nhân vật lịch sử'],['spaces','Không gian lịch sử'],['museum','Bảo tàng quân sự'],['exam','Bộ đề ôn Sử'],['school','Sách giáo khoa Lịch sử']];
+const MUC_MENU=[['main','Dòng thời gian sử Việt'],['hcm','Chủ tịch Hồ Chí Minh'],['characters','Nhân vật lịch sử'],['spaces','Không gian lịch sử'],['museum','Bảo tàng quân sự'],['articles','Bài viết sử'],['exam','Bộ đề ôn Sử'],['school','Sách giáo khoa Lịch sử']];
 const MUC_DAU=[['main','Dòng thời gian'],['hcm','Chủ tịch Hồ Chí Minh'],['characters','Nhân vật lịch sử'],['spaces','Không gian lịch sử'],['school','Sách giáo khoa']];
 async function trangMenu(v){
   await taiVa();

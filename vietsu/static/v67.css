@@ -12,7 +12,8 @@ html body .v25-characters-header h1,
 html body .v23-spaces-header h1,
 html body .v21-school-header h1,
 html body .vs52-exam-head h1,
-html body .vs65-head h1{
+html body .vs65-head h1,
+html body .vs85-head h1{
  font-family:"HLS Thu Phap","Be Vietnam Pro",cursive!important;font-weight:400!important;
  text-transform:none!important;letter-spacing:.02em!important;word-spacing:.08em;text-wrap:balance;line-height:1.15!important;
  font-size:clamp(46px,5.6vw,76px)!important;padding:.04em .08em .08em!important;
@@ -22,12 +23,12 @@ html body .vs65-head h1{
  filter:drop-shadow(0 2px 0 rgba(0,0,0,.35))}
 html body .hero h1{font-size:clamp(52px,6.4vw,88px)!important}
 /* Giao diện sáng: nâu mực như chữ logo bản sáng */
-body.theme-light :is(.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1){
+body.theme-light :is(.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1,.vs85-head h1){
  color:#45220e!important;background:linear-gradient(180deg,#5a3216 0%,#3f1f0a 60%,#2e1504 100%);
  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:none}
 @media (max-width:760px){
  html body .hero h1,html body .hcm-intro>h2,html body .v25-characters-header h1,html body .v23-spaces-header h1,
- html body .v21-school-header h1,html body .vs52-exam-head h1,html body .vs65-head h1{font-size:clamp(28px,8vw,50px)!important}
+ html body .v21-school-header h1,html body .vs52-exam-head h1,html body .vs65-head h1,html body .vs85-head h1{font-size:clamp(28px,8vw,50px)!important}
 }
 
 /* ---------- 2. Chờ cài đặt CMS rồi mới hiện câu trích dẫn / khung ứng dụng ---------- */
@@ -55,5 +56,5 @@ body.theme-light::before{
 .hls-bai figure,.hls-bai figcaption{text-align:center!important}
 /* V6.9: giữ chỗ cố định cho tiêu đề thư pháp (một dòng, cao 1,2 em) — khi font tải xong không đẩy ô tìm kiếm bên dưới
    (PageSpeed: dịch chuyển bố cục CLS 0,34 trên máy tính). */
-html body :is(.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1){
+html body :is(.hero h1,.hcm-intro>h2,.v25-characters-header h1,.v23-spaces-header h1,.v21-school-header h1,.vs52-exam-head h1,.vs65-head h1,.vs85-head h1){
  white-space:nowrap!important;line-height:1.15!important;height:1.15em;box-sizing:content-box}

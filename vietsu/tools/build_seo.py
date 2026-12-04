@@ -50,13 +50,15 @@ MUC = {   # chuyên mục: tiêu đề, nhãn ngắn, mô tả
         "Sa bàn 3D tái dựng mô phỏng các trận đánh và di tích tiêu biểu: xem phim có lời dẫn, khám phá địa hình, đi bộ trong trận địa."),
     "bao-tang-quan-su/": ("Bảo tàng quân sự 3D", "Bảo tàng",
         "Đi bộ tham quan khí tài quân sự các thời kỳ — xe tăng, pháo binh, máy bay, tàu chiến — kèm giới thiệu và các chiến dịch đã sử dụng."),
+    "bai-viet-su/": ("Bài viết sử", "Bài viết",
+        "Bài viết lịch sử ngoài dòng thời gian và hồ sơ nhân vật: chuyên khảo, góc nhìn, di tích – di sản, kinh nghiệm học sử và tin tức Học Lịch Sử."),
     "sach-giao-khoa-lich-su/": ("Sách giáo khoa Lịch sử lớp 6–12", "SGK",
         "Bài học Lịch sử lớp 6 đến lớp 12 theo bộ sách Kết nối tri thức với cuộc sống: tóm tắt nội dung, ghi nhớ, liên kết nhân vật và sự kiện."),
     "bo-de-on-su/": ("Bộ đề ôn Sử lớp 10, 11, 12", "Bộ đề",
         "Câu hỏi trắc nghiệm ôn tập Lịch sử lớp 10, 11, 12 có đáp án và lời giải, làm bài tính giờ ngay trên trang."),
 }
 MENU = ["dong-thoi-gian-su-viet/", "nhan-vat-lich-su/", "su-kien/", "chu-tich-ho-chi-minh/", "khong-gian-lich-su/",
-        "bao-tang-quan-su/", "sach-giao-khoa-lich-su/", "bo-de-on-su/"]
+        "bao-tang-quan-su/", "bai-viet-su/", "sach-giao-khoa-lich-su/", "bo-de-on-su/"]
 LOAI_MUC = {"nhan-vat": "nhan-vat-lich-su/", "trieu-dai": "dong-thoi-gian-su-viet/", "su-kien": "su-kien/",
             "hcm": "chu-tich-ho-chi-minh/", "bai-hoc": "sach-giao-khoa-lich-su/", "khong-gian": "khong-gian-lich-su/"}
 NHAN_LOAI = {"nhan-vat": "Nhân vật lịch sử", "trieu-dai": "Triều đại · Thời kỳ", "su-kien": "Sự kiện lịch sử",
@@ -695,6 +697,7 @@ def main():
         "khong-gian-lich-su/": [("◉ Mở bản đồ Không gian lịch sử", "?p=khong-gian-lich-su/")],
         "bao-tang-quan-su/": [("3D Vào Bảo tàng quân sự", "khong-gian/bao-tang-quan-su/"), ("Mở trong trang chính", "?p=bao-tang-quan-su/")],
         "bo-de-on-su/": [("Làm bài ôn tập", "on-thi/"), ("Mở trong trang chính", "?p=bo-de-on-su/")],
+        "bai-viet-su/": [("Mở Bài viết sử", "?p=bai-viet-su/")],
     }
     # SGK: theo lớp
     lop = {}
@@ -703,6 +706,7 @@ def main():
     muc_trang["sach-giao-khoa-lich-su/"] = [(f"Lịch sử lớp {g}", lop[g]) for g in sorted(lop)]
     muc_trang["bao-tang-quan-su/"] = []
     muc_trang["bo-de-on-su/"] = []
+    muc_trang["bai-viet-su/"] = []   # V8.5: danh sách bài lấy từ CMS lúc xem (/api/v6/bai-viet-su)
     them_bt = ""
     try:
         hv = json.loads((GOC / "static" / "khong-gian" / "bao-tang-quan-su" / "data" / "hien-vat.json").read_text(encoding="utf-8"))
@@ -759,7 +763,7 @@ def main():
         '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex">'
         '<meta name="viewport" content="width=device-width, initial-scale=1"><title>Không tìm thấy trang | Học Lịch Sử</title><script>'
         '(function(){var p=location.pathname,m=p.match(/^(.*?\\/)(dong-thoi-gian-su-viet|chu-tich-ho-chi-minh|nhan-vat-lich-su|'
-        'khong-gian-lich-su|sach-giao-khoa-lich-su|bo-de-on-su|bao-tang-quan-su|su-kien)(\\/.*|$)/);'
+        'khong-gian-lich-su|sach-giao-khoa-lich-su|bo-de-on-su|bao-tang-quan-su|bai-viet-su|su-kien)(\\/.*|$)/);'
         'if(m)location.replace(m[1]+"?p="+encodeURIComponent(m[2]+(m[3]||"/")));})()</script>'
         '<style>body{background:#141c21;color:#ece4d3;font:17px/1.7 system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;margin:0;text-align:center}a{color:#f0c674}</style>'
         '</head><body><main><h1>Không tìm thấy trang</h1><p>Địa chỉ này không có hoặc đã đổi. '

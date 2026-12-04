@@ -444,3 +444,31 @@ def bai_moi(so: int = 6):
         rows = con.execute(f"SELECT b.tieu_de, b.duong_dan, b.anh_dai_dien, b.tom_tat, b.xuat_ban_luc FROM bai_viet b WHERE {_cong_khai_dk()} ORDER BY b.xuat_ban_luc DESC LIMIT ?",
                            (now(), max(1, min(so, 20)))).fetchall()
     return [dict(r) for r in rows]
+
+
+@router.get("/api/v6/bai-viet-su")
+def bai_viet_su():
+    """Công khai (V8.5, menu “Bài viết sử” trên trang chính): các chuyên mục + bài đã xuất bản (tối đa 300, mới nhất trước).
+    Mỗi bài có tóm tắt ngắn, ảnh nhỏ, phút đọc và đường dẫn chuyên mục để trang chia tab không cần gọi thêm."""
+    with db() as con:
+        cms = con.execute("SELECT id, ten, duong_dan, mo_ta FROM chuyen_muc ORDER BY ten").fetchall()
+        rows = con.execute(f"""SELECT b.id, b.tieu_de, b.duong_dan, b.anh_dai_dien, b.tom_tat, b.noi_dung, b.tac_gia, b.xuat_ban_luc
+                               FROM bai_viet b WHERE {_cong_khai_dk()} ORDER BY b.xuat_ban_luc DESC LIMIT 300""", (now(),)).fetchall()
+        theo_bai: dict[int, list[str]] = {}
+        for r in con.execute("SELECT c.bai_id, m.duong_dan FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id"):
+            theo_bai.setdefault(r["bai_id"], []).append(r["duong_dan"])
+    dem: dict[str, int] = {}
+    bai = []
+    for r in rows:
+        chu = chu_tron(r["noi_dung"])
+        anh = r["anh_dai_dien"] or ""
+        nho = anh.replace(".webp", "-480.webp") if anh.startswith("/static/uploads/thu-vien/") and not anh.endswith("-480.webp") else anh
+        cm = theo_bai.get(r["id"], [])
+        for d in cm:
+            dem[d] = dem.get(d, 0) + 1
+        bai.append({"tieu_de": r["tieu_de"], "duong_dan": r["duong_dan"], "anh": anh, "anh_nho": nho,
+                    "tom_tat": (r["tom_tat"] or chu[:220]).strip(), "tac_gia": r["tac_gia"] or "",
+                    "ngay": _ngay(r["xuat_ban_luc"]), "xuat_ban_luc": r["xuat_ban_luc"],
+                    "phut_doc": max(1, round(len(chu.split()) / 220)), "chuyen_muc": cm})
+    return JSONResponse({"chuyen_muc": [{**dict(c), "so_bai": dem.get(c["duong_dan"], 0)} for c in cms], "bai": bai},
+                        headers={"Cache-Control": "public, max-age=120"})
