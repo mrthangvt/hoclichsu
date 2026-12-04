@@ -5,6 +5,7 @@
      b:<đường dẫn bài>  đọc hết một bài (static/v70.js theo dõi)   s:<mã sa bàn>  xem ≥ 70 % phim sa bàn (tệp này)
      k:<mã khí tài>     xem thẻ một khí tài ≥ 10 giây (tệp này)     c:<mã câu>     trả lời đúng lần đầu (tệp này)
      t:<triều đại>      thưởng khi đọc hết triều đại + nhân vật, sự kiện của nó (tự cộng)
+     v:<đường dẫn bài>  V8.7: đọc hết một Bài viết sử (bài CMS; EXP theo độ dài do máy chủ tính, /api/v6/bai-viet-su-exp)
    Bảng EXP + cấp bậc: static/v70/bang-exp.json (vietsu/tools/xuat_bang_exp.py). Máy chủ: vietsu/vs_tien_do.py.
    Khách: lưu ở localStorage 'hls_tien_do'. Thành viên: gửi lên /api/v6/tien-do; khi đăng nhập, tiến độ khách gộp vào tài khoản.
    Trong khung (Bảo tàng nhúng trang chủ, Bộ đề ôn Sử) dùng chung bộ tiến độ của trang cha.
@@ -43,7 +44,10 @@
   /* ---------- bảng EXP ---------- */
   const san = fetch(GOC + 'static/v70/bang-exp.json', { cache: 'no-cache' })
     .then((r) => (r.ok ? r.json() : null)).catch(() => null)
-    .then((j) => { B = j || { bai: {}, trung: {}, trieu_dai: {}, sa_ban: {}, khi_tai: {}, cau_hoi: [], cap: [], quy_tac: {} }; B._cau = new Set(B.cau_hoi || []); tinhLai(); return B; })
+    .then((j) => { B = j || { bai: {}, trung: {}, trieu_dai: {}, sa_ban: {}, khi_tai: {}, cau_hoi: [], cap: [], quy_tac: {} }; B._cau = new Set(B.cau_hoi || []); return B; })
+    // V8.7: EXP Bài viết sử (bài đăng trong /admin) — máy chủ tính theo độ dài, bài mới tự có
+    .then(() => (WEB ? fetch(GOC + 'api/v6/bai-viet-su-exp', { cache: 'no-cache' }).then((r) => (r.ok ? r.json() : null)).catch(() => null) : null))
+    .then((j) => { B.bai_viet = (j && j.bai) || {}; tinhLai(); return B; })
     .then(() => hoiMayChu()).then(() => { baoDoi(); return api; });
 
   function chuan(khoa) {
@@ -59,6 +63,7 @@
     if (loai === 's' && B.sa_ban[ma]) return [khoa, B.sa_ban[ma].exp || q.sa_ban || 50];
     if (loai === 'k' && B.khi_tai[ma]) return [khoa, B.khi_tai[ma].exp || q.khi_tai || 5];
     if (loai === 'c' && B._cau.has(ma)) return [khoa, q.cau || 2];
+    if (loai === 'v' && (B.bai_viet || {})[ma]) return [khoa, B.bai_viet[ma]];
     return null;
   }
   // EXP đã lưu trên máy theo bảng hiện hành (bảng đổi ở V8.2: bài dài nhiều EXP hơn, sa bàn 30, thông thạo triều đại 100).

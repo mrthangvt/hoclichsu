@@ -119,7 +119,13 @@ function veDs(){
    const [dau,...sau]=ds;const phu=sau.slice(0,2),con=sau.slice(2);
    box.innerHTML='<div class="vs85-a-tren">'+the(dau,'noi')+(phu.length?'<div class="vs85-a-phu">'+phu.map(b=>the(b,'phu')).join('')+'</div>':'')+'</div>'
     +(con.length?'<h2 class="vs85-nhom">Bài viết khác</h2><div class="vs85-luoi">'+con.map(b=>the(b,'thuong')).join('')+'</div>':'');
+  danhDauDaHoc();
  });
+}
+// V8.7: dấu “✓ Đã học” trên thẻ bài đã đọc hết (EXP Bài viết sử, khóa v:<bài> — khong-gian/chung/tien-do.js)
+function danhDauDaHoc(){
+ const t=window.HLS_TIEN_DO;if(!t||!t.bang()||!view)return;
+ view.querySelectorAll('a.vs85-the[data-bai]').forEach(a=>a.classList.toggle('vs85-da',t.co('v:'+a.dataset.bai)));
 }
 function hienMuc(){
  prepare();if(!view)return false;
@@ -316,6 +322,7 @@ function init(){
  // Trạng thái "đang chọn" của các nút đổi qua lớp active → cập nhật nút "Thêm".
  const t=thanh();if(t)new MutationObserver(capNhatThem).observe(t,{subtree:true,attributes:true,attributeFilter:['class','style']});
  wrap();
+ (function nghe(){const t=window.HLS_TIEN_DO;if(t)t.nghe(danhDauDaHoc);else setTimeout(nghe,500);})();
  window.hlsMoBaiVietSu=open;
  if(window.hlsMoBaiVietSuCho){const c=window.hlsMoBaiVietSuCho;window.hlsMoBaiVietSuCho=false;open(typeof c==='string'?c:'');}
  document.documentElement.dataset.vietsuRelease='8.5';
