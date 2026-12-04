@@ -85,3 +85,16 @@ textarea{min-height:90px;resize:vertical;line-height:1.55}
   .menu-hang{grid-template-columns:24px 1fr;}
   .bang .an-nho{display:none}
 }
+
+/* Quản lý thành viên (V8.8) */
+.tk-luoi{grid-template-columns:repeat(auto-fill,minmax(160px,1fr));margin-bottom:16px}.tk-luoi .the{margin-bottom:0;padding:14px 16px}
+.tk-loc input[type=search]{flex:1 1 220px}
+.tk-dem{margin:-4px 0 10px;color:var(--mo);font-size:14px}.tk-dem b{color:#222}
+.tk-cuon{overflow-x:auto}
+.tk-bang td{vertical-align:middle}.tk-bang .tk-stt{width:44px;text-align:center;color:var(--mo)}.tk-bang .tk-exp{text-align:right;white-space:nowrap}
+.tk-bang tr.tk-khoa td{background:#fdf6f4}
+.tk-cap{display:flex;align-items:center;gap:8px;white-space:nowrap}.tk-cap img{width:30px;height:30px;border-radius:50%;border:2px solid #d6ac5c;object-fit:cover;flex:none}
+.tk-nut{width:1%;min-width:120px}.tk-nut .nut{margin:2px 0;white-space:nowrap}
+.tk-bang select{width:auto;min-width:118px}
+details.the summary{cursor:pointer}
+.tk-bang .tk-ngay{white-space:nowrap}

@@ -561,3 +561,12 @@ Theo yêu cầu chủ dự án (chọn "tự tính theo độ dài"): bài mới
 - Máy chủ: `vs_baiviet.bang_exp_bai_viet()` (bài đang công khai → EXP, giữ 60 s), API công khai `GET /api/v6/bai-viet-su-exp`; `vs_tien_do.exp_cua` nhận `v:` → bài mới tự có EXP, bài gỡ/về nháp không nhận khóa mới (EXP đã cộng giữ nguyên); sửa độ dài bài thì EXP đã lưu tính lại khi đồng bộ bảng.
 - Trình duyệt: `khong-gian/chung/tien-do.js` tải bảng EXP bài viết sau bang-exp.json; `v70.js` theo dõi đọc hết cả trong cửa sổ (đường dẫn `bai-viet-su/<bài>/`) lẫn trang đọc toàn trang (`#vs85Doc`, cuộn theo trang), thẻ "📖 Đọc hết bài để nhận +N EXP" / "✓ Đã học"; Hồ sơ học tập thêm dòng "Bài viết sử" và cách nhận EXP; `v85.js|css` dấu "✓ Đã học" trên thẻ bài.
 - Ngưỡng cấp bậc không đổi (cố định khi thêm nội dung, như V8.2).
+
+## V8.8 (04/12/2026, nhánh `claude/quan-ly-thanh-vien`) — Trang Quản lý thành viên trong /admin
+
+Theo yêu cầu chủ dự án: làm lại mục Tài khoản trong quản trị (đổi tên menu thành "Thành viên", tiêu đề "Quản lý thành viên").
+
+- Bộ đếm đầu trang: tổng tài khoản, thành viên, quản trị & biên tập, đã có EXP, đã khóa. Dòng đếm theo bộ lọc: "Tìm thấy X / Y tài khoản".
+- Bộ lọc: tìm tên / email / biệt danh (không phân biệt dấu), vai trò, trạng thái, cấp bậc (10 bậc), đã có / chưa có EXP; sắp xếp mới / cũ, EXP cao / thấp, tên A–Z, đăng nhập gần nhất, học gần nhất; nút "Xóa bộ lọc". Bộ lọc giữ nguyên khi trang tải lại sau thao tác khóa / đổi vai trò.
+- Bảng: cột STT (đánh liên tục qua các trang, 50 dòng / trang), cấp bậc (ảnh tròn viền vàng + "Bậc n/10"), EXP (số việc đã học, hạng trên bảng xếp hạng hoặc "Ẩn khỏi bảng xếp hạng"), ngày đăng ký, đăng nhập / học gần nhất, biệt danh. Thao tác khóa / đổi vai trò / đặt lại mật khẩu giữ như cũ. Ô "Thêm tài khoản" thu gọn xuống cuối trang.
+- Máy chủ: `GET /api/v6/tai-khoan?kem=exp` (chỉ quản trị, chỉ đọc) trả `{tai_khoan, cap}` kèm EXP, cấp bậc, số việc, lần học gần nhất, biệt danh, hạng. Gọi không có `kem` trả danh sách như cũ.
