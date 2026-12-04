@@ -119,6 +119,16 @@
       "status": "thu-nghiem"
     },
     {
+      "id": "chien-dich-binh-gia-1964",
+      "version": "0.3.0",
+      "kind": "battle",
+      "title": "Chiến dịch Bình Giã 1964–1965",
+      "period": "vndcch",
+      "year": 1964,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-binh-gia-1964",
+      "status": "thu-nghiem"
+    },
+    {
       "id": "tran-ap-bac-1963",
       "version": "0.1.2",
       "kind": "battle",
