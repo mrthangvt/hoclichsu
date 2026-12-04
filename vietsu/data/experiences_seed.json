@@ -448,6 +448,43 @@
     ]
   },
   {
+    "id": "chien-dich-binh-gia-1964",
+    "title": "Chiến dịch Bình Giã 1964–1965",
+    "period": "2/12/1964 – 3/1/1965",
+    "entity_id": "",
+    "timeline_year": 1964,
+    "mode": "battle3d",
+    "reconstruction_level": "concept",
+    "asset_url": "/khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-binh-gia-1964",
+    "notes": "Sa bàn 3D (bộ máy 2.2.0, gói packs/chien-dich-binh-gia-1964) — tái dựng mô phỏng theo lời dẫn thu âm; nền chiến dịch + hai vùng chi tiết (ấp Bình Giã, Đường số 2); số liệu, mốc thời gian theo nguồn trong sources.json; vị trí, số người, số xe là minh họa.",
+    "source_urls": [],
+    "status": "prototype",
+    "hotspots": [
+      {
+        "id": "binh-gia",
+        "name": "Ấp Bình Giã",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Đêm 27/12/1964 quân Giải phóng tiến công, làm chủ ấp chiến lược; ngày 28/12 đánh thiệt hại nặng tiểu đoàn Biệt động quân 30, tiêu diệt phần lớn tiểu đoàn 33 đổ quân bằng trực thăng."
+      },
+      {
+        "id": "duong-2",
+        "name": "Đường số 2",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Ngày 9/12/1964 phục kích Chi đoàn thiết giáp số 3 (xe M113) trên Đường số 2; ngày 31/12 đánh thiệt hại đặc biệt nặng tiểu đoàn 4 Thủy quân lục chiến ở Quảng Giới."
+      }
+    ]
+  },
+  {
     "id": "tran-ap-bac-1963",
     "title": "Trận Ấp Bắc 1963",
     "period": "2/1/1963",

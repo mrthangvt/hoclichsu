@@ -36,6 +36,7 @@ SA_BAN = [
     ("quang-tri", "Thành cổ Quảng Trị 1972", None),
     ("dien-bien-phu-tren-khong-1972", "Hà Nội – Điện Biên Phủ trên không 1972", "packs/dien-bien-phu-tren-khong-1972/sources.json"),
     ("chien-dich-tay-nguyen-1975", "Chiến dịch Tây Nguyên 1975", "packs/chien-dich-tay-nguyen-1975/sources.json"),
+    ("chien-dich-binh-gia-1964", "Chiến dịch Bình Giã 1964–1965", "packs/chien-dich-binh-gia-1964/sources.json"),
     ("ho-chi-minh-1975", "Chiến dịch Hồ Chí Minh 1975", "packs/ho-chi-minh-1975/sources.json"),
 ]
 

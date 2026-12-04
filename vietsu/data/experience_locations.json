@@ -130,6 +130,16 @@
     "source_note": "Vị trí đại diện: thị xã Buôn Ma Thuột (Đắk Lắk), nơi diễn ra trận then chốt; vị trí sở chỉ huy Sư đoàn 23, kho Mai Hắc Đế, chốt Chư Cúc và các điểm khác trong sa bàn là ước lượng."
   },
   {
+    "id": "chien-dich-binh-gia-1964",
+    "kind": "battle",
+    "lat": 10.585,
+    "lon": 107.245,
+    "name": "Bình Giã – Bà Rịa",
+    "year": 1964,
+    "category": "Chiến dịch – sa bàn",
+    "source_note": "Vị trí đại diện: ấp Bình Giã (nay thuộc huyện Châu Đức, Bà Rịa – Vũng Tàu); vị trí Trảng Trống, đồng trũng đông nam ấp, Quảng Giới, các trận địa phục kích trên Đường số 2 trong sa bàn là ước lượng."
+  },
+  {
     "id": "tran-ap-bac-1963",
     "kind": "battle",
     "lat": 10.4363,
