@@ -552,3 +552,12 @@ Theo yêu cầu chủ dự án: bấm bài trong mục Bài viết sử thì bà
 - `/bai-viet/<đường dẫn>` (máy chủ dựng, có schema Article) giữ nguyên cho công cụ tìm kiếm và liên kết đã chia sẻ.
 - Đọc dạng cửa sổ (theo yêu cầu bổ sung): bấm thẻ bài ở danh sách → bài mở trong khung cửa sổ chung của trang (`v21OpenCustomModal`, cùng kiểu hồ sơ nhân vật; Vừa/Rộng/Full, Chia sẻ), địa chỉ đổi thành `bai-viet-su/<bài>/`, đóng cửa sổ hoặc Quay lại → về danh sách. Cuối cửa sổ: "Đọc toàn trang ›", "Bài cùng chuyên mục", Bài liên quan (mở tiếp trong cửa sổ). Bài đã tải được nhớ lại (không gọi API lần hai).
 - Tên người viết (theo yêu cầu): `ten_tac_gia()` trong vs_baiviet.py — bài do tài khoản **Quản trị** viết hiện "Học Lịch Sử" (schema Article: Organization), bài của Biên tập/thành viên hiện tên của họ, bài không rõ người viết hiện "Học Lịch Sử". Áp cho trang đọc trong app, cửa sổ, `/api/v6/bai-viet-su*` và trang `/bai-viet/<đường dẫn>`; không sửa dữ liệu đã lưu (10 bài SEO đăng bằng tài khoản anh Thắng hiện "Học Lịch Sử").
+
+## V8.7 (04/12/2026, nhánh `claude/exp-bai-viet-su`) — EXP khi đọc hết Bài viết sử
+
+Theo yêu cầu chủ dự án (chọn "tự tính theo độ dài"): bài mới đăng lên trong mục Bài viết sử, người học đọc hết được cộng EXP.
+
+- Khóa tiến độ mới `v:<đường dẫn bài>`. EXP = 5 cho mỗi ~300 chữ, ít nhất 5, tối đa 60 (cùng quy tắc `exp_bai` của tools/xuat_bang_exp.py), tính từ nội dung CMS.
+- Máy chủ: `vs_baiviet.bang_exp_bai_viet()` (bài đang công khai → EXP, giữ 60 s), API công khai `GET /api/v6/bai-viet-su-exp`; `vs_tien_do.exp_cua` nhận `v:` → bài mới tự có EXP, bài gỡ/về nháp không nhận khóa mới (EXP đã cộng giữ nguyên); sửa độ dài bài thì EXP đã lưu tính lại khi đồng bộ bảng.
+- Trình duyệt: `khong-gian/chung/tien-do.js` tải bảng EXP bài viết sau bang-exp.json; `v70.js` theo dõi đọc hết cả trong cửa sổ (đường dẫn `bai-viet-su/<bài>/`) lẫn trang đọc toàn trang (`#vs85Doc`, cuộn theo trang), thẻ "📖 Đọc hết bài để nhận +N EXP" / "✓ Đã học"; Hồ sơ học tập thêm dòng "Bài viết sử" và cách nhận EXP; `v85.js|css` dấu "✓ Đã học" trên thẻ bài.
+- Ngưỡng cấp bậc không đổi (cố định khi thêm nội dung, như V8.2).

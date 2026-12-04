@@ -65,35 +65,50 @@
     return e ? Math.min(1, (e.scrollTop + e.clientHeight) / e.scrollHeight) : 1;
   }
   function demChu(el) { return el ? (el.innerText || '').split(/\s+/).filter(Boolean).length : 0; }
+  // V8.7: Bài viết sử (v85.js) — đọc trong cửa sổ (overlay) hoặc toàn trang (#vs85Doc), đường dẫn bai-viet-su/<bài>/ → khóa v:<bài>
+  function khoaBaiViet(t, d) { const m = /^bai-viet-su\/([^/]+)\/?$/.exec(d || ''); return m ? t.khoa('v', m[1]) : null; }
+  function khungDoc() { const v = document.getElementById('vs85Articles'); return v && !v.hidden && v.classList.contains('vs85-dang-doc') ? document.getElementById('vs85Doc') : null; }
+  function tiLeCuonTrang(el) { const r = el.getBoundingClientRect(); return r.height ? Math.max(0, Math.min(1, (innerHeight - r.top) / r.height)) : 1; }
+  // Vùng đang đọc: cửa sổ hồ sơ / bài (overlay) hoặc bài viết sử toàn trang. Trả về {k, chu: phần tử đếm chữ, cuon(), ten}
+  function vungDoc(t) {
+    const ov = document.getElementById('overlay'), d = duongHienTai();
+    if (ov && ov.classList.contains('show')) {
+      const k = t.khoa('b', d) || khoaBaiViet(t, d);
+      return k ? { k, el: document.getElementById('modalbody'), cuon: () => tiLeCuon(ov), ten: () => (document.getElementById('modtitle') || {}).textContent || '' } : null;
+    }
+    const doc = khungDoc(), k = doc && khoaBaiViet(t, d);
+    return k ? { k, el: doc.querySelector('.vs85-doc-bai') || doc, cuon: () => tiLeCuonTrang(doc), ten: () => (doc.querySelector('h1') || {}).textContent || '', khung: doc } : null;
+  }
+  let vung = null;
   function nhip() {
     const t = T(); if (!t || !t.bang()) return;
-    const ov = document.getElementById('overlay');
-    const k = ov && ov.classList.contains('show') ? t.khoa('b', duongHienTai()) : null;
+    vung = vungDoc(t);
+    const k = vung && vung.k;
     if (!k) { if (phien) { phien = null; veChip(); } return; }
     if (!phien || phien.k !== k) phien = { k, giay: 0, cuon: 0, chu: 0, nay: 0, lan: 0 };
     // Số chữ lấy lớn nhất đã thấy (bài nhiều thẻ: không thể chuyển sang thẻ ngắn để nhận EXP của cả bài);
     // chỉ tính cuộn khi đang xem phần chính (≥ 80 % số chữ đó).
-    if (phien.lan++ % 4 === 0 || !phien.chu) { phien.nay = demChu(document.getElementById('modalbody')); phien.chu = Math.max(phien.chu, phien.nay); }
+    if (phien.lan++ % 4 === 0 || !phien.chu) { phien.nay = demChu(vung.el); phien.chu = Math.max(phien.chu, phien.nay); }
     if (document.visibilityState === 'visible' && phien.chu) phien.giay++;
-    if (phien.nay >= phien.chu * 0.8) phien.cuon = Math.max(phien.cuon, tiLeCuon(ov));
+    if (phien.nay >= phien.chu * 0.8) phien.cuon = Math.max(phien.cuon, vung.cuon());
     phien.can = Math.min(240, Math.max(8, Math.round(phien.chu / 12)));
     if (!t.co(k) && phien.chu && phien.giay >= phien.can && phien.cuon >= 0.9) {
-      const ten = (document.getElementById('modtitle') || {}).textContent || '';
-      t.xong(k, 'Đã học: ' + ten.trim());
+      t.xong(k, 'Đã học: ' + vung.ten().trim());
     }
     veChip();
   }
-  document.addEventListener('scroll', () => { const ov = document.getElementById('overlay'); if (phien && ov && phien.nay >= phien.chu * 0.8) phien.cuon = Math.max(phien.cuon, tiLeCuon(ov)); }, true);
+  document.addEventListener('scroll', () => { if (phien && vung && phien.nay >= phien.chu * 0.8) phien.cuon = Math.max(phien.cuon, vung.cuon()); }, true);
   function dat(el, html) { if (el._h !== html) { el._h = html; el.innerHTML = html; el._dang = 0; } }
   function veChip() {
     const t = T();
     let c = document.getElementById('v70Chip');
     if (!phien || !t) { if (c) c.hidden = true; return; }
-    if (!c) {
-      const dau = document.getElementById('moddesc'); if (!dau) return;
-      c = document.createElement('div'); c.id = 'v70Chip'; c.className = 'v70-chip';
-      dau.insertAdjacentElement('afterend', c);
-    }
+    // Chỗ đặt thẻ: dưới tiêu đề cửa sổ, hoặc dưới tiêu đề bài viết sử toàn trang (V8.7)
+    const dau = vung && vung.khung ? vung.khung.querySelector('.vs85-doc-dau') : document.getElementById('moddesc');
+    if (!dau) { if (c) c.hidden = true; return; }
+    if (!c) { c = document.createElement('div'); c.id = 'v70Chip'; c.className = 'v70-chip'; }
+    if (vung && vung.khung) { if (c.parentElement !== dau) dau.appendChild(c); }
+    else if (c.previousElementSibling !== dau) dau.insertAdjacentElement('afterend', c);
     c.hidden = false;
     const e = t.exp(phien.k);
     if (t.co(phien.k)) { c.className = 'v70-chip xong'; dat(c, '<span>✓ Đã học</span><b>+' + e + ' EXP</b>'); return; }
@@ -243,6 +258,7 @@
     h += '<h4>Đã học</h4><ul class="v70-loai">';
     for (const [, dau, nhan] of LOAI) { const [a, n] = dem(dau); h += dong(nhan, a, n); }
     const demKhoa = (tien, tap) => [Object.keys(tap).filter((m) => ds[tien + m]).length, Object.keys(tap).length];
+    h += dong('Bài viết sử', ...demKhoa('v:', B.bai_viet || {}));   // V8.7
     h += dong('Sa bàn 3D (xem hết phim)', ...demKhoa('s:', B.sa_ban || {}));
     h += dong('Khí tài Bảo tàng quân sự', ...demKhoa('k:', B.khi_tai || {}));
     h += dong('Câu hỏi Bộ đề ôn Sử (trả lời đúng)', (B.cau_hoi || []).filter((m) => ds['c:' + m]).length, (B.cau_hoi || []).length);
@@ -259,6 +275,7 @@
     h += '<h4>Cách nhận EXP</h4><ul class="v70-cach">'
       + '<li><b>5–' + (q.tran_bai || 60) + ' EXP</b> đọc hết một bài — cứ khoảng ' + so(q.chu_moi_5_exp || 300) + ' chữ được 5 EXP: hồ sơ nhân vật, sự kiện ngắn 5–15, mốc cuộc đời Bác Hồ 25, bài SGK đầy đủ 40–50</li>'
       + '<li><b>đến ' + (q.tran_trieu_dai || 100) + ' EXP</b> đọc hết hồ sơ một triều đại, thời kỳ (bài chuyên đề dài)</li>'
+      + '<li><b>5–60 EXP</b> đọc hết một bài trong mục Bài viết sử — tính theo độ dài như trên, bài mới đăng tự có EXP</li>'
       + '<li><b>+' + (q.thuong_trieu_dai || 100) + ' EXP</b> thông thạo một triều đại: đọc hồ sơ triều đại và mọi nhân vật, sự kiện của nó</li>'
       + '<li><b>' + (q.sa_ban || 30) + ' EXP</b> xem hết phim một sa bàn 3D</li>'
       + '<li><b>' + (q.khi_tai || 5) + ' EXP</b> xem thông tin một khí tài trong Bảo tàng quân sự</li>'

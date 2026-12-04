@@ -513,3 +513,33 @@ def mot_bai_viet_su(dd: str):
         "seo_tieu_de": r["seo_tieu_de"] or "", "mo_ta": r["seo_mo_ta"] or r["tom_tat"] or chu[:160],
         "lien_quan": [{"tieu_de": x["tieu_de"], "duong_dan": x["duong_dan"], "anh_nho": nho(x["anh_dai_dien"]), "ngay": _ngay(x["xuat_ban_luc"])} for x in lq],
     }, headers={"Cache-Control": "public, max-age=120"})
+
+
+# ------------------------------------------------------------------ EXP cho Bài viết sử (V8.7)
+# Theo yêu cầu chủ dự án (04/12/2026): đọc hết một bài đã đăng trong mục Bài viết sử được cộng EXP, tự tính theo độ dài
+# như bài nhân vật / sự kiện / SGK (tools/xuat_bang_exp.py): 5 EXP cho mỗi ~300 chữ, ít nhất 5, tối đa 60.
+# Bài mới đăng tự có EXP (không cần chạy lại xuat_bang_exp.py); bài gỡ / về nháp thì không nhận khóa mới.
+# Khóa tiến độ: "v:<đường dẫn bài>" (vs_tien_do.exp_cua, khong-gian/chung/tien-do.js).
+EXP_CHU_MOI_5, EXP_BAI_MIN, EXP_BAI_TRAN = 300, 5, 60
+_exp_bv: dict = {"luc": 0.0, "bang": {}}
+
+
+def exp_theo_do_dai(so_chu: int) -> int:
+    return max(EXP_BAI_MIN, min(EXP_BAI_TRAN, 5 * round(so_chu / EXP_CHU_MOI_5)))
+
+
+def bang_exp_bai_viet() -> dict[str, int]:
+    """{đường dẫn bài: EXP} của mọi bài đang công khai; giữ 60 giây."""
+    import time
+    if time.time() - _exp_bv["luc"] > 60:
+        with db() as con:
+            rows = con.execute(f"SELECT b.duong_dan, b.noi_dung FROM bai_viet b WHERE {_cong_khai_dk()}", (now(),)).fetchall()
+        _exp_bv.update(luc=time.time(), bang={r["duong_dan"]: exp_theo_do_dai(len(chu_tron(r["noi_dung"]).split())) for r in rows})
+    return _exp_bv["bang"]
+
+
+@router.get("/api/v6/bai-viet-su-exp")
+def exp_bai_viet_su():
+    """Công khai: EXP đọc hết từng bài viết sử (trình duyệt hiện “Đọc hết bài để nhận +N EXP” và đếm vào Hồ sơ học tập)."""
+    return JSONResponse({"bai": bang_exp_bai_viet(), "quy_tac": {"chu_moi_5_exp": EXP_CHU_MOI_5, "toi_thieu": EXP_BAI_MIN, "tran": EXP_BAI_TRAN}},
+                        headers={"Cache-Control": "public, max-age=60"})

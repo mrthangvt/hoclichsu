@@ -132,6 +132,10 @@ def exp_cua(khoa: str, B: dict) -> tuple[str, int] | None:
         return khoa, int(B["khi_tai"][ma].get("exp", q.get("khi_tai", 5)))
     if loai == "c" and ma in B.get("_cau", ()):
         return khoa, int(q.get("cau", 2))
+    if loai == "v":     # V8.7: đọc hết một Bài viết sử (bài CMS đang công khai, EXP theo độ dài — vs_baiviet.py)
+        from vs_baiviet import bang_exp_bai_viet
+        e = bang_exp_bai_viet().get(ma)
+        return (khoa, int(e)) if e else None
     return None
 
 
