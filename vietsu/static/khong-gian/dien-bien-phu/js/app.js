@@ -7,7 +7,7 @@ import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';
 import * as SkeletonUtils from 'three/addons/utils/SkeletonUtils.js';
 import {createAudio} from './audio.js';
-import {startDirector} from './director.js?v=20261205e';
+import {startDirector} from './director.js?v=20261205f';
 import {mergeGeometries} from 'three/addons/utils/BufferGeometryUtils.js';
 import {dungHaoVaDuong} from './hao.js';
 import {RuongLua} from './ruong-lua.js';

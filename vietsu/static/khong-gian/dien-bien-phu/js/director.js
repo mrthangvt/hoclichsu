@@ -323,6 +323,8 @@ export async function startDirector(A){
     const top=bb?bb.max.y:hAt(PCp[0],PCp[1])+3,cx=bb?(bb.min.x+bb.max.x)/2:PCp[0],cz=bb?(bb.min.z+bb.max.z)/2:-PCp[1];const ex=bb?Math.min(4,(bb.max.x-bb.min.x)*.25):3,ez=bb?Math.min(3,(bb.max.z-bb.min.z)*.18):2;
     const pos=[[0,0],[-1.1,.5],[1.1,.4],[-ex,-ez*.4],[ex,-ez*.3],[-ex*.5,ez],[ex*.6,ez*.8]];const hv=new THREE.Vector3();const rnd=rngOf(77);
     const roofY=(x,z)=>{const rcv=new THREE.Raycaster(new THREE.Vector3(x,top+30,z),new THREE.Vector3(0,-1,0));const hit=bunker?rcv.intersectObject(bunker,true).find(h=>!/Co_?Phap|Flag|Co_/i.test(h.object.name)):null;return(hit?hit.point.y:top)-.04};
+    // mặt mái (hoặc mặt đất) ngay dưới một điểm — người bật nhảy lên không được đi xuyên qua mái cong / ụ đất (anh Thắng 05/12/2026)
+    const matDuoi=(x,z)=>{const g=hAt(x,-z);if(!bunker)return g;const rcv=new THREE.Raycaster(new THREE.Vector3(x,top+30,z),new THREE.Vector3(0,-1,0));const hit=rcv.intersectObject(bunker,true).find(h=>!/Co_?Phap|Flag|Co_/i.test(h.object.name));return hit?Math.max(g,hit.point.y-.04):g};
     const T_RUN=2.4,T_UP=3.3,T_RAISE=3.3,T_UPR=5.0;
     pos.forEach(([dx,dz],i)=>{const role=i===0?'co':i<3?'do':'gac';const c=A.makeChar('bodoi','ChayToi_TaiCho',{noGun:role!=='gac'});const hand=c.obj.getObjectByName('mixamorigRightHand');scene.add(c.obj);
       const rx=cx+dx,rz=cz+dz,ry=roofY(rx,rz);
@@ -332,8 +334,8 @@ export async function startDirector(A){
       const bx=rx+(sx-rx)*.32,bz=rz+(sz-rz)*.32,by=hAt(bx,-bz);const dl=i*.12;
       actors.push({obj:c.obj,update(t){const on=t>=act.t0;c.obj.visible=on;if(!on){if(i===0){flag.position.copy(flagHome.p);flag.scale.setScalar(1);flag.rotation.set(0,0,0)}return}
         const u=t-act.t0-dl;let x,y,z,face;
-        if(u<T_RUN){const k=clamp(u/T_RUN,0,1);x=lerp(sx,bx,k);z=lerp(sz,bz,k);y=lerp(sy,by,k);face=Math.atan2(bx-sx,bz-sz);c.pose(role==='gac'?'ChayGiuong':'ChayToi_TaiCho',t*1.2+i*.3)}
-        else if(u<T_UP){const k=ease(clamp((u-T_RUN)/(T_UP-T_RUN),0,1));x=lerp(bx,rx,k);z=lerp(bz,rz,k);y=lerp(by,ry,k)+Math.sin(k*Math.PI)*.6;face=Math.atan2(rx-bx,rz-bz);c.pose('NhayLen',.05+.55*k,true)}   // bật nhảy lên nóc hầm (rifle jump)
+        if(u<T_RUN){const k=clamp(u/T_RUN,0,1);x=lerp(sx,bx,k);z=lerp(sz,bz,k);y=Math.max(lerp(sy,by,k),matDuoi(x,z));face=Math.atan2(bx-sx,bz-sz);c.pose(role==='gac'?'ChayGiuong':'ChayToi_TaiCho',t*1.2+i*.3)}
+        else if(u<T_UP){const k=ease(clamp((u-T_RUN)/(T_UP-T_RUN),0,1));x=lerp(bx,rx,k);z=lerp(bz,rz,k);y=Math.max(lerp(by,ry,k)+Math.sin(k*Math.PI)*.6,matDuoi(x,z)+.03);face=Math.atan2(rx-bx,rz-bz);c.pose('NhayLen',.05+.55*k,true)}   // bật nhảy lên nóc hầm (rifle jump)
         else{x=rx;z=rz;y=ry;face=role==='gac'?Math.atan2(dx,dz):Math.atan2(sx-rx,sz-rz);
           if(role==='co')c.pose('DungNgam',.3,true);else if(role==='do')c.pose(u<T_UPR+.6?'KeoVat':'DungNgam',u<T_UPR+.6?t*.8:.3,u>=T_UPR+.6);else c.pose(i%2?'DungBan':'DiCamSung_TaiCho',i%2?.3:t*.4+i,i%2===1)}
         c.obj.position.set(x,y,z);c.obj.rotation.y=face;
