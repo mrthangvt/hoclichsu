@@ -257,10 +257,12 @@ ground.material=groundMat;ground.renderOrder=-3;   // mặt đất vẽ trước
 const CTR={W:11.52,H:10.85,S:11.75};
 // 05/12/2026: tán cây trầm xuống cùng tông cỏ mặt đất (cỏ ≈ h75°, bão hoà 0,5) thay màu xanh tươi nổi bật (ảnh gốc h91°, bão hoà 0,78).
 // Chỉ đổi điểm ảnh lá (xanh trội hơn đỏ); thân cây nâu giữ nguyên. Hệ số trong không gian tuyến tính.
-function mauCo(mat){mat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+
-  '{vec3 c=diffuseColor.rgb;float w=clamp((c.g-max(c.r,c.b))*14.,0.,1.);vec3 d=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,.55)*vec3(1.6,.98,.5);diffuseColor.rgb=mix(c,d,w);}')};
-  mat.customProgramCacheKey=()=>'mauCo';mat.needsUpdate=true;return mat}
-const TREES=[],TPER=[];(function(){const step=MOBILE?3:1,N=CAY.length/5,types=CAYM.loai,dims=CAYM.kich_thuoc;
+function mauCo(mat,gan){const k=gan?'vec3(.62,.95,.42)':'vec3(1.6,.98,.5)',bh=gan?'.75':'.55';
+  mat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+
+  (gan?'{vec3 c=diffuseColor.rgb;vec3 d=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,'+bh+')*'+k+';diffuseColor.rgb=d;}'   // cây gần (lưới thật, có chiếu sáng): cả tán về xanh đậm như ảnh cây xa, bỏ vệt vàng nâu
+   :'{vec3 c=diffuseColor.rgb;float w=clamp((c.g-max(c.r,c.b))*14.,0.,1.);vec3 d=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,'+bh+')*'+k+';diffuseColor.rgb=mix(c,d,w);}'))};
+  mat.customProgramCacheKey=()=>'mauCo'+(gan?1:0);mat.needsUpdate=true;return mat}
+const TREES=[],TPER=[];(function(){const step=MOBILE?4:2,N=CAY.length/5,types=CAYM.loai,dims=CAYM.kich_thuoc;
   const tints=[0xffffff,0xe8f0dc,0xd8e4c8,0xf4f0d8,0xdce8d0,0xeaf2e2,0xd4dcc0];const per=types.map(()=>[]);
   for(let i=0;i<N;i+=step){const t=Math.floor(CAY[i*5+4]/100);if(per[t])per[t].push(i)}
   TIMP.colorSpace=THREE.SRGBColorSpace;TIMP.anisotropy=4;
@@ -580,8 +582,9 @@ for(const k of['c02_phao_dai','c03_quyet_dinh','c04_keo_phao','c05_mo_man','c06_
 audio.fileSrc.reo=ASSETS.reo||'audio/nhac/reo_ho.mp3';
 clearTreesNear(Object.values(SC.duong),26);
 // cây thật (model CayTT_ từ Blender) thay khối cây trong bán kính gần camera
-const treeLOD=(()=>{const GAN1=MOBILE?90:170,GAN2=MOBILE?260:520,CAP1=MOBILE?120:450,CAP2=MOBILE?450:2000;
-  const mk=(g,cap)=>{const L=[];g.scene.traverse(o=>{if(o.isMesh){const mat=mauCo(o.material.clone());mat.side=THREE.DoubleSide;mat.alphaTest=Math.max(mat.alphaTest||0,.5);mat.transparent=false;
+// 05/12/2026: lưới cây thật chỉ trong 60/150 m (trước 170/520 m) — xa hơn dùng ảnh cây cho cùng màu với rừng phía sau, nhẹ hơn
+const treeLOD=(()=>{const GAN1=MOBILE?40:60,GAN2=MOBILE?100:150,CAP1=MOBILE?60:200,CAP2=MOBILE?200:700;
+  const mk=(g,cap)=>{const L=[];g.scene.traverse(o=>{if(o.isMesh){const mat=mauCo(o.material.clone(),true);mat.side=THREE.DoubleSide;mat.alphaTest=Math.max(mat.alphaTest||0,.35);mat.transparent=false;
       const im=new THREE.InstancedMesh(o.geometry,mat,cap);im.count=0;im.frustumCulled=false;im.castShadow=false;scene.add(im);L.push(im)}});return L};
   const P1=mk(gC,CAP1),P2=mk(gC2,CAP2);
   const L=TPER.map(({mC,mT})=>{const n=mC.count;const orig=new Float32Array(n*16),xy=new Float32Array(n*2),ok=new Uint8Array(n);const m4=new THREE.Matrix4();
