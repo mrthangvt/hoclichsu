@@ -17,3 +17,8 @@ Nguồn: `tt5.blend` (Project files `quan-bo-doi-dbp-1954/dep-cao-su/BoDoi_DBP19
 2. `python3 -I hoan_thien_web.py BoDoi_DBP1954_v3.blend BoDoi_DBP1954_v3b.glb` — xoá da dưới áo, co ngón thành tư thế nắm (đưa vào tư thế nghỉ).
 3. `khop_rig.py` như trên với `linh_balo` và `linh_moi` (ngón tay giữ hướng MPFB), rồi webp + Draco.
 4. `xem_web.py` — ảnh soát nhanh toàn thân / đầu.
+
+## Bộ đội gắn xương Mixamo (đợt 16b, 05/12/2026)
+1. `xuat_mixamo.py` → FBX một ảnh ghép để anh Thắng tải lên Mixamo gắn xương (`than_day_du.py`: thân đầy đủ từ tt5).
+2. `python3 -I tu_mixamo.py bodoidienbien.fbx BoDoi_Mixamo.glb` — nhập FBX Mixamo, đuôi xương = đầu xương con, bỏ mặt vải lật trùng, co ngón.
+3. `khop_rig.py` như trên (đã tự sửa đuôi xương tay chân), rồi webp + Draco.

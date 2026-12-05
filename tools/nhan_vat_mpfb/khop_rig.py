@@ -33,6 +33,12 @@ vl.objects.active = A1
 with bpy.context.temp_override(active_object=A1, object=A1, selected_objects=[A1]):
     bpy.ops.object.mode_set(mode='EDIT')
     for eb in A1.data.edit_bones: eb.inherit_scale = 'NONE'
+    # đuôi xương tay chân = đầu xương con (glTF không lưu đuôi xương, trình nhập đoán sai với khung Mixamo → kéo dài sai, cẳng tay thành dải)
+    E1 = A1.data.edit_bones
+    for a_, b_ in (('Arm', 'ForeArm'), ('ForeArm', 'Hand'), ('UpLeg', 'Leg'), ('Leg', 'Foot')):
+        for s_ in ('Left', 'Right'):
+            x, y = E1.get('mixamorig:' + s_ + a_), E1.get('mixamorig:' + s_ + b_)
+            if x and y and (y.head - x.head).length > 1e-4: x.tail = y.head.copy()
     bpy.ops.object.mode_set(mode='OBJECT')
 
 inv1 = A1.matrix_world.inverted()
@@ -82,7 +88,10 @@ def anh_cua(m):
     for nd in m.node_tree.nodes:
         if nd.type == 'TEX_IMAGE' and nd.image: return nd.image
     return None
-mats = list(N.data.materials); n = len(mats); C = 4 if n > 9 else 3; T = 512; AT = np.zeros((C * T, C * T, 4), np.uint8)
+mats = list(N.data.materials); n = len(mats); C = 4 if n > 9 else 3; T = 512
+# một vật liệu (nhân vật gắn xương Mixamo đã có sẵn ảnh ghép): giữ nguyên ảnh, thu về 2048
+if n == 1: C, T = 1, 2048
+AT = np.zeros((C * T, C * T, 4), np.uint8)
 for i, m in enumerate(mats):
     im = anh_cua(m)
     if im:
@@ -93,7 +102,7 @@ for i, m in enumerate(mats):
     t = np.array(Image.fromarray(a8, 'RGBA').resize((T, T), Image.LANCZOS))
     if not any(k in (m.name if m else '') for k in ('eyebrow', 'eyelash', 'short', 'hair')): t[..., 3] = 255
     r, c = divmod(i, C); AT[r * T:(r + 1) * T, c * T:(c + 1) * T] = t
-uvl = N.data.uv_layers.active.data; e = 4 / T
+uvl = N.data.uv_layers.active.data; e = 4 / T if C > 1 else 0.0
 for po in N.data.polygons:
     r, c = divmod(po.material_index, C)
     for li in po.loop_indices:
