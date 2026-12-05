@@ -34,3 +34,18 @@ Nhẹ mà đẹp: ảnh màu KTX2 (ETC1S), bóng nướng sẵn trên ảnh màu
 
 ## Vị trí ước lượng / minh hoạ (sources.json › viTri)
 Đồn chính Đông Khê trên đồi ~480 m bắc thị trấn; vị trí phụ Yên Ngựa, Phìa Khóa, Cạm Phầy (vị trí minh hoạ); Nà Lạn 22,408 · 106,464; Cốc Xá 22,400 · 106,371; điểm cao 477 = đỉnh 475 m DEM 22,3929 · 106,3443; Nậm Nàng 22,4997 · 106,3855; Na Pá 22,385 · 106,430; đường mòn Quang Liệt, đường Le Page sang Cốc Xá, sở chỉ huy, kho, quân y, bãi tập, trận địa pháo, cầu tạm: minh hoạ.
+
+## V0.3 (anh Thắng 05/12): bộ đội mới, sửa triệt để bàn tay, không chui vào công sự
+- **Nhân vật**: bộ đội ĐBP 1954 anh Thắng gắn xương Mixamo (`_KHO-CHUNG/nhan-vat-mpfb/bodoidienbien.fbx`; áo trấn thủ, mũ nan, dép cao su — cùng mẫu sa bàn ĐBP PR 129). Thứ tự (`nhan_vat/nuong_v03.sh` ghi đủ lệnh):
+  1. `tay_mixamo.py bodoidienbien.fbx cam|nam mx_*.glb` — đặt dáng bàn tay trên khung Mixamo ĐỦ 5 NGÓN trước khi gộp vào khung `Rig_QDND_V2` (khung này chỉ có ngón trỏ): bốn ngón khép (hết xoè), ngón cái CCD tới đích (hết chĩa ra). `cam` = nắm quanh ống (báng súng, băng đạn), `nam` = nắm kín. Bản `cam` có thêm **mốc cầm** (tâm lỗ nắm + trục lỗ nắm, mỗi tay).
+  2. `TAY_CUNG=1 tools/nhan_vat_mpfb/khop_rig.py linh_balo_raw.glb Rig_QDND_V2 QDND_V2_Nguoi mx_*.glb bd_*.glb`.
+  3. Động tác: `ghep_anim.mjs` chép 15 động tác Shooter Pack của `dien-bien-phu/models/dongtac_moi.glb` vào khung `linh_balo` (theo tên nút), `tao_ngoi.py` thêm NgoiGhe, LaiXe.
+  4. `nuong_v03.sh bd|bdx` → `units/linh-bd50*.nvz` (biến mới của `nhan_vat_lai/nuong_nvz.py`, không đổi hành vi gói khác):
+     - `TAY_B` = bản `nam`: mỗi khung, tay nào **không nắm súng** đổi sang dáng nắm kín (ghép đỉnh hai bản theo UV + gần nhất, độ lệch quay theo xương bàn tay); `TAY_DANG=ten:cn` để ép tay.
+     - Mốc cầm: **súng nằm trong lỗ nắm tay phải** (nòng theo hướng ngắm, xoay quanh nòng cho báng trùng trục lỗ nắm; bàn tay động tác gốc lật quá thì xoay cổ tay cho khớp súng, giới hạn 55° — `CO_TAY_MAX`).
+     - `TAY_TRAI_IK=1`: tay trái IK hai đoạn (như `ik2` của ĐBP) cho tâm lỗ nắm vào băng đạn MAT-49 (`SUNG_MAG_L`), trục lỗ nắm dọc băng đạn.
+     - `GIU_TAY`: bàn tay ít bị giảm lưới; `NHIP=di:1.0,chay:3.3,xung:3.3`: phát nhanh/chậm cho nhịp bước khớp `TOC_DI`, `TOC_CHAY` (chân không trượt); `SUNG_LUNG=0.12` súng khoác áp lưng (mẫu mới không ba lô).
+  - Động tác: chạy, xung phong = ChayToi (súng ngang hông, hai tay nắm); đi khom = KhomDiMoi, nhảy = NhayQuaHao (Shooter Pack); ngồi, ngồi xe, lái, kéo, đẩy, ném lựu đạn: súng khoác lưng, hai tay nắm kín.
+  - Soát: `nhan_vat/soi_nuong.py` (toàn thân + cận hai tay, Cycles, từ tệp `XEM=…` của nuong_nvz), `soi_tay_nuong.py` (4 góc quanh một bàn tay), `nhan_vat_lai/soi_nvz.py` (three.js). Hai mẫu đã ghi sổ `nhan_vat_chuan.json`.
+- **Không chui vào công sự** (`rieng.js`, trước `tuongBao`): lô cốt, nhà dài đăng ký hộp xoay (`vcHop`) → người bị đẩy ra mép + 0,35 m; tường bao cát (`vcBao`) → dò mặt bao dưới chân, người bước qua đứng trên mặt bao. Áp trong bọc `dongDat` cho mọi người đứng gần đất (người trên xe giữ nguyên).
+- Lưu ý: `rieng_tu_bg.py` không còn dựng lại được (rieng.js Bình Giã đã đổi) → sửa `rieng.js` trực tiếp.
