@@ -35,6 +35,19 @@ Nhẹ mà đẹp: ảnh màu KTX2 (ETC1S), bóng nướng sẵn trên ảnh màu
 ## Vị trí ước lượng / minh hoạ (sources.json › viTri)
 Đồn chính Đông Khê trên đồi ~480 m bắc thị trấn; vị trí phụ Yên Ngựa, Phìa Khóa, Cạm Phầy (vị trí minh hoạ); Nà Lạn 22,408 · 106,464; Cốc Xá 22,400 · 106,371; điểm cao 477 = đỉnh 475 m DEM 22,3929 · 106,3443; Nậm Nàng 22,4997 · 106,3855; Na Pá 22,385 · 106,430; đường mòn Quang Liệt, đường Le Page sang Cốc Xá, sở chỉ huy, kho, quân y, bãi tập, trận địa pháo, cầu tạm: minh hoạ.
 
+## V0.5 (anh Thắng 06/12, 9 góp ý)
+
+- Giữ mẫu lính Pháp cũ (units/linh-phap*.nvz của V0.3); công cụ lính Pháp MPFB (`nuong_v03.sh ph|phx`) để dành.
+- Ghim tên tướng lĩnh Pháp theo người đi đầu binh đoàn (`TPH` trong rieng.js): Le Page (C07 trên Đường số 4, C08 Cốc Xá), Charton (C07 đường mòn Quang Liệt, C09 điểm cao 477).
+- C01-01 (và các cú con .2 .3 .4): một đường bay theo thời gian phim, độ cao cố định trên đỉnh cao nhất dọc tuyến + 230 m, hướng theo dây cung 900 m.
+- Âm thanh: `audio/oto.mp3` (động cơ xe tải, tiengdong.com) thay tiếng 'oto' tổng hợp; GMC, Jeep đang chạy gần máy thì có tiếng.
+- Ghế xe: đo bằng tia chiếu đứng — GMC mặt đệm cabin 1,28 m (`GHE_GMC`), Jeep 0,71 m.
+- Bỏ cầu tạm giữa đường dân công; tổ công binh đứng lề (`P.cauBen`).
+- Xe đạp thồ: tách hai bánh khỏi lưới khi tải (`xdbT`, `xdbS`), quay theo quãng đường (`DV.banh`).
+- Dân công: `sua_dan_cong_nvz.py` dời hòm đạn động tác 'vac' sang vai phải (lưới gốc không còn — sửa thẳng khối vị trí .nvz); đòn cáng `CANG_Y` 0,9 m ngang tầm tay.
+- Pháo: `DAU_NONG.sonphao75` (0; 1,5; 1,95) — mẫu kho không có nút đầu nòng, trước lửa khói hiện cách xa nòng 5 m, cao 2 m.
+- Bộ đội chạy, xung phong: `SUNG_DANG chay:hong,xung:hong` (báng kẹp nách phải `HONG_HA` 0,22 m dưới vai, mũi hướng trước hơi ngẩng, tay trái đỡ ống nòng).
+
 ## V0.4 (anh Thắng 05/12, 13 góp ý + 3 ảnh mẫu thế ngắm bắn)
 
 - **Thế tì vai** (`nuong_nvz.py`, `SUNG_DANG=ngam:tivai,ban:tivai,quy:tivai`): báng đặt vào hõm vai phải (`SUNG_BANG` hệ súng), tay phải nắm tay cầm (IK + xoay cổ tay `_nam_vao`), tay trái duỗi ôm ống bọc nòng (`SUNG_OP`, `SUNG_CAN_OP`), cổ nghiêng ≤ 12° áp má vào báng; hướng súng lấy theo động tác gốc, thân xoay nghiêng ≤ 37°. Súng `sung_mat49_bang.json` (MAT-49 báng thép kéo dài). Soát 4 góc: `SOI_VONG=1 soi_nuong.py`.

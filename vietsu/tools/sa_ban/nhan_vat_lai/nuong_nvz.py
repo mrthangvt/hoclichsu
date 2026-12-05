@@ -325,16 +325,18 @@ def khung():
                 dd_ = bn('Head') + up_ * float(os.environ.get('TAY_DAU_CAO', '0.22')) + fw * 0.02
                 _nam_vao('R', dd_ - tr * 0.06, fw * 0.3 - tr); _nam_vao('L', dd_ + tr * 0.06, fw * 0.3 + tr)
         else:
-            if dang == 'tivai' and MOC:
+            if dang in ('tivai', 'hong') and MOC:                                      # hong (V0.5, anh Thắng: thế súng khi chạy xung phong): báng kẹp nách / sườn phải, mũi hướng trước hơi ngẩng, tay trái đỡ ốp nòng
                 XG = ['RightArm', 'RightForeArm', 'RightHand', 'LeftArm', 'LeftForeArm', 'LeftHand', 'Neck', 'Head']
                 luuTV = {n: arm.pose.bones['mixamorig:' + n].matrix_basis.copy() for n in XG}
                 fc = f / (dl + 1e-9); fc[2] = np.clip(fc[2], -0.15, 0.1); f = fc if fc @ fw > 0.5 else fw * 0.82 + tr * 0.55 - up_ * 0.04; f /= np.linalg.norm(f)
+                if dang == 'hong': f = fw + tr * float(os.environ.get('HONG_TR', '0.25')) + up_ * float(os.environ.get('HONG_UP', '0.18')); f /= np.linalg.norm(f)
                 if f @ fw < 0.8: h_ = f - up_ * (f @ up_); h_ = (fw * 0.8 + tr * 0.6 * np.sign(h_ @ tr)); f = h_ / np.linalg.norm(h_) + up_ * f[2]; f /= np.linalg.norm(f)   # thân xoay nghiêng tối đa ~37° so với súng   # hướng súng theo động tác gốc (thân nghiêng kiểu ngắm)
                 u = up_ - f * (f @ up_); u /= np.linalg.norm(u); M = np.stack([f, u, np.cross(f, u)], 1)
                 vR, nk = bn('RightArm'), bn('Neck'); pk = vR + (nk - vR) * 0.22 + fw * 0.05 - up_ * 0.03          # hõm vai phải
+                if dang == 'hong': pk = vR - up_ * float(os.environ.get('HONG_HA', '0.22')) + (nk - vR) * 0.1 + fw * 0.06        # báng kẹp dưới nách phải
                 g = pk - M @ BANG
                 _nam_vao('R', g, M @ CAN); _nam_vao('L', g + M @ OP, M @ CAN_OP)
-                dau = bn('Head'); dich = g + M @ np.array([-0.16, 0.2, 0]); _xoay_xuong('Neck', dau - nk, dich - nk, math.radians(12))   # áp má vào báng
+                if dang == 'tivai': dau = bn('Head'); dich = g + M @ np.array([-0.16, 0.2, 0]); _xoay_xuong('Neck', dau - nk, dich - nk, math.radians(12))   # áp má vào báng
                 gR, _ = moc_cam('R')
                 if os.environ.get('DEBUG_TV'): gL_, _ = moc_cam('L'); print('DBGTV', DANG_HT[0], 'pk', np.round(pk, 3), 'g', np.round(g, 3), 'gR', np.round(gR, 3), 'gL-dich', np.round(gL_ - (g + M @ OP), 3), 'fw', np.round(fw, 2))
                 g = g * 0.5 + gR * 0.5
