@@ -50,6 +50,8 @@ for r in goc:
         rest = b.matrix_local
         y = rest.to_3x3().col[1].normalized()
         R = y.rotation_difference(d.normalized()).to_matrix() @ rest.to_3x3()
+        # ngón tay: giữ hướng MPFB (đã co sẵn thành tư thế nắm ở bước hoàn thiện) — chỉ dời đầu khớp về khung cũ
+        if 'Hand' in b.name and b.name[-1] in '123': R = rest.to_3x3()
         # chỉ kéo dài xương tay chân; đầu, cổ, thân, bàn tay, bàn chân giữ nguyên tỉ lệ MPFB
         s = d.length / b.length if any(k in b.name for k in ('UpLeg', 'Leg', 'Arm', 'ForeArm')) and 'Toe' not in b.name else 1.0
         A1.pose.bones[b.name].matrix = Matrix.Translation(oh) @ (R @ Matrix.Diagonal((1, s, 1))).to_4x4()

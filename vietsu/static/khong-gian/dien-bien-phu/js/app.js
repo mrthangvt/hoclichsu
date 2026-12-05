@@ -51,11 +51,11 @@ const sun=new THREE.DirectionalLight(0xfff1dc,2.6);scene.add(sun,sun.target);
 const flashLight=new THREE.PointLight(0xffa050,0,6000,1.1);scene.add(flashLight);
 
 /* ---------------- tải tài nguyên ---------------- */
-const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',haotex:'tex/hao_atlas.webp',haon:'tex/hao_atlas_n.webp',duongtex:'tex/duong_atlas.webp',duongn:'tex/duong_atlas_n.webp',lua:'models/lua.glb',nvbodoi:'models/nv_bodoi_1954.glb',nvbodoimoi:'models/nv_bodoi_1954_khungmoi.glb',nvphap:'models/nv_phap_1954.glb',luaxanh:'tex/lua_xanh_nen.webp',luachin:'tex/lua_chin_nen.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
+const ASSETS=Object.assign({static:'models/static.glb',mau:'models/mau.glb',nhanvat:'models/nhanvat.glb',linh:'models/linh_balo.glb',linhmoi:'models/linh_moi.glb',phap:'models/phap.glb',giap:'models/giap.glb',xucdat:'models/xucdat.glb',caymau:'models/cay_tan_rong_lod1.glb',caylod2:'models/cay_tan_rong_lod2.glb',cayimp:'tex/cay_tan_rong_impostor.webp',haotex:'tex/hao_atlas.webp',haon:'tex/hao_atlas_n.webp',duongtex:'tex/duong_atlas.webp',duongn:'tex/duong_atlas_n.webp',lua:'models/lua.glb',nvbodoi:'models/nv_bodoi_1954.glb?v=3',nvbodoimoi:'models/nv_bodoi_1954_khungmoi.glb?v=3',luaxanh:'tex/lua_xanh_nen.webp',luachin:'tex/lua_chin_nen.webp',hq:'models/hq.glb',khitai:'models/khitai.glb',k_m24:'models/kho/m24.glb',k_gmc:'models/kho/gmc_cckw.glb',k_jeep:'models/kho/jeep_mb.glb',k_c47:'models/kho/c47.glb',
   cay:'data/cay.bin',dat:'tex/dat.webp',datn:'tex/dat_n.webp',chim:'audio/chim-buoi-sang.mp3',xuan:'audio/nhac-xuan-ve-tren-ban-mong.mp3',gp:'audio/nhac-giai-phong-dien-bien.mp3',caymeta:'data/cay.json',matdat:MOBILE?'tex/matdat_2k.jpg':'tex/matdat_4k.jpg',draco:'vendor/three/addons/libs/draco/',dracoType:'wasm'},window.ASSETS||{});
 const draco=new DRACOLoader();draco.setDecoderPath(ASSETS.draco);draco.setDecoderConfig({type:ASSETS.dracoType});
 const loader=new GLTFLoader();loader.setDRACOLoader(draco);loader.setMeshoptDecoder(MeshoptDecoder);   /* mẫu kho khí tài: meshopt + ảnh webp */
-const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,haotex:.005,haon:.005,duongtex:.005,duongn:.005,lua:.01,nvbodoi:.02,nvbodoimoi:.02,nvphap:.02,luaxanh:.003,luachin:.003,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
+const W8={static:.34,mau:.1,nhanvat:.1,linh:.08,linhmoi:.07,phap:.03,giap:.02,caymau:.02,caylod2:.01,cayimp:.01,haotex:.005,haon:.005,duongtex:.005,duongn:.005,lua:.01,nvbodoi:.02,nvbodoimoi:.02,luaxanh:.003,luachin:.003,hq:.03,khitai:.03,k_m24:.01,k_gmc:.01,k_jeep:.01,k_c47:.01,matdat:.16,cay:.12};const prog={};
 function setProg(k,v){prog[k]=v;let s=0;for(const q in W8)s+=(prog[q]||0)*W8[q];$('fill').style.width=(s*100).toFixed(0)+'%'}
 function fetchBuf(url,key){return new Promise((res,rej)=>{const x=new XMLHttpRequest();const b64=url.endsWith('.txt');x.open('GET',url);x.responseType=b64?'text':'arraybuffer';
   x.onprogress=e=>{if(e.total)setProg(key,e.loaded/e.total)};x.onerror=()=>rej(new Error('Không tải được '+url));
@@ -67,13 +67,13 @@ const imgTex=(buf,type='image/jpeg')=>new Promise((res,rej)=>{const url=URL.crea
 const [gS,gM,gN,gL0,gP,gG,gX,gC,gH,TEX,TDAT,TDATN,CAY,CAYM,SC,PLACES,EVENTS,SCENES,SOURCES,gK,HAOJ,CLIPS_NGOI,gL,kM24,kGMC,kJEEP,kC47,gC2,TIMP,THAO,THAON,TDUONG,TDUONGN,gLUA,TLUAX,TLUAC,gNV1,gNV2,gNV3]=await Promise.all([
   fetchBuf(ASSETS.static,'static').then(parse),fetchBuf(ASSETS.mau,'mau').then(parse),fetchBuf(ASSETS.nhanvat,'nhanvat').then(parse),fetchBuf(ASSETS.linh,'linh').then(parse),fetchBuf(ASSETS.phap,'phap').then(parse),fetchBuf(ASSETS.giap,'giap').then(parse),fetchBuf(ASSETS.xucdat,'xucdat').then(parse),fetchBuf(ASSETS.caymau,'caymau').then(parse),fetchBuf(ASSETS.hq,'hq').then(parse),
   fetchBuf(ASSETS.matdat,'matdat').then(imgTex),fetchBuf(ASSETS.dat,'dat').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.datn,'datn').then(b=>imgTex(b,'image/webp')),fetchBuf(ASSETS.cay,'cay').then(b=>new Int16Array(b)),json(ASSETS.caymeta),
-  json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json'),json('data/sources.json'),
+  json('data/scene.json'),json('data/places.json'),json('data/events.json'),json('data/scenes.json?v=20261205b'),json('data/sources.json'),
   fetchBuf(ASSETS.khitai,'khitai').then(parse),json('data/hao.json'),json('data/clips_ngoi.json').catch(()=>[]),fetchBuf(ASSETS.linhmoi,'linhmoi').then(parse),
   ...['k_m24','k_gmc','k_jeep','k_c47'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('mẫu kho',k,e);return null})),
   fetchBuf(ASSETS.caylod2,'caylod2').then(parse),fetchBuf(ASSETS.cayimp,'cayimp').then(b=>imgTex(b,'image/webp')),
   ...['haotex','haon','duongtex','duongn'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp'))),
   fetchBuf(ASSETS.lua,'lua').then(parse).catch(e=>{console.warn('ruộng lúa',e);return null}),...['luaxanh','luachin'].map(k=>fetchBuf(ASSETS[k],k).then(b=>imgTex(b,'image/webp')).catch(()=>null)),
-  ...['nvbodoi','nvbodoimoi','nvphap'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('nhân vật MPFB',k,e);return null}))
+  ...['nvbodoi','nvbodoimoi'].map(k=>fetchBuf(ASSETS[k],k).then(parse).catch(e=>{console.warn('nhân vật MPFB',k,e);return null}))
 ]).catch(e=>{$('loadtxt').textContent=e.message;throw e});
 $('loadtxt').textContent='Đang dựng sa bàn…';
 
@@ -255,13 +255,18 @@ ground.material=groundMat;ground.renderOrder=-3;   // mặt đất vẽ trước
 // 2 tấm đứng chéo + 1 tấm nhìn từ trên (tex/cay_tan_rong_impostor.webp, chụp từ chính mẫu); gần: lưới thật LOD1/LOD2 (treeLOD).
 // Kích thước mỗi loại cây trong data/cay.json được giữ nguyên (co giãn mẫu 11,5 × 10,8 m theo rộng/cao của loại).
 const CTR={W:11.52,H:10.85,S:11.75};
+// 05/12/2026: tán cây trầm xuống cùng tông cỏ mặt đất (cỏ ≈ h75°, bão hoà 0,5) thay màu xanh tươi nổi bật (ảnh gốc h91°, bão hoà 0,78).
+// Chỉ đổi điểm ảnh lá (xanh trội hơn đỏ); thân cây nâu giữ nguyên. Hệ số trong không gian tuyến tính.
+function mauCo(mat){mat.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n'+
+  '{vec3 c=diffuseColor.rgb;float w=clamp((c.g-max(c.r,c.b))*14.,0.,1.);vec3 d=mix(vec3(dot(c,vec3(.2126,.7152,.0722))),c,.55)*vec3(1.6,.98,.5);diffuseColor.rgb=mix(c,d,w);}')};
+  mat.customProgramCacheKey=()=>'mauCo';mat.needsUpdate=true;return mat}
 const TREES=[],TPER=[];(function(){const step=MOBILE?3:1,N=CAY.length/5,types=CAYM.loai,dims=CAYM.kich_thuoc;
   const tints=[0xffffff,0xe8f0dc,0xd8e4c8,0xf4f0d8,0xdce8d0,0xeaf2e2,0xd4dcc0];const per=types.map(()=>[]);
   for(let i=0;i<N;i+=step){const t=Math.floor(CAY[i*5+4]/100);if(per[t])per[t].push(i)}
   TIMP.colorSpace=THREE.SRGBColorSpace;TIMP.anisotropy=4;
   const m4=new THREE.Matrix4(),q=new THREE.Quaternion(),p=new THREE.Vector3(),sc=new THREE.Vector3(),up=new THREE.Vector3(0,1,0);
   // ảnh cây đã có sáng tối sẵn (chụp màu gốc + dải sáng) → vật liệu không chiếu sáng để mặt sau tấm không bị đen
-  const impMat=new THREE.MeshBasicMaterial({map:TIMP,alphaTest:.45,side:THREE.DoubleSide});
+  const impMat=mauCo(new THREE.MeshBasicMaterial({map:TIMP,alphaTest:.45,side:THREE.DoubleSide}));
   const noTrunk=new THREE.BufferGeometry();noTrunk.setAttribute('position',new THREE.Float32BufferAttribute([0,0,0,0,0,0,0,0,0],3));
   function impGeo(W,H){const sx=W/CTR.W,sy=H/CTR.H,hw=CTR.S*sx/2,h=CTR.S*sy,tw=CTR.W*1.02*sx/2,ty=H*.8;const P=[],U=[],Nn=[],I=[];
     const quad=(a,b,c,d,ua,ub,nrm)=>{const k=P.length/3;P.push(...a,...b,...c,...d);U.push(ua[0],ua[1],ub[0],ua[1],ub[0],ub[1],ua[0],ub[1]);for(let i=0;i<4;i++)Nn.push(...nrm);I.push(k,k+1,k+2,k,k+2,k+3)};
@@ -270,7 +275,7 @@ const TREES=[],TPER=[];(function(){const step=MOBILE?3:1,N=CAY.length/5,types=CA
     const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));
     g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3));g.setIndex(I);g.computeBoundingSphere();return g}
   types.forEach((name,t)=>{const d=dims[name]||[7,7,12],H=d[2],W=(d[0]+d[1])/2;
-    const mat=impMat.clone();mat.color.setHex(tints[t%tints.length]).multiplyScalar(1.3);
+    const mat=mauCo(impMat.clone());mat.color.setHex(tints[t%tints.length]).multiplyScalar(1.3);
     const mC=new THREE.InstancedMesh(impGeo(W,H),mat,per[t].length),mT=new THREE.InstancedMesh(noTrunk,impMat,per[t].length);mT.visible=false;
     per[t].forEach((i,k)=>{const o=i*5;p.copy(B(CAY[o]/4,CAY[o+1]/4,CAY[o+2]/10));q.setFromAxisAngle(up,CAY[o+3]/1000);const s=(CAY[o+4]%100)/30;sc.set(s,s,s);m4.compose(p,q,sc);mC.setMatrixAt(k,m4);mT.setMatrixAt(k,m4)});
     mC.userData.idx=per[t];mC.userData.kich=[W/CTR.W,H/CTR.H];scene.add(mC,mT);TREES.push(mC,mT);TPER.push({name,mC,mT})})})();
@@ -357,15 +362,16 @@ function mau(name){const o=MAU[name];if(!o)return new THREE.Group();const c=o.cl
 // 05/12/2026 (đợt 14): lưới người của bộ đội và lính Pháp thay bằng nhân vật MPFB mặc trang phục ĐBP 1954 (nhan-vat-mpfb/trang-phuc-1954-v2).
 // Lưới đã khớp sẵn vào tư thế nghỉ của khung xương cũ trong Blender (/opt/tp/khop_rig.py: trùng khớp, kéo dài xương tay chân,
 // ngón giữa/áp út/út gộp vào ngón trỏ, ngón cái vào bàn tay) → ở đây chỉ gắn lại vào xương cũ theo tên; động tác, súng (GUNFIX) giữ nguyên.
-function thayLuoi(gC,gM,ten,rig){if(!gC||!gM)return;const cu=gC.scene.getObjectByName(ten),moi=gM.scene.getObjectByName(ten),rC=gC.scene.getObjectByName(rig),rM=gM.scene.getObjectByName(rig);
+function thayLuoi(gC,gM,ten,rig,haiMat){if(!gC||!gM)return;const cu=gC.scene.getObjectByName(ten),moi=gM.scene.getObjectByName(ten),rC=gC.scene.getObjectByName(rig),rM=gM.scene.getObjectByName(rig);
   if(!cu||!moi||!rC||!rM){console.warn('thayLuoi: thiếu',ten,!!cu,!!moi,!!rC,!!rM);return}
   gC.scene.updateMatrixWorld(true);gM.scene.updateMatrixWorld(true);
   const L=rM.matrixWorld.clone().invert().multiply(moi.matrixWorld);cu.parent.remove(cu);rC.add(moi);L.decompose(moi.position,moi.quaternion,moi.scale);gC.scene.updateMatrixWorld(true);
   let thieu=0;moi.traverse(m=>{if(!m.isSkinnedMesh)return;const bones=m.skeleton.bones.map(b=>{const x=gC.scene.getObjectByName(b.name);if(!x)thieu++;return x||rC});
     m.bind(new THREE.Skeleton(bones),new THREE.Matrix4());m.castShadow=true;   // đỉnh glTF da đã ở không gian gắn xương (bỏ qua biến đổi nút lưới) → gắn với ma trận đơn vị như GLTFLoader
-    const ms=Array.isArray(m.material)?m.material:[m.material];for(const q of ms){q.transparent=false;q.depthWrite=true;q.alphaTest=.5;q.side=THREE.FrontSide;q.needsUpdate=true}});   // một ảnh ghép cho cả nhân vật: ô da/quần áo alpha 1, ô tóc/lông mày/lông mi cắt theo alpha
+    const ms=Array.isArray(m.material)?m.material:[m.material];for(const q of ms){q.transparent=false;q.depthWrite=true;q.alphaTest=.5;q.side=haiMat?THREE.DoubleSide:THREE.FrontSide;q.needsUpdate=true}});   // một ảnh ghép cho cả nhân vật: ô da/quần áo alpha 1, ô tóc/lông mày/lông mi cắt theo alpha
   if(thieu)console.warn('thayLuoi: xương thiếu',ten,thieu)}
-thayLuoi(gL0,gNV1,'QDND_V2_Nguoi','Rig_QDND_V2');thayLuoi(gL,gNV2,'QDND_V2_Nguoi','Rig_QDND_V2');thayLuoi(gP,gNV3,'VNCH_V2_Nguoi','Rig_VNCH_V2');
+// 05/12/2026 (đợt 16): bộ đội bản 3 — áo trấn thủ, mũ nan mẫu 7, dép cao su; vải một lớp → vẽ hai mặt (nhìn vào ống tay, dưới vành mũ không bị thủng)
+thayLuoi(gL0,gNV1,'QDND_V2_Nguoi','Rig_QDND_V2',true);thayLuoi(gL,gNV2,'QDND_V2_Nguoi','Rig_QDND_V2',true);   // lính Pháp giữ nhân vật cũ (phap.glb) — bản MPFB sai trang phục, mũ (anh Thắng 05/12/2026)
 const CLIPS={};for(const c of gN.animations)CLIPS[c.name]=c;
 const CLIPS_L={};for(const c of gL.animations)CLIPS_L[c.name]=c;
 // 02/12/2026: bộ đội mới (Tripo, hình tượng ĐBP 1954) gắn vào khung xương Thành cổ đã khớp lại theo người mới — hông thấp hơn khung cũ
@@ -575,7 +581,7 @@ audio.fileSrc.reo=ASSETS.reo||'audio/nhac/reo_ho.mp3';
 clearTreesNear(Object.values(SC.duong),26);
 // cây thật (model CayTT_ từ Blender) thay khối cây trong bán kính gần camera
 const treeLOD=(()=>{const GAN1=MOBILE?90:170,GAN2=MOBILE?260:520,CAP1=MOBILE?120:450,CAP2=MOBILE?450:2000;
-  const mk=(g,cap)=>{const L=[];g.scene.traverse(o=>{if(o.isMesh){const mat=o.material.clone();mat.side=THREE.DoubleSide;mat.alphaTest=Math.max(mat.alphaTest||0,.5);mat.transparent=false;
+  const mk=(g,cap)=>{const L=[];g.scene.traverse(o=>{if(o.isMesh){const mat=mauCo(o.material.clone());mat.side=THREE.DoubleSide;mat.alphaTest=Math.max(mat.alphaTest||0,.5);mat.transparent=false;
       const im=new THREE.InstancedMesh(o.geometry,mat,cap);im.count=0;im.frustumCulled=false;im.castShadow=false;scene.add(im);L.push(im)}});return L};
   const P1=mk(gC,CAP1),P2=mk(gC2,CAP2);
   const L=TPER.map(({mC,mT})=>{const n=mC.count;const orig=new Float32Array(n*16),xy=new Float32Array(n*2),ok=new Uint8Array(n);const m4=new THREE.Matrix4();
