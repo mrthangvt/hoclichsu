@@ -189,10 +189,10 @@ export async function startDirector(A){
         const run=act.walk?a:Math.max(0,runT(ta+ph)-runT(ph));const s=Math.min(stop,lead+sp*run)+oy;const x=fx+ux*s-uy*ox,y=fy+uy*s+ux*ox;
         const jh=t<fall?HAOG.at(x,y):0;c.obj.position.copy(B(x,y,hAt(x,y)-.05+jh));c.obj.rotation.y=Math.atan2(ux,-uy);
         if(t>=fall)c.pose('NgaXuong_TaiCho',t-fall,true);
-        else if(jh>.02)c.pose('ChayToi_TaiCho',.35);   // đang nhảy qua hào: giữ dáng sải chân
+        else if(jh>.02)c.pose('NhayLen',.08+.42*Math.min(1,jh/.75),true);   // nhảy qua hào: động tác bật nhảy cầm súng hai tay (Mixamo rifle jump, 05/12/2026)
         else if(act.walk)c.pose('di_bo',t*1.0+i*.3);
         else if(((ta+ph)%CYC)>RUN||s>=stop+oy-.1){c.pose('QuyBan',t+i*.2);const ph2=(t*1.7+i*.37)%1;if(ph2<.5){const m=c.obj.position.clone();m.y+=1.15;m.x+=Math.sin(c.obj.rotation.y)*.9;m.z+=Math.cos(c.obj.rotation.y)*.9;fire(m,tgP.clone().add(new THREE.Vector3((i%5-2)*6,0,(i%3-1)*6)),ph2,'a'+seed+i)}}
-        else c.pose('ChayToi_TaiCho',t*1.15+i*.17);
+        else c.pose(i%3===1?'ChayToi_TaiCho':'ChayGiuong',t*1.15+i*.17);   // chạy cầm súng hai tay (rifle run) xen dáng chạy cũ
         // tâm nhóm = trọng tâm đội hình (camera nhìn vào giữa đám đông)
         if(i===0){grp.acc=(grp.acc||new THREE.Vector3()).set(0,0,0);grp.k=0;grp.heading=Math.atan2(ux,uy)}if(t<fall){grp.acc.add(c.obj.position);grp.k++}if(i===n-1&&grp.k)grp.center.copy(grp.acc).divideScalar(grp.k)}})}
     // quân Pháp giữ cứ điểm bắn trả, một số trúng đạn ngã
@@ -267,7 +267,13 @@ export async function startDirector(A){
   function camXeng(sv,c,root){const R=c.obj.getObjectByName('mixamorigRightHand'),L=c.obj.getObjectByName('mixamorigLeftHand');if(!R||!L)return;c.obj.updateMatrixWorld(true);
     R.getWorldPosition(_hR);L.getWorldPosition(_hL);const top=_hR.y>=_hL.y?_hR:_hL,low=top===_hR?_hL:_hR;_ax.subVectors(low,top);if(_ax.lengthSq()<1e-6)return;_ax.normalize();
     root.updateMatrixWorld(true);const inv=root.matrixWorld.clone().invert();const p=top.clone().addScaledVector(_ax,-.1).applyMatrix4(inv);
-    const a2=_ax.clone().transformDirection(inv);sv.position.copy(p);sv.quaternion.setFromUnitVectors(_upX,a2)}
+    const a2=_ax.clone().transformDirection(inv);sv.position.copy(p);
+    // 05/12/2026 (anh Thắng: "cầm xẻng đào đất đúng hướng xẻng"): ngoài trục cán, xoay lòng lưỡi xẻng (mặt +Z) quay lên trời và về phía người đào,
+    // không để lưỡi nghiêng ngang tuỳ ý
+    _bk.set(0,0,-1).applyQuaternion(c.obj.getWorldQuaternion(_cq));_fz.set(0,1,0).addScaledVector(_bk,.6);_fz.addScaledVector(_ax,-_fz.dot(_ax));
+    if(_fz.lengthSq()<1e-6){sv.quaternion.setFromUnitVectors(_upX,a2);return}_fz.normalize().transformDirection(inv);_fx.crossVectors(a2,_fz).normalize();_fz.crossVectors(_fx,a2);
+    _mb.makeBasis(_fx,a2,_fz);sv.quaternion.setFromRotationMatrix(_mb)}
+  const _bk=new THREE.Vector3(),_fz=new THREE.Vector3(),_fx=new THREE.Vector3(),_cq=new THREE.Quaternion(),_mb=new THREE.Matrix4();
   function daoHam(act){const [ax,ay]=PH.A1.coordinates;const ex=ax+130,ey=ay-40;const z=hAt(ex,ey);const C=B(ex,ey,z);const dir=new THREE.Vector3(-130,0,40).normalize();
     // --- cửa hầm ngoài sườn đồi (cảnh nền) ---
     const g=new THREE.Group();g.position.copy(C);g.rotation.y=Math.atan2(dir.x,dir.z);scene.add(g);extra.push(g);
@@ -326,8 +332,8 @@ export async function startDirector(A){
       const bx=rx+(sx-rx)*.32,bz=rz+(sz-rz)*.32,by=hAt(bx,-bz);const dl=i*.12;
       actors.push({obj:c.obj,update(t){const on=t>=act.t0;c.obj.visible=on;if(!on){if(i===0){flag.position.copy(flagHome.p);flag.scale.setScalar(1);flag.rotation.set(0,0,0)}return}
         const u=t-act.t0-dl;let x,y,z,face;
-        if(u<T_RUN){const k=clamp(u/T_RUN,0,1);x=lerp(sx,bx,k);z=lerp(sz,bz,k);y=lerp(sy,by,k);face=Math.atan2(bx-sx,bz-sz);c.pose('ChayToi_TaiCho',t*1.2+i*.3)}
-        else if(u<T_UP){const k=ease(clamp((u-T_RUN)/(T_UP-T_RUN),0,1));x=lerp(bx,rx,k);z=lerp(bz,rz,k);y=lerp(by,ry,k)+Math.sin(k*Math.PI)*.35;face=Math.atan2(rx-bx,rz-bz);c.pose('DiKhom_TaiCho',t*1.3+i*.3)}
+        if(u<T_RUN){const k=clamp(u/T_RUN,0,1);x=lerp(sx,bx,k);z=lerp(sz,bz,k);y=lerp(sy,by,k);face=Math.atan2(bx-sx,bz-sz);c.pose(role==='gac'?'ChayGiuong':'ChayToi_TaiCho',t*1.2+i*.3)}
+        else if(u<T_UP){const k=ease(clamp((u-T_RUN)/(T_UP-T_RUN),0,1));x=lerp(bx,rx,k);z=lerp(bz,rz,k);y=lerp(by,ry,k)+Math.sin(k*Math.PI)*.6;face=Math.atan2(rx-bx,rz-bz);c.pose('NhayLen',.05+.55*k,true)}   // bật nhảy lên nóc hầm (rifle jump)
         else{x=rx;z=rz;y=ry;face=role==='gac'?Math.atan2(dx,dz):Math.atan2(sx-rx,sz-rz);
           if(role==='co')c.pose('DungNgam',.3,true);else if(role==='do')c.pose(u<T_UPR+.6?'KeoVat':'DungNgam',u<T_UPR+.6?t*.8:.3,u>=T_UPR+.6);else c.pose(i%2?'DungBan':'DiCamSung_TaiCho',i%2?.3:t*.4+i,i%2===1)}
         c.obj.position.set(x,y,z);c.obj.rotation.y=face;
@@ -359,7 +365,7 @@ export async function startDirector(A){
         const d1=Math.hypot(br[0]-st[0],br[1]-st[1]),d2=Math.hypot(dst[0]-br[0],dst[1]-br[1]);let s=a*4.2,x,y,z;
         if(s<d1){const k=s/d1;x=lerp(st[0],br[0],k);y=lerp(st[1],br[1],k)}else{const k=Math.min(1,(s-d1)/d2);x=lerp(br[0],dst[0],k);y=lerp(br[1],dst[1],k)}
         const nx=s<d1?(br[0]-st[0]):(dst[0]-br[0]),ny=s<d1?(br[1]-st[1]):(dst[1]-br[1]);const ll=Math.hypot(nx,ny);x+=-ny/ll*side;y+=nx/ll*side;
-        z=hAt(x,y);const db=Math.hypot(x-br[0],y-br[1]);const jh=db<30?0:HAOG.at(x,y);if(db<30)z=Math.max(z,hAt(br[0],br[1])+4.6);c.obj.position.copy(B(x,y,z+jh));c.obj.rotation.y=Math.atan2(nx,-ny);if(jh>.02)c.pose('ChayToi_TaiCho',.35);else c.set(t*1.15+i*.2);if(i===2){grp.center.copy(c.obj.position);grp.heading=Math.atan2(nx,ny)}}})}}
+        z=hAt(x,y);const db=Math.hypot(x-br[0],y-br[1]);const jh=db<30?0:HAOG.at(x,y);if(db<30)z=Math.max(z,hAt(br[0],br[1])+4.6);c.obj.position.copy(B(x,y,z+jh));c.obj.rotation.y=Math.atan2(nx,-ny);if(jh>.02)c.pose('NhayLen',.08+.42*Math.min(1,jh/.75),true);else c.pose('ChayGiuong',t*1.15+i*.2);if(i===2){grp.center.copy(c.obj.position);grp.heading=Math.atan2(nx,ny)}}})}}
   // Sở Chỉ huy Mường Phăng: cán bộ tham mưu đứng bên bàn bản đồ
   // giao ban: Đại tướng đứng yên chỉ tay vào sa bàn, 5 cán bộ đứng quanh bàn lắng nghe (không cầm súng)
   function hqStaff(){A.hq.traverse(o=>{if(/DaiTuong/.test(o.name))o.visible=false});
