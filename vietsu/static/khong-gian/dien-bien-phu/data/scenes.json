@@ -9,7 +9,7 @@
     "1953-11-01",
     "1953-11-19"
    ],
-   "durationSec": 76,
+   "durationSec": 74,
    "layers": {
     "fortifications": 0,
     "vn": 0,
@@ -23,7 +23,7 @@
    "shots": [
     {
      "id": "mo_dau_cao",
-     "dur": 16.37,
+     "dur": 13.0,
      "target": [
       -700,
       -650
@@ -37,33 +37,12 @@
      "blend": 0,
      "cut": true,
      "fov": 40,
-     "dist2": 11000,
-     "el2": 38,
-     "v2": "C01_S01"
-    },
-    {
-     "id": "nui_cao_phia_dong",
-     "dur": 12.86,
-     "target": [
-      2600,
-      -900
-     ],
-     "tz": 0,
-     "az": 250,
-     "el": 18,
-     "dist": 2400,
-     "daz": 25,
-     "high": true,
-     "blend": 3,
-     "cut": false,
-     "fov": 40,
-     "dist2": 1700,
-     "el2": 14,
-     "v2": "C01_S02"
+     "dist2": 9000,
+     "el2": 34
     },
     {
      "id": "song_nam_rom",
-     "dur": 14.03,
+     "dur": 5.5,
      "target": [
       -560,
       -1600
@@ -76,12 +55,29 @@
      "high": false,
      "blend": 0,
      "cut": true,
+     "fov": 45
+    },
+    {
+     "id": "ban_lang_suon_nui",
+     "dur": 3.9,
+     "target": [
+      -3600,
+      1560
+     ],
+     "tz": 32,
+     "az": 120,
+     "el": 13,
+     "dist": 200,
+     "daz": 12,
+     "high": false,
+     "blend": 0,
+     "cut": true,
      "fov": 45,
-     "v2": "C01_S03"
+     "dist2": 130
     },
     {
      "id": "ban_tem",
-     "dur": 15.2,
+     "dur": 5.2,
      "target": [
       -150,
       -2522
@@ -95,12 +91,11 @@
      "blend": 0,
      "cut": true,
      "fov": 45,
-     "dist2": 150,
-     "v2": "C01_S04"
+     "dist2": 150
     },
     {
      "id": "muong_thanh_plain",
-     "dur": 17.54,
+     "dur": 19.6,
      "target": [
       -700,
       -500
@@ -115,8 +110,63 @@
      "cut": false,
      "fov": 40,
      "dist2": 5200,
-     "el2": 42,
-     "v2": "C01_S05"
+     "el2": 42
+    },
+    {
+     "id": "san_bay_muong_thanh",
+     "dur": 8.95,
+     "target": [
+      -1510,
+      -120
+     ],
+     "tz": 0,
+     "az": 120,
+     "el": 22,
+     "dist": 1900,
+     "daz": 20,
+     "high": false,
+     "blend": 0,
+     "cut": true,
+     "fov": 40,
+     "dist2": 1400
+    },
+    {
+     "id": "nui_cao_phia_dong",
+     "dur": 9.05,
+     "target": [
+      2600,
+      -900
+     ],
+     "tz": 0,
+     "az": 250,
+     "el": 18,
+     "dist": 2400,
+     "daz": 25,
+     "high": true,
+     "blend": 0,
+     "cut": true,
+     "fov": 40,
+     "dist2": 1700,
+     "el2": 14
+    },
+    {
+     "id": "ket_cao",
+     "dur": 8.8,
+     "target": [
+      -700,
+      -650
+     ],
+     "tz": 0,
+     "az": 200,
+     "el": 40,
+     "dist": 7000,
+     "daz": 12,
+     "high": true,
+     "blend": 3,
+     "cut": false,
+     "fov": 40,
+     "dist2": 14000,
+     "el2": 52
     }
    ],
    "env": [
@@ -137,35 +187,35 @@
    ],
    "lines": [
     {
-     "t": 1.88,
+     "t": 0.1,
      "text": "Giữa đại ngàn Tây Bắc, nơi những dãy núi nối tiếp nhau đến tận chân trời, có một thung lũng rộng lớn nằm lọt giữa bốn bề núi cao."
     },
     {
-     "t": 12.16,
+     "t": 10.13,
      "text": "Đó là Điện Biên Phủ."
     },
     {
-     "t": 15.16,
+     "t": 13.13,
      "text": "Dưới làn sương mỏng, dòng Nậm Rốm lặng lẽ chảy qua cánh đồng Mường Thanh. Những bản làng nép mình bên sườn núi. Cuộc sống của đồng bào các dân tộc vẫn tiếp diễn giữa một miền biên viễn xa xôi."
     },
     {
-     "t": 29.78,
+     "t": 27.75,
      "text": "Ít ai có thể hình dung rằng, chỉ ít tháng sau, chính vùng đất này sẽ trở thành tâm điểm của một cuộc đối đầu làm rung chuyển lịch sử."
     },
     {
-     "t": 39.56,
+     "t": 37.53,
      "text": "Tại đây, hai lực lượng với những điều kiện chiến tranh vô cùng khác biệt sẽ bước vào một trận quyết chiến chiến lược."
     },
     {
-     "t": 49.21,
+     "t": 47.18,
      "text": "Một bên là quân đội viễn chinh Pháp, với máy bay, đại bác, xe tăng và hệ thống phòng ngự kiên cố."
     },
     {
-     "t": 58.17,
+     "t": 56.14,
      "text": "Bên kia là quân đội của một dân tộc đã trải qua gần chín năm trường kỳ kháng chiến, mang theo khát vọng cháy bỏng về độc lập, tự do."
     },
     {
-     "t": 67.2,
+     "t": 65.17,
      "text": "Và Điện Biên Phủ... sắp trở thành nơi thử thách ý chí của cả một dân tộc."
     }
    ],
@@ -181,7 +231,7 @@
     ]
    ],
    "seeing": "Lòng chảo Mường Thanh trước chiến dịch: sông Nậm Rốm, ruộng, bản nhà sàn. Công sự chưa xuất hiện.",
-   "voice": "audio/voice/C01.mp3"
+   "voice": "audio/voice/C01.mp3?v=20261205b"
   },
   {
    "id": "C02",
@@ -468,7 +518,7 @@
     ]
    ],
    "seeing": "Máy bay thả dù xuống thung lũng (tượng trưng, không phải quân số thực); công sự Pháp dựng dần từ khu trung tâm ra; ba phân khu.",
-   "voice": "audio/voice/C02.mp3"
+   "voice": "audio/voice/C02.mp3?v=20261205b"
   },
   {
    "id": "C03",
@@ -639,7 +689,7 @@
     ]
    ],
    "seeing": "Lán Sở Chỉ huy giữa rừng, sa bàn thu nhỏ của lòng chảo.",
-   "voice": "audio/voice/C03.mp3"
+   "voice": "audio/voice/C03.mp3?v=20261205b"
   },
   {
    "id": "C04",
@@ -649,7 +699,7 @@
     "1954-02-01",
     "1954-03-12"
    ],
-   "durationSec": 157,
+   "durationSec": 159,
    "layers": {
     "fortifications": 1,
     "vn": 1,
@@ -712,7 +762,7 @@
     },
     {
      "id": "keo_phao_can",
-     "dur": 18.7,
+     "dur": 20.73,
      "target": "keo_phao",
      "tz": 0,
      "az": 30,
@@ -808,7 +858,7 @@
      "fog": 1.0
     },
     {
-     "t": 131.37,
+     "t": 133.4,
      "tod": "chieu"
     }
    ],
@@ -854,75 +904,75 @@
      "text": "Và trên những sườn núi dựng đứng, một cuộc hành quân khác còn gian khổ hơn đang diễn ra."
     },
     {
-     "t": 68.25,
+     "t": 70.28,
      "text": "Kéo pháo vào trận địa."
     },
     {
-     "t": 70.47,
+     "t": 72.5,
      "text": "Những khẩu pháo nặng hàng tấn phải vượt qua đèo cao, vực sâu và những con đường được mở giữa núi rừng."
     },
     {
-     "t": 77.84,
+     "t": 79.87,
      "text": "Từng sợi dây được căng hết sức."
     },
     {
-     "t": 80.07,
+     "t": 82.1,
      "text": "Từng bước chân bám chặt vào đất đá."
     },
     {
-     "t": 82.44,
+     "t": 84.47,
      "text": "Người phía trước kéo. Người phía sau giữ. Cả tập thể cùng dồn sức để đưa khẩu pháo tiến lên từng mét."
     },
     {
-     "t": 89.83,
+     "t": 91.86,
      "text": "Có những thời điểm, chỉ một sơ suất cũng có thể đẩy khẩu pháo cùng những người lính xuống vực sâu."
     },
     {
-     "t": 96.22,
+     "t": 98.25,
      "text": "Nhưng không ai buông tay."
     },
     {
-     "t": 98.27,
+     "t": 100.3,
      "text": "Bởi tất cả đều hiểu rằng, mỗi khẩu pháo đến được trận địa sẽ góp thêm một phần sức mạnh cho trận quyết chiến đang tới gần."
     },
     {
-     "t": 106.74,
+     "t": 108.77,
      "text": "Và rồi, khi phương châm tác chiến thay đổi, những khẩu pháo đã đưa vào lại phải được kéo ra để bố trí cho phương án mới."
     },
     {
-     "t": 115.4,
+     "t": 117.43,
      "text": "Công sức tưởng như phải làm lại từ đầu."
     },
     {
-     "t": 117.98,
+     "t": 120.01,
      "text": "Nhưng mệnh lệnh được chấp hành."
     },
     {
-     "t": 120.1,
+     "t": 122.13,
      "text": "Và những người lính lại tiếp tục kéo pháo."
     },
     {
-     "t": 124.08,
+     "t": 126.11,
      "text": "Ngày qua ngày, các trận địa được đào sâu vào lòng núi, che giấu dưới cây rừng."
     },
     {
-     "t": 130.2,
+     "t": 132.23,
      "text": "Những khẩu pháo từng vượt hàng trăm khúc cua và dốc núi giờ đây đã có vị trí chiến đấu."
     },
     {
-     "t": 136.59,
+     "t": 138.62,
      "text": "Bên dưới, quân Pháp vẫn tin tưởng vào sức mạnh của hệ thống phòng ngự."
     },
     {
-     "t": 141.27,
+     "t": 143.3,
      "text": "Nhưng từ trên những đỉnh núi, một thế trận hoàn toàn khác đang dần hình thành."
     },
     {
-     "t": 146.48,
+     "t": 148.51,
      "text": "Một thế trận được xây dựng không chỉ bằng vũ khí."
     },
     {
-     "t": 149.67,
+     "t": 151.7,
      "text": "Mà bằng sức người, sức dân và ý chí quyết thắng của cả dân tộc Việt Nam."
     }
    ],
@@ -935,16 +985,16 @@
     },
     {
      "do": "keophao_reverse",
-     "t0": 100.74,
-     "t1": 134.74
+     "t0": 102.77,
+     "t1": 136.77
     },
     {
      "do": "phao_nghi"
     },
     {
      "do": "trench",
-     "t0": 124.08,
-     "t1": 156.97,
+     "t0": 126.11,
+     "t1": 159.0,
      "s0": 0,
      "s1": 0.3
     }
@@ -960,7 +1010,7 @@
     ]
    ],
    "seeing": "Đoàn xe đạp thồ trên đường núi, tổ kéo pháo bằng dây, pháo thủ nghỉ ở trận địa ngụy trang, hào bắt đầu tiến xuống.",
-   "voice": "audio/voice/C04.mp3"
+   "voice": "audio/voice/C04.mp3?v=20261205b"
   },
   {
    "id": "C05",
@@ -1288,7 +1338,7 @@
     ]
    ],
    "seeing": "Pháo kích và các mũi tiến công vào Him Lam, Độc Lập, Bản Kéo; màu cứ điểm đổi theo data/events.json.",
-   "voice": "audio/voice/C05.mp3"
+   "voice": "audio/voice/C05.mp3?v=20261205b"
   },
   {
    "id": "C06",
@@ -1586,7 +1636,7 @@
     ]
    ],
    "seeing": "Các mũi tiến công lên dãy đồi phía Đông (E1, D1, C1, A1) trong mưa; trạng thái \"giằng co\" là gộp.",
-   "voice": "audio/voice/C06.mp3"
+   "voice": "audio/voice/C06.mp3?v=20261205b"
   },
   {
    "id": "C06b",
@@ -1762,7 +1812,7 @@
     ]
    ],
    "seeing": "Bộ đội trong một đoạn giao thông hào ban đêm: nghỉ, nạp đạn, quan sát. Đoạn hào dựng minh họa.",
-   "voice": "audio/voice/C06b.mp3"
+   "voice": "audio/voice/C06b.mp3?v=20261205b"
   },
   {
    "id": "C07",
@@ -1931,7 +1981,7 @@
     ]
    ],
    "seeing": "Hệ thống hào bao vây mọc dần; máy bay tiếp tế thả dù hàng; vùng kiểm soát của quân Pháp thu hẹp (tượng trưng).",
-   "voice": "audio/voice/C07.mp3"
+   "voice": "audio/voice/C07.mp3?v=20261205b"
   },
   {
    "id": "C08",
@@ -2276,7 +2326,7 @@
     ]
    ],
    "seeing": "Đồi A1 trước vụ nổ (lính Pháp, công sự), mặt cắt đường hầm minh họa, vụ nổ và hố lớn sau đó.",
-   "voice": "audio/voice/C08.mp3"
+   "voice": "audio/voice/C08.mp3?v=20261205b"
   },
   {
    "id": "C09",
@@ -2547,7 +2597,7 @@
     ]
    ],
    "seeing": "Bộ đội vượt cầu Mường Thanh, tiến vào hầm Sở chỉ huy; tù binh; cờ \"Quyết chiến Quyết thắng\".",
-   "voice": "audio/voice/C09.mp3"
+   "voice": "audio/voice/C09.mp3?v=20261205b"
   },
   {
    "id": "C10",
@@ -2827,7 +2877,7 @@
     ]
    ],
    "seeing": "Toàn cảnh ba đợt tiến công trên sa bàn; kết thúc.",
-   "voice": "audio/voice/C10.mp3"
+   "voice": "audio/voice/C10.mp3?v=20261205b"
   }
  ],
  "version": "V2.0 + bản thu lời dẫn (20/11/2026)"

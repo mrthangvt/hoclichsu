@@ -33,6 +33,12 @@ vl.objects.active = A1
 with bpy.context.temp_override(active_object=A1, object=A1, selected_objects=[A1]):
     bpy.ops.object.mode_set(mode='EDIT')
     for eb in A1.data.edit_bones: eb.inherit_scale = 'NONE'
+    # đuôi xương tay chân = đầu xương con (glTF không lưu đuôi xương, trình nhập đoán sai với khung Mixamo → kéo dài sai, cẳng tay thành dải)
+    E1 = A1.data.edit_bones
+    for a_, b_ in (('Arm', 'ForeArm'), ('ForeArm', 'Hand'), ('UpLeg', 'Leg'), ('Leg', 'Foot')):
+        for s_ in ('Left', 'Right'):
+            x, y = E1.get('mixamorig:' + s_ + a_), E1.get('mixamorig:' + s_ + b_)
+            if x and y and (y.head - x.head).length > 1e-4: x.tail = y.head.copy()
     bpy.ops.object.mode_set(mode='OBJECT')
 
 inv1 = A1.matrix_world.inverted()
@@ -50,6 +56,8 @@ for r in goc:
         rest = b.matrix_local
         y = rest.to_3x3().col[1].normalized()
         R = y.rotation_difference(d.normalized()).to_matrix() @ rest.to_3x3()
+        # ngón tay: giữ hướng MPFB (đã co sẵn thành tư thế nắm ở bước hoàn thiện) — chỉ dời đầu khớp về khung cũ
+        if 'Hand' in b.name and b.name[-1] in '123': R = rest.to_3x3()
         # chỉ kéo dài xương tay chân; đầu, cổ, thân, bàn tay, bàn chân giữ nguyên tỉ lệ MPFB
         s = d.length / b.length if any(k in b.name for k in ('UpLeg', 'Leg', 'Arm', 'ForeArm')) and 'Toe' not in b.name else 1.0
         A1.pose.bones[b.name].matrix = Matrix.Translation(oh) @ (R @ Matrix.Diagonal((1, s, 1))).to_4x4()
@@ -80,7 +88,10 @@ def anh_cua(m):
     for nd in m.node_tree.nodes:
         if nd.type == 'TEX_IMAGE' and nd.image: return nd.image
     return None
-mats = list(N.data.materials); n = len(mats); C = 4 if n > 9 else 3; T = 512; AT = np.zeros((C * T, C * T, 4), np.uint8)
+mats = list(N.data.materials); n = len(mats); C = 4 if n > 9 else 3; T = 512
+# một vật liệu (nhân vật gắn xương Mixamo đã có sẵn ảnh ghép): giữ nguyên ảnh, thu về 2048
+if n == 1: C, T = 1, 2048
+AT = np.zeros((C * T, C * T, 4), np.uint8)
 for i, m in enumerate(mats):
     im = anh_cua(m)
     if im:
@@ -91,7 +102,7 @@ for i, m in enumerate(mats):
     t = np.array(Image.fromarray(a8, 'RGBA').resize((T, T), Image.LANCZOS))
     if not any(k in (m.name if m else '') for k in ('eyebrow', 'eyelash', 'short', 'hair')): t[..., 3] = 255
     r, c = divmod(i, C); AT[r * T:(r + 1) * T, c * T:(c + 1) * T] = t
-uvl = N.data.uv_layers.active.data; e = 4 / T
+uvl = N.data.uv_layers.active.data; e = 4 / T if C > 1 else 0.0
 for po in N.data.polygons:
     r, c = divmod(po.material_index, C)
     for li in po.loop_indices:
@@ -108,7 +119,12 @@ for po in N.data.polygons: po.material_index = 0
 
 # gộp nhóm đỉnh
 ten0 = {b.name for b in A0.data.bones}
+import os
+# TAY_CUNG=1 (nhân vật Mixamo 5 ngón): mọi ngón gộp vào bàn tay — khung cũ chỉ có ngón trỏ, động tác cũ gập ngón trỏ
+# kéo cả ba ngón gộp theo thành dải dị dạng (kéo pháo, đào hầm — anh Thắng 05/12/2026); bàn tay giữ dáng nắm sẵn
+TAY_CUNG = os.environ.get('TAY_CUNG') == '1'
 def dich(n):
+    if TAY_CUNG and 'Hand' in n and n.rstrip('1234')[-4:] != 'Hand': return n.split('Hand')[0] + 'Hand'
     if n in ten0: return n
     for k in ('Middle', 'Ring', 'Pinky'):
         if k in n: return n.replace(k, 'Index')
