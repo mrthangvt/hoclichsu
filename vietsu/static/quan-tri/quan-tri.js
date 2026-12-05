@@ -303,6 +303,9 @@ async function trangMenu(v){
   await taiVa();
   const cfg=await api('/api/site-config');
   const tc=((VA['cai-dat']||{})['trang-chu'])||{};
+  const mxh=((VA['cai-dat']||{})['mang-xa-hoi'])||{};
+  const kenh=[['fanpage','Fanpage Facebook','https://www.facebook.com/…'],['group','Group Facebook','https://www.facebook.com/groups/…'],['tiktok','TikTok','https://www.tiktok.com/@…'],['youtube','YouTube','https://www.youtube.com/@…']];
+  const laQT=QT.toi().vai_tro==='quan-tri';
   const luu=((VA.menu||{}).chinh||{}).muc||[];
   let muc=luu.length?luu.map(m=>({...m})):[];
   for(const [id] of MUC_MENU)if(!muc.find(m=>m.id===id))muc.push({id,nhan:'',an:false});
@@ -322,7 +325,18 @@ async function trangMenu(v){
     '<div class="hai-cot"><label>Tiêu đề khung<input name="app_tieu_de" maxlength="80" value="'+esc(tc.app_tieu_de||'')+'" placeholder="Học Lịch Sử trên điện thoại"></label>'+
     '<label>Mô tả ngắn<input name="app_mo_ta" maxlength="200" value="'+esc(tc.app_mo_ta||'')+'" placeholder="Khám phá dòng thời gian, nhân vật và học liệu mọi lúc"></label></div>'+
     '<label>Hướng dẫn cài đặt (mỗi dòng một bước; để trống = hướng dẫn mặc định cho iPhone và Android)<textarea name="app_huong_dan" rows="5" maxlength="3000">'+esc(tc.app_huong_dan||'')+'</textarea></label>'+
-    '<div class="thanh-luu"><button class="nut chinh" type="submit">Lưu cột trái</button></div></form>';
+    '<div class="thanh-luu"><button class="nut chinh" type="submit">Lưu cột trái</button></div></form>'+
+    (laQT?'<form class="the bieu-mau" id="bmMXH"><h3>Menu bên phải · Mạng xã hội</h3><p class="goi-y">Nhập đường dẫn HTTPS của các kênh chính thức. Để trống hoặc xóa link để ẩn nút tương ứng. Website cập nhật khi tải lại, không cần dựng lại.</p>'+
+      kenh.map(([k,t,p])=>'<label>'+esc(t)+'<input type="url" name="'+k+'" maxlength="1000" value="'+esc(mxh[k]||'')+'" placeholder="'+esc(p)+'"></label>').join('')+
+      '<div class="thanh-luu"><button class="nut chinh" type="submit">Lưu mạng xã hội</button><a class="nut" href="/" target="_blank" rel="noopener noreferrer">Xem website</a></div></form>':'');
+  if(laQT)$('#bmMXH').onsubmit=async e=>{
+    e.preventDefault();const f=e.target,b=f.querySelector('button[type="submit"]');b.disabled=true;
+    try{const du=Object.fromEntries(kenh.map(([k])=>[k,f.elements[k].value.trim()]));
+      const r=await api('/api/v6/noi-dung/cai-dat/mang-xa-hoi',{method:'PUT',body:{du_lieu:du}});
+      const da=r.du_lieu||{};for(const [k] of kenh)f.elements[k].value=da[k]||'';
+      bao('Đã lưu — tải lại website để xem nút mới.');
+    }catch(err){bao(err.message,true);}finally{b.disabled=false;}
+  };
   $('#bmCot').onsubmit=async e=>{e.preventDefault();const f=e.target;
     const du={quote_bat:f.quote_bat.checked,quote:f.quote.value,app_bat:f.app_bat.checked,app_tieu_de:f.app_tieu_de.value,app_mo_ta:f.app_mo_ta.value,app_huong_dan:f.app_huong_dan.value};
     try{await api('/api/v6/noi-dung/cai-dat/trang-chu',{method:'PUT',body:{du_lieu:du}});bao('Đã lưu — trang chính áp dụng ngay.');}catch(err){bao(err.message,true);}};

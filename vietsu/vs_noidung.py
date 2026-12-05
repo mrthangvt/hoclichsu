@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import json
 import re
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import JSONResponse
@@ -48,6 +49,39 @@ def init_noi_dung() -> None:
         """)
 
 
+MXH_HOST = {
+    "fanpage": {"facebook.com", "www.facebook.com", "m.facebook.com", "fb.com", "www.fb.com"},
+    "group": {"facebook.com", "www.facebook.com", "m.facebook.com", "fb.com", "www.fb.com"},
+    "tiktok": {"tiktok.com", "www.tiktok.com", "m.tiktok.com", "vm.tiktok.com", "vt.tiktok.com"},
+    "youtube": {"youtube.com", "www.youtube.com", "m.youtube.com", "youtu.be"},
+}
+MXH_TEN = {"fanpage": "Fanpage Facebook", "group": "Group Facebook", "tiktok": "TikTok", "youtube": "YouTube"}
+
+
+def _chuan_mxh(du_lieu: dict) -> dict:
+    if set(du_lieu) - MXH_HOST.keys():
+        raise HTTPException(422, "Kênh mạng xã hội không hợp lệ.")
+    ra = {}
+    for k, hosts in MXH_HOST.items():
+        v = du_lieu.get(k, "")
+        if not isinstance(v, str):
+            raise HTTPException(422, f"Đường dẫn {MXH_TEN[k]} phải là văn bản.")
+        v = v.strip()
+        if not v:
+            continue
+        try:
+            if len(v) > 1000 or any(c.isspace() or ord(c) < 32 or c in '\\<>"' for c in v):
+                raise ValueError()
+            u = urlsplit(v)
+            if (u.scheme != "https" or u.hostname not in hosts or u.username is not None
+                    or u.password is not None or u.port not in (None, 443) or not u.path.strip("/")):
+                raise ValueError()
+        except ValueError:
+            raise HTTPException(422, f"Đường dẫn {MXH_TEN[k]} phải là URL HTTPS đúng nền tảng và dẫn tới trang/kênh cụ thể.")
+        ra[k] = v
+    return ra
+
+
 def _chuan(loai: str, du_lieu: dict, ma: str = "") -> dict:
     if loai == "cai-dat" and ma == "trang-chu":
         # Câu trích dẫn ở cột trái và khung "Học Lịch Sử trên điện thoại" (+ hướng dẫn cài đặt).
@@ -59,6 +93,8 @@ def _chuan(loai: str, du_lieu: dict, ma: str = "") -> dict:
             if v:
                 ra[k] = v
         return ra
+    if loai == "cai-dat" and ma == "mang-xa-hoi":
+        return _chuan_mxh(du_lieu)
     if loai == "cai-dat" and ma != "tro-ly":
         raise HTTPException(404, "Không có mục cài đặt này.")
     if loai == "cai-dat":
@@ -172,6 +208,8 @@ def lich_su(loai: str, ma: str, request: Request):
 def luu(loai: str, ma: str, item: NoiDungIn, request: Request):
     tk = can_vai_tro(request, *VAI_TRO_SUA)
     _kiem(loai, ma)
+    if loai == "cai-dat" and ma == "mang-xa-hoi":
+        can_vai_tro(request, "quan-tri")
     du_lieu = _chuan(loai, item.du_lieu, ma)
     s = json.dumps(du_lieu, ensure_ascii=False)
     if len(s) > 400_000:
@@ -195,6 +233,8 @@ def luu(loai: str, ma: str, item: NoiDungIn, request: Request):
 def khoi_phuc(loai: str, ma: str, request: Request):
     tk = can_vai_tro(request, *VAI_TRO_SUA)
     _kiem(loai, ma)
+    if loai == "cai-dat" and ma == "mang-xa-hoi":
+        can_vai_tro(request, "quan-tri")
     with db() as con:
         con.execute("DELETE FROM noi_dung WHERE loai=? AND ma=?", (loai, ma))
         con.execute("INSERT INTO noi_dung_lich_su (loai, ma, du_lieu, hanh_dong, sua_boi, sua_luc) VALUES (?,?,?,?,?,?)",
