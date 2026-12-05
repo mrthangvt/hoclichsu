@@ -459,7 +459,8 @@ function makeChar(kind,clip,opt={}){const S=SRC[kind];const root=SkeletonUtils.c
   const fixGun=c=>{if(!gunN)return;const C=GF.Q[c]||(kind==='bodoi'?GF.Q.DungBan:null);gunN.quaternion.copy(g0.q);if(C)gunN.quaternion.multiply(C);gunN.scale.copy(g0.s).multiplyScalar(GF.s??GUN_S);
     _v.copy(GF.g).multiply(g0.s).applyQuaternion(g0.q);_w.copy(GF.g).multiply(gunN.scale).applyQuaternion(gunN.quaternion);gunN.position.copy(g0.p).add(_v).sub(_w)};
   const g=new THREE.Group();g.userData.kind=kind;g.add(root);root.scale.setScalar(S.s);
-  let HD=null;if(/^bodoi/.test(kind)&&!opt.noGun){const bn=n=>root.getObjectByName('mixamorig'+n);HD={R:bn('RightHand'),RI:bn('RightHandIndex1'),L:bn('LeftHand'),LI:bn('LeftHandIndex1'),LA:bn('LeftArm'),LF:bn('LeftForeArm'),gun:sungMAT()};
+  // 05/12/2026 (anh Thắng): lính Pháp cũng cầm tiểu liên MAT-49 (thay M16 sai niên đại) — cùng cách cầm hai tay như bộ đội
+  let HD=null;if(/^(bodoi|linhphap)/.test(kind)&&!opt.noGun){const bn=n=>root.getObjectByName('mixamorig'+n);HD={R:bn('RightHand'),RI:bn('RightHandIndex1'),L:bn('LeftHand'),LI:bn('LeftHandIndex1'),LA:bn('LeftArm'),LF:bn('LeftForeArm'),gun:sungMAT()};
     if(Object.values(HD).some(v=>!v))HD=null;else{g.add(HD.gun);if(gunN)gunN.traverse(o=>{if(o.isMesh)o.visible=false})}}
   if(HD){HD.qa=new THREE.Quaternion();HD.qf=new THREE.Quaternion();HD.ik=false}
   // mixer chỉ ghi lại xương khi giá trị động tác đổi → trả tay trái về dáng gốc trước khi tính động tác, tránh IK cộng dồn qua các khung hình
