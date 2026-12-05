@@ -11,12 +11,19 @@ const ngay=s=>{if(!s)return '';try{return new Date(s).toLocaleString('vi-VN',{da
 const nho=u=>u&&/^\/static\/uploads\/thu-vien\/.+\.webp$/.test(u)&&!/-480\.webp$/.test(u)?u.replace(/\.webp$/,'-480.webp'):u;
 
 /* ================= Danh sách bài viết ================= */
-QT.trang['bai-viet']=async(v)=>{
+QT.trang['bai-viet']=async(v,phanSau='')=>{
   const st=QT.trang['bai-viet'].st||(QT.trang['bai-viet'].st={tt:'',q:'',trang:0,cm:0});
-  const [ds,cms]=await Promise.all([api('/api/v6/bai-viet?trang_thai='+st.tt+'&q='+encodeURIComponent(st.q)+'&chuyen_muc='+st.cm+'&trang='+st.trang),api('/api/v6/chuyen-muc')]);
+  const m=phanSau.match(/^tac-gia\/(\d+)$/),tg=m?+m[1]:0;
+  if(st.tg!==tg){Object.assign(st,{tg,tt:'',q:'',trang:0,cm:0});}
+  const laQT=QT.toi().vai_tro==='quan-tri';
+  const [ds,cms,cfg]=await Promise.all([api('/api/v6/bai-viet?trang_thai='+st.tt+'&q='+encodeURIComponent(st.q)+'&chuyen_muc='+st.cm+'&trang='+st.trang+'&tac_gia='+tg),api('/api/v6/chuyen-muc'),laQT?api('/api/v6/noi-dung'):null]);
+  const c=(cfg&&cfg.noi_dung&&cfg.noi_dung['cai-dat']&&cfg.noi_dung['cai-dat']['bai-viet-su'])||{bo_cuc:'tap-chi',so:15};
+  const op=(val,ten,chon)=>'<option value="'+esc(val)+'"'+(String(val)===String(chon)?' selected':'')+'>'+esc(ten)+'</option>';
   const tong=Object.entries(ds.dem).filter(([k])=>k!=='thung-rac').reduce((a,[,n])=>a+n,0);
   const tab=(k,t,n)=>'<a href="#" data-tt="'+k+'" style="'+(st.tt===k?'font-weight:700;color:#000':'color:#66727a')+';text-decoration:none">'+t+' ('+(n||0)+')</a>';
-  v.innerHTML='<div class="cong-cu"><a class="nut chinh" href="#viet-bai">+ Viết bài mới</a>'+tab('','Tất cả',tong)+' · '+tab('xuat-ban','Đã xuất bản',ds.dem['xuat-ban'])+' · '+tab('nhap','Bản nháp',ds.dem.nhap)+' · '+tab('thung-rac','Thùng rác',ds.dem['thung-rac'])+'</div>'+
+  v.innerHTML=(tg?'<div class="the">Bài viết của tài khoản #'+tg+' · <a href="#bai-viet">Tất cả tác giả</a> · <a href="#tai-khoan">Quay lại thành viên</a></div>':'')+
+    (laQT?'<details class="the"><summary><b>Bố cục &amp; phân trang Bài viết sử ngoài website</b></summary><form class="bieu-mau" id="bvCauHinh" style="margin-top:12px"><div class="hai-cot"><label>Phong cách hiển thị<select name="bo_cuc">'+[['tap-chi','Tạp chí (hiện tại)'],['luoi','Lưới thẻ ảnh'],['dong-tin','Dòng tin (ảnh trái, chữ phải)']].map(([k,n])=>op(k,n,c.bo_cuc)).join('')+'</select></label><label>Số bài mặc định mỗi trang<select name="so">'+[10,15,19,20,30,50].map(n=>op(n,n+' bài',c.so)).join('')+'</select></label></div><p class="goi-y">Chỉ thay trang Bài viết sử. Người đọc có thể chọn số bài khác. Lưu và tải lại website để áp dụng.</p><div><button class="nut chinh" type="submit">Lưu bố cục</button></div></form></details>':'')+
+    '<div class="cong-cu"><a class="nut chinh" href="#viet-bai">+ Viết bài mới</a>'+tab('','Tất cả',tong)+' · '+tab('xuat-ban','Đã xuất bản',ds.dem['xuat-ban'])+' · '+tab('nhap','Bản nháp',ds.dem.nhap)+' · '+tab('thung-rac','Thùng rác',ds.dem['thung-rac'])+'</div>'+
     '<div class="cong-cu"><input type="search" id="timBai" placeholder="Tìm bài viết…" value="'+esc(st.q)+'"><select id="locCm"><option value="0">Mọi chuyên mục</option>'+cms.map(c=>'<option value="'+c.id+'"'+(st.cm===c.id?' selected':'')+'>'+esc(c.ten)+'</option>').join('')+'</select><span class="phu-dong">'+ds.tong+' bài</span></div>'+
     (ds.bai.length?'<table class="bang"><tr><th style="width:84px"></th><th>Tiêu đề</th><th class="an-nho">Chuyên mục</th><th class="an-nho">Tác giả</th><th>Ngày</th></tr>'+ds.bai.map(b=>
       '<tr><td>'+(b.anh_dai_dien?'<img src="'+esc(nho(b.anh_dai_dien))+'" alt="" style="width:72px;height:48px;object-fit:cover;border-radius:6px">':'<div style="width:72px;height:48px;border-radius:6px;background:#eee"></div>')+'</td>'+
@@ -26,7 +33,12 @@ QT.trang['bai-viet']=async(v)=>{
       '<td class="an-nho phu-dong">'+esc(b.chuyen_muc.join(', '))+'</td><td class="an-nho phu-dong">'+esc(b.tac_gia)+'</td><td class="phu-dong">'+(b.trang_thai==='xuat-ban'?'Đăng<br>'+esc(ngay(b.xuat_ban_luc)):'Sửa<br>'+esc(ngay(b.sua_luc)))+'</td></tr>').join('')+'</table>'
       :'<div class="the"><p class="phu-dong" style="margin:0">Chưa có bài viết nào.</p></div>')+
     (ds.tong>30?'<div class="trang"><button class="nut nho" id="bvTruoc"'+(st.trang?'':' disabled')+'>‹ Trước</button> Trang '+(st.trang+1)+'/'+Math.ceil(ds.tong/30)+' <button class="nut nho" id="bvSau"'+((st.trang+1)*30<ds.tong?'':' disabled')+'>Sau ›</button></div>':'');
-  const lai=()=>QT.trang['bai-viet'](v);
+  const lai=()=>QT.trang['bai-viet'](v,phanSau);
+  if(laQT)$('#bvCauHinh').onsubmit=async e=>{
+    e.preventDefault();const f=e.target,b=f.querySelector('button');b.disabled=true;
+    try{await api('/api/v6/noi-dung/cai-dat/bai-viet-su',{method:'PUT',body:{du_lieu:{bo_cuc:f.elements.bo_cuc.value,so:+f.elements.so.value}}});bao('Đã lưu bố cục — tải lại website để xem.');}
+    catch(err){bao(err.message,true);}finally{b.disabled=false;}
+  };
   $$('[data-tt]',v).forEach(a=>a.onclick=e=>{e.preventDefault();st.tt=a.dataset.tt;st.trang=0;lai();});
   let h;$('#timBai').oninput=e=>{clearTimeout(h);h=setTimeout(()=>{st.q=e.target.value;st.trang=0;lai().then(()=>{const i=$('#timBai');i.focus();i.setSelectionRange(i.value.length,i.value.length);});},350);};
   $('#locCm').onchange=e=>{st.cm=+e.target.value;st.trang=0;lai();};

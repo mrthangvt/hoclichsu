@@ -98,3 +98,23 @@ textarea{min-height:90px;resize:vertical;line-height:1.55}
 .tk-bang select{width:auto;min-width:118px}
 details.the summary{cursor:pointer}
 .tk-bang .tk-ngay{white-space:nowrap}
+
+/* Quản lý thành viên: toàn bộ chiều rộng phần quản trị, không cuộn ngang. */
+#vung.tk-rong{max-width:none;width:100%;box-sizing:border-box}
+.tk-rong .tk-cuon{overflow:visible}
+.tk-rong .tk-bang{table-layout:fixed}
+.tk-rong .tk-bang :is(th,td){padding:9px 7px;overflow-wrap:anywhere;white-space:normal;min-width:0}
+.tk-rong .tk-bang th:nth-child(1){width:4%}.tk-rong .tk-bang th:nth-child(2){width:22%}.tk-rong .tk-bang th:nth-child(3){width:11%}.tk-rong .tk-bang th:nth-child(4){width:13%}.tk-rong .tk-bang th:nth-child(5){width:9%}.tk-rong .tk-bang th:nth-child(6){width:10%}.tk-rong .tk-bang th:nth-child(7){width:9%}.tk-rong .tk-bang th:nth-child(8){width:12%}
+.tk-rong .tk-cap{white-space:normal;min-width:0;gap:5px}.tk-rong .tk-cap img{width:25px;height:25px}.tk-rong .tk-bang select{width:100%;min-width:0;padding:6px 3px}.tk-rong .tk-nut .nut{white-space:normal;max-width:100%;font-size:12px}
+.tk-rong .tk-bai a{font-weight:600}.tk-rong .tk-bang .phu-dong{font-size:12px}.tk-rong .trang{flex-wrap:wrap}.tk-rong .trang select{width:auto}
+@media(max-width:1250px){
+ .tk-rong .tk-bang,.tk-rong .tk-bang tbody{display:block;border:0;background:transparent}
+ .tk-rong .tk-bang thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tk-rong .tk-bang tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;border:1px solid var(--vien);border-radius:10px;margin:0 0 10px;padding:10px;background:white}
+ .tk-rong .tk-bang td{display:block!important;border:0;width:auto!important;padding:4px 0;text-align:left;min-width:0}
+ .tk-rong .tk-bang td[colspan]{grid-column:1/-1}
+ .tk-rong .tk-bang td:nth-child(2){grid-column:2}
+ .tk-rong .tk-bang td:nth-child(3)::before{content:"Vai trò"}.tk-rong .tk-bang td:nth-child(4)::before{content:"Cấp bậc"}.tk-rong .tk-bang td:nth-child(5)::before{content:"EXP"}.tk-rong .tk-bang td:nth-child(6)::before{content:"Bài viết"}.tk-rong .tk-bang td:nth-child(7)::before{content:"Đăng ký"}.tk-rong .tk-bang td:nth-child(8)::before{content:"Đăng nhập / học"}
+ .tk-rong .tk-bang td:nth-child(n+3)::before{display:block;color:var(--mo);font-size:11px;margin-bottom:3px}
+ .tk-rong .tk-bang .tk-nut{grid-column:1/-1;display:flex!important;gap:6px;flex-wrap:wrap}
+}

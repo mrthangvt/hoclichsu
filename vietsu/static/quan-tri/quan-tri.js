@@ -164,7 +164,7 @@ async function dieuHuong(){
   $('#thanhBen').classList.remove('mo');
   const h=decodeURIComponent(location.hash.slice(1))||'tong-quan';
   const [trang,...con]=h.split('/');
-  $('#vung').className=QT.rong&&QT.rong[trang]?'rong':'';
+  $('#vung').className=trang==='tai-khoan'?'tk-rong':QT.rong&&QT.rong[trang]?'rong':'';
   $$('#menuQT a').forEach(a=>a.classList.toggle('dang',a.dataset.m===(trang==='sua'?con[0]:trang==='viet-bai'&&con.length?'bai-viet':trang)));
   $('#tieuDe').textContent=TIEU_DE[trang]||QT.tieuDe[trang]||(LOAI[trang]&&LOAI[trang].ten)||(trang==='sua'&&LOAI[con[0]]?LOAI[con[0]].ten:'');
   const v=$('#vung');v.innerHTML='<p class="dang-tai">Đang tải…</p>';window.scrollTo(0,0);
@@ -360,21 +360,22 @@ async function trangMenu(v){
 /* ---------- Quản lý thành viên (V8.8) ----------
    Bộ lọc (tìm, vai trò, trạng thái, cấp bậc, tình trạng học), sắp xếp, số thứ tự, bộ đếm, cột EXP + cấp bậc.
    Lọc ngay trên trình duyệt; bộ lọc được giữ khi trang tải lại sau thao tác khóa/mở khóa. */
-const LOC_TK={q:'',vai:'',tt:'',cap:'',hoc:'',xep:'moi',trang:0};
-const TK_MOI_TRANG=50;
+const LOC_TK={q:'',vai:'',tt:'',cap:'',hoc:'',xep:'exp',trang:0,so:20};
 const boDau=t=>String(t||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d');
 const soVN=n=>Number(n||0).toLocaleString('vi-VN');
 async function trangTaiKhoan(v){
   if(TOI.vai_tro!=='quan-tri'){v.innerHTML='<p>Chỉ quản trị viên xem được mục này.</p>';return;}
-  const {tai_khoan:ds,cap:CAP}=await api('/api/v6/tai-khoan?kem=exp');
-  ds.forEach(t=>t._tim=boDau([t.ten,t.email,t.biet_danh].join(' ')));
-  const L=LOC_TK, dem=f=>ds.filter(f).length;
+  const L=LOC_TK;
+  const tai=()=>api('/api/v6/tai-khoan?kem=exp&'+Object.entries(L).map(([k,val])=>encodeURIComponent(k)+'='+encodeURIComponent(val)).join('&'));
+  const d0=await tai(),CAP=d0.cap,dem=d0.dem;
+  if(location.hash.split('/')[0]!=='#tai-khoan')return;
+  let lan=0;
   const o=(gt,ten,chon)=>'<option value="'+esc(gt)+'"'+(String(chon)===String(gt)?' selected':'')+'>'+esc(ten)+'</option>';
   const the=(so,nhan)=>'<div class="the"><div class="so">'+soVN(so)+'</div><div class="so-nhan">'+nhan+'</div></div>';
   v.innerHTML='<div class="luoi tk-luoi">'+
-      the(ds.length,'Tổng tài khoản')+the(dem(t=>t.vai_tro==='thanh-vien'),'Thành viên')+
-      the(dem(t=>t.vai_tro!=='thanh-vien'),'Quản trị &amp; biên tập')+the(dem(t=>t.exp>0),'Đã có EXP')+
-      the(dem(t=>t.trang_thai==='khoa'),'Đã khóa')+'</div>'+
+      the(dem.tong,'Tổng tài khoản')+the(dem.thanh_vien,'Thành viên')+
+      the(dem.quan_tri,'Quản trị &amp; biên tập')+the(dem.co_exp,'Đã có EXP')+
+      the(dem.khoa,'Đã khóa')+'</div>'+
     '<div class="the"><div class="cong-cu tk-loc">'+
       '<input type="search" id="tkTim" placeholder="Tìm tên, email, biệt danh…" value="'+esc(L.q)+'">'+
       '<select id="tkVai">'+o('','Mọi vai trò',L.vai)+Object.entries(TEN_VAI).map(([k,n])=>o(k,n,L.vai)).join('')+'</select>'+
@@ -382,10 +383,11 @@ async function trangTaiKhoan(v){
       '<select id="tkCap">'+o('','Mọi cấp bậc',L.cap)+CAP.map(c=>o(c.bac,c.bac+'. '+c.ten+' (từ '+soVN(c.exp)+' EXP)',L.cap)).join('')+'</select>'+
       '<select id="tkHoc">'+o('','Học: tất cả',L.hoc)+o('co','Đã có EXP',L.hoc)+o('chua','Chưa có EXP',L.hoc)+'</select>'+
       '<select id="tkXep">'+[['moi','Mới đăng ký trước'],['cu','Cũ nhất trước'],['exp','EXP cao → thấp'],['exp-','EXP thấp → cao'],['ten','Tên A → Z'],['vao','Đăng nhập gần nhất'],['hoc','Học gần nhất']].map(([k,n])=>o(k,'Xếp: '+n,L.xep)).join('')+'</select>'+
+      '<select id="tkSo" aria-label="Số tài khoản mỗi trang">'+[10,20,50,100].map(n=>o(n,n+' tài khoản/trang',L.so)).join('')+'</select>'+
       '<button class="nut nho" id="tkXoaLoc" type="button">Xóa bộ lọc</button></div>'+
       '<div class="tk-dem" id="tkDem"></div>'+
       '<div class="tk-cuon"><table class="bang tk-bang"><thead><tr><th class="tk-stt">STT</th><th>Người dùng</th><th>Vai trò</th><th>Cấp bậc</th><th class="tk-exp">EXP</th>'+
-      '<th class="an-nho">Đăng ký</th><th class="an-nho">Đăng nhập / học gần nhất</th><th></th></tr></thead><tbody id="tkThan"></tbody></table></div>'+
+      '<th>Bài viết</th><th class="an-nho">Đăng ký</th><th class="an-nho">Đăng nhập / học gần nhất</th><th></th></tr></thead><tbody id="tkThan"></tbody></table></div>'+
       '<div class="trang" id="tkTrang"></div></div>'+
     '<details class="the"><summary><b>Thêm tài khoản</b></summary><form class="bieu-mau" id="themTK" style="margin-top:12px"><div class="hai-cot"><label>Họ tên<input name="ten" required></label><label>Email<input name="email" type="email" required></label></div>'+
     '<div class="hai-cot"><label>Vai trò<select name="vai_tro"><option value="bien-tap">Biên tập — sửa nội dung</option><option value="quan-tri">Quản trị — thêm quản lý tài khoản</option><option value="thanh-vien">Thành viên — gửi bài (đợt 2)</option></select></label>'+
@@ -393,18 +395,15 @@ async function trangTaiKhoan(v){
     '<div><button class="nut chinh">Thêm tài khoản</button></div></form></details>';
 
   const ngay=s=>s?thoiGian(s):'Chưa', ngayNgan=s=>{if(!s)return '';const d=new Date(s);return isNaN(d)?s:d.toLocaleDateString('vi-VN');};
-  const XEP={moi:(a,b)=>b.id-a.id,cu:(a,b)=>a.id-b.id,exp:(a,b)=>b.exp-a.exp||a.id-b.id,'exp-':(a,b)=>a.exp-b.exp||a.id-b.id,
-    ten:(a,b)=>String(a.ten).localeCompare(String(b.ten),'vi'),vao:(a,b)=>String(b.dang_nhap_luc||'').localeCompare(String(a.dang_nhap_luc||'')),
-    hoc:(a,b)=>String(b.hoc_luc||'').localeCompare(String(a.hoc_luc||''))};
-  function ve(){
-    const q=boDau(L.q.trim());
-    const loc=ds.filter(t=>(!q||t._tim.includes(q))&&(!L.vai||t.vai_tro===L.vai)&&(!L.tt||t.trang_thai===L.tt)&&
-      (!L.cap||String(t.cap.bac)===String(L.cap))&&(!L.hoc||(L.hoc==='co'?t.exp>0:t.exp<=0))).sort(XEP[L.xep]||XEP.moi);
-    const soTrang=Math.max(1,Math.ceil(loc.length/TK_MOI_TRANG));if(L.trang>=soTrang)L.trang=soTrang-1;
-    const dau=L.trang*TK_MOI_TRANG, trang=loc.slice(dau,dau+TK_MOI_TRANG);
+  async function ve(d){
+    const yeuCau=++lan;
+    try{d=d||await tai();}catch(e){if(yeuCau===lan&&$('#tkDem'))$('#tkDem').textContent=e.message;return;}
+    if(yeuCau!==lan||!$('#tkThan'))return;
+    L.trang=d.trang;
+    const soTrang=d.so_trang,dau=L.trang*d.so,trang=d.tai_khoan;
     const coLoc=L.q.trim()||L.vai||L.tt||L.cap||L.hoc;
-    $('#tkDem').innerHTML=coLoc?'Tìm thấy <b>'+soVN(loc.length)+'</b> / '+soVN(ds.length)+' tài khoản theo bộ lọc':'Tổng cộng <b>'+soVN(ds.length)+'</b> tài khoản';
-    $('#tkXoaLoc').hidden=!coLoc;
+    $('#tkDem').textContent=(coLoc?'Tìm thấy '+soVN(d.tong)+' / '+soVN(d.dem.tong)+' tài khoản':'Tổng cộng '+soVN(d.tong)+' tài khoản')+(d.tong?' · '+soVN(dau+1)+'–'+soVN(dau+trang.length):'');
+    $('#tkXoaLoc').hidden=!coLoc&&L.xep==='exp';
     $('#tkThan').innerHTML=trang.length?trang.map((t,i)=>{
       const toi=t.id===TOI.id, khoa=t.trang_thai==='khoa';
       return '<tr'+(khoa?' class="tk-khoa"':'')+'><td class="tk-stt">'+(dau+i+1)+'</td>'+
@@ -415,24 +414,26 @@ async function trangTaiKhoan(v){
           '<div><b>'+esc(t.cap.ten||'—')+'</b><div class="phu-dong">Bậc '+t.cap.bac+'/'+CAP.length+'</div></div></div></td>'+
         '<td class="tk-exp"><b>'+soVN(t.exp)+'</b><div class="phu-dong">'+(t.so_viec?soVN(t.so_viec)+' việc đã học':'Chưa học')+'</div>'+
           (t.hang?'<div class="phu-dong" title="Hạng trên bảng xếp hạng">Hạng #'+t.hang+'</div>':t.an_ten&&t.exp>0?'<div class="phu-dong">Ẩn khỏi bảng xếp hạng</div>':'')+'</td>'+
+        '<td class="tk-bai"><a href="#bai-viet/tac-gia/'+t.id+'" title="Xem bài viết của '+esc(t.ten)+'"><b>'+soVN(Object.values(t.bai_viet||{}).reduce((a,n)=>a+n,0))+'</b> bài</a>'+
+          '<div class="phu-dong">'+soVN((t.bai_viet||{})['xuat-ban'])+' đăng · '+soVN((t.bai_viet||{}).nhap)+' nháp'+((t.bai_viet||{})['cho-duyet']?' · '+soVN(t.bai_viet['cho-duyet'])+' chờ duyệt':'')+'</div></td>'+
         '<td class="an-nho phu-dong tk-ngay">'+esc(ngayNgan(t.tao_luc))+'</td>'+
         '<td class="an-nho phu-dong tk-ngay" title="'+esc('Đăng nhập: '+ngay(t.dang_nhap_luc)+(t.hoc_luc?' · Học gần nhất: '+thoiGian(t.hoc_luc):''))+'">'+esc(t.dang_nhap_luc?ngayNgan(t.dang_nhap_luc):'Chưa')+(t.hoc_luc?'<div>Học: '+esc(ngayNgan(t.hoc_luc))+'</div>':'')+'</td>'+
         '<td class="tk-nut">'+(toi?'<span class="phu-dong">(anh/chị)</span>':
           '<button class="nut nho" data-khoa="'+t.id+'" data-tt="'+(khoa?'hoat-dong':'khoa')+'">'+(khoa?'Mở khóa':'Khóa')+'</button> <button class="nut nho" data-mk="'+t.id+'">Đặt lại mật khẩu</button>')+'</td></tr>';
-    }).join(''):'<tr><td colspan="8" class="phu-dong" style="text-align:center;padding:24px">Không có tài khoản nào khớp bộ lọc.</td></tr>';
-    $('#tkTrang').innerHTML=soTrang>1?'<button class="nut nho" id="tkTruoc"'+(L.trang?'':' disabled')+'>‹ Trước</button> Trang '+(L.trang+1)+'/'+soTrang+
-      ' <button class="nut nho" id="tkSau"'+(L.trang<soTrang-1?'':' disabled')+'>Sau ›</button>':'';
-    if(soTrang>1){$('#tkTruoc').onclick=()=>{L.trang--;ve();};$('#tkSau').onclick=()=>{L.trang++;ve();};}
+    }).join(''):'<tr><td colspan="9" class="phu-dong" style="text-align:center;padding:24px">Không có tài khoản nào khớp bộ lọc.</td></tr>';
+    $('#tkTrang').innerHTML='<button class="nut nho" id="tkTruoc"'+(L.trang?'':' disabled')+'>‹ Trước</button> <label>Trang <select id="tkChonTrang" aria-label="Chọn trang">'+Array.from({length:soTrang},(_,i)=>o(i,i+1,L.trang)).join('')+'</select> / '+soTrang+'</label> <button class="nut nho" id="tkSau"'+(L.trang<soTrang-1?'':' disabled')+'>Sau ›</button>';
+    $('#tkTruoc').onclick=()=>{L.trang--;ve();};$('#tkSau').onclick=()=>{L.trang++;ve();};
+    $('#tkChonTrang').onchange=e=>{L.trang=+e.target.value;ve();};
     $$('[data-vai]',v).forEach(s=>s.onchange=async()=>{try{await api('/api/v6/tai-khoan/'+s.dataset.vai,{method:'PUT',body:{vai_tro:s.value}});bao('Đã đổi vai trò.');dieuHuong();}catch(err){bao(err.message,true);dieuHuong();}});
     $$('[data-khoa]',v).forEach(b=>b.onclick=async()=>{try{await api('/api/v6/tai-khoan/'+b.dataset.khoa,{method:'PUT',body:{trang_thai:b.dataset.tt}});dieuHuong();}catch(err){bao(err.message,true);}});
     $$('[data-mk]',v).forEach(b=>b.onclick=async()=>{const mk=prompt('Mật khẩu mới cho tài khoản này (≥10 ký tự, chữ hoa, chữ thường, số):');if(!mk)return;
       try{await api('/api/v6/tai-khoan/'+b.dataset.mk,{method:'PUT',body:{mat_khau:mk}});bao('Đã đặt lại mật khẩu. Người dùng sẽ phải đăng nhập lại.');}catch(err){bao(err.message,true);}});
   }
   let hTim;$('#tkTim').oninput=e=>{clearTimeout(hTim);hTim=setTimeout(()=>{L.q=e.target.value;L.trang=0;ve();},200);};
-  [['#tkVai','vai'],['#tkTt','tt'],['#tkCap','cap'],['#tkHoc','hoc'],['#tkXep','xep']].forEach(([id,k])=>$(id).onchange=e=>{L[k]=e.target.value;L.trang=0;ve();});
-  $('#tkXoaLoc').onclick=()=>{Object.assign(L,{q:'',vai:'',tt:'',cap:'',hoc:'',trang:0});['#tkTim','#tkVai','#tkTt','#tkCap','#tkHoc'].forEach(id=>$(id).value='');ve();};
+  [['#tkVai','vai'],['#tkTt','tt'],['#tkCap','cap'],['#tkHoc','hoc'],['#tkXep','xep'],['#tkSo','so']].forEach(([id,k])=>$(id).onchange=e=>{L[k]=e.target.value;L.trang=0;ve();});
+  $('#tkXoaLoc').onclick=()=>{Object.assign(L,{q:'',vai:'',tt:'',cap:'',hoc:'',xep:'exp',trang:0});['#tkTim','#tkVai','#tkTt','#tkCap','#tkHoc'].forEach(id=>$(id).value='');$('#tkXep').value='exp';ve();};
   $('#themTK').onsubmit=async e=>{e.preventDefault();try{await api('/api/v6/tai-khoan',{method:'POST',body:Object.fromEntries(new FormData(e.target))});bao('Đã thêm tài khoản.');dieuHuong();}catch(err){bao(err.message,true);}};
-  ve();
+  ve(d0);
 }
 function trangDoiMK(v){
   v.innerHTML='<form class="the bieu-mau" id="mk" style="max-width:460px"><label>Mật khẩu hiện tại<input type="password" name="cu" required autocomplete="current-password"></label>'+

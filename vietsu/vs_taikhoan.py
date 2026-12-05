@@ -13,6 +13,7 @@ import hashlib
 import hmac
 import re
 import secrets
+import unicodedata
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, HTTPException, Request, Response
@@ -334,7 +335,8 @@ def doi_mat_khau(item: DoiMatKhauIn, request: Request):
 
 
 @router.get("/api/v6/tai-khoan")
-def ds_tai_khoan(request: Request, kem: str = ""):
+def ds_tai_khoan(request: Request, kem: str = "", q: str = "", vai: str = "", tt: str = "",
+                 cap: str = "", hoc: str = "", xep: str = "exp", trang: int = 0, so: int = 0):
     """Danh sách tài khoản cho quản trị. ?kem=exp (V8.8, trang Quản lý thành viên): trả về
     {"tai_khoan": [...], "cap": [...]} — mỗi tài khoản kèm EXP, cấp bậc, số việc đã học, lần học gần nhất,
     biệt danh, hạng trên bảng xếp hạng; "cap" là thang 10 cấp bậc để lọc. Chỉ đọc, không đổi dữ liệu."""
@@ -346,6 +348,9 @@ def ds_tai_khoan(request: Request, kem: str = ""):
         hoc = {r["tai_khoan_id"]: r for r in con.execute(
             "SELECT tai_khoan_id, SUM(exp) s, COUNT(*) n, MAX(luc) l FROM tien_do GROUP BY tai_khoan_id")}
         bd = {r["tai_khoan_id"]: r for r in con.execute("SELECT tai_khoan_id, an, biet_danh FROM xep_hang_cai_dat")}
+        bai = {}
+        for r in con.execute("SELECT tac_gia_id, trang_thai, COUNT(*) n FROM bai_viet WHERE tac_gia_id IS NOT NULL AND trang_thai<>'thung-rac' GROUP BY tac_gia_id, trang_thai"):
+            bai.setdefault(r["tac_gia_id"], {})[r["trang_thai"]] = r["n"]
     import vs_tien_do   # nhập muộn: vs_tien_do cũng nhập mô-đun này
     B = vs_tien_do.bang()
     vi_tri = vs_tien_do._xep_hang()["vi_tri"]
@@ -357,10 +362,35 @@ def ds_tai_khoan(request: Request, kem: str = ""):
         ds.append({**dict(r), "exp": exp, "so_viec": h["n"] if h else 0, "hoc_luc": h["l"] if h else None,
                    "cap": {"bac": cap["bac"], "ma": cap["ma"], "ten": cap["ten"], "anh": cap["anh"]},
                    "biet_danh": c["biet_danh"] if c else None, "an_ten": bool(c and c["an"]),
-                   "hang": vi_tri.get(r["id"])})
+                   "hang": vi_tri.get(r["id"]), "bai_viet": bai.get(r["id"], {})})
     cap_ds = [{"bac": i + 1, "ma": c["ma"], "ten": c["ten"], "exp": c["exp"], "anh": c.get("anh", "")}
               for i, c in enumerate(B.get("cap") or [])]
-    return JSONResponse({"tai_khoan": ds, "cap": cap_ds}, headers={"Cache-Control": "no-store"})
+    if not so:
+        return JSONResponse({"tai_khoan": ds, "cap": cap_ds}, headers={"Cache-Control": "no-store"})
+    # Tổng hợp EXP theo cơ sở dữ liệu hiện có, chỉ gửi một trang tài khoản về trình duyệt.
+    def bo_dau(s):
+        return "".join(c for c in unicodedata.normalize("NFD", str(s or "").lower().replace("đ", "d")) if not unicodedata.combining(c))
+    dem = {"tong": len(ds), "thanh_vien": sum(t["vai_tro"] == "thanh-vien" for t in ds),
+           "quan_tri": sum(t["vai_tro"] != "thanh-vien" for t in ds),
+           "co_exp": sum(t["exp"] > 0 for t in ds), "khoa": sum(t["trang_thai"] == "khoa" for t in ds)}
+    q = bo_dau(q.strip()[:200])
+    loc = [t for t in ds if (not q or q in bo_dau(" ".join(str(t.get(k) or "") for k in ("ten", "email", "biet_danh"))))
+           and (not vai or t["vai_tro"] == vai) and (not tt or t["trang_thai"] == tt)
+           and (not cap or str(t["cap"]["bac"]) == cap)
+           and (not hoc or (t["exp"] > 0 if hoc == "co" else t["exp"] <= 0))]
+    loc.sort(key=lambda t: t["id"])
+    xep_khoa = {"moi": (lambda t: -t["id"], False), "cu": (lambda t: t["id"], False),
+                "exp": (lambda t: -t["exp"], False), "exp-": (lambda t: t["exp"], False),
+                "ten": (lambda t: bo_dau(t["ten"]), False),
+                "vao": (lambda t: t["dang_nhap_luc"] or "", True), "hoc": (lambda t: t["hoc_luc"] or "", True)}
+    key, rev = xep_khoa.get(xep, xep_khoa["exp"])
+    loc.sort(key=key, reverse=rev)
+    so = so if so in (10, 20, 50, 100) else 20
+    so_trang = max(1, (len(loc) + so - 1) // so)
+    trang = min(max(0, trang), so_trang - 1)
+    return JSONResponse({"tai_khoan": loc[trang*so:(trang+1)*so], "cap": cap_ds, "dem": dem,
+                         "tong": len(loc), "trang": trang, "so": so, "so_trang": so_trang},
+                        headers={"Cache-Control": "no-store"})
 
 
 @router.post("/api/v6/tai-khoan")
