@@ -171,7 +171,8 @@ def page_shell(*, title: str, description: str, canonical: str, body: str, ads_h
     og_img = ""
     if image:
         abs_img = image if image.startswith("https://") else SITE_URL + image
-        og_img = f'<meta property="og:image" content="{esc(abs_img)}">'
+        og_img = (f'<meta property="og:image" content="{esc(abs_img)}">'
+                  f'<meta name="twitter:image" content="{esc(abs_img)}">')
     return ("<!doctype html><html lang=\"vi\"><head><meta charset=\"utf-8\">"
             "<meta name=\"viewport\" content=\"width=device-width,initial-scale=1,viewport-fit=cover\">"
             f"<title>{esc(title)}</title><meta name=\"description\" content=\"{esc(description)}\">"
@@ -179,6 +180,9 @@ def page_shell(*, title: str, description: str, canonical: str, body: str, ads_h
             f"<meta property=\"og:type\" content=\"{esc(og_type)}\"><meta property=\"og:locale\" content=\"vi_VN\">"
             f"<meta property=\"og:title\" content=\"{esc(title)}\"><meta property=\"og:description\" content=\"{esc(description)}\">"
             f"<meta property=\"og:url\" content=\"{esc(canonical)}\">{og_img}"
+            "<meta property=\"og:site_name\" content=\"Học Lịch Sử\">"
+            f"<meta name=\"twitter:card\" content=\"{'summary_large_image' if image else 'summary'}\">"
+            f"<meta name=\"twitter:title\" content=\"{esc(title)}\"><meta name=\"twitter:description\" content=\"{esc(description)}\">"
             "<link rel=\"preload\" href=\"/static/fonts/be-vietnam-pro-vietnamese-400-normal.woff2\" as=\"font\" type=\"font/woff2\" crossorigin>"
             "<link rel=\"stylesheet\" href=\"/static/fonts/be-vietnam-pro.css\">"
             f"<style>{PAGE_CSS}</style>{json_ld(schema) if schema else ''}{ads_head}<script async src=\"/khong-gian/chung/do-luong.js\"></script></head><body>"

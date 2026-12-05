@@ -50,7 +50,7 @@ MUC = {   # chuyên mục: tiêu đề, nhãn ngắn, mô tả
         "Sa bàn 3D tái dựng mô phỏng các trận đánh và di tích tiêu biểu: xem phim có lời dẫn, khám phá địa hình, đi bộ trong trận địa."),
     "bao-tang-quan-su/": ("Bảo tàng quân sự 3D", "Bảo tàng",
         "Đi bộ tham quan khí tài quân sự các thời kỳ — xe tăng, pháo binh, máy bay, tàu chiến — kèm giới thiệu và các chiến dịch đã sử dụng."),
-    "bai-viet-su/": ("Bài viết sử", "Bài viết",
+    "bai-viet-su/": ("Bài viết lịch sử Việt Nam", "Bài viết",
         "Bài viết lịch sử ngoài dòng thời gian và hồ sơ nhân vật: chuyên khảo, góc nhìn, di tích – di sản, kinh nghiệm học sử và tin tức Học Lịch Sử."),
     "sach-giao-khoa-lich-su/": ("Sách giáo khoa Lịch sử lớp 6–12", "SGK",
         "Bài học Lịch sử lớp 6 đến lớp 12 theo bộ sách Kết nối tri thức với cuộc sống: tóm tắt nội dung, ghi nhớ, liên kết nhân vật và sự kiện."),
@@ -175,8 +175,8 @@ def trang(duong, tieu_de, mo_ta, anh, json_ld, index=True, loai_og="article", ch
     s = re.sub(r"<title>.*?</title>", "", s, count=1, flags=re.S)
     s = re.sub(r'<meta name="(?:description|robots)"[^>]*>', "", s)
     s = re.sub(r'<link rel="canonical"[^>]*>', "", s)
-    s = s.replace("</head>", meta + f'<meta name="robots" content="{robots}">'
-                  f'<script type="application/ld+json">{ld_chuoi(json_ld)}</script></head>', 1)
+    seo = meta + f'<meta name="robots" content="{robots}">' + f'<script type="application/ld+json">{ld_chuoi(json_ld)}</script>'
+    s = s.replace("</head>", "<!--HLS-SEO-START-->" + seo + "<!--HLS-SEO-END--></head>", 1)
     if cua_so:
         nhan, ten, phu, than = cua_so
         # "view-full": cỡ cửa sổ mặc định khi app mở bài (setModalView('full')) — dựng sẵn đúng cỡ để không nhảy bố cục (CLS).
@@ -648,6 +648,11 @@ def main():
         f = SITE / duong / "index.html"
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_text(s, encoding="utf-8")
+        # Sidecar nhỏ: SPA lấy đúng head của từng route, không tải lại toàn bộ vỏ HTML.
+        _, dau, phan = s.partition("<!--HLS-SEO-START-->")
+        head, cuoi, _ = phan.partition("<!--HLS-SEO-END-->")
+        assert dau and cuoi, f"Thiếu metadata SEO: {duong}"
+        (f.parent / "seo.json").write_text(json.dumps({"route": duong, "head": head}, ensure_ascii=False), encoding="utf-8")
 
     def ngay_cua(duong, noi):
         h = hashlib.sha1(noi.encode()).hexdigest()[:16]
@@ -757,6 +762,7 @@ def main():
     them += f'<script type="application/ld+json">{json.dumps(ld_chu, ensure_ascii=False, separators=(",", ":"))}</script>'
     s = s[:j] + them + s[j:]
     chu.write_text(s, encoding="utf-8")
+    (SITE / "seo.json").write_text(json.dumps({"route": "", "head": f"<title>{e(tieu_de)}</title>" + them}, ensure_ascii=False), encoding="utf-8")
 
     # ---- 404: địa chỉ của ứng dụng chưa có trang tĩnh → mở trong ứng dụng; còn lại: trang báo lỗi có liên kết
     (SITE / "404.html").write_text(
