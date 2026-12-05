@@ -1,6 +1,6 @@
 {
  "id": "chien-dich-bien-gioi-1950",
- "version": "0.3.0",
+ "version": "0.4.0",
  "engine": "^2.2",
  "kind": "battle",
  "title": "Chiến dịch Biên Giới Thu – Đông 1950",
@@ -76,7 +76,7 @@
    "file": "units/linh-bd50.nvz",
    "image": "units/linh-bd50.jpg",
    "side": 0,
-   "note": "bộ đội (mũ lá, súng trường) — mẫu bộ đội Điện Biên Phủ 1954 trong kho, quân phục 1950 MINH HOẠ; lưới thưa units/linh-bd50-x.nvz"
+   "note": "bộ đội (áo trấn thủ, mũ nan, MAT-49) — mẫu bộ đội Điện Biên Phủ 1954 anh Thắng vẽ, quân phục 1950 MINH HOẠ; ngắm, bắn: thế tì vai; lưới thưa units/linh-bd50-x.nvz"
   },
   "dan-cong": {
    "file": "units/dan-cong.nvz",
@@ -94,7 +94,7 @@
    "file": "units/linh-phap.nvz",
    "image": "units/linh-phap.jpg",
    "side": 1,
-   "note": "lính Pháp (mũ sắt, súng trường) — mẫu lính Pháp 1954 trong kho, quân phục MINH HOẠ; lưới thưa units/linh-phap-x.nvz"
+   "note": "lính Pháp (mũ vải, quân phục rằn ri, MAT-49 như sa bàn ĐBP) — mẫu lính Pháp ĐBP 1954 anh Thắng vẽ, quân phục rằn ri 1954 dùng cho 1950 là MINH HOẠ; lưới thưa units/linh-phap-x.nvz"
   }
  },
  "placement": "placement.json",

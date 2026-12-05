@@ -87,6 +87,19 @@ if TAY_B:
     for i_, p_ in enumerate(TA_P): TKD.insert(p_, i_)
     TKD.balance()
 _gt = {g.name: g.index for g in me_o.vertex_groups}
+if os.environ.get('AN_DA'):                                                      # V0.4 (lính Pháp MPFB): bỏ da thân bị quần áo che (thân trần nằm dưới áo, quần, giày) — không bỏ thì giảm lưới làm da đâm xuyên áo thành gai
+    from mathutils.bvhtree import BVHTree as _BVH
+    u0_, u1_, v0_, v1_ = (float(x) for x in os.environ['AN_DA'].split(','))
+    bm_ = bmesh.new(); bm_.from_mesh(me_o.data); bm_.faces.ensure_lookup_table(); ul_ = bm_.loops.layers.uv.active
+    la_da = lambda fc: all(u0_ <= l[ul_].uv[0] <= u1_ and v0_ <= l[ul_].uv[1] <= v1_ for l in fc.loops)
+    da_ = [fc for fc in bm_.faces if la_da(fc)]; ao_ = [fc for fc in bm_.faces if not la_da(fc)]
+    bv_ = _BVH.FromPolygons([v.co.copy() for v in bm_.verts], [[v.index for v in fc.verts] for fc in ao_])
+    def che(v):                                                                  # đỉnh da bị che: tia ra ngoài theo pháp tuyến chạm quần áo trong 6 cm
+        h_ = bv_.ray_cast(v.co + v.normal * 1e-4, v.normal, float(os.environ.get('AN_DA_D', '0.06'))); return h_[0] is not None
+    an_ = {v.index for fc in da_ for v in fc.verts if che(v)}
+    bo_ = [fc for fc in da_ if all(v.index in an_ for v in fc.verts)]
+    bmesh.ops.delete(bm_, geom=bo_, context='FACES_ONLY'); bmesh.ops.delete(bm_, geom=[v for v in bm_.verts if not v.link_faces], context='VERTS')
+    bm_.to_mesh(me_o.data); bm_.free(); me_o.data.update(); print('AN_DA: bỏ', len(bo_), 'mặt da bị áo che /', len(da_))
 _th = [_gt[n] for n in ('mixamorig:RightHand', 'mixamorig:LeftHand') if n in _gt]
 if _th and os.environ.get('GIU_TAY', '1' if TAY_B else '0') == '1':             # bàn tay ít bị giảm lưới (ngón rõ khi quay cận)
     _vg = me_o.vertex_groups.new(name='giu_tay')
@@ -94,16 +107,34 @@ if _th and os.environ.get('GIU_TAY', '1' if TAY_B else '0') == '1':             
         w_ = sum(e.weight for e in v.groups if e.group in _th)
         if w_ > 0.3: _vg.add([v.index], 1.0, 'REPLACE')
 tri0 = sum(len(p.vertices) - 2 for p in me_o.data.polygons)                    # giảm lưới THÂN trước khi ghép súng (súng ít tam giác, giảm chung thì mất hình súng)
-wm = me_o.modifiers.new('han', 'WELD'); wm.merge_threshold = 1e-5                     # V1.4 (anh Thắng: lính thủng lỗ): hàn đỉnh trùng ở đường nối UV trước khi giảm lưới — không hàn thì giảm lưới xé toang đường nối
+wm = me_o.modifiers.new('han', 'WELD'); wm.merge_threshold = float(os.environ.get('HAN', '1e-5'))                     # V1.4 (anh Thắng: lính thủng lỗ): hàn đỉnh trùng ở đường nối UV trước khi giảm lưới — không hàn thì giảm lưới xé toang đường nối
 with bpy.context.temp_override(object=me_o, active_object=me_o):
     while me_o.modifiers[0].name != 'han': bpy.ops.object.modifier_move_up(modifier='han')
     bpy.ops.object.modifier_apply(modifier='han')
 tri0 = sum(len(p.vertices) - 2 for p in me_o.data.polygons)
-dm = me_o.modifiers.new('giam', 'DECIMATE'); dm.ratio = min(1.0, TRI / max(tri0, 1))
-if 'giu_tay' in me_o.vertex_groups: dm.vertex_group = 'giu_tay'; dm.invert_vertex_group = True; dm.vertex_group_factor = float(os.environ.get('GIU_TAY_K', '8'))
-with bpy.context.temp_override(object=me_o, active_object=me_o):
-    while me_o.modifiers[0].name != 'giam': bpy.ops.object.modifier_move_up(modifier='giam')
-    bpy.ops.object.modifier_apply(modifier='giam')
+TAY_TRI = int(os.environ.get('TAY_TRI', '0'))                                   # V0.4 (lính Pháp MPFB: bàn tay rất nhiều mặt): giảm RIÊNG bàn tay còn TAY_TRI tam giác, thân lấy phần còn lại
+if TAY_TRI and 'giu_tay' in me_o.vertex_groups:
+    _gk = me_o.vertex_groups['giu_tay'].index
+    _ot = lambda v: any(e.group == _gk for e in v.groups)
+    bpy.ops.object.select_all(action='DESELECT'); me_o.select_set(True); bpy.context.view_layer.objects.active = me_o
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.select_all(action='DESELECT'); bpy.ops.object.mode_set(mode='OBJECT')
+    for p_ in me_o.data.polygons: p_.select = all(_ot(me_o.data.vertices[i]) for i in p_.vertices)
+    bpy.ops.object.mode_set(mode='EDIT'); bpy.ops.mesh.separate(type='SELECTED'); bpy.ops.object.mode_set(mode='OBJECT')
+    _tay = next(o for o in bpy.context.selected_objects if o is not me_o)
+    _tt = sum(len(p.vertices) - 2 for p in _tay.data.polygons); _tb = sum(len(p.vertices) - 2 for p in me_o.data.polygons)
+    for o_, r_ in ((_tay, min(1.0, TAY_TRI / max(_tt, 1))), (me_o, min(1.0, max(TRI - TAY_TRI, 500) / max(_tb, 1)))):
+        dm = o_.modifiers.new('giam', 'DECIMATE'); dm.ratio = r_
+        with bpy.context.temp_override(object=o_, active_object=o_):
+            while o_.modifiers[0].name != 'giam': bpy.ops.object.modifier_move_up(modifier='giam')
+            bpy.ops.object.modifier_apply(modifier='giam')
+    with bpy.context.temp_override(active_object=me_o, object=me_o, selected_objects=[me_o, _tay], selected_editable_objects=[me_o, _tay]): bpy.ops.object.join()
+    print('TAY_TRI: tay', _tt, '→', TAY_TRI, '· thân', _tb, '→', TRI - TAY_TRI)
+else:
+    dm = me_o.modifiers.new('giam', 'DECIMATE'); dm.ratio = min(1.0, TRI / max(tri0, 1))
+    if 'giu_tay' in me_o.vertex_groups: dm.vertex_group = 'giu_tay'; dm.invert_vertex_group = True; dm.vertex_group_factor = float(os.environ.get('GIU_TAY_K', '8'))
+    with bpy.context.temp_override(object=me_o, active_object=me_o):
+        while me_o.modifiers[0].name != 'giam': bpy.ops.object.modifier_move_up(modifier='giam')
+        bpy.ops.object.modifier_apply(modifier='giam')
 for o in mes: o.select_set(True)
 bpy.context.view_layer.objects.active = me_o
 if len(mes) > 1:
@@ -227,14 +258,14 @@ if img:
 sc = bpy.context.scene; dg = bpy.context.evaluated_depsgraph_get()
 TAY_IK = os.environ.get('TAY_TRAI_IK') == '1'                                     # V3 (Biên Giới 1950): tay trái nắm băng đạn MAT-49 như holdMAT + ik2 của sa bàn ĐBP
 MAG = np.array([float(x) for x in os.environ.get('SUNG_MAG', '0.150,0.03,0').split(',')])   # chỗ tay trái nắm, hệ súng
-def _ik2(T):                                                                    # IK hai đoạn cánh tay trái (như ik2 của dien-bien-phu/js/app.js), hệ thế giới
+def _ik2(T, ben='Left'):                                                                    # IK hai đoạn cánh tay trái (như ik2 của dien-bien-phu/js/app.js), hệ thế giới
     Mw = arm.matrix_world; Mi = Mw.inverted(); P_ = lambda n: Mw @ arm.pose.bones['mixamorig:' + n].head
     T = Vector(T)
     def xoay(n, v1, v2):
         pb = arm.pose.bones['mixamorig:' + n]; h = pb.head.copy()
         q = (Mi.to_3x3() @ v1).normalized().rotation_difference((Mi.to_3x3() @ v2).normalized())
         pb.matrix = Matrix.Translation(h) @ q.to_matrix().to_4x4() @ Matrix.Translation(-h) @ pb.matrix; bpy.context.view_layer.update()
-    A_, B_, C_ = P_('LeftArm'), P_('LeftForeArm'), P_('LeftHand'); a_, b_ = (B_ - A_).length, (C_ - B_).length
+    A_, B_, C_ = P_(ben + 'Arm'), P_(ben + 'ForeArm'), P_(ben + 'Hand'); a_, b_ = (B_ - A_).length, (C_ - B_).length
     d = T - A_; dl = d.length
     if dl < 1e-4: return
     dl = min(a_ + b_ - 1e-3, max(abs(a_ - b_) + 1e-3, dl)); d.normalize()
@@ -242,8 +273,8 @@ def _ik2(T):                                                                    
     pp = (B_ - A_) - d * (B_ - A_).dot(d)
     if pp.length < 1e-6: pp = Vector((0, 0, -1))
     pp.normalize(); nb = A_ + d * a_ * ca + pp * a_ * sa
-    xoay('LeftArm', B_ - A_, nb - A_)
-    B2, C2 = P_('LeftForeArm'), P_('LeftHand'); xoay('LeftForeArm', C2 - B2, T - B2)
+    xoay(ben + 'Arm', B_ - A_, nb - A_)
+    B2, C2 = P_(ben + 'ForeArm'), P_(ben + 'Hand'); xoay(ben + 'ForeArm', C2 - B2, T - B2)
 CAN = np.array([float(x) for x in os.environ.get('SUNG_CAN', '-0.25,-1,0').split(',')]); CAN /= np.linalg.norm(CAN)      # trục báng tay cầm (hệ súng), từ phía ngón trỏ xuống ngón út
 MAG_L = np.array([float(x) for x in os.environ.get('SUNG_MAG_L', '0.15,-0.06,0').split(',')])                         # tâm lỗ nắm tay trái trên băng đạn (hệ súng)
 CAN_L = np.array([float(x) for x in os.environ.get('SUNG_CAN_L', '0.1,-1,0').split(',')]); CAN_L /= np.linalg.norm(CAN_L)
@@ -259,8 +290,25 @@ def xoay_tay(n, v1, v2):                                                        
     if q.angle > gh: q = Quaternion(q.axis, gh)
     pb.matrix = Matrix.Translation(h) @ q.to_matrix().to_4x4() @ Matrix.Translation(-h) @ pb.matrix; bpy.context.view_layer.update()
 CAM_TAY = {'R': False, 'L': False}
+# V0.4 (anh Thắng 05/12, ảnh mẫu bộ đội ngắm bắn): THẾ TÌ VAI — báng súng tì hõm vai phải, má áp báng, tay phải nắm báng tay cầm (ngón trỏ ở cò),
+#   tay trái duỗi ra trước đỡ dưới ốp lót/nòng; dùng cho mọi động tác ngắm, bắn (đứng, quỳ) của cả hai bên. Toạ độ hệ súng: +X mũi, +Y nóc, gốc ở tay cầm.
+BANG = np.array([float(x) for x in os.environ.get('SUNG_BANG', '-0.405,0.03,0').split(',')])      # đế báng (chỗ tì vai)
+OP = np.array([float(x) for x in os.environ.get('SUNG_OP', '0.24,0.065,0').split(',')])          # tâm lỗ nắm tay trái ôm ống bọc nòng (ống: x 0.18–0.33, trục y ≈ 0.097)
+CAN_OP = np.array([float(x) for x in os.environ.get('SUNG_CAN_OP', '-1,-0.35,0').split(',')]); CAN_OP /= np.linalg.norm(CAN_OP)
+TAY_DAU = set(x for x in os.environ.get('TAY_DAU', '').split(',') if x)        # động tác hai tay đặt trên đầu (tù binh)
+def _xoay_xuong(n, v1, v2, gh=None):
+    Mi = arm.matrix_world.inverted(); pb = arm.pose.bones['mixamorig:' + n]; h = pb.head.copy()
+    q = (Mi.to_3x3() @ Vector(v1)).normalized().rotation_difference((Mi.to_3x3() @ Vector(v2)).normalized())
+    if gh is not None and q.angle > gh: q = Quaternion(q.axis, gh)
+    pb.matrix = Matrix.Translation(h) @ q.to_matrix().to_4x4() @ Matrix.Translation(-h) @ pb.matrix; bpy.context.view_layer.update()
+def _nam_vao(s_, T, truc, lap=3):                                              # đưa tâm lỗ nắm tay s_ tới T, trục lỗ nắm theo 'truc' (IK cánh tay + xoay cổ tay)
+    nb = 'Right' if s_ == 'R' else 'Left'; Mw = arm.matrix_world
+    for it_ in range(lap):
+        c, _ = moc_cam(s_); _ik2(T - (c - np.array(Mw @ arm.pose.bones['mixamorig:%sHand' % nb].head)), nb)
+        if truc is not None: _, t = moc_cam(s_); xoay_tay(nb + 'Hand', t, truc)
+    c, _ = moc_cam(s_); _ik2(T - (c - np.array(Mw @ arm.pose.bones['mixamorig:%sHand' % nb].head)), nb)
 def khung():
-    G = None; luuR = None; CAM_TAY['R'] = CAM_TAY['L'] = False
+    G = None; luuR = None; luuTV = None; CAM_TAY['R'] = CAM_TAY['L'] = False
     if SUNG_CAM:
         Mw = arm.matrix_world; bn = lambda t: np.array(Mw @ arm.pose.bones['mixamorig:' + t].head)
         R, RI, L, LI = bn('RightHand'), bn('RightHandIndex1'), bn('LeftHand'), bn('LeftHandIndex1')
@@ -272,25 +320,44 @@ def khung():
             nb = {'vai': 'hop', 'ganh': 'ganh'}.get(dang); co = bn('RightArm') * 0.7 + bn('Neck') * 0.3
             g = co + up_ * (0.03 if dang == 'vai' else 0.01) + tr * (0.03 if dang == 'vai' else 0.05); M = np.stack([fw, up_, np.cross(fw, up_)], 1)
             Q = SG @ M.T + g; Q[SG_N != nb] = g; G = (Q, SGN @ M.T)
+            if DANG_HT[0] in TAY_DAU and MOC:                                        # tù binh: hai bàn tay úp lên đỉnh đầu (động tác gốc tay buông)
+                luuTV = {n: arm.pose.bones['mixamorig:' + n].matrix_basis.copy() for n in ('RightArm', 'RightForeArm', 'RightHand', 'LeftArm', 'LeftForeArm', 'LeftHand')}
+                dd_ = bn('Head') + up_ * float(os.environ.get('TAY_DAU_CAO', '0.22')) + fw * 0.02
+                _nam_vao('R', dd_ - tr * 0.06, fw * 0.3 - tr); _nam_vao('L', dd_ + tr * 0.06, fw * 0.3 + tr)
         else:
-            if dang == 'mang': f = tr * 0.55 + up_ * 0.8 + fw * 0.3; hai = True               # mang súng chéo trước ngực, mũi chếch lên vai trái (tay trái đỡ băng đạn)
-            elif dang == 'thap': f = fw + tr * 0.45 + up_ * 0.35                             # chạy: súng chếch trước, mũi hơi ngẩng
-            elif dang == 'thang': f = up_ + fw * 0.15                                        # ngồi nghỉ: súng dựng đứng
-            elif dang == 'lung': g = bn('Spine2') - fw * float(os.environ.get('SUNG_LUNG', '0.2')); f = tr * 0.55 + up_ * 0.8      # khoác súng sau lưng (kéo, đẩy, khiêng)
-            elif dang == 'xuong': f = fw * 0.5 + tr * 0.3 - up_ * 0.8                        # xách súng chúc mũi xuống
-            elif 0.1 < dl < 0.78 and (f / dl) @ fw > -0.2: f = f / dl + fw * SUNG_K; hai = True   # ngắm, bắn: theo hai bàn tay
-            else: f = fw + np.array([0, 0, -0.12])
-            f /= np.linalg.norm(f); u = np.array([0, 0, 1.0]) - f * f[2]
-            if u @ u < 0.03: u = fw - f * (fw @ f)
-            u /= np.linalg.norm(u); z = np.cross(f, u); M = np.stack([f, u, z], 1)
-            if MOC and dang not in ('lung', 'thang'):                              # súng nằm trong lỗ nắm tay phải: báng tay cầm theo trục lỗ nắm, nòng gần hướng f nhất
-                gR, tR = moc_cam('R'); u2 = -(tR - f * (f @ tR))                      # nòng giữ hướng f; xoay quanh nòng cho báng tay cầm gần trục lỗ nắm nhất
-                if np.linalg.norm(u2) > 0.25 and (u2 / np.linalg.norm(u2)) @ u > 0.3:
-                    u2 /= np.linalg.norm(u2); M = np.stack([f, u2, np.cross(f, u2)], 1)
-                else:                                                               # bàn tay động tác gốc lật ngửa / nghiêng quá → súng giữ thẳng (nóc lên), xoay cổ tay phải cho lỗ nắm theo báng
-                    luuR = arm.pose.bones['mixamorig:RightHand'].matrix_basis.copy(); xoay_tay('RightHand', tR, M @ CAN); gR, _ = moc_cam('R')
-                g = gR
-            G = (SG @ M.T + g, SGN @ M.T); CAM_TAY['R'] = bool(MOC) and dang not in ('lung', 'thang'); CAM_TAY['L'] = bool(TAY_IK and hai)
+            if dang == 'tivai' and MOC:
+                XG = ['RightArm', 'RightForeArm', 'RightHand', 'LeftArm', 'LeftForeArm', 'LeftHand', 'Neck', 'Head']
+                luuTV = {n: arm.pose.bones['mixamorig:' + n].matrix_basis.copy() for n in XG}
+                fc = f / (dl + 1e-9); fc[2] = np.clip(fc[2], -0.15, 0.1); f = fc if fc @ fw > 0.5 else fw * 0.82 + tr * 0.55 - up_ * 0.04; f /= np.linalg.norm(f)
+                if f @ fw < 0.8: h_ = f - up_ * (f @ up_); h_ = (fw * 0.8 + tr * 0.6 * np.sign(h_ @ tr)); f = h_ / np.linalg.norm(h_) + up_ * f[2]; f /= np.linalg.norm(f)   # thân xoay nghiêng tối đa ~37° so với súng   # hướng súng theo động tác gốc (thân nghiêng kiểu ngắm)
+                u = up_ - f * (f @ up_); u /= np.linalg.norm(u); M = np.stack([f, u, np.cross(f, u)], 1)
+                vR, nk = bn('RightArm'), bn('Neck'); pk = vR + (nk - vR) * 0.22 + fw * 0.05 - up_ * 0.03          # hõm vai phải
+                g = pk - M @ BANG
+                _nam_vao('R', g, M @ CAN); _nam_vao('L', g + M @ OP, M @ CAN_OP)
+                dau = bn('Head'); dich = g + M @ np.array([-0.16, 0.2, 0]); _xoay_xuong('Neck', dau - nk, dich - nk, math.radians(12))   # áp má vào báng
+                gR, _ = moc_cam('R')
+                if os.environ.get('DEBUG_TV'): gL_, _ = moc_cam('L'); print('DBGTV', DANG_HT[0], 'pk', np.round(pk, 3), 'g', np.round(g, 3), 'gR', np.round(gR, 3), 'gL-dich', np.round(gL_ - (g + M @ OP), 3), 'fw', np.round(fw, 2))
+                g = g * 0.5 + gR * 0.5
+                G = (SG @ M.T + g, SGN @ M.T); CAM_TAY['R'] = CAM_TAY['L'] = True; hai = False
+            else:
+             if dang == 'mang': f = tr * 0.55 + up_ * 0.8 + fw * 0.3; hai = True               # mang súng chéo trước ngực, mũi chếch lên vai trái (tay trái đỡ băng đạn)
+             elif dang == 'thap': f = fw + tr * 0.45 + up_ * 0.35                             # chạy: súng chếch trước, mũi hơi ngẩng
+             elif dang == 'thang': f = up_ + fw * 0.15                                        # ngồi nghỉ: súng dựng đứng
+             elif dang == 'lung': g = bn('Spine2') - fw * float(os.environ.get('SUNG_LUNG', '0.2')); f = tr * 0.55 + up_ * 0.8      # khoác súng sau lưng (kéo, đẩy, khiêng)
+             elif dang == 'xuong': f = fw * 0.5 + tr * 0.3 - up_ * 0.8                        # xách súng chúc mũi xuống
+             elif 0.1 < dl < 0.78 and (f / dl) @ fw > -0.2: f = f / dl + fw * SUNG_K; hai = True   # ngắm, bắn: theo hai bàn tay
+             else: f = fw + np.array([0, 0, -0.12])
+             f /= np.linalg.norm(f); u = np.array([0, 0, 1.0]) - f * f[2]
+             if u @ u < 0.03: u = fw - f * (fw @ f)
+             u /= np.linalg.norm(u); z = np.cross(f, u); M = np.stack([f, u, z], 1)
+             if MOC and dang not in ('lung', 'thang'):                              # súng nằm trong lỗ nắm tay phải: báng tay cầm theo trục lỗ nắm, nòng gần hướng f nhất
+                 gR, tR = moc_cam('R'); u2 = -(tR - f * (f @ tR))                      # nòng giữ hướng f; xoay quanh nòng cho báng tay cầm gần trục lỗ nắm nhất
+                 if np.linalg.norm(u2) > 0.25 and (u2 / np.linalg.norm(u2)) @ u > 0.3:
+                     u2 /= np.linalg.norm(u2); M = np.stack([f, u2, np.cross(f, u2)], 1)
+                 else:                                                               # bàn tay động tác gốc lật ngửa / nghiêng quá → súng giữ thẳng (nóc lên), xoay cổ tay phải cho lỗ nắm theo báng
+                     luuR = arm.pose.bones['mixamorig:RightHand'].matrix_basis.copy(); xoay_tay('RightHand', tR, M @ CAN); gR, _ = moc_cam('R')
+                 g = gR
+            if dang != 'tivai': G = (SG @ M.T + g, SGN @ M.T); CAM_TAY['R'] = bool(MOC) and dang not in ('lung', 'thang'); CAM_TAY['L'] = bool(TAY_IK and hai)
             if TAY_IK and hai:
                 luu = {n: arm.pose.bones['mixamorig:' + n].matrix_basis.copy() for n in ('LeftArm', 'LeftForeArm', 'LeftHand')}
                 if MOC:                                                             # tâm lỗ nắm tay trái vào băng đạn, trục lỗ nắm dọc băng đạn
@@ -308,6 +375,9 @@ def khung():
         for n, mb in luu.items(): arm.pose.bones['mixamorig:' + n].matrix_basis = mb
         bpy.context.view_layer.update()
     if luuR is not None: arm.pose.bones['mixamorig:RightHand'].matrix_basis = luuR; bpy.context.view_layer.update()
+    if luuTV is not None:
+        for n, mb in luuTV.items(): arm.pose.bones['mixamorig:' + n].matrix_basis = mb
+        bpy.context.view_layer.update()
     if G is None: return P, N
     return np.concatenate([P, G[0]]), np.concatenate([N, G[1]])
 # chiều cao: theo tư thế nghỉ

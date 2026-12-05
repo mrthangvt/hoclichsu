@@ -35,6 +35,13 @@ Nhẹ mà đẹp: ảnh màu KTX2 (ETC1S), bóng nướng sẵn trên ảnh màu
 ## Vị trí ước lượng / minh hoạ (sources.json › viTri)
 Đồn chính Đông Khê trên đồi ~480 m bắc thị trấn; vị trí phụ Yên Ngựa, Phìa Khóa, Cạm Phầy (vị trí minh hoạ); Nà Lạn 22,408 · 106,464; Cốc Xá 22,400 · 106,371; điểm cao 477 = đỉnh 475 m DEM 22,3929 · 106,3443; Nậm Nàng 22,4997 · 106,3855; Na Pá 22,385 · 106,430; đường mòn Quang Liệt, đường Le Page sang Cốc Xá, sở chỉ huy, kho, quân y, bãi tập, trận địa pháo, cầu tạm: minh hoạ.
 
+## V0.4 (anh Thắng 05/12, 13 góp ý + 3 ảnh mẫu thế ngắm bắn)
+
+- **Thế tì vai** (`nuong_nvz.py`, `SUNG_DANG=ngam:tivai,ban:tivai,quy:tivai`): báng đặt vào hõm vai phải (`SUNG_BANG` hệ súng), tay phải nắm tay cầm (IK + xoay cổ tay `_nam_vao`), tay trái duỗi ôm ống bọc nòng (`SUNG_OP`, `SUNG_CAN_OP`), cổ nghiêng ≤ 12° áp má vào báng; hướng súng lấy theo động tác gốc, thân xoay nghiêng ≤ 37°. Súng `sung_mat49_bang.json` (MAT-49 báng thép kéo dài). Soát 4 góc: `SOI_VONG=1 soi_nuong.py`.
+- **Lính Pháp mẫu ĐBP 1954** (LinhPhap_DBP1954.glb anh vẽ): `chuan_bi_phap.py` (atlas 2048, một lưới) → `tay_mixamo.py cam|nam` (trục gập ngón chung, chạy được cả khung MPFB) → `TAY_CUNG=1 khop_rig.py` → `nuong_v03.sh ph|phx`. Lưới MPFB có thân trần dưới áo và bàn tay ~6.300 mặt: `AN_DA` bỏ da bị áo che, `TAY_TRI=1200` giảm riêng bàn tay (không thì giảm lưới làm thân thành gai). Tù binh: `TAY_DAU=tubinh,ngoitb` (IK hai bàn tay đặt trên mũ).
+- **Kéo pháo**: `keo=DiKhom_TaiCho` (đi khom, `NHIP keo:0.45` = TOC_KEO), dây kéo `DAY_KEO` trong rieng.js.
+- **Cảnh**: cây 3 tầng (`props/cay`), đường đất `duongDat` (`props/duong` atlas), giao thông hào khoét stencil `haoKhoet` + bao cát `props/bao-cat` (pool gần máy), lô cốt 6 lớp bao cát, đồn `nhaDai` mái đúng chiều, `timPhang` + lều bạt sở chỉ huy, ghim tướng lĩnh (C02–C04), `raKhoiDuong` cho kho / trạm quân y / bãi tập, xe đạp thồ `props/xe-dap`.
+
 ## V0.3 (anh Thắng 05/12): bộ đội mới, sửa triệt để bàn tay, không chui vào công sự
 - **Nhân vật**: bộ đội ĐBP 1954 anh Thắng gắn xương Mixamo (`_KHO-CHUNG/nhan-vat-mpfb/bodoidienbien.fbx`; áo trấn thủ, mũ nan, dép cao su — cùng mẫu sa bàn ĐBP PR 129). Thứ tự (`nhan_vat/nuong_v03.sh` ghi đủ lệnh):
   1. `tay_mixamo.py bodoidienbien.fbx cam|nam mx_*.glb` — đặt dáng bàn tay trên khung Mixamo ĐỦ 5 NGÓN trước khi gộp vào khung `Rig_QDND_V2` (khung này chỉ có ngón trỏ): bốn ngón khép (hết xoè), ngón cái CCD tới đích (hết chĩa ra). `cam` = nắm quanh ống (báng súng, băng đạn), `nam` = nắm kín. Bản `cam` có thêm **mốc cầm** (tâm lỗ nắm + trục lỗ nắm, mỗi tay).

@@ -66,16 +66,21 @@ def W(b): return MA @ b.matrix_local
 for s in ('Left', 'Right'):
     H = A.data.bones['mixamorig:%sHand' % s]
     gm = (A.data.bones['mixamorig:%sHandMiddle2' % s].head_local - A.data.bones['mixamorig:%sHandMiddle1' % s].head_local).normalized()
+    Hh, I1, P1 = H.head_local, A.data.bones['mixamorig:%sHandIndex1' % s].head_local, A.data.bones['mixamorig:%sHandPinky1' % s].head_local
+    nP = (P1 - Hh).cross(I1 - Hh).normalized()                                  # pháp tuyến mặt bàn tay (hệ khung)
+    def truc(b, s=s):                                                           # trục gập (hệ khung): vuông góc hướng đốt và pháp tuyến bàn tay — Mixamo FBX ra ±X cục bộ,
+        ax = b.matrix_local.to_3x3().col[1].normalized().cross(nP).normalized()   # khung MPFB (lính Pháp) ra ±Z cục bộ
+        return -ax if s == 'Right' else ax
     for ng in ('Index', 'Middle', 'Ring', 'Pinky'):
         b1 = A.data.bones['mixamorig:%sHand%s1' % (s, ng)]
-        x1 = b1.matrix_local.to_3x3().col[0].normalized()                   # trục gập (hệ khung)
+        x1 = truc(b1)                                                           # trục gập (hệ khung)
         d1 = (A.data.bones['mixamorig:%sHand%s2' % (s, ng)].head_local - b1.head_local).normalized()
         # khép: xoay hướng đốt 1 về phía hướng ngón giữa, quanh trục vuông góc trục gập (pháp tuyến mặt phẳng ngón)
         dm = gm - x1 * gm.dot(x1); dm.normalize(); dd = d1 - x1 * d1.dot(x1); dd.normalize()
         q_khep = dd.rotation_difference(dm); q_khep = Quaternion(q_khep.axis, q_khep.angle * D['khep']) if ng != 'Middle' else Quaternion()
         for j, a in enumerate(D[ng]):
             pb = A.pose.bones['mixamorig:%sHand%s%d' % (s, ng, j + 1)]; pb.rotation_mode = 'QUATERNION'
-            q = Quaternion((1, 0, 0), math.radians(a))
+            R0 = pb.bone.matrix_local.to_3x3(); q = Quaternion((R0.inverted() @ truc(pb.bone)).normalized(), math.radians(a))
             if j == 0:                                                           # q_khep ở hệ khung → hệ xương
                 R = pb.bone.matrix_local.to_3x3(); qk = (R.inverted() @ q_khep.to_matrix() @ R).to_quaternion(); q = qk @ q
             pb.rotation_quaternion = q
@@ -83,19 +88,22 @@ vl.update()
 # ngón cái: CCD hướng đầu ngón cái (đầu xương Thumb4) tới đích, tính trong hệ khung sau khi đã gập bốn ngón:
 #   nam: nằm ngang trên đốt giữa ngón trỏ – ngón giữa (mặt trước nắm đấm); cam: vòng qua ống, đè lên đốt ngoài ngón trỏ – ngón giữa
 for s in ('Left', 'Right'):
-    P = lambda n: A.pose.bones['mixamorig:%sHand%s' % (s, n)].head.copy()
+    def P(n, s=s):                                                                # khung không có đốt cuối (…4): lấy đuôi đốt 3 (thân MPFB của lính Pháp)
+        pb = A.pose.bones.get('mixamorig:%sHand%s' % (s, n))
+        return pb.head.copy() if pb else A.pose.bones['mixamorig:%sHand%s3' % (s, n[:-1])].tail.copy()
     H = A.pose.bones['mixamorig:%sHand' % s].head.copy()
+    DV = (P('Middle1') - H).length / 9.5                                          # đơn vị khung: cm (Mixamo FBX) hay m (MPFB) → quy về cm
     if DANG == 'nam': T = (P('Index2') + P('Index3') + P('Middle2') + P('Middle3')) / 4
     else: T = (P('Index3') * 2 + P('Index4') + P('Middle3')) / 4
     lc = (P('Index1') + P('Pinky1') + H) / 3                                      # tâm lòng bàn tay
-    T = T + (T - lc).normalized() * D['Thumb'].get('ra', 1.2)                     # đè lên mặt ngoài ngón (đơn vị khung: cm)
+    T = T + (T - lc).normalized() * D['Thumb'].get('ra', 1.2) * DV                     # đè lên mặt ngoài ngón (đơn vị khung: cm)
     xs = ['mixamorig:%sHandThumb%d' % (s, j) for j in (3, 2, 1)]
     for it in range(14):
         for n in xs:
             pb = A.pose.bones[n]; h = pb.head.copy(); E = P('Thumb4')
             q = (E - h).rotation_difference(T - h); q = Quaternion(q.axis, min(q.angle, math.radians(25)))
             pb.matrix = Matrix.Translation(h) @ q.to_matrix().to_4x4() @ Matrix.Translation(-h) @ pb.matrix; vl.update()
-    print(s, 'ngón cái lệch đích', round((P('Thumb4') - T).length, 2), 'cm')
+    print(s, 'ngón cái lệch đích', round((P('Thumb4') - T).length / DV, 2), 'cm')
 vl.update()
 if os.environ.get('CHI_XEM'):                                                       # soi dáng tay, không xuất
     bpy.ops.wm.save_as_mainfile(filepath=OUT.replace('.glb', '.blend')); sys.exit(0)

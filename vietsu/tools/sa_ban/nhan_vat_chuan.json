@@ -60,6 +60,26 @@
    "mau": "như linh-bd50, bản xa 1.300 tam giác thân (Biên Giới 1950 V0.3)",
    "ngay": "2026-12-05",
    "soi": "bàn tay hai dáng (bg50/nhan_vat/tay_mixamo.py): tay nắm súng → dáng cầm, súng nằm trong lỗ nắm tay phải, tay trái IK nắm băng đạn (dung, di, ngam, ban, quy, chay, xung, nap, namban, truon); tay không → nắm kín, ngón cái ôm vào (ngoi, ngoighe, lai, keo, day, nem); súng khoác lưng khi kéo, đẩy, ngồi, lái"
+  },
+  "1f3225b8322200ca124075bbdc9df3ebe11c438ad6b63912131136b600daf0b4": {
+   "mau": "bộ đội ĐBP 1954 mới cầm MAT-49 báng kéo, Biên Giới 1950 V0.4, 4.000 tam giác thân",
+   "ngay": "2026-12-05",
+   "soi": "THẾ TÌ VAI theo ảnh mẫu anh Thắng (ngam, ban, quy): báng MAT-49 kéo dài tì hõm vai phải, má áp báng, tay phải nắm tay cầm có cò, tay trái duỗi đỡ ống bọc nòng (nuong_nvz.py SUNG_DANG …:tivai); di, dung: súng chéo ngực hai tay; keo: đi khom kéo dây (DiKhom), súng khoác lưng"
+  },
+  "71cfc89d43e8274bd55b409bfb7a620b2dd364aa9b86fa771f1a8c941ae66c27": {
+   "mau": "như linh-bd50 V0.4, bản xa 1.300 tam giác thân",
+   "ngay": "2026-12-05",
+   "soi": "THẾ TÌ VAI theo ảnh mẫu anh Thắng (ngam, ban, quy): báng MAT-49 kéo dài tì hõm vai phải, má áp báng, tay phải nắm tay cầm có cò, tay trái duỗi đỡ ống bọc nòng (nuong_nvz.py SUNG_DANG …:tivai)"
+  },
+  "f4b8d60960a2323d53ad191d14398fbc8e692562296ffa3342a6cf95e3b1c61d": {
+   "mau": "lính Pháp mẫu ĐBP 1954 anh Thắng vẽ (LinhPhap_DBP1954.glb, MPFB) cầm MAT-49 báng kéo, Biên Giới 1950 V0.4, 4.500 tam giác (AN_DA bỏ da bị áo che, TAY_TRI 1.200)",
+   "ngay": "2026-12-05",
+   "soi": "THẾ TÌ VAI theo ảnh mẫu anh Thắng (ngam, ban, quy): báng MAT-49 kéo dài tì hõm vai phải, má áp báng, tay phải nắm tay cầm có cò, tay trái duỗi đỡ ống bọc nòng (nuong_nvz.py SUNG_DANG …:tivai); di: súng chéo ngực; lai: hai tay nắm trước ngực (vô lăng); tubinh, ngoitb: hai bàn tay đặt trên mũ, không súng"
+  },
+  "52c2b1fd08051215bc9f12c6baa7c7715e96c272ac994042e857bb735210693b": {
+   "mau": "như linh-phap V0.4, bản xa 1.600 tam giác",
+   "ngay": "2026-12-05",
+   "soi": "THẾ TÌ VAI theo ảnh mẫu anh Thắng (ngam, ban, quy): báng MAT-49 kéo dài tì hõm vai phải, má áp báng, tay phải nắm tay cầm có cò, tay trái duỗi đỡ ống bọc nòng (nuong_nvz.py SUNG_DANG …:tivai)"
   }
  },
  "loi": {
