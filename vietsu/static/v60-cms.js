@@ -45,6 +45,7 @@ function apDung(nd){
  apMenu((L.menu||{}).chinh);
  apTroLy((L['cai-dat']||{})['tro-ly']);
  apTrangChu((L['cai-dat']||{})['trang-chu']);
+ apMangXaHoi((L['cai-dat']||{})['mang-xa-hoi']);
  try{window.HLS_DUONG_DAN&&window.HLS_DUONG_DAN.boSung();}catch(_){}
  // Vẽ lại các phần đã dựng sẵn lúc tải trang.
  try{if(L.hcm&&typeof buildHCM==='function')buildHCM();}catch(e){console.warn(e);}
@@ -103,6 +104,43 @@ function apTrangChu(c){
  if(a){if(c.app_bat===false)a.style.display='none';
   else{if(c.app_tieu_de){const t=a.querySelector('.v25-app-copy strong');if(t)t.textContent=c.app_tieu_de;}
    if(c.app_mo_ta){const t=a.querySelector('.v25-app-copy span');if(t)t.textContent=c.app_mo_ta;}}}
+}
+
+/* Mạng xã hội: chỉ hiển thị liên kết được quản trị cấu hình, không nhúng tracker bên thứ ba. */
+const MXH=[
+ ['fanpage','Fanpage',['facebook.com','www.facebook.com','m.facebook.com','fb.com','www.fb.com'],'<path d="M14 21v-8h2.7l.4-3H14V8.2c0-.9.3-1.5 1.6-1.5h1.6V4a21 21 0 0 0-2.4-.1C12.4 3.9 11 5.4 11 8v2H8v3h3v8z" fill="currentColor"/>'],
+ ['group','Group',['facebook.com','www.facebook.com','m.facebook.com','fb.com','www.fb.com'],'<g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="7" r="3"/><path d="M6 20v-1a6 6 0 0 1 12 0v1M3 19v-1a4 4 0 0 1 3-4m15 5v-1a4 4 0 0 0-3-4"/><path d="M6 10a2.5 2.5 0 1 1 0-5m12 5a2.5 2.5 0 1 0 0-5"/></g>'],
+ ['tiktok','TikTok',['tiktok.com','www.tiktok.com','m.tiktok.com','vm.tiktok.com','vt.tiktok.com'],'<path d="M14 3h3c.4 2.4 1.9 3.9 4 4v3a8 8 0 0 1-4-1.3V16a6 6 0 1 1-6-6v3a3 3 0 1 0 3 3z" fill="currentColor"/>'],
+ ['youtube','YouTube',['youtube.com','www.youtube.com','m.youtube.com','youtu.be'],'<rect x="2" y="5" width="20" height="14" rx="4" fill="#c52222"/><path d="m10 9 5 3-5 3z" fill="#fff"/>']
+];
+function urlMangXaHoi(v,hosts){
+ if(typeof v!=='string'||v.length>1000||/[\s\\<>"\u0000-\u001f]/.test(v))return null;
+ const m=/^https:\/\/([a-z0-9.-]+)(?::443)?(\/[^?#]*)(?:[?#].*)?$/i.exec(v);
+ return m&&hosts.includes(m[1].toLowerCase())&&m[2].replace(/\//g,'')?v:null;
+}
+function apMangXaHoi(cfg){
+ document.querySelectorAll('.hls-mxh').forEach(n=>n.remove());
+ const tools=document.querySelector('.v24-toptools'),mobile=document.querySelector('.mobile-sections');
+ if(!tools||!cfg)return;
+ const ds=MXH.map(([k,ten,hosts,svg])=>({k,ten,svg,url:urlMangXaHoi(cfg[k],hosts)})).filter(x=>x.url);
+ if(!ds.length)return;
+ if(!document.getElementById('hls-mxh-css')){
+  const st=document.createElement('style');st.id='hls-mxh-css';
+  st.textContent='.hls-mxh{display:flex;align-items:center;gap:4px;flex:0 0 auto}.hls-mxh a{color:inherit;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:34px;min-height:36px;padding:4px 6px;border:1px solid currentColor;border-color:color-mix(in srgb,currentColor 24%,transparent);border-radius:7px;text-decoration:none;font-size:11px;font-weight:600;line-height:1.2;white-space:nowrap}.hls-mxh a:hover{background:color-mix(in srgb,currentColor 10%,transparent)}.hls-mxh a:focus-visible{outline:2px solid currentColor;outline-offset:2px}.hls-mxh svg{width:20px;height:20px;flex:none}.hls-mxh-mobile{display:none}.hls-mxh .hls-mxh-label{font-size:11px;font-weight:600}@media(max-width:1250px){.hls-mxh-desktop .hls-mxh-label{display:none}}@media(max-width:760px){.hls-mxh-desktop{display:none}.hls-mxh-mobile{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:6px 8px 10px}.hls-mxh-mobile a{min-height:44px;padding:5px 8px}}';
+  document.head.appendChild(st);
+ }
+ const tao=loai=>{
+  const nav=document.createElement('nav');nav.className='hls-mxh hls-mxh-'+loai;nav.setAttribute('aria-label','Kết nối Học Lịch Sử trên mạng xã hội');
+  for(const {k,ten,svg,url} of ds){
+   const a=document.createElement('a');a.className='hls-mxh-'+k;a.href=url;a.target='_blank';a.rel='noopener noreferrer';a.title=ten+' Học Lịch Sử (mở tab mới)';a.setAttribute('aria-label',a.title);
+   // SVG và nhãn lấy từ hằng số; URL đặt bằng thuộc tính DOM đã kiểm tra.
+   a.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">'+svg+'</svg><span class="hls-mxh-label">'+ten+'</span>';
+   nav.appendChild(a);
+  }
+  return nav;
+ };
+ tools.prepend(tao('desktop'));
+ if(mobile)mobile.after(tao('mobile'));
 }
 
 /* ---------- Nút “✎ Sửa” cho người biên tập ---------- */
