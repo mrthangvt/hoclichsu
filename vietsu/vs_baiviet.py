@@ -55,6 +55,40 @@ def init_bai_viet() -> None:
             for ten, dd in (("Tin tức", "tin-tuc"), ("Nhân vật", "nhan-vat"), ("Sự kiện", "su-kien"),
                             ("Di tích – Di sản", "di-tich-di-san"), ("Học Sử", "hoc-su")):
                 con.execute("INSERT INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", (ten, dd))
+        _nhap_goi_sa_ban_20261205(con)
+
+
+def _nhap_goi_sa_ban_20261205(con) -> None:
+    """Nhập một lần theo yêu cầu chủ dự án; không ghi đè bài đã có hoặc khôi phục bài đã xóa."""
+    from pathlib import Path
+    goi = "sa-ban-seo-20261205"
+    con.execute("CREATE TABLE IF NOT EXISTS bai_viet_goi (ma TEXT PRIMARY KEY, luc TEXT NOT NULL)")
+    if con.execute("SELECT 1 FROM bai_viet_goi WHERE ma=?", (goi,)).fetchone():
+        return
+    tep = Path(__file__).resolve().parent / "data" / "bai_viet_sa_ban_20261205.json"
+    if not tep.is_file():
+        return
+    ds = json.loads(tep.read_text(encoding="utf-8"))
+    if len(ds) != 10 or len({x["duong_dan"] for x in ds}) != 10:
+        raise ValueError("Gói bài sa bàn phải có đúng 10 đường dẫn duy nhất.")
+    # Xác thực toàn bộ trước khi ghi dữ liệu. Các hàm được định nghĩa đầy đủ trước khi main.initialize gọi.
+    sach = [_chuan_bai(BaiVietIn(**{k: v for k, v in x.items() if k in BaiVietIn.model_fields})) for x in ds]
+    con.execute("INSERT OR IGNORE INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", ("Sự kiện", "su-kien"))
+    cm = con.execute("SELECT id FROM chuyen_muc WHERE duong_dan='su-kien'").fetchone()["id"]
+    luc = now()
+    for b in sach:
+        # Không sửa bản hiện hữu, kể cả bản nháp, thùng rác hay bài CMS đời trước.
+        if con.execute("SELECT 1 FROM bai_viet WHERE duong_dan=? OR tieu_de=?", (b["duong_dan"], b["tieu_de"])).fetchone():
+            continue
+        if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='articles'").fetchone():
+            if con.execute("SELECT 1 FROM articles WHERE slug=?", (b["duong_dan"],)).fetchone():
+                continue
+        b.update(tac_gia="Học Lịch Sử", tao_luc=luc, sua_luc=luc, xuat_ban_luc=luc)
+        cols = tuple(b)
+        cur = con.execute("INSERT INTO bai_viet (" + ",".join(cols) + ") VALUES (" + ",".join("?" for _ in cols) + ")", tuple(b.values()))
+        _luu_cm(con, cur.lastrowid, [cm])
+        _ban_sua(con, cur.lastrowid, "Học Lịch Sử")
+    con.execute("INSERT INTO bai_viet_goi (ma, luc) VALUES (?,?)", (goi, luc))
 
 
 # ------------------------------------------------------------------ tiện ích
@@ -416,7 +450,7 @@ def trang_bai(r, xem_truoc: bool = False) -> HTMLResponse:
             + (f' / <a href="/bai-viet/chuyen-muc/{esc(cms[0]["duong_dan"])}">{esc(cms[0]["ten"])}</a>' if cms else "") + "</div>"
             + f'<h1>{esc(r["tieu_de"])}</h1><div class="bv-meta">{esc(_ngay(r["xuat_ban_luc"]) or _ngay(r["sua_luc"]))}'
             + f' · {esc(tac_gia)}' + "</div>"
-            + (f'<img class="bv-anh" src="{esc(r["anh_dai_dien"])}" alt="{esc(r["tieu_de"])}">' if r["anh_dai_dien"] else "")
+            + (f'<img class="bv-anh" src="{esc(r["anh_dai_dien"])}" alt="{esc(('Hình ảnh sa bàn 3D tái dựng: ' if 'Sa bàn 3D' in the and (r['anh_dai_dien'] or '').startswith(('/static/v49/scene-', '/khong-gian/packs/')) else '') + r['tieu_de'])}">' if r["anh_dai_dien"] else "")
             + (f'<p class="lede">{esc(r["tom_tat"])}</p>' if r["tom_tat"] else "")
             + f'<article>{trang_tri(lam_sach(r["noi_dung"]))}</article>'
             + ('<div class="bv-the">' + "".join(f"<a>#{esc(t)}</a>" for t in the) + "</div>" if the else "")
