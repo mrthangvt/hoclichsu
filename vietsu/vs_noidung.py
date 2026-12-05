@@ -30,8 +30,12 @@ TRUONG: dict[str, dict[str, str]] = {
     "bai-sgk": {"ten": "s", "chuong": "s", "tom": "t", "nho": "l", "hoi": "l"},
 }
 TEN_LOAI = {"nhan-vat": "Nhân vật", "trieu-dai": "Triều đại", "su-kien": "Sự kiện", "hcm": "Mốc Hồ Chí Minh",
-            "bai-sgk": "Bài SGK", "menu": "Thanh menu", "cai-dat": "Cài đặt"}
+            "bai-sgk": "Bài SGK", "menu": "Thanh menu", "cai-dat": "Cài đặt", "seo": "SEO trang"}
 MUC_MENU = ("main", "hcm", "characters", "spaces", "museum", "articles", "exam", "school")
+SEO_MUC = frozenset(("trang-chu", "dong-thoi-gian-su-viet", "nhan-vat-lich-su", "su-kien",
+                     "chu-tich-ho-chi-minh", "khong-gian-lich-su", "bao-tang-quan-su",
+                     "bai-viet-su", "sach-giao-khoa-lich-su", "bo-de-on-su"))
+
 MA_RE = re.compile(r"^[A-Za-z0-9:._-]{1,80}$")
 
 
@@ -49,6 +53,20 @@ def init_noi_dung() -> None:
 
 
 def _chuan(loai: str, du_lieu: dict, ma: str = "") -> dict:
+    if loai == "seo":
+        if ma not in SEO_MUC:
+            raise HTTPException(404, "Không có trang SEO này.")
+        if set(du_lieu) - {"title", "description"}:
+            raise HTTPException(422, "Trường SEO không hợp lệ.")
+        ra = {}
+        for k, n in (("title", 200), ("description", 500)):
+            v = du_lieu.get(k, "")
+            if not isinstance(v, str) or len(v) > n or "<" in v or ">" in v:
+                raise HTTPException(422, f"Trường {k} không hợp lệ (tối đa {n} ký tự, không dùng HTML).")
+            v = " ".join(v.split())
+            if v:
+                ra[k] = v
+        return ra
     if loai == "cai-dat" and ma == "trang-chu":
         # Câu trích dẫn ở cột trái và khung "Học Lịch Sử trên điện thoại" (+ hướng dẫn cài đặt).
         ra = {"quote_bat": bool(du_lieu.get("quote_bat", True)), "app_bat": bool(du_lieu.get("app_bat", True))}
@@ -157,6 +175,15 @@ def tat_ca_ban_va():
     return JSONResponse({"cap_nhat": moi_nhat, "noi_dung": ra}, headers={"Cache-Control": "no-cache"})
 
 
+@router.get("/api/v6/seo")
+def seo_cong_khai():
+    # Chỉ trả metadata đã lưu, không trả thông tin tài khoản hoặc nhật ký.
+    with db() as con:
+        rows = con.execute("SELECT ma, du_lieu FROM noi_dung WHERE loai='seo'").fetchall()
+    ra = {r["ma"]: json.loads(r["du_lieu"]) for r in rows if r["ma"] in SEO_MUC}
+    return JSONResponse(ra, headers={"Cache-Control": "no-cache"})
+
+
 @router.get("/api/v6/noi-dung/{loai}/{ma}/lich-su")
 def lich_su(loai: str, ma: str, request: Request):
     can_vai_tro(request, *VAI_TRO_SUA)
@@ -170,7 +197,7 @@ def lich_su(loai: str, ma: str, request: Request):
 
 @router.put("/api/v6/noi-dung/{loai}/{ma}")
 def luu(loai: str, ma: str, item: NoiDungIn, request: Request):
-    tk = can_vai_tro(request, *VAI_TRO_SUA)
+    tk = can_vai_tro(request, *(("quan-tri",) if loai == "seo" else VAI_TRO_SUA))
     _kiem(loai, ma)
     du_lieu = _chuan(loai, item.du_lieu, ma)
     s = json.dumps(du_lieu, ensure_ascii=False)
@@ -193,7 +220,7 @@ def luu(loai: str, ma: str, item: NoiDungIn, request: Request):
 
 @router.delete("/api/v6/noi-dung/{loai}/{ma}")
 def khoi_phuc(loai: str, ma: str, request: Request):
-    tk = can_vai_tro(request, *VAI_TRO_SUA)
+    tk = can_vai_tro(request, *(("quan-tri",) if loai == "seo" else VAI_TRO_SUA))
     _kiem(loai, ma)
     with db() as con:
         con.execute("DELETE FROM noi_dung WHERE loai=? AND ma=?", (loai, ma))
