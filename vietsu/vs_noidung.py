@@ -95,6 +95,12 @@ def _chuan(loai: str, du_lieu: dict, ma: str = "") -> dict:
         return ra
     if loai == "cai-dat" and ma == "mang-xa-hoi":
         return _chuan_mxh(du_lieu)
+    if loai == "cai-dat" and ma == "bai-viet-su":
+        if not du_lieu:
+            return {}
+        if set(du_lieu) != {"bo_cuc", "so"} or du_lieu.get("bo_cuc") not in ("tap-chi", "luoi", "dong-tin") or type(du_lieu.get("so")) is not int or du_lieu["so"] not in (10, 15, 19, 20, 30, 50):
+            raise HTTPException(422, "Bố cục hoặc số bài mỗi trang không hợp lệ.")
+        return {"bo_cuc": du_lieu["bo_cuc"], "so": du_lieu["so"]}
     if loai == "cai-dat" and ma != "tro-ly":
         raise HTTPException(404, "Không có mục cài đặt này.")
     if loai == "cai-dat":
@@ -208,7 +214,7 @@ def lich_su(loai: str, ma: str, request: Request):
 def luu(loai: str, ma: str, item: NoiDungIn, request: Request):
     tk = can_vai_tro(request, *VAI_TRO_SUA)
     _kiem(loai, ma)
-    if loai == "cai-dat" and ma == "mang-xa-hoi":
+    if loai == "cai-dat" and ma in ("mang-xa-hoi", "bai-viet-su"):
         can_vai_tro(request, "quan-tri")
     du_lieu = _chuan(loai, item.du_lieu, ma)
     s = json.dumps(du_lieu, ensure_ascii=False)
@@ -233,7 +239,7 @@ def luu(loai: str, ma: str, item: NoiDungIn, request: Request):
 def khoi_phuc(loai: str, ma: str, request: Request):
     tk = can_vai_tro(request, *VAI_TRO_SUA)
     _kiem(loai, ma)
-    if loai == "cai-dat" and ma == "mang-xa-hoi":
+    if loai == "cai-dat" and ma in ("mang-xa-hoi", "bai-viet-su"):
         can_vai_tro(request, "quan-tri")
     with db() as con:
         con.execute("DELETE FROM noi_dung WHERE loai=? AND ma=?", (loai, ma))

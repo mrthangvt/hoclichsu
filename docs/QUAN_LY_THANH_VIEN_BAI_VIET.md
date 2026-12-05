@@ -1,0 +1,6 @@
+# Quản lý thành viên và Bài viết sử
+- /admin#tai-khoan: full vùng nội dung, mặc định EXP giảm dần, chọn 10/20/50/100, lọc và phân trang ở máy chủ (tổng hợp EXP hiện có vẫn tính trên toàn bộ tài khoản ở backend), giữ bộ lọc khi thao tác. Cột bài viết theo tac_gia_id, không tính thùng rác, link lọc tác giả. Chưa triển khai quyền thành viên gửi bài; schema hiện có chỉ nhap/xuat-ban/thung-rac.
+- /admin#bai-viet: mở Bố cục & phân trang Bài viết sử ngoài website, quản trị lưu cấu hình CMS, không sửa tiêu đề hay URL.
+- /bai-viet-su/: tìm tiêu đề/tóm tắt/tag/từ khóa/tác giả có và không dấu; kết hợp chuyên mục, 10/15/19/20/30/50 bài mỗi trang, mặc định 15. API phan_trang=true không còn trần 300; API cũ vẫn tương thích. Giữ URL danh mục chính và URL chi tiết; trạng thái tìm/lọc/trang giữ trong phiên SPA, không thêm URL query SEO. Tạp chí giữ mặc định ở trang đầu, các trang sau/lúc tìm dùng lưới. Lưới thẻ và Dòng tin là hai bố cục thêm. Bố cục thay đổi sau lưu và reload.
+- Không sửa sa bàn, GA4, SEO canonical hoặc các mục công khai khác.
+- Kiểm tra cú pháp JS; cần chạy Python compile, API role, DB mẫu >100 tài khoản và >300 bài, bài hẹn giờ/nháp, tìm không dấu, phân trang không lặp; desktop/mobile, popup/EXP/Back Forward, layout và thử lưu cấu hình. Chưa chạy trình duyệt/production. PR riêng, không tự merge.
