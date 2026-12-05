@@ -80,7 +80,7 @@ async function veCaiDat(){
     '<p class="goi-y" style="margin:0">Để trống ô nào thì không nạp mã đó. Nếu trong Tag Manager cũng đã đặt thẻ Google Analytics cùng mã G-… thì để trống một trong hai ô, tránh đếm lượt xem hai lần.</p>'+
    '<h3 style="margin:8px 0 0">Kết nối bảng số liệu</h3>'+
     '<label>Mã tài sản GA4 (Property ID)<input id="dlProp" value="'+esc(c.property_id)+'" placeholder="ví dụ 412345678" inputmode="numeric" maxlength="15">'+
-      '<span class="goi-y">GA4 › Quản trị › Chi tiết về tài sản: dãy số ở góc trên bên phải (không phải mã G-…).</span></label>'+
+      '<span class="goi-y"><a href="https://analytics.google.com/analytics/web/" target="_blank" rel="noopener">Mở Google Analytics</a> › Quản trị › Chi tiết về tài sản: sao chép dãy số của tài sản hoclichsu.com (không phải mã G-…).</span></label>'+
     '<div><div style="font-weight:600;font-size:13px;color:#3b464d;margin-bottom:4px">Khóa tài khoản dịch vụ (tệp .json)</div>'+
       (c.co_khoa?'<p style="margin:0 0 8px"><span class="nhan moi">Đã có khóa</span> '+esc(c.email_dich_vu)+(c.project?' <span class="phu-dong">· dự án '+esc(c.project)+'</span>':'')+'</p>':'<p class="phu-dong" style="margin:0 0 8px">Chưa có khóa.</p>')+
       '<div style="display:flex;gap:8px;flex-wrap:wrap"><label class="nut" style="display:inline-flex;font-weight:500">Chọn tệp .json…<input type="file" id="dlTep" accept=".json,application/json" hidden></label>'+
@@ -94,7 +94,13 @@ async function veCaiDat(){
       '<li>Mở tài khoản vừa tạo › thẻ <b>Keys</b> › <b>Add key › Create new key › JSON</b>: trình duyệt tải về một tệp .json — chọn tệp đó ở trên.</li>'+
       '<li>Trong <b>Google Analytics</b> › Quản trị › <b>Quản lý quyền truy cập tài sản</b> › thêm email của tài khoản dịch vụ (dạng …@….iam.gserviceaccount.com) với vai trò <b>Người xem</b>.</li>'+
       '<li>Nhập <b>Property ID</b> ở trên, bấm Lưu. Bảng số liệu hiện ngay ở đầu trang này.</li></ol></details>'+
-   '<div style="display:flex;gap:10px;padding-top:4px"><button class="nut chinh" id="dlLuu">Lưu cài đặt</button></div></div>';
+   '<div style="display:flex;gap:10px;padding-top:4px"><button class="nut chinh" id="dlLuu">Lưu cài đặt</button><button class="nut" id="dlTest" type="button">Kiểm tra kết nối đã lưu</button></div><p id="dlKetNoi" class="goi-y" role="status"></p></div>';
+  $('#dlTest').onclick=async()=>{
+    const b=$('#dlTest'),k=$('#dlKetNoi');b.disabled=true;k.textContent='Đang kiểm tra Google Analytics Data API…';
+    try{const d=await api('/api/v6/do-luong/kiem-tra');k.textContent='Kết nối thành công · Property ID '+d.property_id+' · '+d.active_users_today+' người dùng hoạt động hôm nay.';}
+    catch(e){k.textContent='Chưa kết nối: '+e.message;}
+    finally{b.disabled=false;}
+  };
   let tep=null;
   $('#dlTep').onchange=async e=>{const f=e.target.files[0];if(!f)return;if(f.size>20000){bao('Tệp quá lớn — không phải khóa tài khoản dịch vụ.',true);return;}tep=await f.text();$('#dlTenTep').textContent=f.name;};
   if($('#dlGo'))$('#dlGo').onclick=async()=>{if(!confirm('Gỡ khóa tài khoản dịch vụ? Bảng số liệu sẽ không hiện cho tới khi nhập khóa mới.'))return;

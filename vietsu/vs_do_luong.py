@@ -168,6 +168,23 @@ def _bang(res: dict) -> list[dict]:
     return ra
 
 
+@router.get("/api/v6/do-luong/kiem-tra")
+def kiem_tra_ket_noi(request: Request):
+    """Kiểm tra cấu hình đã lưu bằng đúng một yêu cầu GA4 Data API, không đổi dữ liệu."""
+    can_vai_tro(request, "quan-tri")
+    prop = cau_hinh()["property_id"]
+    if not prop or not PROP_RE.fullmatch(prop):
+        raise HTTPException(409, "Chưa lưu mã tài sản GA4 hợp lệ.")
+    if not _khoa():
+        raise HTTPException(409, "Chưa có khóa tài khoản dịch vụ.")
+    res = _goi(prop, "runReport", {
+        "dateRanges": [{"startDate": "today", "endDate": "today"}],
+        "metrics": [{"name": "activeUsers"}], "limit": 1,
+    })
+    rows = _bang(res)
+    return {"ok": True, "property_id": prop, "active_users_today": int(rows[0].get("activeUsers", 0)) if rows else 0}
+
+
 @router.get("/api/v6/do-luong/bao-cao")
 def bao_cao(request: Request, ngay: int = 28):
     can_vai_tro(request, "quan-tri", "bien-tap")

@@ -66,6 +66,40 @@ NHAN_LOAI = {"nhan-vat": "Nhân vật lịch sử", "trieu-dai": "Triều đại
 
 
 # ---------------------------------------------------------------- dữ liệu
+SEO_CAU_HINH = {}
+
+
+def doc_cau_hinh_seo():
+    """Dữ liệu SEO công khai từ CMS. Khi API tạm lỗi, giữ bản cấu hình đã xuất lần trước."""
+    for nguon in (f"{CHINH}/api/v6/seo", f"{CHINH}/static/seo/cau-hinh.json"):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(nguon, headers=UA), timeout=15) as r:
+                du = json.loads(r.read(100_000))
+            if not isinstance(du, dict):
+                continue
+            ra = {}
+            for k, v in du.items():
+                if k not in {"trang-chu", *(d.rstrip("/") for d in MUC)} or not isinstance(v, dict):
+                    continue
+                sach = {}
+                for ten, n in (("title", 200), ("description", 500)):
+                    t = v.get(ten)
+                    if isinstance(t, str) and 0 < len(t) <= n and "<" not in t and ">" not in t:
+                        sach[ten] = " ".join(t.split())
+                ra[k] = sach
+            return ra
+        except Exception as exc:
+            print("Không đọc được cấu hình SEO:", nguon, type(exc).__name__)
+    print("Cảnh báo: dùng metadata mặc định; chưa có dữ liệu SEO CMS.")
+    return {}
+
+
+def seo_ghi_de(duong, title, description):
+    # Khớp chính xác URL cấp mục, tuyệt đối không áp metadata danh mục cho bài chi tiết.
+    c = SEO_CAU_HINH.get(duong.rstrip("/") or "trang-chu", {})
+    return c.get("title") or title, c.get("description") or description
+
+
 def doc_noi_dung():
     """Nội dung mới xuất (xuat_noi_dung.py); không có thì dùng bản chụp trong repo (data/noi_dung_seo.json.gz)."""
     for f in (NGUON_ND, str(GOC / "data" / "noi_dung_seo.json.gz")):
@@ -164,6 +198,11 @@ def trang(duong, tieu_de, mo_ta, anh, json_ld, index=True, loai_og="article", ch
     thẻ tiêu đề/mô tả/canonical/chia sẻ/JSON-LD riêng; cua_so = (nhãn, tên, dòng phụ, HTML bài) → cửa sổ hồ sơ mở sẵn với
     đúng nội dung bài (ứng dụng mở lại chính hồ sơ này khi chạy xong); ds_lien_ket → danh sách đầy đủ (thu gọn) ở chân trang."""
     url = f"{CHINH}/{chuan or duong}"
+    tieu_de, mo_ta = seo_ghi_de(duong, tieu_de, mo_ta)
+    if isinstance(json_ld, dict):
+        for nut in json_ld.get("@graph", []):
+            if nut.get("@type") == "CollectionPage" and nut.get("url") == url:
+                nut["description"] = mo_ta
     robots = "index,follow,max-image-preview:large,max-snippet:-1" if (index and LA_CHINH) else "noindex,follow"
     meta = BD.the_meta(tieu_de, mo_ta, url, anh).replace('<meta property="og:type" content="website">',
                                                         f'<meta property="og:type" content="{loai_og}">', 1)
@@ -546,7 +585,11 @@ ghi “Tái dựng mô phỏng” là minh họa. Hãy báo cho chúng tôi qua 
 
 # ---------------------------------------------------------------- chạy
 def main():
-    global VO
+    global VO, SEO_CAU_HINH
+    SEO_CAU_HINH = doc_cau_hinh_seo()
+    tep_seo = SITE / "static" / "seo" / "cau-hinh.json"
+    tep_seo.parent.mkdir(parents=True, exist_ok=True)
+    tep_seo.write_text(json.dumps(SEO_CAU_HINH, ensure_ascii=False), encoding="utf-8")
     VO = (SITE / "index.html").read_text(encoding="utf-8")
     assert 'id="overlay"' in VO and 'class="hls-chan"' in VO, "index.html không phải bản ứng dụng V5.9 (thiếu cửa sổ hồ sơ hoặc chân trang)"
     nd = doc_noi_dung()
@@ -749,16 +792,18 @@ def main():
     s = chu.read_text(encoding="utf-8")
     i = s.find("<title>"); j = s.find("</title>", i) + len("</title>")
     tieu_de = html.unescape(s[i + 7:j - 8])
+    tieu_de, mo_ta_chu = seo_ghi_de("", tieu_de, BD.MO_TA_WEB)
+    s = s[:i] + f"<title>{e(tieu_de)}</title>" + s[j:]
     s = re.sub(r'<meta name="description"[^>]*>', "", s, count=1)
     # Bản gốc V4.1 còn <meta name="robots" content="noindex, nofollow"> (thời chưa công khai) — trang chủ trên VPS đang bị
     # Google bỏ qua. Bỏ thẻ cũ, đặt lại theo môi trường.
     s = re.sub(r'<meta name="robots"[^>]*>', "", s)
     i = s.find("<title>"); j = s.find("</title>", i) + len("</title>")
-    them = BD.the_meta(tieu_de, BD.MO_TA_WEB, CHINH + "/", anh_web).replace(f"<title>{html.escape(tieu_de)}</title>", "", 1)
+    them = BD.the_meta(tieu_de, mo_ta_chu, CHINH + "/", anh_web).replace(f"<title>{html.escape(tieu_de)}</title>", "", 1)
     them += f'<meta name="robots" content="{"index,follow,max-image-preview:large" if LA_CHINH else "noindex,follow"}">'
     if LA_CHINH:
         them += f'<meta name="msvalidate.01" content="{BING}">'
-    ld_chu = {"@context": "https://schema.org", "@graph": [WEB, ORG]}
+    ld_chu = {"@context": "https://schema.org", "@graph": [{**WEB, "description": mo_ta_chu}, ORG]}
     them += f'<script type="application/ld+json">{json.dumps(ld_chu, ensure_ascii=False, separators=(",", ":"))}</script>'
     s = s[:j] + them + s[j:]
     chu.write_text(s, encoding="utf-8")
