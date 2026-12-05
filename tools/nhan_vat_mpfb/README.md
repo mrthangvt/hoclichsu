@@ -23,3 +23,4 @@ Nguồn: `tt5.blend` (Project files `quan-bo-doi-dbp-1954/dep-cao-su/BoDoi_DBP19
 2. `python3 -I tu_mixamo.py bodoidienbien.fbx BoDoi_Mixamo.glb` — nhập FBX Mixamo, đuôi xương = đầu xương con, bỏ mặt vải lật trùng, co ngón.
 3. `khop_rig.py` như trên (đã tự sửa đuôi xương tay chân), rồi webp + Draco.
 4. Động tác: `python3 -I dong_tac_dbp.py linh_balo_raw.glb dongtac_moi.glb <thư mục FBX> NhayLen="rifle jump.fbx:tc" ...` — chỉ xuất khung + động tác, giữ biến đổi nút Rig_QDND_V2 để web nạp thẳng vào CLIPS_L0/CLIPS_L.
+   Nhân vật Mixamo: chạy `khop_rig.py` với `TAY_CUNG=1` (ngón gộp vào bàn tay, tránh bàn tay dị dạng khi động tác cũ gập ngón trỏ).

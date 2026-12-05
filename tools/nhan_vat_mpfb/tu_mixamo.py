@@ -55,7 +55,7 @@ print('bo mat lat', len(xoa), 'con dinh', len(M.data.vertices))
 for pb in A.pose.bones:
     n = pb.name
     if 'Hand' in n and n[-1] in '123':
-        pb.rotation_mode = 'XYZ'; a = 40
+        pb.rotation_mode = 'XYZ'; a = 58
         pb.rotation_euler = (math.radians(a * .45), 0, math.radians(-a * .3 if 'Right' in n else a * .3)) if 'Thumb' in n else (math.radians(a), 0, 0)
 vl.update()
 md = [m for m in M.modifiers if m.type == 'ARMATURE'][0]

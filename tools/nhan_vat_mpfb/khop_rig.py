@@ -119,7 +119,12 @@ for po in N.data.polygons: po.material_index = 0
 
 # gộp nhóm đỉnh
 ten0 = {b.name for b in A0.data.bones}
+import os
+# TAY_CUNG=1 (nhân vật Mixamo 5 ngón): mọi ngón gộp vào bàn tay — khung cũ chỉ có ngón trỏ, động tác cũ gập ngón trỏ
+# kéo cả ba ngón gộp theo thành dải dị dạng (kéo pháo, đào hầm — anh Thắng 05/12/2026); bàn tay giữ dáng nắm sẵn
+TAY_CUNG = os.environ.get('TAY_CUNG') == '1'
 def dich(n):
+    if TAY_CUNG and 'Hand' in n and n.rstrip('1234')[-4:] != 'Hand': return n.split('Hand')[0] + 'Hand'
     if n in ten0: return n
     for k in ('Middle', 'Ring', 'Pinky'):
         if k in n: return n.replace(k, 'Index')
