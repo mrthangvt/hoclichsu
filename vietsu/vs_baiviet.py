@@ -10,6 +10,7 @@ import html
 import json
 import re
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -51,30 +52,32 @@ def init_bai_viet() -> None:
             id INTEGER PRIMARY KEY AUTOINCREMENT, bai_id INTEGER NOT NULL REFERENCES bai_viet(id) ON DELETE CASCADE,
             du_lieu TEXT NOT NULL, sua_boi TEXT, luc TEXT NOT NULL);
         """)
+        # Tuần tự hóa các lượt khởi tạo trước khi kiểm tra và nhập gói.
+        con.execute("BEGIN IMMEDIATE")
         if not con.execute("SELECT 1 FROM chuyen_muc LIMIT 1").fetchone():
             for ten, dd in (("Tin tức", "tin-tuc"), ("Nhân vật", "nhan-vat"), ("Sự kiện", "su-kien"),
                             ("Di tích – Di sản", "di-tich-di-san"), ("Học Sử", "hoc-su")):
                 con.execute("INSERT INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", (ten, dd))
-        _nhap_goi_sa_ban_20261205(con)
+        _nhap_goi_bai_viet(con, "sa-ban-seo-20261205", "bai_viet_sa_ban_20261205.json", "Sự kiện", "su-kien")
+        _nhap_goi_bai_viet(con, "bao-tang-3d-seo-20261205", "bai_viet_bao_tang_20261205.json",
+                          "Bảo tàng Quân sự 3D", "bao-tang-quan-su-3d")
 
 
-def _nhap_goi_sa_ban_20261205(con) -> None:
+def _nhap_goi_bai_viet(con, goi: str, ten_tep: str, ten_cm: str, dd_cm: str) -> None:
     """Nhập một lần theo yêu cầu chủ dự án; không ghi đè bài đã có hoặc khôi phục bài đã xóa."""
-    from pathlib import Path
-    goi = "sa-ban-seo-20261205"
     con.execute("CREATE TABLE IF NOT EXISTS bai_viet_goi (ma TEXT PRIMARY KEY, luc TEXT NOT NULL)")
     if con.execute("SELECT 1 FROM bai_viet_goi WHERE ma=?", (goi,)).fetchone():
         return
-    tep = Path(__file__).resolve().parent / "data" / "bai_viet_sa_ban_20261205.json"
+    tep = Path(__file__).resolve().parent / "data" / ten_tep
     if not tep.is_file():
         return
     ds = json.loads(tep.read_text(encoding="utf-8"))
     if len(ds) != 10 or len({x["duong_dan"] for x in ds}) != 10:
-        raise ValueError("Gói bài sa bàn phải có đúng 10 đường dẫn duy nhất.")
+        raise ValueError(f"Gói {goi} phải có đúng 10 đường dẫn duy nhất.")
     # Xác thực toàn bộ trước khi ghi dữ liệu. Các hàm được định nghĩa đầy đủ trước khi main.initialize gọi.
     sach = [_chuan_bai(BaiVietIn(**{k: v for k, v in x.items() if k in BaiVietIn.model_fields})) for x in ds]
-    con.execute("INSERT OR IGNORE INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", ("Sự kiện", "su-kien"))
-    cm = con.execute("SELECT id FROM chuyen_muc WHERE duong_dan='su-kien'").fetchone()["id"]
+    con.execute("INSERT OR IGNORE INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", (ten_cm, dd_cm))
+    cm = con.execute("SELECT id FROM chuyen_muc WHERE duong_dan=?", (dd_cm,)).fetchone()["id"]
     luc = now()
     for b in sach:
         # Không sửa bản hiện hữu, kể cả bản nháp, thùng rác hay bài CMS đời trước.
@@ -83,7 +86,7 @@ def _nhap_goi_sa_ban_20261205(con) -> None:
         if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='articles'").fetchone():
             if con.execute("SELECT 1 FROM articles WHERE slug=?", (b["duong_dan"],)).fetchone():
                 continue
-        b.update(tac_gia="Học Lịch Sử", tao_luc=luc, sua_luc=luc, xuat_ban_luc=luc)
+        b.update(tac_gia="Học Lịch Sử", tao_luc=luc, sua_luc=luc, xuat_ban_luc=b["xuat_ban_luc"] or luc)
         cols = tuple(b)
         cur = con.execute("INSERT INTO bai_viet (" + ",".join(cols) + ") VALUES (" + ",".join("?" for _ in cols) + ")", tuple(b.values()))
         _luu_cm(con, cur.lastrowid, [cm])
