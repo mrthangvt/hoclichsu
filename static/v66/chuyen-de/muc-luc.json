@@ -1,0 +1,226 @@
+{
+ "phien_ban": "6.6",
+ "ghi_chu": "Sinh tự động bởi vietsu/tools/build_chuyen_de.py — không sửa tay.",
+ "bai": {
+  "aulac": {
+   "ten": "Âu Lạc (cuối thế kỷ III – đầu thế kỷ II TCN)",
+   "v": "84dbd40d9c",
+   "so_chu": 2342,
+   "so_ghi_chu": 22,
+   "so_muc": 13
+  },
+  "bacthuoc": {
+   "ten": "Thời kỳ Bắc thuộc (179 TCN – 938)",
+   "v": "d2ff618123",
+   "so_chu": 2103,
+   "so_ghi_chu": 16,
+   "so_muc": 11
+  },
+  "dinh": {
+   "ten": "Nhà Đinh (968–980)",
+   "v": "5d1c7358f4",
+   "so_chu": 1678,
+   "so_ghi_chu": 18,
+   "so_muc": 12
+  },
+  "donghan-thuoc": {
+   "ten": "Thuộc Đông Hán (43–186)",
+   "v": "26d614c970",
+   "so_chu": 1192,
+   "so_ghi_chu": 13,
+   "so_muc": 9
+  },
+  "hau-ly": {
+   "ten": "Hậu Lý Nam Đế (571–602)",
+   "v": "927b7c410c",
+   "so_chu": 898,
+   "so_ghi_chu": 9,
+   "so_muc": 8
+  },
+  "hautran": {
+   "ten": "Nhà Hậu Trần (1407–1414)",
+   "v": "aa0ea997d5",
+   "so_chu": 2162,
+   "so_ghi_chu": 18,
+   "so_muc": 10
+  },
+  "ho": {
+   "ten": "Nhà Hồ (1400–1407)",
+   "v": "3100d9394f",
+   "so_chu": 2703,
+   "so_ghi_chu": 22,
+   "so_muc": 11
+  },
+  "khuc": {
+   "ten": "Họ Khúc và quyền tự chủ (905–938)",
+   "v": "f4a19dacd2",
+   "so_chu": 1401,
+   "so_ghi_chu": 14,
+   "so_muc": 11
+  },
+  "leso": {
+   "ten": "Nhà Lê sơ (1428–1527)",
+   "v": "13084660f9",
+   "so_chu": 3568,
+   "so_ghi_chu": 29,
+   "so_muc": 16
+  },
+  "letrung": {
+   "ten": "Thời Lê trung hưng (1533–1789)",
+   "v": "21024e2d50",
+   "so_chu": 3330,
+   "so_ghi_chu": 24,
+   "so_muc": 15
+  },
+  "ly": {
+   "ten": "Nhà Lý (1009–1225)",
+   "v": "a896fd7f74",
+   "so_chu": 6023,
+   "so_ghi_chu": 74,
+   "so_muc": 20
+  },
+  "mac": {
+   "ten": "Nhà Mạc và thời Nam – Bắc triều (1527–1592)",
+   "v": "cf9b699304",
+   "so_chu": 2580,
+   "so_ghi_chu": 21,
+   "so_muc": 13
+  },
+  "minhthuoc": {
+   "ten": "Thời thuộc Minh và khởi nghĩa Lam Sơn (1407–1427)",
+   "v": "5a1bda4c13",
+   "so_chu": 3043,
+   "so_ghi_chu": 25,
+   "so_muc": 12
+  },
+  "namviet": {
+   "ten": "Nam Việt – nhà Triệu (207–111 TCN)",
+   "v": "87a9dd1cc9",
+   "so_chu": 2036,
+   "so_ghi_chu": 17,
+   "so_muc": 12
+  },
+  "ngo-tan-nam-trieu": {
+   "ten": "Thuộc Ngô, Tấn, Tống, Tề, Lương (227–540)",
+   "v": "00ff4e1686",
+   "so_chu": 1789,
+   "so_ghi_chu": 17,
+   "so_muc": 10
+  },
+  "ngo": {
+   "ten": "Nhà Ngô (939–965)",
+   "v": "f85b5b9d12",
+   "so_chu": 1499,
+   "so_ghi_chu": 16,
+   "so_muc": 10
+  },
+  "nguyenvn": {
+   "ten": "Nhà Nguyễn (1802–1945)",
+   "v": "2de4bf9212",
+   "so_chu": 4045,
+   "so_ghi_chu": 33,
+   "so_muc": 15
+  },
+  "si-nhiep": {
+   "ten": "Thời Sĩ Nhiếp (187–226)",
+   "v": "f62ef64d93",
+   "so_chu": 1315,
+   "so_ghi_chu": 11,
+   "so_muc": 10
+  },
+  "south": {
+   "ten": "Việt Nam Cộng hòa (1955–1975)",
+   "v": "f65966be22",
+   "so_chu": 2212,
+   "so_ghi_chu": 14,
+   "so_muc": 12
+  },
+  "su-quan": {
+   "ten": "Loạn mười hai sứ quân (965–968)",
+   "v": "f13dbbfa19",
+   "so_chu": 1281,
+   "so_ghi_chu": 10,
+   "so_muc": 9
+  },
+  "tayhan-thuoc": {
+   "ten": "Thuộc Tây Hán (111 TCN – 39)",
+   "v": "db75ad0842",
+   "so_chu": 1278,
+   "so_ghi_chu": 13,
+   "so_muc": 10
+  },
+  "tayson": {
+   "ten": "Phong trào và triều đại Tây Sơn (1771–1802)",
+   "v": "59d3f8c0fc",
+   "so_chu": 3117,
+   "so_ghi_chu": 26,
+   "so_muc": 14
+  },
+  "tienle": {
+   "ten": "Nhà Tiền Lê (980–1009)",
+   "v": "8b6758a7ce",
+   "so_chu": 2168,
+   "so_ghi_chu": 22,
+   "so_muc": 12
+  },
+  "tran": {
+   "ten": "Nhà Trần (1226–1400)",
+   "v": "f193c528fd",
+   "so_chu": 3849,
+   "so_ghi_chu": 33,
+   "so_muc": 17
+  },
+  "trieu-viet-vuong": {
+   "ten": "Triệu Việt Vương (548–571)",
+   "v": "b83e325f47",
+   "so_chu": 1178,
+   "so_ghi_chu": 12,
+   "so_muc": 10
+  },
+  "trung-vuong": {
+   "ten": "Trưng Nữ Vương (40–43)",
+   "v": "92bcb85362",
+   "so_chu": 1717,
+   "so_ghi_chu": 18,
+   "so_muc": 11
+  },
+  "tuy-duong": {
+   "ten": "Thuộc Tùy – Đường (603–905)",
+   "v": "dd9cdb4009",
+   "so_chu": 1815,
+   "so_ghi_chu": 20,
+   "so_muc": 13
+  },
+  "vanlang": {
+   "ten": "Văn Lang – thời Hùng Vương (khoảng thế kỷ VII – thế kỷ III TCN)",
+   "v": "6fdbbfa7b8",
+   "so_chu": 2753,
+   "so_ghi_chu": 25,
+   "so_muc": 17
+  },
+  "vanxuan": {
+   "ten": "Vạn Xuân – Lý Nam Đế (544–548)",
+   "v": "6eb10de0d9",
+   "so_chu": 1594,
+   "so_ghi_chu": 17,
+   "so_muc": 11
+  },
+  "xichquy": {
+   "ten": "Xích Quỷ (truyền thuyết)",
+   "v": "a42ec0c28e",
+   "so_chu": 1740,
+   "so_ghi_chu": 15,
+   "so_muc": 11
+  }
+ },
+ "bi_danh": {
+  "hau-tran": "hautran",
+  "hongbang": "vanlang",
+  "khuc-duong": "khuc",
+  "le-so": "leso",
+  "le-trung-hung": "letrung",
+  "minh-thuoc": "minhthuoc",
+  "thuc": "aulac",
+  "tien-ly": "vanxuan"
+ }
+}
