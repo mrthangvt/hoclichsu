@@ -1,0 +1,2295 @@
+{
+ "note": "KỊCH BẢN 12 CẢNH THEO VOICE (giây voice). Dựng bằng tools/sa_ban/bp65/dung_story_bp65.py từ can_bp65.json (nhận dạng voice ↔ lời dẫn KICH_BAN.md, khớp 98.6 % số từ). Phụ đề: câu chữ lời dẫn, mốc theo voice. moc['Cxx.n']: giây bắt đầu câu n của cảnh Cxx.",
+ "duration": 793.78,
+ "scenes": [
+  {
+   "id": "C01",
+   "hoi": "Cảnh 1",
+   "ten": "MIỀN BẮC TRƯỚC CƠN BÃO LỬA",
+   "title": "Cảnh 1 · MIỀN BẮC TRƯỚC CƠN BÃO LỬA",
+   "tang": "quang-binh",
+   "place": "Miền Bắc — cảnh Quảng Bình (minh hoạ)",
+   "date": "năm 1965",
+   "t0": 0.0,
+   "nguon": [
+    "S1"
+   ],
+   "vo": [
+    "Năm 1965.",
+    "Trên dải đất Việt Nam, cuộc kháng chiến chống Mỹ – Ngụy và tay sai bước vào một giai đoạn mới.",
+    "Ở miền Nam, sau những thất bại liên tiếp của chiến lược Chiến tranh đặc biệt, chính quyền Mỹ quyết định đưa quân chiến đấu trực tiếp vào chiến trường.",
+    "Nhưng tham vọng của Washington không dừng lại ở miền Nam.",
+    "Phía bên kia vĩ tuyến 17, miền Bắc xã hội chủ nghĩa đang ngày đêm xây dựng đất nước, đồng thời chi viện sức người, sức của cho tiền tuyến.",
+    "Những nhà máy vẫn đỏ lửa.",
+    "Những đoàn tàu vẫn vượt qua núi sông.",
+    "Những chuyến xe vẫn mang theo lương thực, vũ khí và đạn dược tiến về phương Nam.",
+    "Với ý định đánh phá tiềm lực kinh tế, quốc phòng và ngăn chặn sự chi viện ấy, Mỹ quyết định mở rộng chiến tranh bằng không quân và hải quân ra miền Bắc.",
+    "Từ ngoài Biển Đông, những hạm đội tàu sân bay đã sẵn sàng.",
+    "Trên các căn cứ không quân, hàng trăm máy bay chiến đấu chuẩn bị cất cánh.",
+    "Một thử thách chưa từng có đang ập đến bầu trời miền Bắc Việt Nam!"
+   ],
+   "t1": 58.77,
+   "shots": [
+    {
+     "id": "C01-01",
+     "t0": 0.0,
+     "size": "Đại toàn",
+     "desc": "Bản đồ Việt Nam năm 1965: giới tuyến quân sự tạm thời ở vĩ tuyến 17",
+     "may": "Thẻ bản đồ trên nền sa bàn, máy bay cao",
+     "t1": 19.43
+    },
+    {
+     "id": "C01-02",
+     "t0": 19.43,
+     "size": "Toàn",
+     "desc": "Miền Bắc xây dựng: đồng ruộng, đường sắt, Quốc lộ 1, đoàn xe",
+     "may": "Vòng nghiêng qua đồng bằng ven biển",
+     "t1": 28.24
+    },
+    {
+     "id": "C01-03",
+     "t0": 28.24,
+     "size": "Trung",
+     "desc": "Nhà máy đỏ lửa; đoàn tàu vượt sông",
+     "may": "Lướt thấp qua nhà máy, đoàn tàu phía sau",
+     "t1": 32.22
+    },
+    {
+     "id": "C01-04",
+     "t0": 32.22,
+     "size": "Cận",
+     "desc": "Bánh xe tải lăn, hàng hoá trên xe tiến về phương Nam",
+     "may": "Sát bánh xe, bám đoàn xe",
+     "t1": 36.93
+    },
+    {
+     "id": "C01-05",
+     "t0": 36.93,
+     "size": "Đại toàn",
+     "desc": "Từ đất liền ra Biển Đông: hạm đội tàu sân bay Mỹ",
+     "may": "Bay ra biển, hạ xuống đội hình tàu",
+     "t1": 58.77
+    }
+   ],
+   "subs": [
+    [
+     0.8,
+     2.69,
+     "Năm 1965."
+    ],
+    [
+     2.89,
+     4.12,
+     "Trên dải đất Việt Nam,"
+    ],
+    [
+     4.12,
+     8.11,
+     "cuộc kháng chiến chống Mỹ – Ngụy và tay sai bước vào một giai đoạn mới."
+    ],
+    [
+     8.47,
+     12.23,
+     "Ở miền Nam, sau những thất bại liên tiếp của chiến lược Chiến tranh đặc biệt,"
+    ],
+    [
+     12.23,
+     15.74,
+     "chính quyền Mỹ quyết định đưa quân chiến đấu trực tiếp vào chiến trường."
+    ],
+    [
+     16.02,
+     19.28,
+     "Nhưng tham vọng của Washington không dừng lại ở miền Nam."
+    ],
+    [
+     19.68,
+     24.81,
+     "Phía bên kia vĩ tuyến 17, miền Bắc xã hội chủ nghĩa đang ngày đêm xây dựng đất nước,"
+    ],
+    [
+     24.81,
+     28.05,
+     "đồng thời chi viện sức người, sức của cho tiền tuyến."
+    ],
+    [
+     28.49,
+     29.9,
+     "Những nhà máy vẫn đỏ lửa."
+    ],
+    [
+     30.18,
+     32.11,
+     "Những đoàn tàu vẫn vượt qua núi sông."
+    ],
+    [
+     32.47,
+     36.81,
+     "Những chuyến xe vẫn mang theo lương thực, vũ khí và đạn dược tiến về phương Nam."
+    ],
+    [
+     37.18,
+     41.46,
+     "Với ý định đánh phá tiềm lực kinh tế, quốc phòng và ngăn chặn sự chi viện ấy,"
+    ],
+    [
+     41.46,
+     45.58,
+     "Mỹ quyết định mở rộng chiến tranh bằng không quân và hải quân ra miền Bắc."
+    ],
+    [
+     45.7,
+     49.15,
+     "Từ ngoài Biển Đông, những hạm đội tàu sân bay đã sẵn sàng."
+    ],
+    [
+     49.52,
+     53.77,
+     "Trên các căn cứ không quân, hàng trăm máy bay chiến đấu chuẩn bị cất cánh."
+    ],
+    [
+     54.22,
+     57.79,
+     "Một thử thách chưa từng có đang ập đến bầu trời miền Bắc Việt Nam!"
+    ]
+   ]
+  },
+  {
+   "id": "C02",
+   "hoi": "Cảnh 2",
+   "ten": "THẾ TRẬN TOÀN DÂN ĐÁNH GIẶC TRÊN KHÔNG",
+   "title": "Cảnh 2 · THẾ TRẬN TOÀN DÂN ĐÁNH GIẶC TRÊN KHÔNG",
+   "tang": "ha-noi",
+   "place": "Hà Nội, sân bay Nội Bài",
+   "date": "từ tháng 9/1964",
+   "t0": 58.77,
+   "nguon": [
+    "S1",
+    "S2"
+   ],
+   "vo": [
+    "Trước nguy cơ chiến tranh lan rộng, quân và dân miền Bắc khẩn trương chuẩn bị một thế trận phòng không rộng khắp.",
+    "Tháng Chín năm 1964, Bộ Chính trị xác định nhiệm vụ vừa đẩy mạnh cuộc đấu tranh giải phóng miền Nam, vừa chuẩn bị đánh bại cuộc chiến tranh phá hoại bằng không quân và hải quân của Mỹ.",
+    "Những trận địa pháo cao xạ được củng cố.",
+    "Các đơn vị ra-đa ngày đêm theo dõi bầu trời.",
+    "Bộ đội không quân khẩn trương luyện tập, sẵn sàng xuất kích.",
+    "Tại các thành phố, nhà máy và làng quê, những hầm trú ẩn được đào sâu.",
+    "Trẻ em được đưa về nơi sơ tán.",
+    "Dân quân tự vệ tổ chức các trận địa súng máy, súng trường để đánh máy bay bay thấp.",
+    "Từ những người lính trong quân phục đến những người công nhân, nông dân, cả miền Bắc bước vào một cuộc chiến đấu mới.",
+    "Một cuộc chiến mà chiến tuyến không chỉ nằm ở biên giới hay tiền tuyến.",
+    "Chiến tuyến giờ đây ở ngay trên mái nhà, bên dòng sông, trên những cây cầu và trong từng nhà máy của nhân dân!"
+   ],
+   "t1": 115.88,
+   "shots": [
+    {
+     "id": "C02-01",
+     "t0": 58.77,
+     "size": "Đại toàn",
+     "desc": "Mạng lưới phòng không quanh Hà Nội: ra-đa, sân bay, cao xạ",
+     "may": "Rất cao, ghim khí tài",
+     "t1": 79.11
+    },
+    {
+     "id": "C02-02",
+     "t0": 79.11,
+     "size": "Trung",
+     "desc": "Kíp ra-đa quan sát, màn hiện sóng (mô phỏng); MiG-17 trên sân Nội Bài",
+     "may": "Quanh xe ra-đa, rồi dọc sân đỗ",
+     "t1": 85.53
+    },
+    {
+     "id": "C02-03",
+     "t0": 85.53,
+     "size": "Toàn",
+     "desc": "Người dân đào hầm trú ẩn; đoàn người sơ tán",
+     "may": "Ngang mái nhà, theo đoàn người",
+     "t1": 92.75
+    },
+    {
+     "id": "C02-04",
+     "t0": 92.75,
+     "size": "Trung",
+     "desc": "Dân quân tự vệ bên súng máy phòng không",
+     "may": "Thấp, qua nòng súng",
+     "t1": 98.05
+    },
+    {
+     "id": "C02-05",
+     "t0": 98.05,
+     "size": "Đại toàn",
+     "desc": "Chiến tuyến trên mái nhà, bên dòng sông, trên cây cầu: Hà Nội, cầu Long Biên",
+     "may": "Kéo lên qua cầu",
+     "t1": 115.88
+    }
+   ],
+   "subs": [
+    [
+     59.27,
+     61.13,
+     "Trước nguy cơ chiến tranh lan rộng,"
+    ],
+    [
+     61.13,
+     65.22,
+     "quân và dân miền Bắc khẩn trương chuẩn bị một thế trận phòng không rộng khắp."
+    ],
+    [
+     65.38,
+     66.6,
+     "Tháng Chín năm 1964,"
+    ],
+    [
+     66.6,
+     71.43,
+     "Bộ Chính trị xác định nhiệm vụ vừa đẩy mạnh cuộc đấu tranh giải phóng miền Nam,"
+    ],
+    [
+     71.43,
+     76.51,
+     "vừa chuẩn bị đánh bại cuộc chiến tranh phá hoại bằng không quân và hải quân của Mỹ."
+    ],
+    [
+     76.87,
+     79.12,
+     "Những trận địa pháo cao xạ được củng cố."
+    ],
+    [
+     79.36,
+     82.01,
+     "Các đơn vị ra-đa ngày đêm theo dõi bầu trời."
+    ],
+    [
+     82.45,
+     85.42,
+     "Bộ đội không quân khẩn trương luyện tập, sẵn sàng xuất kích."
+    ],
+    [
+     85.78,
+     90.27,
+     "Tại các thành phố, nhà máy và làng quê, những hầm trú ẩn được đào sâu."
+    ],
+    [
+     90.8,
+     92.56,
+     "Trẻ em được đưa về nơi sơ tán."
+    ],
+    [
+     93.0,
+     98.1,
+     "Dân quân tự vệ tổ chức các trận địa súng máy, súng trường để đánh máy bay bay thấp."
+    ],
+    [
+     98.3,
+     102.17,
+     "Từ những người lính trong quân phục đến những người công nhân, nông dân,"
+    ],
+    [
+     102.17,
+     104.53,
+     "cả miền Bắc bước vào một cuộc chiến đấu mới."
+    ],
+    [
+     104.89,
+     108.51,
+     "Một cuộc chiến mà chiến tuyến không chỉ nằm ở biên giới hay tiền tuyến."
+    ],
+    [
+     108.91,
+     111.99,
+     "Chiến tuyến giờ đây ở ngay trên mái nhà, bên dòng sông,"
+    ],
+    [
+     111.99,
+     115.02,
+     "trên những cây cầu và trong từng nhà máy của nhân dân!"
+    ]
+   ]
+  },
+  {
+   "id": "C03",
+   "hoi": "Cảnh 3",
+   "ten": "NGÀY 7 THÁNG 2 NĂM 1965 – BẦU TRỜI QUẢNG BÌNH RỰC LỬA",
+   "title": "Cảnh 3 · NGÀY 7 THÁNG 2 NĂM 1965 – BẦU TRỜI QUẢNG BÌNH RỰC LỬA",
+   "tang": "quang-binh",
+   "place": "Quảng Bình, Vĩnh Linh",
+   "date": "7 – 11/2/1965",
+   "t0": 115.88,
+   "nguon": [
+    "S1",
+    "S3"
+   ],
+   "vo": [
+    "Ngày 7 tháng 2 năm 1965.",
+    "Từ các tàu sân bay thuộc Hạm đội 7, những tốp máy bay Mỹ lao về phía bờ biển miền Trung.",
+    "Chiến dịch mang tên Mũi Lao Lửa bắt đầu.",
+    "Quảng Bình và Vĩnh Linh trở thành những mục tiêu đầu tiên của đợt đánh phá mới.",
+    "Từng đội hình máy bay tiến vào đất liền.",
+    "Những quả bom trút xuống các vị trí bị tập kích.",
+    "Tiếng nổ làm rung chuyển mặt đất.",
+    "Nhưng quân và dân miền Bắc đã sẵn sàng.",
+    "Từ các trận địa phòng không, pháo cao xạ đồng loạt bắn trả.",
+    "Những chiến sĩ dân quân kiên cường bám trận địa.",
+    "Các đơn vị quân đội phối hợp bảo vệ các mục tiêu trọng yếu.",
+    "Cuộc chiến đấu diễn ra liên tiếp trong những ngày đầu tháng Hai.",
+    "Theo tổng kết của phía Việt Nam, trong Chiến dịch Mũi Lao Lửa từ ngày 7 đến ngày 11 tháng Hai, quân và dân Quảng Bình, Vĩnh Linh đã bắn rơi bốn máy bay Mỹ.",
+    "Những chiến công đầu tiên báo hiệu một điều: bầu trời miền Bắc sẽ không phải nơi máy bay Mỹ có thể tự do tung hoành!"
+   ],
+   "t1": 173.59,
+   "shots": [
+    {
+     "id": "C03-01",
+     "t0": 115.88,
+     "size": "Đại toàn",
+     "desc": "Tàu sân bay Hạm đội 7 ngoài khơi, các tốp máy bay cất cánh",
+     "may": "Bên mạn tàu, kéo lên",
+     "t1": 127.67
+    },
+    {
+     "id": "C03-02",
+     "t0": 127.67,
+     "size": "Toàn",
+     "desc": "Địa hình Quảng Bình – Vĩnh Linh, máy bay tiến vào từ biển, bom nổ",
+     "may": "Cao phía biển nhìn vào đất liền",
+     "t1": 139.4
+    },
+    {
+     "id": "C03-03",
+     "t0": 139.4,
+     "size": "Trung",
+     "desc": "Khẩu đội cao xạ xoay nòng, khai hỏa",
+     "may": "Qua bệ pháo",
+     "t1": 145.82
+    },
+    {
+     "id": "C03-04",
+     "t0": 145.82,
+     "size": "Cận",
+     "desc": "Pháo thủ, dân quân bám trận địa",
+     "may": "Sát kíp pháo",
+     "t1": 152.2
+    },
+    {
+     "id": "C03-05",
+     "t0": 152.2,
+     "size": "Đại toàn",
+     "desc": "Trận địa đánh trả nhìn từ trên cao, khói bom, luồng đạn",
+     "may": "Rất cao, vòng chậm",
+     "t1": 173.59
+    }
+   ],
+   "subs": [
+    [
+     116.38,
+     119.44,
+     "Ngày 7 tháng 2 năm 1965."
+    ],
+    [
+     119.68,
+     124.86,
+     "Từ các tàu sân bay thuộc Hạm đội 7, những tốp máy bay Mỹ lao về phía bờ biển miền Trung."
+    ],
+    [
+     125.35,
+     127.52,
+     "Chiến dịch mang tên Mũi Lao Lửa bắt đầu."
+    ],
+    [
+     127.92,
+     132.02,
+     "Quảng Bình và Vĩnh Linh trở thành những mục tiêu đầu tiên của đợt đánh phá mới."
+    ],
+    [
+     132.26,
+     134.51,
+     "Từng đội hình máy bay tiến vào đất liền."
+    ],
+    [
+     134.87,
+     137.32,
+     "Những quả bom trút xuống các vị trí bị tập kích."
+    ],
+    [
+     137.72,
+     139.33,
+     "Tiếng nổ làm rung chuyển mặt đất."
+    ],
+    [
+     139.65,
+     141.85,
+     "Nhưng quân và dân miền Bắc đã sẵn sàng."
+    ],
+    [
+     142.3,
+     145.67,
+     "Từ các trận địa phòng không, pháo cao xạ đồng loạt bắn trả."
+    ],
+    [
+     146.07,
+     148.72,
+     "Những chiến sĩ dân quân kiên cường bám trận địa."
+    ],
+    [
+     148.92,
+     152.01,
+     "Các đơn vị quân đội phối hợp bảo vệ các mục tiêu trọng yếu."
+    ],
+    [
+     152.45,
+     155.58,
+     "Cuộc chiến đấu diễn ra liên tiếp trong những ngày đầu tháng Hai."
+    ],
+    [
+     155.91,
+     157.91,
+     "Theo tổng kết của phía Việt Nam,"
+    ],
+    [
+     157.91,
+     163.21,
+     "trong Chiến dịch Mũi Lao Lửa từ ngày 7 đến ngày 11 tháng Hai, quân và dân Quảng Bình,"
+    ],
+    [
+     163.21,
+     165.46,
+     "Vĩnh Linh đã bắn rơi bốn máy bay Mỹ."
+    ],
+    [
+     165.66,
+     172.57,
+     "Những chiến công đầu tiên báo hiệu một điều: bầu trời miền Bắc sẽ không phải nơi máy bay Mỹ có thể tự do tung hoành!"
+    ]
+   ]
+  },
+  {
+   "id": "C04",
+   "hoi": "Cảnh 4",
+   "ten": "CHIẾN DỊCH SẤM RỀN",
+   "title": "Cảnh 4 · CHIẾN DỊCH SẤM RỀN",
+   "tang": "quang-binh",
+   "place": "Sông Gianh, Quảng Bình",
+   "date": "từ 2/3/1965",
+   "t0": 173.59,
+   "nguon": [
+    "S1",
+    "S4"
+   ],
+   "vo": [
+    "Ngày 2 tháng 3 năm 1965.",
+    "Không quân Mỹ mở Chiến dịch Sấm Rền, bắt đầu một cuộc leo thang đánh phá kéo dài hơn ba năm trên miền Bắc Việt Nam.",
+    "Ngay trong ngày đầu tiên, theo tài liệu lịch sử quân sự Việt Nam, Mỹ huy động 160 lượt máy bay tiến công căn cứ hải quân tại khu vực sông Gianh.",
+    "Những ngày tiếp theo, các đợt không kích mở rộng về phía Bắc.",
+    "Doanh trại quân đội.",
+    "Trận địa ra-đa.",
+    "Căn cứ hải quân.",
+    "Nhà máy điện, mỏ khoáng sản và những tuyến giao thông quan trọng.",
+    "Tất cả lần lượt trở thành mục tiêu đánh phá.",
+    "Đến tháng Tư, cầu cống và những tuyến đường huyết mạch bị tập kích ngày càng dữ dội.",
+    "Những cây cầu bắc qua sông bị đánh sập.",
+    "Những đoàn xe vận tải phải thay đổi hành trình.",
+    "Những nhà máy phải vừa sản xuất vừa phòng tránh bom đạn.",
+    "Mỹ hy vọng có thể dùng sức mạnh không quân để làm tê liệt miền Bắc, cắt đứt sự chi viện cho tiền tuyến miền Nam.",
+    "Nhưng trên những tuyến đường vừa bị ném bom, bộ đội công binh và nhân dân đã bắt đầu sửa chữa.",
+    "Bom đạn có thể phá hủy một cây cầu.",
+    "Nhưng không thể dễ dàng cắt đứt con đường chi viện của cả một dân tộc!"
+   ],
+   "t1": 241.65,
+   "shots": [
+    {
+     "id": "C04-01",
+     "t0": 173.59,
+     "size": "Đại toàn",
+     "desc": "Bản đồ miền Bắc: các hướng tập kích Sấm Rền",
+     "may": "Thẻ bản đồ trên nền sa bàn",
+     "t1": 183.45
+    },
+    {
+     "id": "C04-02",
+     "t0": 183.45,
+     "size": "Toàn",
+     "desc": "Máy bay Mỹ qua sông Gianh, căn cứ hải quân Quảng Khê (minh hoạ)",
+     "may": "Theo đội hình",
+     "t1": 196.56
+    },
+    {
+     "id": "C04-03",
+     "t0": 196.56,
+     "size": "Trung",
+     "desc": "Trận địa phòng không khai hỏa bảo vệ căn cứ",
+     "may": "Thấp, nhìn lên",
+     "t1": 212.17
+    },
+    {
+     "id": "C04-04",
+     "t0": 212.17,
+     "size": "Cận",
+     "desc": "Cầu bị đánh sập, công binh kiểm tra, người dân chuyển vật liệu",
+     "may": "Sát mố cầu",
+     "t1": 228.17
+    },
+    {
+     "id": "C04-05",
+     "t0": 228.17,
+     "size": "Đại toàn",
+     "desc": "Đường được khôi phục, đoàn xe lại lên đường",
+     "may": "Kéo lên theo đoàn xe",
+     "t1": 241.65
+    }
+   ],
+   "subs": [
+    [
+     174.09,
+     176.67,
+     "Ngày 2 tháng 3 năm 1965."
+    ],
+    [
+     176.91,
+     179.0,
+     "Không quân Mỹ mở Chiến dịch Sấm Rền,"
+    ],
+    [
+     179.0,
+     183.54,
+     "bắt đầu một cuộc leo thang đánh phá kéo dài hơn ba năm trên miền Bắc Việt Nam."
+    ],
+    [
+     183.7,
+     187.76,
+     "Ngay trong ngày đầu tiên, theo tài liệu lịch sử quân sự Việt Nam,"
+    ],
+    [
+     187.76,
+     192.63,
+     "Mỹ huy động 160 lượt máy bay tiến công căn cứ hải quân tại khu vực sông Gianh."
+    ],
+    [
+     193.03,
+     196.41,
+     "Những ngày tiếp theo, các đợt không kích mở rộng về phía Bắc."
+    ],
+    [
+     196.81,
+     197.74,
+     "Doanh trại quân đội."
+    ],
+    [
+     197.94,
+     199.55,
+     "Trận địa ra-đa."
+    ],
+    [
+     199.55,
+     200.39,
+     "Căn cứ hải quân."
+    ],
+    [
+     200.84,
+     204.25,
+     "Nhà máy điện, mỏ khoáng sản và những tuyến giao thông quan trọng."
+    ],
+    [
+     204.54,
+     206.91,
+     "Tất cả lần lượt trở thành mục tiêu đánh phá."
+    ],
+    [
+     207.35,
+     212.34,
+     "Đến tháng Tư, cầu cống và những tuyến đường huyết mạch bị tập kích ngày càng dữ dội."
+    ],
+    [
+     212.42,
+     214.59,
+     "Những cây cầu bắc qua sông bị đánh sập."
+    ],
+    [
+     214.95,
+     217.49,
+     "Những đoàn xe vận tải phải thay đổi hành trình."
+    ],
+    [
+     217.85,
+     220.98,
+     "Những nhà máy phải vừa sản xuất vừa phòng tránh bom đạn."
+    ],
+    [
+     221.43,
+     225.5,
+     "Mỹ hy vọng có thể dùng sức mạnh không quân để làm tê liệt miền Bắc,"
+    ],
+    [
+     225.5,
+     228.18,
+     "cắt đứt sự chi viện cho tiền tuyến miền Nam."
+    ],
+    [
+     228.42,
+     230.97,
+     "Nhưng trên những tuyến đường vừa bị ném bom,"
+    ],
+    [
+     230.97,
+     233.8,
+     "bộ đội công binh và nhân dân đã bắt đầu sửa chữa."
+    ],
+    [
+     234.28,
+     236.33,
+     "Bom đạn có thể phá hủy một cây cầu."
+    ],
+    [
+     236.69,
+     240.59,
+     "Nhưng không thể dễ dàng cắt đứt con đường chi viện của cả một dân tộc!"
+    ]
+   ]
+  },
+  {
+   "id": "C05",
+   "hoi": "Cảnh 5",
+   "ten": "HÀM RỒNG – TRẬN ĐẦU CỦA KHÔNG QUÂN VIỆT NAM",
+   "title": "Cảnh 5 · HÀM RỒNG – TRẬN ĐẦU CỦA KHÔNG QUÂN VIỆT NAM",
+   "tang": "ham-rong",
+   "place": "Cầu Hàm Rồng, sông Mã — Thanh Hóa",
+   "date": "3 – 4/4/1965",
+   "t0": 241.65,
+   "nguon": [
+    "S1",
+    "S5"
+   ],
+   "vo": [
+    "Đầu tháng Tư năm 1965.",
+    "Cầu Hàm Rồng, Thanh Hóa.",
+    "Một cây cầu sắt bắc qua sông Mã, giữ vị trí đặc biệt quan trọng trên tuyến vận tải Bắc – Nam.",
+    "Đối với không quân Mỹ, đây là mục tiêu phải đánh phá.",
+    "Đối với quân và dân ta, đây là cây cầu phải được bảo vệ bằng mọi giá.",
+    "Sáng ngày 3 tháng Tư, những tốp máy bay Mỹ tiến về khu vực Hàm Rồng và Đò Lèn.",
+    "Nhưng lần này, trên bầu trời không chỉ có pháo cao xạ từ mặt đất đánh trả.",
+    "Không quân nhân dân Việt Nam xuất kích!",
+    "Từ sân bay, những chiếc MiG-17 lao lên bầu trời, nhận nhiệm vụ đánh chặn đội hình máy bay Mỹ.",
+    "Phi công Phạm Ngọc Lan cùng đồng đội bước vào trận không chiến đầu tiên của bộ đội tiêm kích Việt Nam.",
+    "Những chiếc MiG-17 nhỏ gọn cơ động, tìm cách tiếp cận đối phương giữa bầu trời rộng lớn.",
+    "Động cơ gầm vang.",
+    "Những chiếc máy bay nghiêng cánh, đổi hướng, tranh giành vị trí thuận lợi.",
+    "Theo tổng kết của phía Việt Nam, trong trận đánh ngày 3 tháng Tư, bộ đội không quân đã bắn rơi hai máy bay F-8U.",
+    "Ngày hôm sau, quân và dân Thanh Hóa tiếp tục chiến đấu quyết liệt bảo vệ cầu Hàm Rồng trước những đợt không kích.",
+    "Từ bầu trời Hàm Rồng, Không quân nhân dân Việt Nam đã ghi dấu chiến thắng đầu tiên trong lịch sử chiến đấu của mình!"
+   ],
+   "t1": 317.01,
+   "shots": [
+    {
+     "id": "C05-01",
+     "t0": 241.65,
+     "size": "Đại toàn",
+     "desc": "Sông Mã, cầu Hàm Rồng, núi Rồng, núi Ngọc, trận địa cao xạ",
+     "may": "Vòng cao quanh cầu",
+     "t1": 259.91
+    },
+    {
+     "id": "C05-02",
+     "t0": 259.91,
+     "size": "Toàn",
+     "desc": "Các tốp máy bay Mỹ tiến về Hàm Rồng, Đò Lèn; cao xạ bắn lên",
+     "may": "Theo tốp máy bay",
+     "t1": 269.59
+    },
+    {
+     "id": "C05-03",
+     "t0": 269.59,
+     "size": "Cận",
+     "desc": "MiG-17 xuất kích: buồng lái, động cơ (biên đội Phạm Ngọc Lan)",
+     "may": "Bay cạnh chiếc dẫn đầu",
+     "t1": 284.3
+    },
+    {
+     "id": "C05-04",
+     "t0": 284.3,
+     "size": "Toàn",
+     "desc": "MiG-17 tiếp cận F-8U, nghiêng cánh đổi hướng",
+     "may": "Bám đuôi rồi mở toàn",
+     "t1": 295.15
+    },
+    {
+     "id": "C05-05",
+     "t0": 295.15,
+     "size": "Đại toàn",
+     "desc": "Bầu trời Hàm Rồng – Đò Lèn, cầu và trận địa bên dưới",
+     "may": "Rất cao",
+     "t1": 317.01
+    }
+   ],
+   "subs": [
+    [
+     242.15,
+     244.6,
+     "Đầu tháng Tư năm 1965."
+    ],
+    [
+     244.72,
+     246.21,
+     "Cầu Hàm Rồng, Thanh Hóa."
+    ],
+    [
+     246.57,
+     248.42,
+     "Một cây cầu sắt bắc qua sông Mã,"
+    ],
+    [
+     248.42,
+     251.88,
+     "giữ vị trí đặc biệt quan trọng trên tuyến vận tải Bắc – Nam."
+    ],
+    [
+     252.36,
+     255.17,
+     "Đối với không quân Mỹ, đây là mục tiêu phải đánh phá."
+    ],
+    [
+     255.5,
+     259.88,
+     "Đối với quân và dân ta, đây là cây cầu phải được bảo vệ bằng mọi giá."
+    ],
+    [
+     260.16,
+     265.06,
+     "Sáng ngày 3 tháng Tư, những tốp máy bay Mỹ tiến về khu vực Hàm Rồng và Đò Lèn."
+    ],
+    [
+     265.38,
+     269.48,
+     "Nhưng lần này, trên bầu trời không chỉ có pháo cao xạ từ mặt đất đánh trả."
+    ],
+    [
+     269.84,
+     271.65,
+     "Không quân nhân dân Việt Nam xuất kích!"
+    ],
+    [
+     271.97,
+     275.24,
+     "Từ sân bay, những chiếc MiG-17 lao lên bầu trời,"
+    ],
+    [
+     275.24,
+     278.24,
+     "nhận nhiệm vụ đánh chặn đội hình máy bay Mỹ."
+    ],
+    [
+     278.48,
+     284.23,
+     "Phi công Phạm Ngọc Lan cùng đồng đội bước vào trận không chiến đầu tiên của bộ đội tiêm kích Việt Nam."
+    ],
+    [
+     284.55,
+     289.81,
+     "Những chiếc MiG-17 nhỏ gọn cơ động, tìm cách tiếp cận đối phương giữa bầu trời rộng lớn."
+    ],
+    [
+     290.22,
+     291.14,
+     "Động cơ gầm vang."
+    ],
+    [
+     291.5,
+     295.24,
+     "Những chiếc máy bay nghiêng cánh, đổi hướng, tranh giành vị trí thuận lợi."
+    ],
+    [
+     295.4,
+     299.48,
+     "Theo tổng kết của phía Việt Nam, trong trận đánh ngày 3 tháng Tư,"
+    ],
+    [
+     299.48,
+     302.36,
+     "bộ đội không quân đã bắn rơi hai máy bay F-8U."
+    ],
+    [
+     302.8,
+     303.55,
+     "Ngày hôm sau,"
+    ],
+    [
+     303.55,
+     309.24,
+     "quân và dân Thanh Hóa tiếp tục chiến đấu quyết liệt bảo vệ cầu Hàm Rồng trước những đợt không kích."
+    ],
+    [
+     309.4,
+     310.58,
+     "Từ bầu trời Hàm Rồng,"
+    ],
+    [
+     310.58,
+     315.86,
+     "Không quân nhân dân Việt Nam đã ghi dấu chiến thắng đầu tiên trong lịch sử chiến đấu của mình!"
+    ]
+   ]
+  },
+  {
+   "id": "C06",
+   "hoi": "Cảnh 6",
+   "ten": "NHỮNG QUẢ TÊN LỬA ĐẦU TIÊN",
+   "title": "Cảnh 6 · NHỮNG QUẢ TÊN LỬA ĐẦU TIÊN",
+   "tang": "ha-noi",
+   "place": "Trận địa tên lửa (minh hoạ, ngoại thành Hà Nội)",
+   "date": "24 – 27/7/1965",
+   "t0": 317.01,
+   "nguon": [
+    "S1",
+    "S6"
+   ],
+   "vo": [
+    "Mùa Hè năm 1965.",
+    "Cuộc chiến đấu trên bầu trời miền Bắc bước sang một giai đoạn mới.",
+    "Bên cạnh những trận địa pháo cao xạ và lực lượng không quân tiêm kích, một loại vũ khí hiện đại bắt đầu xuất hiện trong hệ thống phòng không Việt Nam.",
+    "Tên lửa đất đối không!",
+    "Trên các trận địa được ngụy trang kỹ lưỡng, những quả tên lửa nằm trên bệ phóng, hướng lên bầu trời.",
+    "Trong xe điều khiển, những người lính tập trung theo dõi tín hiệu mục tiêu.",
+    "Mệnh lệnh được truyền đi.",
+    "Các kíp chiến đấu sẵn sàng.",
+    "Ngày 24 tháng Bảy năm 1965, lực lượng tên lửa phòng không bước vào những trận đánh đầu tiên.",
+    "Những quả tên lửa lao vút khỏi bệ phóng, mang theo luồng lửa sáng rực.",
+    "Trên bầu trời, các đội hình máy bay Mỹ lần đầu phải đối mặt với một mối đe dọa mới từ hệ thống tên lửa phòng không miền Bắc.",
+    "Trong đợt tác chiến từ ngày 24 đến ngày 27 tháng Bảy, theo tổng kết của Báo Quân đội nhân dân, bộ đội tên lửa phối hợp với pháo phòng không bắn rơi mười máy bay Mỹ.",
+    "Thế trận đánh địch trên không ngày càng phát triển, từ những khẩu súng bộ binh đến pháo cao xạ, máy bay tiêm kích và tên lửa hiện đại!"
+   ],
+   "t1": 384.94,
+   "shots": [
+    {
+     "id": "C06-01",
+     "t0": 317.01,
+     "size": "Đại toàn",
+     "desc": "Trận địa tên lửa S-75 ngụy trang (minh hoạ)",
+     "may": "Cao, hạ dần",
+     "t1": 333.92
+    },
+    {
+     "id": "C06-02",
+     "t0": 333.92,
+     "size": "Trung",
+     "desc": "Bệ phóng ngụy trang; kíp chiến đấu bên xe điều khiển và ra-đa",
+     "may": "Vòng thấp",
+     "t1": 344.56
+    },
+    {
+     "id": "C06-03",
+     "t0": 344.56,
+     "size": "Cận",
+     "desc": "Màn điều khiển (mô phỏng), lệnh phóng",
+     "may": "Thẻ màn hình",
+     "t1": 354.84
+    },
+    {
+     "id": "C06-04",
+     "t0": 354.84,
+     "size": "Toàn",
+     "desc": "Tên lửa rời bệ phóng, máy quay bám luồng lửa tới mục tiêu",
+     "may": "Theo tên lửa",
+     "t1": 366.49
+    },
+    {
+     "id": "C06-05",
+     "t0": 366.49,
+     "size": "Đại toàn",
+     "desc": "Máy bay Mỹ vào vùng phòng thủ: tên lửa và cao xạ phối hợp",
+     "may": "Cao",
+     "t1": 384.94
+    }
+   ],
+   "subs": [
+    [
+     317.51,
+     320.07,
+     "Mùa Hè năm 1965."
+    ],
+    [
+     320.36,
+     323.81,
+     "Cuộc chiến đấu trên bầu trời miền Bắc bước sang một giai đoạn mới."
+    ],
+    [
+     324.21,
+     328.04,
+     "Bên cạnh những trận địa pháo cao xạ và lực lượng không quân tiêm kích,"
+    ],
+    [
+     328.04,
+     332.36,
+     "một loại vũ khí hiện đại bắt đầu xuất hiện trong hệ thống phòng không Việt Nam."
+    ],
+    [
+     332.56,
+     333.8,
+     "Tên lửa đất đối không!"
+    ],
+    [
+     334.17,
+     338.87,
+     "Trên các trận địa được ngụy trang kỹ lưỡng, những quả tên lửa nằm trên bệ phóng,"
+    ],
+    [
+     338.87,
+     339.99,
+     "hướng lên bầu trời."
+    ],
+    [
+     340.51,
+     344.37,
+     "Trong xe điều khiển, những người lính tập trung theo dõi tín hiệu mục tiêu."
+    ],
+    [
+     344.81,
+     346.01,
+     "Mệnh lệnh được truyền đi."
+    ],
+    [
+     346.29,
+     347.82,
+     "Các kíp chiến đấu sẵn sàng."
+    ],
+    [
+     348.1,
+     350.09,
+     "Ngày 24 tháng Bảy năm 1965,"
+    ],
+    [
+     350.09,
+     354.81,
+     "lực lượng tên lửa phòng không bước vào những trận đánh đầu tiên."
+    ],
+    [
+     355.09,
+     359.19,
+     "Những quả tên lửa lao vút khỏi bệ phóng, mang theo luồng lửa sáng rực."
+    ],
+    [
+     359.47,
+     360.28,
+     "Trên bầu trời,"
+    ],
+    [
+     360.28,
+     366.58,
+     "các đội hình máy bay Mỹ lần đầu phải đối mặt với một mối đe dọa mới từ hệ thống tên lửa phòng không miền Bắc."
+    ],
+    [
+     366.74,
+     369.86,
+     "Trong đợt tác chiến từ ngày 24 đến ngày 27 tháng Bảy,"
+    ],
+    [
+     369.86,
+     372.22,
+     "theo tổng kết của Báo Quân đội nhân dân,"
+    ],
+    [
+     372.22,
+     376.29,
+     "bộ đội tên lửa phối hợp với pháo phòng không bắn rơi mười máy bay Mỹ."
+    ],
+    [
+     376.73,
+     379.55,
+     "Thế trận đánh địch trên không ngày càng phát triển,"
+    ],
+    [
+     379.55,
+     384.08,
+     "từ những khẩu súng bộ binh đến pháo cao xạ, máy bay tiêm kích và tên lửa hiện đại!"
+    ]
+   ]
+  },
+  {
+   "id": "C07",
+   "hoi": "Cảnh 7",
+   "ten": "NĂM 1966 – BOM ĐẠN VÀ NHỮNG TUYẾN ĐƯỜNG SỐNG CÒN",
+   "title": "Cảnh 7 · NĂM 1966 – BOM ĐẠN VÀ NHỮNG TUYẾN ĐƯỜNG SỐNG CÒN",
+   "tang": "quang-binh",
+   "place": "Đèo Mụ Giạ, Quảng Bình",
+   "date": "năm 1966",
+   "t0": 384.94,
+   "nguon": [
+    "S1",
+    "S7"
+   ],
+   "vo": [
+    "Bước sang năm 1966.",
+    "Không quân Mỹ mở rộng những đợt đánh phá với cường độ ngày càng lớn.",
+    "Mục tiêu không chỉ là những căn cứ quân sự.",
+    "Các khu công nghiệp, nhà máy điện, mỏ than, đường sắt, kho xăng dầu và những tuyến giao thông huyết mạch trở thành những trọng điểm không kích.",
+    "Hà Nội.",
+    "Hải Phòng.",
+    "Thái Nguyên.",
+    "Thanh Hóa.",
+    "Nghệ An.",
+    "Những địa danh ấy liên tiếp xuất hiện trên bản đồ các đợt đánh phá.",
+    "Từ tháng Tư năm 1966, máy bay B-52 được sử dụng đánh phá khu vực đèo Mụ Giạ, trên tuyến giao thông chiến lược hướng về phía Tây Quảng Bình.",
+    "Những quả bom có sức công phá lớn trút xuống núi rừng.",
+    "Mặt đường bị cày xới.",
+    "Cầu cống hư hại.",
+    "Các kho chứa xăng dầu bốc cháy.",
+    "Nhưng tại những nơi bom vừa nổ, bộ đội công binh cùng lực lượng thanh niên xung phong lại lao vào khắc phục hậu quả.",
+    "Dưới ánh đèn được che kín, họ san lấp hố bom, sửa cầu, làm đường tránh.",
+    "Nhiều người đã ngã xuống để giữ cho những chuyến xe tiếp tục lên đường.",
+    "Trong cuộc chiến ấy, bảo vệ một cây cầu, giữ vững một con đường cũng chính là bảo vệ sức mạnh của tiền tuyến!"
+   ],
+   "t1": 452.44,
+   "shots": [
+    {
+     "id": "C07-01",
+     "t0": 384.94,
+     "size": "Đại toàn",
+     "desc": "Bản đồ các trọng điểm bị đánh phá năm 1966",
+     "may": "Thẻ bản đồ trên nền sa bàn",
+     "t1": 411.21
+    },
+    {
+     "id": "C07-02",
+     "t0": 411.21,
+     "size": "Toàn",
+     "desc": "B-52 ném bom vùng đèo Mụ Giạ, nhìn từ xa",
+     "may": "Xa, cao ngang đội hình",
+     "t1": 429.4
+    },
+    {
+     "id": "C07-03",
+     "t0": 429.4,
+     "size": "Trung",
+     "desc": "Công binh, thanh niên xung phong ra mặt đường sau trận bom",
+     "may": "Ngang người",
+     "t1": 435.99
+    },
+    {
+     "id": "C07-04",
+     "t0": 435.99,
+     "size": "Cận",
+     "desc": "Cuốc, xẻng, đá, gỗ — san lấp hố bom dưới đèn che",
+     "may": "Sát mặt đất",
+     "t1": 440.97
+    },
+    {
+     "id": "C07-05",
+     "t0": 440.97,
+     "size": "Toàn",
+     "desc": "Đoàn xe vượt đường tránh trong đêm, xa xa ánh lửa",
+     "may": "Theo đoàn xe",
+     "t1": 452.44
+    }
+   ],
+   "subs": [
+    [
+     385.44,
+     387.81,
+     "Bước sang năm 1966."
+    ],
+    [
+     388.17,
+     391.98,
+     "Không quân Mỹ mở rộng những đợt đánh phá với cường độ ngày càng lớn."
+    ],
+    [
+     392.42,
+     394.71,
+     "Mục tiêu không chỉ là những căn cứ quân sự."
+    ],
+    [
+     395.07,
+     397.96,
+     "Các khu công nghiệp, nhà máy điện, mỏ than, đường sắt,"
+    ],
+    [
+     397.96,
+     402.66,
+     "kho xăng dầu và những tuyến giao thông huyết mạch trở thành những trọng điểm không kích."
+    ],
+    [
+     402.86,
+     403.3,
+     "Hà Nội."
+    ],
+    [
+     403.74,
+     404.19,
+     "Hải Phòng."
+    ],
+    [
+     404.87,
+     405.23,
+     "Thái Nguyên."
+    ],
+    [
+     405.23,
+     406.23,
+     "Thanh Hóa."
+    ],
+    [
+     406.84,
+     407.16,
+     "Nghệ An."
+    ],
+    [
+     407.6,
+     411.14,
+     "Những địa danh ấy liên tiếp xuất hiện trên bản đồ các đợt đánh phá."
+    ],
+    [
+     411.46,
+     416.7,
+     "Từ tháng Tư năm 1966, máy bay B-52 được sử dụng đánh phá khu vực đèo Mụ Giạ,"
+    ],
+    [
+     416.7,
+     420.98,
+     "trên tuyến giao thông chiến lược hướng về phía Tây Quảng Bình."
+    ],
+    [
+     421.22,
+     424.03,
+     "Những quả bom có sức công phá lớn trút xuống núi rừng."
+    ],
+    [
+     424.47,
+     425.84,
+     "Mặt đường bị cày xới."
+    ],
+    [
+     426.12,
+     427.0,
+     "Cầu cống hư hại."
+    ],
+    [
+     427.28,
+     429.17,
+     "Các kho chứa xăng dầu bốc cháy."
+    ],
+    [
+     429.65,
+     431.36,
+     "Nhưng tại những nơi bom vừa nổ,"
+    ],
+    [
+     431.36,
+     436.0,
+     "bộ đội công binh cùng lực lượng thanh niên xung phong lại lao vào khắc phục hậu quả."
+    ],
+    [
+     436.24,
+     440.86,
+     "Dưới ánh đèn được che kín, họ san lấp hố bom, sửa cầu, làm đường tránh."
+    ],
+    [
+     441.22,
+     444.83,
+     "Nhiều người đã ngã xuống để giữ cho những chuyến xe tiếp tục lên đường."
+    ],
+    [
+     445.23,
+     447.54,
+     "Trong cuộc chiến ấy, bảo vệ một cây cầu,"
+    ],
+    [
+     447.54,
+     451.46,
+     "giữ vững một con đường cũng chính là bảo vệ sức mạnh của tiền tuyến!"
+    ]
+   ]
+  },
+  {
+   "id": "C08",
+   "hoi": "Cảnh 8",
+   "ten": "NHỮNG ĐOÀN XE KHÔNG NGỪNG TIẾN VỀ PHƯƠNG NAM",
+   "title": "Cảnh 8 · NHỮNG ĐOÀN XE KHÔNG NGỪNG TIẾN VỀ PHƯƠNG NAM",
+   "tang": "quang-binh",
+   "place": "Tuyến vận tải Quảng Bình — hướng Trường Sơn",
+   "date": "1965 – 1968",
+   "t0": 452.44,
+   "nguon": [
+    "S1"
+   ],
+   "vo": [
+    "Giữa những năm tháng bom đạn, trên khắp miền Bắc, một cuộc chiến đấu thầm lặng vẫn không ngừng diễn ra.",
+    "Trong những nhà máy, công nhân làm việc giữa tiếng còi báo động.",
+    "Trên những cánh đồng, người nông dân vẫn bám ruộng đồng, bảo đảm lương thực cho bộ đội và nhân dân.",
+    "Trên các tuyến giao thông, những đoàn xe tải, đoàn tàu và các phương tiện vận chuyển tiếp tục mang hàng hóa về phía Nam.",
+    "Khi cầu bị đánh hỏng, những bến phà được tổ chức để thay thế.",
+    "Khi đường chính bị bom phá, những tuyến đường tránh được mở ra.",
+    "Khi ban ngày quá nguy hiểm, những đoàn xe lại vượt đường trong bóng tối.",
+    "Trên tuyến vận tải chiến lược Trường Sơn, biết bao cán bộ, chiến sĩ và thanh niên xung phong đã ngày đêm giữ cho mạch máu giao thông thông suốt.",
+    "Từng thùng đạn.",
+    "Từng bao gạo.",
+    "Từng chuyến xe.",
+    "Tất cả đều mang theo sức mạnh và niềm tin của hậu phương miền Bắc gửi tới tiền tuyến miền Nam.",
+    "Một miền Bắc vừa sản xuất, vừa chiến đấu, vừa dốc sức chi viện cho cuộc kháng chiến giải phóng dân tộc!"
+   ],
+   "t1": 512.05,
+   "shots": [
+    {
+     "id": "C08-01",
+     "t0": 452.44,
+     "size": "Toàn",
+     "desc": "Đồng ruộng, đường sắt, nhà máy nhỏ — sản xuất giữa bom đạn",
+     "may": "Vòng nghiêng",
+     "t1": 462.45
+    },
+    {
+     "id": "C08-02",
+     "t0": 462.45,
+     "size": "Trung",
+     "desc": "Nông dân bám ruộng; đoàn xe tải, đoàn tàu chở hàng",
+     "may": "Ngang đồng",
+     "t1": 475.58
+    },
+    {
+     "id": "C08-03",
+     "t0": 475.58,
+     "size": "Toàn",
+     "desc": "Bến phà sông Gianh, đường tránh, đoàn xe đi đêm",
+     "may": "Theo phà, rồi đoàn xe",
+     "t1": 487.07
+    },
+    {
+     "id": "C08-04",
+     "t0": 487.07,
+     "size": "Đại toàn",
+     "desc": "Tuyến vận tải chiến lược hướng Trường Sơn",
+     "may": "Rất cao, mũi tên Nam tiến",
+     "t1": 495.92
+    },
+    {
+     "id": "C08-05",
+     "t0": 495.92,
+     "size": "Cận",
+     "desc": "Thùng đạn, bao gạo chuyển lên xe tải; đoàn xe lên đường",
+     "may": "Sát thùng xe",
+     "t1": 512.05
+    }
+   ],
+   "subs": [
+    [
+     452.94,
+     455.7,
+     "Giữa những năm tháng bom đạn, trên khắp miền Bắc,"
+    ],
+    [
+     455.7,
+     458.68,
+     "một cuộc chiến đấu thầm lặng vẫn không ngừng diễn ra."
+    ],
+    [
+     459.04,
+     462.38,
+     "Trong những nhà máy, công nhân làm việc giữa tiếng còi báo động."
+    ],
+    [
+     462.7,
+     465.89,
+     "Trên những cánh đồng, người nông dân vẫn bám ruộng đồng,"
+    ],
+    [
+     465.89,
+     468.28,
+     "bảo đảm lương thực cho bộ đội và nhân dân."
+    ],
+    [
+     468.52,
+     471.15,
+     "Trên các tuyến giao thông, những đoàn xe tải,"
+    ],
+    [
+     471.15,
+     475.47,
+     "đoàn tàu và các phương tiện vận chuyển tiếp tục mang hàng hóa về phía Nam."
+    ],
+    [
+     475.83,
+     479.2,
+     "Khi cầu bị đánh hỏng, những bến phà được tổ chức để thay thế."
+    ],
+    [
+     479.48,
+     482.9,
+     "Khi đường chính bị bom phá, những tuyến đường tránh được mở ra."
+    ],
+    [
+     483.14,
+     486.92,
+     "Khi ban ngày quá nguy hiểm, những đoàn xe lại vượt đường trong bóng tối."
+    ],
+    [
+     487.32,
+     490.75,
+     "Trên tuyến vận tải chiến lược Trường Sơn, biết bao cán bộ,"
+    ],
+    [
+     490.75,
+     495.77,
+     "chiến sĩ và thanh niên xung phong đã ngày đêm giữ cho mạch máu giao thông thông suốt."
+    ],
+    [
+     496.17,
+     496.77,
+     "Từng thùng đạn."
+    ],
+    [
+     497.14,
+     497.78,
+     "Từng bao gạo."
+    ],
+    [
+     498.02,
+     498.78,
+     "Từng chuyến xe."
+    ],
+    [
+     499.22,
+     504.48,
+     "Tất cả đều mang theo sức mạnh và niềm tin của hậu phương miền Bắc gửi tới tiền tuyến miền Nam."
+    ],
+    [
+     504.85,
+     507.29,
+     "Một miền Bắc vừa sản xuất, vừa chiến đấu,"
+    ],
+    [
+     507.29,
+     510.91,
+     "vừa dốc sức chi viện cho cuộc kháng chiến giải phóng dân tộc!"
+    ]
+   ]
+  },
+  {
+   "id": "C09",
+   "hoi": "Cảnh 9",
+   "ten": "NĂM 1967 – BẢO VỆ HÀ NỘI, HẢI PHÒNG",
+   "title": "Cảnh 9 · NĂM 1967 – BẢO VỆ HÀ NỘI, HẢI PHÒNG",
+   "tang": "ha-noi",
+   "place": "Hà Nội",
+   "date": "năm 1967 · 19/5/1967",
+   "t0": 512.05,
+   "nguon": [
+    "S1",
+    "S8"
+   ],
+   "vo": [
+    "Năm 1967.",
+    "Cuộc chiến tranh phá hoại miền Bắc bước vào thời kỳ đặc biệt ác liệt.",
+    "Sau những đợt đánh phá kéo dài, Mỹ tiếp tục tăng cường tiến công các trung tâm công nghiệp, hệ thống giao thông và những mục tiêu quan trọng quanh Hà Nội, Hải Phòng.",
+    "Trên bầu trời Thủ đô, các đội hình máy bay Mỹ liên tiếp xuất hiện.",
+    "Bên dưới, những trận địa ra-đa, tên lửa và pháo cao xạ phối hợp đánh trả.",
+    "Tại các sân bay, những chiếc MiG sẵn sàng cất cánh, đánh chặn từ xa.",
+    "Các đợt không chiến diễn ra quyết liệt.",
+    "Ngày 19 tháng Năm năm 1967, theo tổng kết của phía Việt Nam, quân và dân ta bắn rơi mười máy bay Mỹ trong trận đánh bảo vệ Hà Nội.",
+    "Những tháng tiếp theo, các đơn vị phòng không tiếp tục tổ chức những đợt tác chiến lớn, bảo vệ những vùng trời trọng điểm.",
+    "Trên mặt đất, các tuyến giao thông vẫn được duy trì dưới mưa bom.",
+    "Những đơn vị cao xạ bám trận địa.",
+    "Những kíp tên lửa sẵn sàng chiến đấu.",
+    "Những phi công tiếp tục lao lên bầu trời.",
+    "Từ Hà Nội đến Hải Phòng, quân và dân miền Bắc đã xây dựng một thế trận phòng không ngày càng vững chắc, khiến các cuộc tập kích của Mỹ phải trả giá ngày càng lớn!"
+   ],
+   "t1": 581.43,
+   "shots": [
+    {
+     "id": "C09-01",
+     "t0": 512.05,
+     "size": "Đại toàn",
+     "desc": "Bản đồ Hà Nội – Hải Phòng 1967, hướng tiếp cận",
+     "may": "Thẻ bản đồ trên nền sa bàn",
+     "t1": 527.8
+    },
+    {
+     "id": "C09-02",
+     "t0": 527.8,
+     "size": "Trung",
+     "desc": "Đội hình máy bay Mỹ trên Thủ đô; ra-đa, tên lửa, cao xạ đánh trả",
+     "may": "Từ trận địa nhìn lên",
+     "t1": 536.66
+    },
+    {
+     "id": "C09-03",
+     "t0": 536.66,
+     "size": "Toàn",
+     "desc": "MiG-21 ở Nội Bài cất cánh đánh chặn",
+     "may": "Dọc đường băng",
+     "t1": 543.68
+    },
+    {
+     "id": "C09-04",
+     "t0": 543.68,
+     "size": "Toàn",
+     "desc": "19/5/1967: tên lửa, cao xạ, MiG phối hợp",
+     "may": "Bên đội hình",
+     "t1": 564.09
+    },
+    {
+     "id": "C09-05",
+     "t0": 564.09,
+     "size": "Đại toàn",
+     "desc": "Từ bầu trời hạ xuống mạng lưới phòng không thành phố",
+     "may": "Hạ dần",
+     "t1": 581.43
+    }
+   ],
+   "subs": [
+    [
+     512.55,
+     514.6,
+     "Năm 1967."
+    ],
+    [
+     514.84,
+     518.53,
+     "Cuộc chiến tranh phá hoại miền Bắc bước vào thời kỳ đặc biệt ác liệt."
+    ],
+    [
+     518.93,
+     520.57,
+     "Sau những đợt đánh phá kéo dài,"
+    ],
+    [
+     520.57,
+     523.7,
+     "Mỹ tiếp tục tăng cường tiến công các trung tâm công nghiệp,"
+    ],
+    [
+     523.7,
+     527.56,
+     "hệ thống giao thông và những mục tiêu quan trọng quanh Hà Nội, Hải Phòng."
+    ],
+    [
+     528.05,
+     531.74,
+     "Trên bầu trời Thủ đô, các đội hình máy bay Mỹ liên tiếp xuất hiện."
+    ],
+    [
+     531.9,
+     536.55,
+     "Bên dưới, những trận địa ra-đa, tên lửa và pháo cao xạ phối hợp đánh trả."
+    ],
+    [
+     536.91,
+     541.53,
+     "Tại các sân bay, những chiếc MiG sẵn sàng cất cánh, đánh chặn từ xa."
+    ],
+    [
+     541.85,
+     543.73,
+     "Các đợt không chiến diễn ra quyết liệt."
+    ],
+    [
+     543.93,
+     548.19,
+     "Ngày 19 tháng Năm năm 1967, theo tổng kết của phía Việt Nam,"
+    ],
+    [
+     548.19,
+     553.08,
+     "quân và dân ta bắn rơi mười máy bay Mỹ trong trận đánh bảo vệ Hà Nội."
+    ],
+    [
+     553.2,
+     558.26,
+     "Những tháng tiếp theo, các đơn vị phòng không tiếp tục tổ chức những đợt tác chiến lớn,"
+    ],
+    [
+     558.26,
+     560.24,
+     "bảo vệ những vùng trời trọng điểm."
+    ],
+    [
+     560.72,
+     564.34,
+     "Trên mặt đất, các tuyến giao thông vẫn được duy trì dưới mưa bom."
+    ],
+    [
+     564.34,
+     566.23,
+     "Những đơn vị cao xạ bám trận địa."
+    ],
+    [
+     566.51,
+     568.52,
+     "Những kíp tên lửa sẵn sàng chiến đấu."
+    ],
+    [
+     568.76,
+     570.89,
+     "Những phi công tiếp tục lao lên bầu trời."
+    ],
+    [
+     571.25,
+     572.61,
+     "Từ Hà Nội đến Hải Phòng,"
+    ],
+    [
+     572.61,
+     577.01,
+     "quân và dân miền Bắc đã xây dựng một thế trận phòng không ngày càng vững chắc,"
+    ],
+    [
+     577.01,
+     580.29,
+     "khiến các cuộc tập kích của Mỹ phải trả giá ngày càng lớn!"
+    ]
+   ]
+  },
+  {
+   "id": "C10",
+   "hoi": "Cảnh 10",
+   "ten": "BẦU TRỜI, MẶT BIỂN – THẾ TRẬN HIỆP ĐỒNG",
+   "title": "Cảnh 10 · BẦU TRỜI, MẶT BIỂN – THẾ TRẬN HIỆP ĐỒNG",
+   "tang": "quang-binh",
+   "place": "Vùng biển Quảng Bình, Vĩnh Linh",
+   "date": "từ tháng 10/1966",
+   "t0": 581.43,
+   "nguon": [
+    "S1",
+    "S9"
+   ],
+   "vo": [
+    "Trong khi những trận không chiến diễn ra trên bầu trời, ngoài vùng biển miền Bắc, một cuộc đối đầu khác cũng ngày càng quyết liệt.",
+    "Từ tháng Mười năm 1966, hải quân Mỹ mở Chiến dịch Rồng Biển, sử dụng tàu chiến đánh phá và ngăn chặn các hoạt động ven bờ.",
+    "Những khu vực giao thông, vận tải và các vị trí ven biển trở thành mục tiêu của pháo hạm.",
+    "Nhưng trên những vùng biển ấy, bộ đội hải quân Việt Nam cùng các lực lượng phòng thủ bờ biển vẫn kiên cường chiến đấu.",
+    "Những tàu tuần tiễu cơ động bảo vệ các khu vực trọng yếu.",
+    "Các trận địa pháo ven bờ sẵn sàng đánh trả tàu chiến đối phương.",
+    "Dọc bờ biển, dân quân tự vệ phối hợp với bộ đội bảo vệ bến cảng, cửa sông và các tuyến vận tải.",
+    "Trên bầu trời, không quân, tên lửa và pháo cao xạ tiếp tục hiệp đồng đánh máy bay.",
+    "Trên mặt đất, công binh và thanh niên xung phong giữ vững những tuyến đường.",
+    "Trên mặt biển, các lực lượng hải quân và phòng thủ bờ biển bền bỉ chiến đấu.",
+    "Từ bầu trời xuống mặt biển, một thế trận chiến tranh nhân dân rộng khắp đã hình thành, bảo vệ miền Bắc giữa những năm tháng bom đạn khốc liệt!"
+   ],
+   "t1": 647.69,
+   "shots": [
+    {
+     "id": "C10-01",
+     "t0": 581.43,
+     "size": "Đại toàn",
+     "desc": "Bờ biển Quảng Bình – Vĩnh Linh, tàu chiến Mỹ ngoài khơi",
+     "may": "Cao trên biển",
+     "t1": 588.79
+    },
+    {
+     "id": "C10-02",
+     "t0": 588.79,
+     "size": "Toàn",
+     "desc": "Tàu khu trục Mỹ khai hỏa pháo hạm vào bờ",
+     "may": "Ngang mạn tàu",
+     "t1": 602.79
+    },
+    {
+     "id": "C10-03",
+     "t0": 602.79,
+     "size": "Trung",
+     "desc": "Tàu tuần tiễu Việt Nam cơ động",
+     "may": "Bám tàu",
+     "t1": 613.03
+    },
+    {
+     "id": "C10-04",
+     "t0": 613.03,
+     "size": "Cận",
+     "desc": "Pháo ven bờ đánh trả; dân quân bảo vệ cửa sông",
+     "may": "Qua nòng pháo",
+     "t1": 624.28
+    },
+    {
+     "id": "C10-05",
+     "t0": 624.28,
+     "size": "Đại toàn",
+     "desc": "Phòng thủ ven biển, cao xạ và tuyến giao thông phía trong",
+     "may": "Từ biển vào đất liền, kéo lên",
+     "t1": 647.69
+    }
+   ],
+   "subs": [
+    [
+     581.93,
+     586.29,
+     "Trong khi những trận không chiến diễn ra trên bầu trời, ngoài vùng biển miền Bắc,"
+    ],
+    [
+     586.29,
+     588.88,
+     "một cuộc đối đầu khác cũng ngày càng quyết liệt."
+    ],
+    [
+     589.04,
+     593.45,
+     "Từ tháng Mười năm 1966, hải quân Mỹ mở Chiến dịch Rồng Biển,"
+    ],
+    [
+     593.45,
+     597.93,
+     "sử dụng tàu chiến đánh phá và ngăn chặn các hoạt động ven bờ."
+    ],
+    [
+     597.93,
+     599.36,
+     "Những khu vực giao thông,"
+    ],
+    [
+     599.36,
+     602.96,
+     "vận tải và các vị trí ven biển trở thành mục tiêu của pháo hạm."
+    ],
+    [
+     603.04,
+     604.69,
+     "Nhưng trên những vùng biển ấy,"
+    ],
+    [
+     604.69,
+     609.47,
+     "bộ đội hải quân Việt Nam cùng các lực lượng phòng thủ bờ biển vẫn kiên cường chiến đấu."
+    ],
+    [
+     609.87,
+     612.92,
+     "Những tàu tuần tiễu cơ động bảo vệ các khu vực trọng yếu."
+    ],
+    [
+     613.28,
+     617.42,
+     "Các trận địa pháo ven bờ sẵn sàng đánh trả tàu chiến đối phương."
+    ],
+    [
+     617.66,
+     622.04,
+     "Dọc bờ biển, dân quân tự vệ phối hợp với bộ đội bảo vệ bến cảng,"
+    ],
+    [
+     622.04,
+     624.09,
+     "cửa sông và các tuyến vận tải."
+    ],
+    [
+     624.53,
+     629.48,
+     "Trên bầu trời, không quân, tên lửa và pháo cao xạ tiếp tục hiệp đồng đánh máy bay."
+    ],
+    [
+     629.96,
+     633.78,
+     "Trên mặt đất, công binh và thanh niên xung phong giữ vững những tuyến đường."
+    ],
+    [
+     634.02,
+     638.56,
+     "Trên mặt biển, các lực lượng hải quân và phòng thủ bờ biển bền bỉ chiến đấu."
+    ],
+    [
+     638.88,
+     643.58,
+     "Từ bầu trời xuống mặt biển, một thế trận chiến tranh nhân dân rộng khắp đã hình thành,"
+    ],
+    [
+     643.58,
+     646.59,
+     "bảo vệ miền Bắc giữa những năm tháng bom đạn khốc liệt!"
+    ]
+   ]
+  },
+  {
+   "id": "C11",
+   "hoi": "Cảnh 11",
+   "ten": "NĂM 1968 – BƯỚC NGOẶT CỦA CUỘC CHIẾN",
+   "title": "Cảnh 11 · NĂM 1968 – BƯỚC NGOẶT CỦA CUỘC CHIẾN",
+   "tang": "quang-binh",
+   "place": "Quân khu 4 — Quảng Bình",
+   "date": "31/3/1968",
+   "t0": 647.69,
+   "nguon": [
+    "S1",
+    "M1"
+   ],
+   "vo": [
+    "Năm 1968.",
+    "Sau ba năm liên tiếp đánh phá miền Bắc, Mỹ vẫn không thể thực hiện được mục tiêu khuất phục ý chí chiến đấu của quân và dân ta.",
+    "Trong khi đó, ở miền Nam, cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân đã làm rung chuyển chiến trường.",
+    "Những cuộc tiến công vào các đô thị, căn cứ quân sự và cơ quan đầu não của Mỹ – Ngụy tạo nên sức chấn động lớn trên chính trường nước Mỹ.",
+    "Ngày 31 tháng Ba năm 1968.",
+    "Tổng thống Lyndon B. Johnson tuyên bố hạn chế ném bom miền Bắc, ngừng đánh phá từ vĩ tuyến 20 trở ra.",
+    "Nhưng cuộc chiến vẫn chưa chấm dứt.",
+    "Tại địa bàn Quân khu 4, những đợt không kích và hoạt động đánh phá của hải quân Mỹ tiếp tục diễn ra dữ dội.",
+    "Các tuyến giao thông chi viện miền Nam vẫn là mục tiêu trọng điểm.",
+    "Quân và dân ta tiếp tục chiến đấu.",
+    "Những trận địa phòng không vẫn đỏ lửa.",
+    "Những đoàn xe tiếp tục vượt qua những cung đường đầy bom đạn.",
+    "Từ chiến trường miền Nam đến bầu trời miền Bắc, những thất bại quân sự và sức ép chính trị ngày càng đặt chính quyền Mỹ trước những lựa chọn khó khăn.",
+    "Cuộc chiến tranh phá hoại miền Bắc lần thứ nhất đang đi đến hồi kết!"
+   ],
+   "t1": 716.71,
+   "shots": [
+    {
+     "id": "C11-01",
+     "t0": 647.69,
+     "size": "Đại toàn",
+     "desc": "Bản đồ: Xuân Mậu Thân ở miền Nam, sức ép lên Washington",
+     "may": "Thẻ bản đồ trên nền sa bàn",
+     "t1": 672.01
+    },
+    {
+     "id": "C11-02",
+     "t0": 672.01,
+     "size": "Trung",
+     "desc": "31/3/1968: Tổng thống Johnson tuyên bố hạn chế ném bom (thẻ chữ, không dùng ảnh)",
+     "may": "Thẻ chữ",
+     "t1": 681.88
+    },
+    {
+     "id": "C11-03",
+     "t0": 681.88,
+     "size": "Đại toàn",
+     "desc": "Vĩ tuyến 20: phía Nam vẫn bị đánh phá dữ dội",
+     "may": "Thẻ bản đồ",
+     "t1": 690.31
+    },
+    {
+     "id": "C11-04",
+     "t0": 690.31,
+     "size": "Toàn",
+     "desc": "Bộ đội phòng không Quân khu 4 bảo vệ tuyến vận tải",
+     "may": "Qua trận địa",
+     "t1": 699.42
+    },
+    {
+     "id": "C11-05",
+     "t0": 699.42,
+     "size": "Toàn",
+     "desc": "Đoàn xe qua cầu tạm ban đêm, máy quay nâng theo đường Nam tiến",
+     "may": "Trung → Toàn, kéo lên",
+     "t1": 716.71
+    }
+   ],
+   "subs": [
+    [
+     648.19,
+     650.04,
+     "Năm 1968."
+    ],
+    [
+     650.28,
+     652.35,
+     "Sau ba năm liên tiếp đánh phá miền Bắc,"
+    ],
+    [
+     652.35,
+     656.98,
+     "Mỹ vẫn không thể thực hiện được mục tiêu khuất phục ý chí chiến đấu của quân và dân ta."
+    ],
+    [
+     657.34,
+     658.85,
+     "Trong khi đó, ở miền Nam,"
+    ],
+    [
+     658.85,
+     663.52,
+     "cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân đã làm rung chuyển chiến trường."
+    ],
+    [
+     664.0,
+     666.13,
+     "Những cuộc tiến công vào các đô thị,"
+    ],
+    [
+     666.13,
+     672.06,
+     "căn cứ quân sự và cơ quan đầu não của Mỹ – Ngụy tạo nên sức chấn động lớn trên chính trường nước Mỹ."
+    ],
+    [
+     672.26,
+     675.23,
+     "Ngày 31 tháng Ba năm 1968."
+    ],
+    [
+     675.59,
+     679.46,
+     "Tổng thống Lyndon B. Johnson tuyên bố hạn chế ném bom miền Bắc,"
+    ],
+    [
+     679.46,
+     681.73,
+     "ngừng đánh phá từ vĩ tuyến 20 trở ra."
+    ],
+    [
+     682.13,
+     683.94,
+     "Nhưng cuộc chiến vẫn chưa chấm dứt."
+    ],
+    [
+     684.22,
+     685.58,
+     "Tại địa bàn Quân khu 4,"
+    ],
+    [
+     685.58,
+     690.48,
+     "những đợt không kích và hoạt động đánh phá của hải quân Mỹ tiếp tục diễn ra dữ dội."
+    ],
+    [
+     690.56,
+     694.21,
+     "Các tuyến giao thông chi viện miền Nam vẫn là mục tiêu trọng điểm."
+    ],
+    [
+     694.74,
+     696.74,
+     "Quân và dân ta tiếp tục chiến đấu."
+    ],
+    [
+     697.14,
+     699.31,
+     "Những trận địa phòng không vẫn đỏ lửa."
+    ],
+    [
+     699.67,
+     703.17,
+     "Những đoàn xe tiếp tục vượt qua những cung đường đầy bom đạn."
+    ],
+    [
+     703.53,
+     706.09,
+     "Từ chiến trường miền Nam đến bầu trời miền Bắc,"
+    ],
+    [
+     706.09,
+     711.64,
+     "những thất bại quân sự và sức ép chính trị ngày càng đặt chính quyền Mỹ trước những lựa chọn khó khăn."
+    ],
+    [
+     711.84,
+     715.69,
+     "Cuộc chiến tranh phá hoại miền Bắc lần thứ nhất đang đi đến hồi kết!"
+    ]
+   ]
+  },
+  {
+   "id": "C12",
+   "hoi": "Cảnh 12",
+   "ten": "MIỀN BẮC ĐỨNG VỮNG – HẬU PHƯƠNG CỦA TIỀN TUYẾN",
+   "title": "Cảnh 12 · MIỀN BẮC ĐỨNG VỮNG – HẬU PHƯƠNG CỦA TIỀN TUYẾN",
+   "tang": "ham-rong",
+   "place": "Cầu Hàm Rồng, Thanh Hóa",
+   "date": "1/11/1968",
+   "t0": 716.71,
+   "nguon": [
+    "S1",
+    "S10"
+   ],
+   "vo": [
+    "Ngày 1 tháng Mười Một năm 1968.",
+    "Mỹ chấm dứt việc ném bom đánh phá miền Bắc, kết thúc cuộc chiến tranh phá hoại lần thứ nhất.",
+    "Gần bốn năm bom đạn đã để lại những mất mát và tàn phá nặng nề trên khắp miền Bắc.",
+    "Những cây cầu, nhà máy, tuyến đường và làng mạc chịu nhiều thiệt hại.",
+    "Biết bao người lính, thanh niên xung phong và người dân đã hy sinh trong cuộc chiến đấu bảo vệ quê hương.",
+    "Nhưng miền Bắc vẫn đứng vững.",
+    "Theo tổng kết của phía Việt Nam, từ năm 1965 đến năm 1968, quân và dân miền Bắc đã bắn rơi 3.243 máy bay Mỹ, bắt 363 phi công, bắn cháy và bắn chìm 143 tàu chiến.",
+    "Trong suốt những năm tháng ấy, miền Bắc không chỉ bảo vệ được các mục tiêu quan trọng mà còn tiếp tục chi viện sức người, sức của cho tiền tuyến.",
+    "Đó là thắng lợi của quân đội và nhân dân, của những lực lượng phòng không, không quân, hải quân, công binh và những con người bình dị trên khắp hậu phương lớn.",
+    "Miền Bắc 1965–1968!",
+    "Bốn năm bầu trời rực lửa!",
+    "Một bản hùng ca về ý chí kiên cường của quân và dân Việt Nam trong cuộc kháng chiến chống Mỹ, cứu nước!"
+   ],
+   "t1": 793.78,
+   "shots": [
+    {
+     "id": "C12-01",
+     "t0": 716.71,
+     "size": "Đại toàn",
+     "desc": "Bình minh miền Bắc sau khi các cuộc ném bom chấm dứt",
+     "may": "Vòng chậm, mặt trời lên",
+     "t1": 730.85
+    },
+    {
+     "id": "C12-02",
+     "t0": 730.85,
+     "size": "Trung",
+     "desc": "Cầu Hàm Rồng đứng vững; công binh, người dân khôi phục, sản xuất",
+     "may": "Ngang cầu",
+     "t1": 735.35
+    },
+    {
+     "id": "C12-03",
+     "t0": 735.35,
+     "size": "Cận",
+     "desc": "Người lính, người lao động, hố bom bên đường",
+     "may": "Sát người",
+     "t1": 743.3
+    },
+    {
+     "id": "C12-04",
+     "t0": 743.3,
+     "size": "Đại toàn",
+     "desc": "Số liệu theo tổng kết phía Việt Nam (1965–1968)",
+     "may": "Thẻ số liệu, rất cao",
+     "t1": 777.03
+    },
+    {
+     "id": "C12-05",
+     "t0": 777.03,
+     "size": "Đại toàn",
+     "desc": "Đoàn xe hướng về Trường Sơn, tên phim",
+     "may": "Kéo lên, tựa đề",
+     "t1": 793.78
+    }
+   ],
+   "subs": [
+    [
+     717.21,
+     720.5,
+     "Ngày 1 tháng Mười Một năm 1968."
+    ],
+    [
+     720.91,
+     723.28,
+     "Mỹ chấm dứt việc ném bom đánh phá miền Bắc,"
+    ],
+    [
+     723.28,
+     725.92,
+     "kết thúc cuộc chiến tranh phá hoại lần thứ nhất."
+    ],
+    [
+     726.28,
+     730.94,
+     "Gần bốn năm bom đạn đã để lại những mất mát và tàn phá nặng nề trên khắp miền Bắc."
+    ],
+    [
+     731.1,
+     735.16,
+     "Những cây cầu, nhà máy, tuyến đường và làng mạc chịu nhiều thiệt hại."
+    ],
+    [
+     735.6,
+     736.69,
+     "Biết bao người lính,"
+    ],
+    [
+     736.69,
+     741.26,
+     "thanh niên xung phong và người dân đã hy sinh trong cuộc chiến đấu bảo vệ quê hương."
+    ],
+    [
+     741.71,
+     743.19,
+     "Nhưng miền Bắc vẫn đứng vững."
+    ],
+    [
+     743.55,
+     749.05,
+     "Theo tổng kết của phía Việt Nam, từ năm 1965 đến năm 1968,"
+    ],
+    [
+     749.05,
+     755.41,
+     "quân và dân miền Bắc đã bắn rơi 3.243 máy bay Mỹ, bắt 363 phi công,"
+    ],
+    [
+     755.41,
+     758.73,
+     "bắn cháy và bắn chìm 143 tàu chiến."
+    ],
+    [
+     759.13,
+     760.84,
+     "Trong suốt những năm tháng ấy,"
+    ],
+    [
+     760.84,
+     765.97,
+     "miền Bắc không chỉ bảo vệ được các mục tiêu quan trọng mà còn tiếp tục chi viện sức người,"
+    ],
+    [
+     765.97,
+     767.28,
+     "sức của cho tiền tuyến."
+    ],
+    [
+     767.56,
+     772.59,
+     "Đó là thắng lợi của quân đội và nhân dân, của những lực lượng phòng không, không quân,"
+    ],
+    [
+     772.59,
+     776.8,
+     "hải quân, công binh và những con người bình dị trên khắp hậu phương lớn."
+    ],
+    [
+     777.28,
+     781.5,
+     "Miền Bắc 1965–1968!"
+    ],
+    [
+     781.74,
+     783.27,
+     "Bốn năm bầu trời rực lửa!"
+    ],
+    [
+     783.75,
+     789.25,
+     "Một bản hùng ca về ý chí kiên cường của quân và dân Việt Nam trong cuộc kháng chiến chống Mỹ,"
+    ],
+    [
+     789.25,
+     789.78,
+     "cứu nước!"
+    ]
+   ]
+  }
+ ],
+ "arrows": {},
+ "states": {
+  "none": []
+ },
+ "legend": {},
+ "refs": [],
+ "danY": [],
+ "moc": {
+  "C01.0": 0.8,
+  "C01.1": 2.89,
+  "C01.2": 8.47,
+  "C01.3": 16.02,
+  "C01.4": 19.68,
+  "C01.5": 28.49,
+  "C01.6": 30.18,
+  "C01.7": 32.47,
+  "C01.8": 37.18,
+  "C01.9": 45.7,
+  "C01.10": 49.52,
+  "C01.11": 54.22,
+  "C02.0": 59.27,
+  "C02.1": 65.38,
+  "C02.2": 76.87,
+  "C02.3": 79.36,
+  "C02.4": 82.45,
+  "C02.5": 85.78,
+  "C02.6": 90.8,
+  "C02.7": 93.0,
+  "C02.8": 98.3,
+  "C02.9": 104.89,
+  "C02.10": 108.91,
+  "C03.0": 116.38,
+  "C03.1": 119.68,
+  "C03.2": 125.35,
+  "C03.3": 127.92,
+  "C03.4": 132.26,
+  "C03.5": 134.87,
+  "C03.6": 137.72,
+  "C03.7": 139.65,
+  "C03.8": 142.3,
+  "C03.9": 146.07,
+  "C03.10": 148.92,
+  "C03.11": 152.45,
+  "C03.12": 155.91,
+  "C03.13": 165.66,
+  "C04.0": 174.09,
+  "C04.1": 176.91,
+  "C04.2": 183.7,
+  "C04.3": 193.03,
+  "C04.4": 196.81,
+  "C04.5": 197.94,
+  "C04.6": 199.55,
+  "C04.7": 200.84,
+  "C04.8": 204.54,
+  "C04.9": 207.35,
+  "C04.10": 212.42,
+  "C04.11": 214.95,
+  "C04.12": 217.85,
+  "C04.13": 221.43,
+  "C04.14": 228.42,
+  "C04.15": 234.28,
+  "C04.16": 236.69,
+  "C05.0": 242.15,
+  "C05.1": 244.72,
+  "C05.2": 246.57,
+  "C05.3": 252.36,
+  "C05.4": 255.5,
+  "C05.5": 260.16,
+  "C05.6": 265.38,
+  "C05.7": 269.84,
+  "C05.8": 271.97,
+  "C05.9": 278.48,
+  "C05.10": 284.55,
+  "C05.11": 290.22,
+  "C05.12": 291.5,
+  "C05.13": 295.4,
+  "C05.14": 302.8,
+  "C05.15": 309.4,
+  "C06.0": 317.51,
+  "C06.1": 320.36,
+  "C06.2": 324.21,
+  "C06.3": 332.56,
+  "C06.4": 334.17,
+  "C06.5": 340.51,
+  "C06.6": 344.81,
+  "C06.7": 346.29,
+  "C06.8": 348.1,
+  "C06.9": 355.09,
+  "C06.10": 359.47,
+  "C06.11": 366.74,
+  "C06.12": 376.73,
+  "C07.0": 385.44,
+  "C07.1": 388.17,
+  "C07.2": 392.42,
+  "C07.3": 395.07,
+  "C07.4": 402.86,
+  "C07.5": 403.74,
+  "C07.6": 404.87,
+  "C07.7": 405.23,
+  "C07.8": 406.84,
+  "C07.9": 407.6,
+  "C07.10": 411.46,
+  "C07.11": 421.22,
+  "C07.12": 424.47,
+  "C07.13": 426.12,
+  "C07.14": 427.28,
+  "C07.15": 429.65,
+  "C07.16": 436.24,
+  "C07.17": 441.22,
+  "C07.18": 445.23,
+  "C08.0": 452.94,
+  "C08.1": 459.04,
+  "C08.2": 462.7,
+  "C08.3": 468.52,
+  "C08.4": 475.83,
+  "C08.5": 479.48,
+  "C08.6": 483.14,
+  "C08.7": 487.32,
+  "C08.8": 496.17,
+  "C08.9": 497.14,
+  "C08.10": 498.02,
+  "C08.11": 499.22,
+  "C08.12": 504.85,
+  "C09.0": 512.55,
+  "C09.1": 514.84,
+  "C09.2": 518.93,
+  "C09.3": 528.05,
+  "C09.4": 531.9,
+  "C09.5": 536.91,
+  "C09.6": 541.85,
+  "C09.7": 543.93,
+  "C09.8": 553.2,
+  "C09.9": 560.72,
+  "C09.10": 564.34,
+  "C09.11": 566.51,
+  "C09.12": 568.76,
+  "C09.13": 571.25,
+  "C10.0": 581.93,
+  "C10.1": 589.04,
+  "C10.2": 597.93,
+  "C10.3": 603.04,
+  "C10.4": 609.87,
+  "C10.5": 613.28,
+  "C10.6": 617.66,
+  "C10.7": 624.53,
+  "C10.8": 629.96,
+  "C10.9": 634.02,
+  "C10.10": 638.88,
+  "C11.0": 648.19,
+  "C11.1": 650.28,
+  "C11.2": 657.34,
+  "C11.3": 664.0,
+  "C11.4": 672.26,
+  "C11.5": 675.59,
+  "C11.6": 682.13,
+  "C11.7": 684.22,
+  "C11.8": 690.56,
+  "C11.9": 694.74,
+  "C11.10": 697.14,
+  "C11.11": 699.67,
+  "C11.12": 703.53,
+  "C11.13": 711.84,
+  "C12.0": 717.21,
+  "C12.1": 720.91,
+  "C12.2": 726.28,
+  "C12.3": 731.1,
+  "C12.4": 735.6,
+  "C12.5": 741.71,
+  "C12.6": 743.55,
+  "C12.7": 759.13,
+  "C12.8": 767.56,
+  "C12.9": 777.28,
+  "C12.10": 781.74,
+  "C12.11": 783.75
+ },
+ "voice": {
+  "file": "audio/voice.mp3",
+  "nguon": "Bản voice anh Thắng làm (banpha-mienbac-1965.mp3, 776 s; chèn 1.2 s lặng trước mỗi cảnh 2–12, 0.8 s đầu phim); mốc từng từ nhận dạng bằng tools/sa_ban/voice/asr_onnx.py, khớp 98.6 % số từ lời dẫn"
+ },
+ "the": [
+  [
+   0.3,
+   5.0,
+   "CẢNH 1",
+   "MIỀN BẮC TRƯỚC CƠN BÃO LỬA"
+  ],
+  [
+   59.07,
+   63.77,
+   "CẢNH 2",
+   "THẾ TRẬN TOÀN DÂN ĐÁNH GIẶC TRÊN KHÔNG"
+  ],
+  [
+   116.18,
+   120.88,
+   "CẢNH 3",
+   "NGÀY 7 THÁNG 2 NĂM 1965 – BẦU TRỜI QUẢNG BÌNH RỰC LỬA"
+  ],
+  [
+   173.89,
+   178.59,
+   "CẢNH 4",
+   "CHIẾN DỊCH SẤM RỀN"
+  ],
+  [
+   241.95,
+   246.65,
+   "CẢNH 5",
+   "HÀM RỒNG – TRẬN ĐẦU CỦA KHÔNG QUÂN VIỆT NAM"
+  ],
+  [
+   317.31,
+   322.01,
+   "CẢNH 6",
+   "NHỮNG QUẢ TÊN LỬA ĐẦU TIÊN"
+  ],
+  [
+   385.24,
+   389.94,
+   "CẢNH 7",
+   "NĂM 1966 – BOM ĐẠN VÀ NHỮNG TUYẾN ĐƯỜNG SỐNG CÒN"
+  ],
+  [
+   452.74,
+   457.44,
+   "CẢNH 8",
+   "NHỮNG ĐOÀN XE KHÔNG NGỪNG TIẾN VỀ PHƯƠNG NAM"
+  ],
+  [
+   512.35,
+   517.05,
+   "CẢNH 9",
+   "NĂM 1967 – BẢO VỆ HÀ NỘI, HẢI PHÒNG"
+  ],
+  [
+   581.73,
+   586.43,
+   "CẢNH 10",
+   "BẦU TRỜI, MẶT BIỂN – THẾ TRẬN HIỆP ĐỒNG"
+  ],
+  [
+   647.99,
+   652.69,
+   "CẢNH 11",
+   "NĂM 1968 – BƯỚC NGOẶT CỦA CUỘC CHIẾN"
+  ],
+  [
+   717.01,
+   721.71,
+   "CẢNH 12",
+   "MIỀN BẮC ĐỨNG VỮNG – HẬU PHƯƠNG CỦA TIỀN TUYẾN"
+  ]
+ ]
+}
