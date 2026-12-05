@@ -10,7 +10,14 @@
    ở các điểm ảnh đó; vách/đáy hào vẽ sau nên lộ ra đúng lòng hào, đồi đứng chắn phía trước không bị thủng.
    ===================================================================== */
 export function dungHaoVaDuong(C){
-  const {THREE,B,hAt,world,patch,earthify,SC,HAO,MOBILE,mergeGeometries}=C;
+  const {THREE,B,hAt,world,patch,earthify,SC,HAO,MOBILE,mergeGeometries,TEXHAO,TEXDUONG}=C;
+  // 05/12/2026 (đợt 14): bề mặt hào và đường đất dùng ảnh đã duyệt trong kho (_KHO-CHUNG/vat-dung/HaoCongSu, DuongDat).
+  // Mỗi bộ ảnh ghép thành một tấm atlas theo dải dọc: hào = [bờ | thành | đáy], đường = [đất khô (kéo pháo) | đường mòn].
+  // u ngang mặt cắt nằm gọn trong một dải, v chạy dọc theo chiều dài (lặp lại).
+  const texSan=(t,srgb)=>{if(!t)return null;t.wrapS=THREE.ClampToEdgeWrapping;t.wrapT=THREE.RepeatWrapping;t.anisotropy=8;if(srgb)t.colorSpace=THREE.SRGBColorSpace;t.needsUpdate=true;return t};
+  const [HAO_MAP,HAO_NOR]=[texSan(TEXHAO&&TEXHAO[0],1),MOBILE?null:texSan(TEXHAO&&TEXHAO[1])];
+  const [DUONG_MAP,DUONG_NOR]=[texSan(TEXDUONG&&TEXDUONG[0],1),MOBILE?null:texSan(TEXDUONG&&TEXDUONG[1])];
+  const dai=(k,n,f)=>{const a=k/n+.006,b=(k+1)/n-.006;return a+(b-a)*f};
   const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
   const SITES=SC.cu_diem;
   const kcOf=(x,y)=>{let d=1e9;for(const s of SITES)d=Math.min(d,Math.hypot(x-s.x,y-s.y)-s.r);return d};
@@ -37,9 +44,10 @@ export function dungHaoVaDuong(C){
   // opt: Wt rộng miệng, Wb rộng đáy, D sâu, lipW bề ngang gờ đất, lipH cao gờ, kind 'r' (hào Pháp: dựng dần theo bán kính) | 'kc' (hào ta: mọc dần từ chân núi vào)
   // mỗi mặt (gờ trái, vách trái, đáy, vách phải, gờ phải) có cặp đỉnh riêng ở mỗi điểm tim → cạnh gấp sắc, mặt dọc theo hào mượt
   function makeTrenches(chains,opt){
-    const pos=[],col=[],kc=[],idx=[],mpos=[],mkc=[],midx=[],bags=[],slabs=[];const R=rng(opt.seed||7);const K=opt.kind==='kc';
-    const C_LIP=[.6,.52,.41],C_TOP=[.47,.4,.32],C_BOT=[.2,.165,.135],C_FL=[.19,.155,.12];
-    const vtx=(v,c)=>{pos.push(v[0],v[2],-v[1]);col.push(c[0],c[1],c[2]);if(K)kc.push(kcOf(v[0],v[1]));return pos.length/3-1};
+    const pos=[],col=[],uv=[],kc=[],idx=[],mpos=[],mkc=[],midx=[],bags=[],slabs=[];const R=rng(opt.seed||7);const K=opt.kind==='kc';
+    // màu đỉnh giờ chỉ là hệ số sáng/tối (bóng chân thành, đáy hào khuất sáng); màu đất lấy từ ảnh
+    const C_LIP=[.8,.8,.78],C_TOP=[.9,.9,.88],C_BOT=[.62,.6,.58],C_FL=[.58,.56,.54];
+    const vtx=(v,c,u=0,w=0)=>{pos.push(v[0],v[2],-v[1]);col.push(c[0],c[1],c[2]);uv.push(u,w);if(K)kc.push(kcOf(v[0],v[1]));return pos.length/3-1};
     const quad=(a,b,c,d)=>idx.push(a,b,c,a,c,d);
     for(const ch of chains){if(ch.length<2)continue;let P=ch.map(p=>[p[0],p[1]]);const closed=P.length>3&&Math.hypot(P[0][0]-P[P.length-1][0],P[0][1]-P[P.length-1][1])<3.5;
       if(closed)P[P.length-1]=[P[0][0],P[0][1]];P=resample(smooth(P,closed),opt.step);if(P.length<2)continue;const T=frames(P,closed);
@@ -47,14 +55,17 @@ export function dungHaoVaDuong(C){
         const hL=hAt(x+nx*w,y+ny*w),hR=hAt(x-nx*w,y-ny*w),hc=hAt(x,y);const zf=Math.min(hL,hR,hc)-opt.D;
         return{OL:[x+nx*lw,y+ny*lw,hAt(x+nx*lw,y+ny*lw)-.12],TL:[x+nx*w,y+ny*w,Math.max(hL,hc)+opt.lipH],BL:[x+nx*wb,y+ny*wb,zf],
           BR:[x-nx*wb,y-ny*wb,zf],TR:[x-nx*w,y-ny*w,Math.max(hR,hc)+opt.lipH],OR:[x-nx*lw,y-ny*lw,hAt(x-nx*lw,y-ny*lw)-.12],x,y,nx,ny,tx,ty,zf}});
-      const rows=S.map(s=>{const j=.88+R()*.24,m=c=>c.map(v=>v*j);
-        return[vtx(s.OL,m(C_LIP)),vtx(s.TL,m(C_LIP)), vtx(s.TL,m(C_TOP)),vtx(s.BL,m(C_BOT)), vtx(s.BL,m(C_FL)),vtx(s.BR,m(C_FL)), vtx(s.BR,m(C_BOT)),vtx(s.TR,m(C_TOP)), vtx(s.TR,m(C_LIP)),vtx(s.OR,m(C_LIP))]});
+      let L=0;S.forEach((s,i)=>{if(i)L+=Math.hypot(s.x-S[i-1].x,s.y-S[i-1].y);s.v=L/1.8});
+      // dải 0 bờ hào (mép ngoài → miệng), dải 1 thành hào (cạnh tối của ảnh = mép trên), dải 2 đáy hào
+      const rows=S.map(s=>{const j=.88+R()*.24,m=c=>c.map(v=>v*j),v=s.v;
+        return[vtx(s.OL,m(C_LIP),dai(0,3,0),v),vtx(s.TL,m(C_LIP),dai(0,3,1),v), vtx(s.TL,m(C_TOP),dai(1,3,1),v),vtx(s.BL,m(C_BOT),dai(1,3,0),v),
+          vtx(s.BL,m(C_FL),dai(2,3,0),v),vtx(s.BR,m(C_FL),dai(2,3,1),v), vtx(s.BR,m(C_BOT),dai(1,3,0),v),vtx(s.TR,m(C_TOP),dai(1,3,1),v), vtx(s.TR,m(C_LIP),dai(0,3,1),v),vtx(s.OR,m(C_LIP),dai(0,3,0),v)]});
       for(let i=0;i<S.length-1;i++){const a=rows[i],b=rows[i+1];for(let k=0;k<10;k+=2)quad(a[k],b[k],b[k+1],a[k+1])}
       // miệng hào
       const mrow=S.map(s=>{const L=mpos.length/3;for(const v of[s.TL,s.TR]){mpos.push(v[0],v[2]+.01,-v[1]);if(K)mkc.push(kcOf(v[0],v[1]))}return L});
       for(let i=0;i<S.length-1;i++){const a=mrow[i],b=mrow[i+1];midx.push(a,b,b+1,a,b+1,a+1)}
       if(!closed)for(const [e,s] of [[S[0],1],[S[S.length-1],-1]]){// vách chắn hai đầu hào
-        const tl=vtx(e.TL,C_TOP),tr=vtx(e.TR,C_TOP),bl=vtx(e.BL,C_BOT),br=vtx(e.BR,C_BOT);if(s>0)quad(tr,tl,bl,br);else quad(tl,tr,br,bl)}
+        const tl=vtx(e.TL,C_TOP,dai(1,3,1),0),tr=vtx(e.TR,C_TOP,dai(1,3,1),opt.Wt/1.8),bl=vtx(e.BL,C_BOT,dai(1,3,0),0),br=vtx(e.BR,C_BOT,dai(1,3,0),opt.Wb/1.8);if(s>0)quad(tr,tl,bl,br);else quad(tl,tr,br,bl)}
       // bao cát dọc hai mép: một hàng, cách nhau ~1 m, thỉnh thoảng chồng lớp thứ hai (theo ảnh hào đồi A1)
       if(opt.bags){let acc=R()*.8;for(let i=0;i<S.length-1;i++){const a=S[i],b=S[i+1];const L=Math.hypot(b.x-a.x,b.y-a.y);
           while(acc<L){const f=acc/L;const x=a.x+(b.x-a.x)*f,y=a.y+(b.y-a.y)*f,yaw=Math.atan2(a.ty,a.tx);
@@ -65,11 +76,11 @@ export function dungHaoVaDuong(C){
       // đá tảng lát đáy hào
       if(opt.slabs){let acc=R();for(let i=0;i<S.length-1;i++){const a=S[i],b=S[i+1];const L=Math.hypot(b.x-a.x,b.y-a.y);
           while(acc<L){const f=acc/L;const x=a.x+(b.x-a.x)*f+(R()-.5)*.14,y=a.y+(b.y-a.y)*f+(R()-.5)*.14;slabs.push(x,y,a.zf+(b.zf-a.zf)*f+.035,Math.atan2(a.ty,a.tx)+(R()-.5)*.5,.85+R()*.35);acc+=1.1+R()*.45}acc-=L}}}
-    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     if(K)g.setAttribute('kc',new THREE.Float32BufferAttribute(kc,1));g.setIndex(idx);g.computeVertexNormals();
     const mg=new THREE.BufferGeometry();mg.setAttribute('position',new THREE.Float32BufferAttribute(mpos,3));if(K)mg.setAttribute('kc',new THREE.Float32BufferAttribute(mkc,1));mg.setIndex(midx);
     const U=[];const grp=new THREE.Group();grp.name=opt.name;
-    const earth=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide});earth.name='Hao_VachDat';earthify(earth);const em=patch(earth,opt.kind);U.push(em.userData.u);
+    const earth=new THREE.MeshLambertMaterial({vertexColors:true,side:THREE.DoubleSide,map:HAO_MAP,normalMap:HAO_NOR});earth.name='Hao_VachDat';if(!HAO_MAP)earthify(earth);const em=patch(earth,opt.kind);U.push(em.userData.u);
     const body=new THREE.Mesh(g,em);body.name=opt.name+'_Vach';body.frustumCulled=false;grp.add(body);
     // miệng hào bước 1: đánh dấu stencil ở chỗ mặt đất đang thấy được
     const m1=new THREE.MeshBasicMaterial({colorWrite:false,depthWrite:false,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2,
@@ -160,18 +171,18 @@ export function dungHaoVaDuong(C){
 
   // ---------- đường đất: đường kéo pháo, đường xe thồ ----------
   const roads=[];
-  {const mat=new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4});mat.name='Duong_Dat_Moi';earthify(mat);
+  {const mat=new THREE.MeshLambertMaterial({vertexColors:true,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,polygonOffsetUnits:-4,map:DUONG_MAP,normalMap:DUONG_NOR});mat.name='Duong_Dat_Moi';if(!DUONG_MAP)earthify(mat);
     for(const k in SC.duong){const keo=/KeoPhao/.test(k);const W=keo?4.2:2.9,E=keo?1.7:1.2;const P=resample(SC.duong[k].map(p=>[p[0],p[1]]),2);const T=frames(P,false);const r=rng(k.length*977);
       // mặt cắt ngang: mép loang (trong suốt dần ra cỏ) – lề – vệt bánh/vệt chân – lòng đường – vệt – lề – mép loang
       const X=keo?[-W/2-E,-W/2,-1.3,-.95,-.6,0,.6,.95,1.3,W/2,W/2+E]:[-W/2-E,-W/2,-.55,-.22,0,.22,.55,W/2,W/2+E];
       const RUT=keo?[0,0,0,1,0,0,0,1,0,0,0]:[0,0,0,1,1,1,0,0,0];
-      const pos=[],col=[],idx=[];const NX=X.length;
-      P.forEach(([x,y],i)=>{const [tx,ty]=T[i];const nx=-ty,ny=tx;let hmax=-1e9;for(const o of[-W/2,0,W/2])hmax=Math.max(hmax,hAt(x+nx*o,y+ny*o));
+      const pos=[],col=[],uv=[],idx=[];const NX=X.length;const dk=keo?0:1,x0=X[0],xw=X[NX-1]-X[0];let L=0;
+      P.forEach(([x,y],i)=>{if(i)L+=Math.hypot(x-P[i-1][0],y-P[i-1][1]);const [tx,ty]=T[i];const nx=-ty,ny=tx;let hmax=-1e9;for(const o of[-W/2,0,W/2])hmax=Math.max(hmax,hAt(x+nx*o,y+ny*o));
         const tone=(.9+r()*.16)*(.88+.24*(.5+.5*Math.sin(i*.37+k.length)*Math.sin(i*.113)));
         for(let j=0;j<NX;j++){const o=X[j];const px=x+nx*o,py=y+ny*o;const edge=Math.abs(o)>W/2+.01;const h=edge?hAt(px,py)+.07:Math.max(hAt(px,py),hmax-.35)+.1;
-          pos.push(px,h,-py);const rut=RUT[j]?.7:1;const c=[.58,.44,.3];col.push(c[0]*tone*rut,c[1]*tone*rut,c[2]*tone*rut,edge?0:.97)}});
+          pos.push(px,h,-py);uv.push(dai(dk,2,(o-x0)/xw),L/(W+2*E));const rut=RUT[j]?.82:1;const c=DUONG_MAP?[.6,.57,.53]:[.58,.44,.3];col.push(c[0]*tone*rut,c[1]*tone*rut,c[2]*tone*rut,edge?0:.97)}});
       for(let i=0;i<P.length-1;i++)for(let j=0;j<NX-1;j++){const a=i*NX+j,b=a+NX;idx.push(a,b,a+1,b,b+1,a+1)}
-      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,4));g.setIndex(idx);g.computeVertexNormals();
+      const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setAttribute('color',new THREE.Float32BufferAttribute(col,4));g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();
       const m=new THREE.Mesh(g,mat);m.name='DuongDat_'+k;m.renderOrder=1;m.frustumCulled=false;roads.push({mesh:m,poly:P,W})}}
 
   let last=0;
