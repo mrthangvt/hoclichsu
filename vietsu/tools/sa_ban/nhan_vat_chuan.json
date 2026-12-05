@@ -50,6 +50,16 @@
    "mau": "tổ cối 3 người không súng (lam_to_coi.py): ngamcoi quỳ ngắm, napcoi nạp đạn, chihuy giơ tay chỉ mục tiêu / phất lệnh — to-coi.nvz",
    "ngay": "2026-12-04",
    "soi": "không cầm AK; tổ trưởng không chắp tay sau lưng"
+  },
+  "0dc5fc7908422c762210fbaf711aba67f9ae549e2fa102d4b99bb0038c748442": {
+   "mau": "bộ đội ĐBP 1954 mới (áo trấn thủ, mũ nan, dép cao su — nhân vật anh Thắng gắn xương Mixamo) cầm MAT-49, Biên Giới 1950 V0.3, 4.000 tam giác thân",
+   "ngay": "2026-12-05",
+   "soi": "bàn tay hai dáng (bg50/nhan_vat/tay_mixamo.py): tay nắm súng → dáng cầm, súng nằm trong lỗ nắm tay phải, tay trái IK nắm băng đạn (dung, di, ngam, ban, quy, chay, xung, nap, namban, truon); tay không → nắm kín, ngón cái ôm vào (ngoi, ngoighe, lai, keo, day, nem); súng khoác lưng khi kéo, đẩy, ngồi, lái"
+  },
+  "c0958518512c126dae720b0d0fd0a4ff1f15250a2bf46078115e9a5f033b8d18": {
+   "mau": "như linh-bd50, bản xa 1.300 tam giác thân (Biên Giới 1950 V0.3)",
+   "ngay": "2026-12-05",
+   "soi": "bàn tay hai dáng (bg50/nhan_vat/tay_mixamo.py): tay nắm súng → dáng cầm, súng nằm trong lỗ nắm tay phải, tay trái IK nắm băng đạn (dung, di, ngam, ban, quy, chay, xung, nap, namban, truon); tay không → nắm kín, ngón cái ôm vào (ngoi, ngoighe, lai, keo, day, nem); súng khoác lưng khi kéo, đẩy, ngồi, lái"
   }
  },
  "loi": {

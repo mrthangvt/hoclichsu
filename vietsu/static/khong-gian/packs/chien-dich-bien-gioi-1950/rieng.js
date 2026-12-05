@@ -1601,8 +1601,28 @@ const VT = {};
   const BAO = []; const xongBao = () => { if (!BAO.length) return; const im = new THREE.InstancedMesh(BAO_GEO, new THREE.MeshLambertMaterial({ color: 0xffffff }), BAO.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), Y = V3(0, 1, 0), cl = new THREE.Color();
     BAO.forEach(([x, y, z, a], i) => { im.setMatrixAt(i, m4.compose(V3(x, y, z), q.setFromAxisAngle(Y, a + (bam(i, 2, 7) - 0.5) * 0.25), V3(1, 1, 1))); im.setColorAt(i, cl.setRGB(0.58 + bam(i, 1, 7) * 0.12, 0.5 + bam(i, 1, 7) * 0.1, 0.36 + bam(i, 3, 7) * 0.08, THREE.SRGBColorSpace)); });
     im.computeBoundingSphere(); scene.add(im); BAO.length = 0; };
+  /* V0.3 (anh Thắng 05/12): VẬT CẢN cho người — không để người chui / dính vào lô cốt, nhà, tường bao cát, bờ hào.
+     Lô cốt, nhà: hộp xoay (người bị đẩy ra ngoài mép + 0,35 m). Tường bao cát: dò độ cao mặt bao dưới chân (người bước qua đứng trên bao, không lún vào).
+     Lưới ô 4 m; chỉ áp cho người đứng gần mặt đất (người trên xe giữ nguyên). */
+  const VC = { g: new Map() }; const _vcK = (x, z) => Math.floor(x / 4) + ',' + Math.floor(z / 4);
+  const _vcO = (x, z) => { const k = _vcK(x, z); let L = VC.g.get(k); if (!L) VC.g.set(k, L = []); return L; };
+  const vcHop = (x, z, yaw, hx, hz) => { const R = Math.hypot(hx, hz) + 0.5, o = [0, x, z, Math.cos(yaw), Math.sin(yaw), hx, hz];
+    for (let cx = Math.floor((x - R) / 4); cx <= Math.floor((x + R) / 4); cx++) for (let cz = Math.floor((z - R) / 4); cz <= Math.floor((z + R) / 4); cz++) { const k = cx + ',' + cz; let L = VC.g.get(k); if (!L) VC.g.set(k, L = []); L.push(o); } };
+  const vcBao = (x, z, top) => { _vcO(x, z).push([1, x, z, top]); };
+  const veVatCan = (x, y, z) => { const L0 = VC.g.get(_vcK(x, z)); if (!L0 && !VC.g.size) return null; const h0 = hG(x, z); if (y - h0 > 0.6) return null;
+    let nx = x, nz = z, doi = false;
+    for (let lap = 0; lap < 2; lap++) { const L = VC.g.get(_vcK(nx, nz)); if (!L) break; let dich = false;
+      for (const o of L) { if (o[0] !== 0) continue; const dx = nx - o[1], dz = nz - o[2], c = o[3], s_ = o[4], lx = dx * c - dz * s_, lz = dx * s_ + dz * c, mx = o[5] + 0.35, mz = o[6] + 0.35;
+        if (Math.abs(lx) < mx && Math.abs(lz) < mz) { let ax = lx, az = lz; if (mx - Math.abs(lx) < mz - Math.abs(lz)) ax = Math.sign(lx || 1) * mx; else az = Math.sign(lz || 1) * mz;
+          nx = o[1] + ax * c + az * s_; nz = o[2] - ax * s_ + az * c; doi = dich = true; } }
+      if (!dich) break; }
+    let y2 = doi ? hG(nx, nz) + (y - h0) : y; let top = -1e9;
+    for (let cx = -1; cx <= 1; cx++) for (let cz = -1; cz <= 1; cz++) { const L = VC.g.get((Math.floor(nx / 4) + cx) + ',' + (Math.floor(nz / 4) + cz)); if (!L) continue;
+      for (const o of L) if (o[0] === 1 && Math.abs(nx - o[1]) < 0.4 && Math.abs(nz - o[2]) < 0.4 && Math.hypot(nx - o[1], nz - o[2]) < 0.36) top = Math.max(top, o[3]); }
+    if (top > y2) { y2 = top; doi = true; }
+    return doi ? [nx, y2, nz] : null; };
   const tuongBao = (P, hang = 3, dy0 = 0) => { for (let i = 1; i < P.length; i++) { const [ax, az] = P[i - 1], [bx, bz] = P[i], L = Math.hypot(bx - ax, bz - az), a = Math.atan2(bx - ax, bz - az) + Math.PI / 2, n = Math.max(1, Math.floor(L / 0.56));
-      for (let k = 0; k < n; k++) { const u = (k + 0.5) / n, x = ax + (bx - ax) * u, z = az + (bz - az) * u, y = hG(x, z) + dy0; for (let h = 0; h < hang; h++) { const o = h % 2 ? 0.28 : 0; BAO.push([x + Math.sin(a + Math.PI / 2) * o * 0, y + 0.12 + h * 0.23, z, a]); } } } };
+      for (let k = 0; k < n; k++) { const u = (k + 0.5) / n, x = ax + (bx - ax) * u, z = az + (bz - az) * u, y = hG(x, z) + dy0; for (let h = 0; h < hang; h++) { const o = h % 2 ? 0.28 : 0; BAO.push([x + Math.sin(a + Math.PI / 2) * o * 0, y + 0.12 + h * 0.23, z, a]); } vcBao(x, z, y + 0.12 + hang * 0.23); } } };
   /* HÀO chữ chi: lòng hào sẫm, bờ đất hai bên, tường bao cát phía trước (3 lớp) và phía sau (2 lớp). Người đứng trong hào hạ 0,45 m — lộ từ ngực trở lên */
   const haoTN = (pts0, ten = '') => { const P = []; for (let i = 1; i < pts0.length; i++) { const [ax, az] = pts0[i - 1], [bx, bz] = pts0[i], L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 3.5)), nx = -(bz - az) / L, nz = (bx - ax) / L;
       for (let k = 0; k < n; k++) { const u = k / n, o = [0, 1.3, 0, -1.3][(P.length) % 4]; P.push([ax + (bx - ax) * u + nx * o, az + (bz - az) * u + nz * o]); } } P.push(pts0[pts0.length - 1]);
@@ -1615,9 +1635,9 @@ const VT = {};
     for (let k = 0; k < 7; k++) L.push([new THREE.CylinderGeometry(0.13, 0.13, 4.4, 6).rotateZ(Math.PI / 2).translate(0, 1.38, -1.8 + k * 0.6), 0x5a4228]);
     L.push([new THREE.SphereGeometry(2.3, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1, 0.32, 1).translate(0, 1.5, 0), 0x6e5536]);
     L.push([VT.hop(1.4, 0.22, 0.12).translate(0, 0.92, 1.92), 0x14110e]); L.push([VT.hop(0.12, 0.22, 1.0).translate(1.92, 0.92, 0), 0x14110e]); return VT.gop(L); })();
-  const loCot = (p, yaw = 0) => { const g = new THREE.Mesh(LOCOT_GEO, VT.vc); g.position.set(p.x, hG(p.x, p.z) - 0.08, p.z); g.rotation.y = yaw; scene.add(g); KHONG_CAY.push([p.x, p.z, 5]); return g; };
+  const loCot = (p, yaw = 0) => { const g = new THREE.Mesh(LOCOT_GEO, VT.vc); g.position.set(p.x, hG(p.x, p.z) - 0.08, p.z); g.rotation.y = yaw; scene.add(g); vcHop(p.x, p.z, yaw, 2.3, 2.3); KHONG_CAY.push([p.x, p.z, 5]); return g; };
   const nhaDai = (p, yaw, d = 30, r = 9, mau = 0x8a8c86) => { const g = new THREE.Mesh(VT.gop([[VT.hop(r, 4, d).translate(0, 2, 0), 0xc4bba4], [VT.dun([[-r / 2 - 0.3, 0], [r / 2 + 0.3, 0], [0, 2.2]], d + 0.6).translate(0, 4, 0), mau],
-      [VT.hop(r + 0.2, 0.5, d + 0.2).translate(0, 0.25, 0), 0x8a8070]]), VT.vc); g.position.set(p.x, hG(p.x, p.z) - 0.1, p.z); g.rotation.y = yaw; scene.add(g); KHONG_CAY.push([p.x, p.z, Math.max(d, r) * 0.7]); return g; };
+      [VT.hop(r + 0.2, 0.5, d + 0.2).translate(0, 0.25, 0), 0x8a8070]]), VT.vc); g.position.set(p.x, hG(p.x, p.z) - 0.1, p.z); g.rotation.y = yaw; scene.add(g); vcHop(p.x, p.z, yaw, r / 2 + 0.15, d / 2 + 0.3); KHONG_CAY.push([p.x, p.z, Math.max(d, r) * 0.7]); return g; };
   /* CỘT CỜ có kéo cờ: kc(u) đặt lá cờ ở 0..1 chiều cao cột (u = 0 dưới chân, 1 đỉnh) */
   const cotCo = (p, ten, cao = 9, rong = 2.4) => { const c = taoCo(ten, rong, cao); c.position.set(p.x, hG(p.x, p.z), p.z); KHONG_CAY.push([p.x, p.z, 4]); const vai = c.children[1], h0 = rong * 2 / 3;
     c.keo = (u) => { vai.position.y = -(cao - h0 - 1.1) * (1 - clamp(u, 0, 1)); }; c.yCo = () => c.position.y + cao - h0 / 2 + vai.position.y; c.keo(1); return c; };
@@ -1682,6 +1702,7 @@ const VT = {};
       else if (typeof clip === 'string' && clip[0] === '!') { clip = clip.slice(1); if (!DANH_OK.has(clip)) clip = 'dung'; if (ten === 'kt') ten = 'qgp'; }
       else if (ten === 'qgp' || ten === 'kt' || ten === 'my') { if (ten === 'kt') ten = 'qgp'; clip = NGOI_OK.has(clip) ? clip : clip === 'ngoiXe' || clip === 'ngoi' ? 'ngoi' : DI_BO.has(clip) ? 'di' : 'dung'; }
       else if (ten === 'giap') clip = clip === 'chi' ? 'chi' : DI_BO.has(clip) ? 'di' : 'dung';
+      if (a.length > 4 && typeof a[2] === 'number') { const q = veVatCan(a[2], a[3], a[4]); if (q) { a[2] = q[0]; a[3] = q[1]; a[4] = q[2]; } }   // V0.3: không chui vào lô cốt, nhà, tường bao cát
       return _dongDat(ten, clip, ...a); }; }
   const TOC_DI = 1.0, TOC_CHAY = 3.3;   /* m/s — nhịp bước đo khi nướng (nuong_nvz.py): bộ đội 'di' 1,0 m/s, 'chay' 3,3 m/s — người không trượt */
   const vongDi = (c, r, n, w, j0, a0 = 0, ten = 'qgp') => { for (let i = 0; i < n; i++) { const a = a0 + (i / n) * 6.2832 + (w * TOC_DI) / r, x = c.x + Math.sin(a) * r, z = c.z + Math.cos(a) * r; if (!ganMay(x, z, 500)) continue;
