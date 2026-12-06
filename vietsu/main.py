@@ -34,6 +34,7 @@ import vs_do_luong
 import vs_bao_sai
 import vs_tien_do
 import vs_dang_nhap_them
+import vs_thong_bao
 import avatar_v46
 import periods_v47
 from vs_core import (ALLOWED_HOSTS, BASE, DATA, ENABLE_DOCS, MAX_BODY_BYTES, SITE_URL, STATIC, UPLOADS, VERSION,
@@ -223,6 +224,7 @@ def initialize():
     vs_tien_do.init_tien_do()
     vs_dang_nhap_them.init_dang_nhap_them()
     vs_bao_sai.init_bao_sai()
+    vs_thong_bao.init_thong_bao()
 
 
 initialize()
@@ -236,6 +238,9 @@ app.include_router(vs_dang_nhap_them.router)   # V7.2: quên mật khẩu (thư)
 app.include_router(vs_tien_do.router)   # V7.0: tiến độ học tập, EXP, cấp bậc khoa cử
 app.include_router(vs_bao_sai.router)   # V8.4: báo sai sót (chân trang) + quản trị
 app.include_router(vs_do_luong.router)  # V6.8: Google Analytics / Tag Manager, bảng số liệu trong /admin
+app.include_router(vs_thong_bao.router)  # Thông báo thành viên
+app.add_event_handler('startup', vs_thong_bao.start_worker)
+app.add_event_handler('shutdown', vs_thong_bao.stop_worker)
 
 
 # ============================================================ models
