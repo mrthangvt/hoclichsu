@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
-from fastapi.responses import HTMLResponse, JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse, RedirectResponse
 from pydantic import BaseModel, Field
 
 from vs_core import SITE_URL, db, now, slugify
@@ -553,7 +553,9 @@ def xem_truoc(bai_id: int, request: Request):
         raise HTTPException(401, "Cần đăng nhập để xem trước.")
     with db() as con:
         r = _bai(con, bai_id)
-    return trang_bai(r, xem_truoc=True)
+    # Giữ URL xem trước cũ, nhưng mở đúng giao diện Bài viết sử (không đưa nội dung nháp vào HTML tĩnh).
+    return RedirectResponse(f"/bai-viet-su/#xem-truoc={bai_id}", status_code=303,
+                            headers={"Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow"})
 
 
 def tim_bai_cong_khai(dd: str):
@@ -638,6 +640,19 @@ def mot_bai_viet_su(dd: str):
     r = tim_bai_cong_khai(dd)
     if not r:
         raise HTTPException(404, "Không có bài viết này.")
+    return _du_lieu_doc_bai(r)
+
+
+@router.get("/api/v6/bai-viet-xem-truoc/{bai_id}")
+def api_xem_truoc_bai(bai_id: int, request: Request):
+    # Cùng quyền với trang xem trước cũ; tuyệt đối không dùng cache công khai.
+    can_vai_tro(request, *VAI_TRO_SUA)
+    with db() as con:
+        r = _bai(con, bai_id)
+    return _du_lieu_doc_bai(r, xem_truoc=True)
+
+
+def _du_lieu_doc_bai(r, xem_truoc: bool = False):
     with db() as con:
         cms = con.execute("SELECT m.ten, m.duong_dan FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id WHERE c.bai_id=?", (r["id"],)).fetchall()
         tac_gia = ten_tac_gia(con, r)
@@ -653,7 +668,8 @@ def mot_bai_viet_su(dd: str):
         "the": json.loads(r["the"] or "[]"), "chuyen_muc": [dict(c) for c in cms],
         "seo_tieu_de": r["seo_tieu_de"] or "", "mo_ta": r["seo_mo_ta"] or r["tom_tat"] or chu[:160],
         "lien_quan": [{"tieu_de": x["tieu_de"], "duong_dan": x["duong_dan"], "anh_nho": nho(x["anh_dai_dien"]), "ngay": _ngay(x["xuat_ban_luc"])} for x in lq],
-    }, headers={"Cache-Control": "public, max-age=120"})
+    }, headers=({"Cache-Control": "private, no-store", "X-Robots-Tag": "noindex, nofollow", "Vary": "Cookie"}
+                if xem_truoc else {"Cache-Control": "public, max-age=120"}))
 
 
 # ------------------------------------------------------------------ EXP cho Bài viết sử (V8.7)

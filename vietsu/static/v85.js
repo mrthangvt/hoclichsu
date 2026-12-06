@@ -16,6 +16,10 @@
 const $=id=>document.getElementById(id);
 const WEB=['http:','https:'].includes(location.protocol);
 const API='/api/v6/bai-viet-su';
+// Chỉ đọc yêu cầu mở bài từ trang Bài viết sử lúc tải. Router có thể bỏ hash sau khởi tạo.
+const hashBai=(location.hash||window.HLS_HASH0||'');
+let choXem=/\/bai-viet-su\/?$/.test(location.pathname)?(/^#xem-truoc=([1-9]\d{0,14})$/.exec(hashBai)||[])[1]:null;
+let choBai=/\/bai-viet-su\/?$/.test(location.pathname)?(/^#mo-bai=([a-z0-9-]{1,120})$/.exec(hashBai)||[])[1]:null;
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9.5L19 7v13.5H6z"/><path d="M15.5 3.5V7H19"/><path d="M9 10.5h7M9 13.5h7M9 16.5h4.5"/></svg>';
 const ICON_THEM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><circle cx="16.75" cy="16.75" r="3.3"/></svg>';
 const SECTIONS=['mainHistory','hcmHistory','schoolHistory','spacesHistory','charactersHistory','vs52ExamView','vs65Museum'];
@@ -162,6 +166,9 @@ function open(dd){
  veDs();
  window.scrollTo({top:0,behavior:'smooth'});
  try{window.dispatchEvent(new CustomEvent('hls:bai-viet-su',{detail:{}}));}catch(_){}
+ // Chờ router hoàn tất mở mục để không ghi địa chỉ riêng tư thành URL bài công khai.
+ const id=choXem,ddMo=choBai;choXem=null;choBai=null;
+ if(id||ddMo)setTimeout(()=>{if(!view||view.hidden)return;if(id)moXemTruoc(id);else if(typeof window.v21OpenCustomModal==='function')moPopup(ddMo);else moBai(ddMo);},0);
 }
 /* ---------- Đọc bài trong khung ---------- */
 let soLan=0;const boNho=new Map();
@@ -257,7 +264,35 @@ function moPopup(dd){
  });
 }
 
-/* ---------- Menu điện thoại: 5 mục chính + "Thêm" ---------- */
+/* ---------- Xem trước CMS trong cùng khung Bài viết sử ---------- */
+function moXemTruoc(id){
+ const lan=++soLan;
+ const popup=typeof window.v21OpenCustomModal==='function';
+ const nhan='XEM TRƯỚC · CHỈ QUẢN TRỊ / BIÊN TẬP';
+ const canhBao='<p class="vs85-doc-lede" role="status"><strong>Bản xem trước</strong> — chỉ người có quyền biên tập mới xem được. Giờ xuất bản không thay đổi.</p>';
+ const ve=(tieu,html)=>{
+  if(popup){window.v21OpenCustomModal(nhan,tieu,html);return $('modalbody');}
+  if(!hienMuc())return null;
+  view.classList.add('vs85-dang-doc');const d=$('vs85Doc');d.hidden=false;
+  d.innerHTML='<header class="vs85-doc-dau"><h1>'+esc(tieu)+'</h1></header>'+html;
+  return d;
+ };
+ ve('Đang tải bản xem trước…','<div class="vs85-cho">Đang tải bài viết…</div>');
+ // ID nằm ở fragment, không đổi URL/canonical sang slug nháp, không lưu vào bộ nhớ bài công khai.
+ fetch('/api/v6/bai-viet-xem-truoc/'+encodeURIComponent(id),{cache:'no-store',credentials:'same-origin'})
+ .then(async r=>({status:r.status,b:r.ok?await r.json():null})).catch(()=>({status:0,b:null})).then(({status,b})=>{
+  if(lan!==soLan||!view||view.hidden)return;
+  if(popup&&!$('overlay')?.classList.contains('show'))return;
+  if(!b){ve('Không xem được bài viết',canhBao+'<p>'+(status===401||status===403?'Phiên quản trị đã hết hạn hoặc tài khoản không có quyền xem trước. Hãy đăng nhập lại.':status===404?'Không tìm thấy bài viết.':'Chưa tải được bản xem trước. Vui lòng thử lại.')+'</p>');return;}
+  const body=ve(b.tieu_de,canhBao+thanBai(b,true));
+  const than=body&&body.querySelector('.vs85-doc-bai');
+  if(than){than.innerHTML=b.noi_dung||'';try{window.HLS_NOI_DUNG&&window.HLS_NOI_DUNG.trangTri(than,'');}catch(e){console.warn(e);}}
+  // Không có nút chia sẻ/EXP hoặc chuyển địa chỉ sang slug chưa công bố.
+  if(body)body.scrollTop=0;
+ });
+}
+
+ /* ---------- Menu điện thoại: 5 mục chính + "Thêm" ---------- */
 const CHINH=['mobileMain','mobileHCM','mobileCharacters','mobileSpaces','mobileMuseum'];
 const MO_TA={mobileArticles:'Chuyên khảo, góc nhìn, di sản và tin tức ngoài dòng thời gian',
  mobileSchool:'Bài học Lịch sử lớp 6–12 theo sách giáo khoa',exam:'Trắc nghiệm ôn tập lớp 10–12 có đáp án'};
