@@ -345,7 +345,7 @@ def ds_tai_khoan(request: Request, kem: str = "", q: str = "", vai: str = "", tt
         rows = con.execute("SELECT id, email, ten, vai_tro, trang_thai, tao_luc, dang_nhap_luc FROM tai_khoan ORDER BY id").fetchall()
         if kem != "exp":
             return JSONResponse([dict(r) for r in rows], headers={"Cache-Control": "no-store"})
-        hoc = {r["tai_khoan_id"]: r for r in con.execute(
+        hoc_theo_tk = {r["tai_khoan_id"]: r for r in con.execute(
             "SELECT tai_khoan_id, SUM(exp) s, COUNT(*) n, MAX(luc) l FROM tien_do GROUP BY tai_khoan_id")}
         bd = {r["tai_khoan_id"]: r for r in con.execute("SELECT tai_khoan_id, an, biet_danh FROM xep_hang_cai_dat")}
         bai = {}
@@ -356,11 +356,11 @@ def ds_tai_khoan(request: Request, kem: str = "", q: str = "", vai: str = "", tt
     vi_tri = vs_tien_do._xep_hang()["vi_tri"]
     ds = []
     for r in rows:
-        h, c = hoc.get(r["id"]), bd.get(r["id"])
+        h, c = hoc_theo_tk.get(r["id"]), bd.get(r["id"])
         exp = int(h["s"] or 0) if h else 0
-        cap = vs_tien_do.cap_cua(exp, B)
+        cap_hien_tai = vs_tien_do.cap_cua(exp, B)
         ds.append({**dict(r), "exp": exp, "so_viec": h["n"] if h else 0, "hoc_luc": h["l"] if h else None,
-                   "cap": {"bac": cap["bac"], "ma": cap["ma"], "ten": cap["ten"], "anh": cap["anh"]},
+                   "cap": {"bac": cap_hien_tai["bac"], "ma": cap_hien_tai["ma"], "ten": cap_hien_tai["ten"], "anh": cap_hien_tai["anh"]},
                    "biet_danh": c["biet_danh"] if c else None, "an_ten": bool(c and c["an"]),
                    "hang": vi_tri.get(r["id"]), "bai_viet": bai.get(r["id"], {})})
     cap_ds = [{"bac": i + 1, "ma": c["ma"], "ten": c["ten"], "exp": c["exp"], "anh": c.get("anh", "")}
@@ -368,6 +368,7 @@ def ds_tai_khoan(request: Request, kem: str = "", q: str = "", vai: str = "", tt
     if not so:
         return JSONResponse({"tai_khoan": ds, "cap": cap_ds}, headers={"Cache-Control": "no-store"})
     # Tổng hợp EXP theo cơ sở dữ liệu hiện có, chỉ gửi một trang tài khoản về trình duyệt.
+    # Không dùng tên cap/hoc cho biến trung gian: đây là hai tham số lọc của API.
     def bo_dau(s):
         return "".join(c for c in unicodedata.normalize("NFD", str(s or "").lower().replace("đ", "d")) if not unicodedata.combining(c))
     dem = {"tong": len(ds), "thanh_vien": sum(t["vai_tro"] == "thanh-vien" for t in ds),
