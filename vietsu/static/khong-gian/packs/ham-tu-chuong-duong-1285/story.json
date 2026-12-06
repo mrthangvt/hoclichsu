@@ -1,0 +1,2025 @@
+{
+ "duration": 791.0,
+ "scenes": [
+  {
+   "id": "C01",
+   "title": "Hai bến sông, một lời thơ",
+   "t0": 0.0,
+   "t1": 55.83,
+   "subs": [
+    [
+     0,
+     2.67,
+     "Có những chiến thắng được ghi nhớ bằng thành quách,"
+    ],
+    [
+     2.67,
+     5.02,
+     "cờ xí và những dấu tích còn lại trên mặt đất."
+    ],
+    [
+     6.23,
+     9.52,
+     "Nhưng cũng có chiến thắng đi vào lịch sử chỉ bằng mấy câu thơ."
+    ],
+    [
+     10.7,
+     11.87,
+     "“Chương Dương cướp giáo giặc."
+    ],
+    [
+     12.97,
+     14.19,
+     "Hàm Tử bắt quân thù."
+    ],
+    [
+     15.3,
+     20.75,
+     "Hai địa danh bên sông Hồng, hai cuộc giao chiến diễn ra cách nhau không xa về thời gian,"
+    ],
+    [
+     20.75,
+     26.13,
+     "đã trở thành biểu tượng cho bước ngoặt của cuộc kháng chiến chống quân Nguyên năm 1285."
+    ],
+    [
+     28.09,
+     29.2,
+     "Hãy nhìn dòng sông này."
+    ],
+    [
+     30.31,
+     33.65,
+     "Những con thuyền đi qua, những bãi bồi thay đổi theo năm tháng,"
+    ],
+    [
+     33.65,
+     35.66,
+     "những ngôi làng đã nhiều lần dựng lại."
+    ],
+    [
+     36.87,
+     38.59,
+     "Nếu chỉ đứng ở bờ sông hôm nay,"
+    ],
+    [
+     38.59,
+     43.21,
+     "thật khó hình dung nơi đây từng là chiến trường quyết định vận mệnh một kinh thành."
+    ],
+    [
+     45.18,
+     48.35,
+     "Để hiểu vì sao Hàm Tử và Chương Dương làm nên chiến thắng,"
+    ],
+    [
+     48.35,
+     53.86,
+     "chúng ta phải quay lại thời khắc Đại Việt đang đứng trước một thử thách tưởng như không thể vượt qua."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C01-S01",
+     "t0": 0.0,
+     "t1": 7.73,
+     "size": "đặc tả",
+     "desc": "Giọt mực thấm vào giấy dó"
+    },
+    {
+     "id": "C01-S02",
+     "t0": 7.73,
+     "t1": 16.32,
+     "size": "toàn",
+     "desc": "Mặt sông Hồng hôm nay lúc sáng sớm"
+    },
+    {
+     "id": "C01-S03",
+     "t0": 16.32,
+     "t1": 25.77,
+     "size": "cận",
+     "desc": "Mũi thuyền gỗ thế kỷ XIII tái dựng lướt nước"
+    },
+    {
+     "id": "C01-S04",
+     "t0": 25.77,
+     "t1": 34.36,
+     "size": "trung",
+     "desc": "Bến vắng"
+    },
+    {
+     "id": "C01-S05",
+     "t0": 34.36,
+     "t1": 45.52,
+     "size": "đại toàn",
+     "desc": "Bản đồ địa hình hai bến Hàm Tử – Chương Dương được đánh dấu riêng"
+    },
+    {
+     "id": "C01-S06",
+     "t0": 45.52,
+     "t1": 55.83,
+     "size": "trung",
+     "desc": "Góc nhìn từ bờ"
+    }
+   ]
+  },
+  {
+   "id": "C02",
+   "title": "Hai gọng kìm hướng về Đại Việt",
+   "t0": 55.83,
+   "t1": 116.97,
+   "subs": [
+    [
+     55.83,
+     61.11,
+     "Đầu năm 1285, quân Nguyên mở cuộc xâm lược Đại Việt lần thứ hai."
+    ],
+    [
+     62.28,
+     66.88,
+     "Từ phía bắc, đạo quân do Thoát Hoan chỉ huy vượt biên giới tiến sâu vào vùng châu thổ."
+    ],
+    [
+     67.98,
+     71.84,
+     "Ở phía nam, lực lượng của Toa Đô từ đất Chiêm Thành đánh ngược ra."
+    ],
+    [
+     72.94,
+     77.26,
+     "Hai đạo quân tìm cách hợp lại, đặt triều Trần vào thế bị ép từ hai phía."
+    ],
+    [
+     79.31,
+     82.92,
+     "Trên bản đồ, những mũi tên của quân xâm lược tiến dần về Thăng Long."
+    ],
+    [
+     84.04,
+     87.58,
+     "Nhưng trên mặt đất, đó là những đoàn kỵ binh, bộ binh,"
+    ],
+    [
+     87.58,
+     91.7,
+     "thuyền vận tải và các đơn vị phải vượt qua núi rừng, sông lạch."
+    ],
+    [
+     92.81,
+     94.56,
+     "Sức mạnh quân Nguyên rất lớn,"
+    ],
+    [
+     94.56,
+     99.38,
+     "song mỗi bước tiến cũng kéo dài đường tiếp tế và mở rộng phạm vi phải kiểm soát."
+    ],
+    [
+     101.37,
+     104.83,
+     "Đối với vua Trần Nhân Tông và Hưng Đạo Vương Trần Quốc Tuấn,"
+    ],
+    [
+     104.83,
+     108.98,
+     "câu hỏi quan trọng không phải giữ bằng được từng tấc đất trong ngày đầu,"
+    ],
+    [
+     108.98,
+     111.23,
+     "mà là làm thế nào bảo vệ được quân đội,"
+    ],
+    [
+     111.23,
+     115.03,
+     "để rồi có đủ sức đánh một trận quyết định vào thời điểm thuận lợi."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C02-S01",
+     "t0": 55.83,
+     "t1": 65.61,
+     "size": "đại toàn",
+     "desc": "Bản đồ miền Bắc–Trung Đại Việt và các hướng quân Nguyên"
+    },
+    {
+     "id": "C02-S02",
+     "t0": 65.61,
+     "t1": 75.39,
+     "size": "trung",
+     "desc": "Kỵ binh nhà Nguyên hành quân dọc đường cổ mang tính minh họa"
+    },
+    {
+     "id": "C02-S03",
+     "t0": 75.39,
+     "t1": 85.99,
+     "size": "cận",
+     "desc": "Guốc ngựa"
+    },
+    {
+     "id": "C02-S04",
+     "t0": 85.99,
+     "t1": 96.59,
+     "size": "toàn",
+     "desc": "Đội thuyền quân Toa Đô đi ngược hướng bắc theo lớp bản đồ chiến lược"
+    },
+    {
+     "id": "C02-S05",
+     "t0": 96.59,
+     "t1": 106.37,
+     "size": "cận",
+     "desc": "Bản đồ giấy với hai hướng mũi tên dần áp sát"
+    },
+    {
+     "id": "C02-S06",
+     "t0": 106.37,
+     "t1": 116.97,
+     "size": "đại toàn",
+     "desc": "Góc cao Thăng Long mô phỏng"
+    }
+   ]
+  },
+  {
+   "id": "C03",
+   "title": "Lui một bước để giữ thế trận",
+   "t0": 116.97,
+   "t1": 187.55,
+   "subs": [
+    [
+     116.97,
+     118.4,
+     "Quân Nguyên tiến đến kinh thành."
+    ],
+    [
+     119.53,
+     120.99,
+     "Thăng Long phải tạm rời bỏ."
+    ],
+    [
+     122.09,
+     126.39,
+     "Đó là một quyết định đau đớn, bởi kinh thành không chỉ là nơi đặt triều đình,"
+    ],
+    [
+     126.39,
+     128.18,
+     "mà còn là trái tim của đất nước."
+    ],
+    [
+     129.36,
+     132.93,
+     "Song những đội quân chủ lực nhà Trần không vì thế mà tan rã."
+    ],
+    [
+     134.05,
+     138.23,
+     "Dưới sự chỉ đạo của triều đình và Trần Quốc Tuấn, lực lượng được bảo toàn,"
+    ],
+    [
+     138.23,
+     141.79,
+     "di chuyển qua nhiều địa bàn để tránh thế hợp vây của quân địch."
+    ],
+    [
+     143.79,
+     146.68,
+     "Trên những cánh đồng, dân chúng cất giấu lương thực;"
+    ],
+    [
+     146.68,
+     149.18,
+     "những bến sông vốn tấp nập trở nên thưa vắng."
+    ],
+    [
+     150.34,
+     155.06,
+     "Quân Nguyên vào được đất, nhưng không dễ biến vùng chiếm đóng thành nơi cung cấp lương thảo."
+    ],
+    [
+     156.18,
+     159.13,
+     "Các toán quân địa phương vẫn theo dõi, đánh nhỏ,"
+    ],
+    [
+     159.13,
+     162.32,
+     "chặn đường và giữ liên lạc với lực lượng triều đình."
+    ],
+    [
+     164.29,
+     169.61,
+     "Càng đi sâu, đối phương càng phải chia quân canh giữ các con đường, bến nước và kho lương."
+    ],
+    [
+     170.73,
+     174.72,
+     "Còn quân ta có thêm thời gian để thu thập tin tức, chỉnh đốn đội ngũ,"
+    ],
+    [
+     174.72,
+     176.91,
+     "chuẩn bị những cuộc hành quân trở lại."
+    ],
+    [
+     178.04,
+     180.95,
+     "Bề ngoài, chiến trường như đang nghiêng về quân xâm lược."
+    ],
+    [
+     182.07,
+     185.58,
+     "Nhưng phía sau những cuộc rút lui là một kế hoạch đang dần hình thành."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C03-S01",
+     "t0": 116.97,
+     "t1": 127.56,
+     "size": "toàn",
+     "desc": "Quân Nguyên tiến gần Thăng Long"
+    },
+    {
+     "id": "C03-S02",
+     "t0": 127.56,
+     "t1": 139.91,
+     "size": "trung",
+     "desc": "Nhóm quân Trần hộ tống triều đình rời vị trí"
+    },
+    {
+     "id": "C03-S03",
+     "t0": 139.91,
+     "t1": 150.5,
+     "size": "cận",
+     "desc": "Bàn tay người dân thu lương thực vào thúng"
+    },
+    {
+     "id": "C03-S04",
+     "t0": 150.5,
+     "t1": 162.85,
+     "size": "toàn",
+     "desc": "Đồng bằng sông Hồng với đường bờ đê và bến vắng tái dựng theo dữ liệu thực"
+    },
+    {
+     "id": "C03-S05",
+     "t0": 162.85,
+     "t1": 175.2,
+     "size": "cận",
+     "desc": "Giày quân Nguyên bước qua sân kho bỏ trống"
+    },
+    {
+     "id": "C03-S06",
+     "t0": 175.2,
+     "t1": 187.55,
+     "size": "đại toàn",
+     "desc": "Bản đồ lực lượng quân Nguyên phải phân tán giữ bến"
+    }
+   ]
+  },
+  {
+   "id": "C04",
+   "title": "Tấm bản đồ thay đổi cuộc chiến",
+   "t0": 187.55,
+   "t1": 255.8,
+   "subs": [
+    [
+     187.55,
+     192.24,
+     "Khi mùa hè năm 1285 tới gần, thế trận bắt đầu đổi chiều."
+    ],
+    [
+     193.4,
+     197.58,
+     "Quân Nguyên đã chiếm được những địa điểm quan trọng, nhưng lực lượng trải dài,"
+    ],
+    [
+     197.58,
+     198.7,
+     "hậu cần gặp khó khăn,"
+    ],
+    [
+     198.7,
+     202.5,
+     "khả năng phối hợp giữa các đạo quân cũng không còn như dự tính ban đầu."
+    ],
+    [
+     204.53,
+     207.52,
+     "Trần Quốc Tuấn cùng các tướng lĩnh nhận ra thời cơ phản công."
+    ],
+    [
+     208.67,
+     211.45,
+     "Trên tuyến sông Hồng, các vị trí A Lỗ, Tây Kết,"
+    ],
+    [
+     211.45,
+     217.36,
+     "Hàm Tử và Chương Dương liên hệ với nhau như những mắt xích trong hệ thống phòng thủ của quân Nguyên."
+    ],
+    [
+     218.54,
+     220.15,
+     "Nếu các mắt xích bị phá vỡ,"
+    ],
+    [
+     220.15,
+     225.15,
+     "đường liên lạc với Thăng Long sẽ bị đe dọa và đối phương không dễ tiếp ứng cho nhau."
+    ],
+    [
+     227.1,
+     229.8,
+     "Các cánh quân được giao nhiệm vụ trên những hướng khác nhau."
+    ],
+    [
+     230.97,
+     232.64,
+     "Trần Nhật Duật tiến về Hàm Tử."
+    ],
+    [
+     233.83,
+     235.99,
+     "Trần Quang Khải chuẩn bị đánh Chương Dương."
+    ],
+    [
+     237.15,
+     239.08,
+     "Những lực lượng do Trần Quốc Toản,"
+    ],
+    [
+     239.08,
+     243.51,
+     "Nguyễn Khoái và các tướng lĩnh khác chỉ huy phối hợp tại các vị trí then chốt."
+    ],
+    [
+     245.48,
+     248.38,
+     "Không phải một đạo quân đơn độc lao vào kinh thành,"
+    ],
+    [
+     248.38,
+     251.17,
+     "mà là một loạt đòn tiến công có liên hệ với nhau,"
+    ],
+    [
+     251.17,
+     253.84,
+     "nhằm tước dần khả năng chống đỡ của đối phương."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C04-S01",
+     "t0": 187.55,
+     "t1": 198.47,
+     "size": "trung",
+     "desc": "Trần Quốc Tuấn tại bàn bản đồ"
+    },
+    {
+     "id": "C04-S02",
+     "t0": 198.47,
+     "t1": 209.39,
+     "size": "cận",
+     "desc": "Ngón tay dịch thẻ quân tại A Lỗ"
+    },
+    {
+     "id": "C04-S03",
+     "t0": 209.39,
+     "t1": 221.22,
+     "size": "toàn",
+     "desc": "Bản đồ sông Hồng hiện bốn mốc và đường nối đến Thăng Long"
+    },
+    {
+     "id": "C04-S04",
+     "t0": 221.22,
+     "t1": 233.96,
+     "size": "trung",
+     "desc": "Trần Nhật Duật"
+    },
+    {
+     "id": "C04-S05",
+     "t0": 233.96,
+     "t1": 244.88,
+     "size": "cận",
+     "desc": "Sứ giả cột cuộn lệnh"
+    },
+    {
+     "id": "C04-S06",
+     "t0": 244.88,
+     "t1": 255.8,
+     "size": "đại toàn",
+     "desc": "Các mũi quân nhà Trần tách ra trên bản đồ"
+    }
+   ]
+  },
+  {
+   "id": "C05",
+   "title": "Cửa Hàm Tử trên dòng sông lớn",
+   "t0": 255.8,
+   "t1": 312.0,
+   "subs": [
+    [
+     255.8,
+     261.34,
+     "Ở khu vực Hàm Tử, dòng sông Hồng mở ra những bãi bồi, luồng nước và các lối lên bờ."
+    ],
+    [
+     262.45,
+     267.49,
+     "Với một đội quân phải cơ động bằng đường thủy, một bến sông không chỉ là chỗ neo thuyền."
+    ],
+    [
+     268.64,
+     270.73,
+     "Nó là nơi chuyển quân, nhận lương,"
+    ],
+    [
+     270.73,
+     274.43,
+     "tổ chức phòng ngự và nối liên lạc với những vị trí phía sau."
+    ],
+    [
+     276.44,
+     280.03,
+     "Trần Nhật Duật, người được giao chỉ huy lực lượng đánh Hàm Tử,"
+    ],
+    [
+     280.03,
+     283.16,
+     "đã có nhiều kinh nghiệm chiến đấu và tổ chức quân đội."
+    ],
+    [
+     284.31,
+     287.93,
+     "Bên cạnh quân Đại Việt còn có những người từ phương bắc chạy sang,"
+    ],
+    [
+     287.93,
+     292.7,
+     "không chấp nhận sự thống trị của nhà Nguyên, tham gia chiến đấu trong hàng ngũ của ông."
+    ],
+    [
+     294.73,
+     297.34,
+     "Trước mắt họ là một vị trí quân Nguyên cần giữ."
+    ],
+    [
+     298.45,
+     301.1,
+     "Sau lưng là những đơn vị đang chuẩn bị phối hợp."
+    ],
+    [
+     302.29,
+     307.18,
+     "Chỉ ít lâu nữa, mặt sông tưởng như yên tĩnh sẽ bị xé toạc bởi tiếng trống trận,"
+    ],
+    [
+     307.18,
+     310.03,
+     "tiếng mái chèo và những đợt tiến công dồn dập."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C05-S01",
+     "t0": 255.8,
+     "t1": 263.58,
+     "size": "đại toàn",
+     "desc": "Bờ Hàm Tử trên sông Hồng – địa hình hiện tại"
+    },
+    {
+     "id": "C05-S02",
+     "t0": 263.58,
+     "t1": 272.23,
+     "size": "toàn",
+     "desc": "Bến sông giả lập với thuyền vận tải"
+    },
+    {
+     "id": "C05-S03",
+     "t0": 272.23,
+     "t1": 280.87,
+     "size": "cận",
+     "desc": "Mũi thuyền"
+    },
+    {
+     "id": "C05-S04",
+     "t0": 280.87,
+     "t1": 291.25,
+     "size": "trung",
+     "desc": "Trần Nhật Duật quan sát chiến trường trên thuyền"
+    },
+    {
+     "id": "C05-S05",
+     "t0": 291.25,
+     "t1": 301.62,
+     "size": "cận",
+     "desc": "Bàn tay chiến binh cầm nỏ/giáo và thắt lại dây đeo khiên"
+    },
+    {
+     "id": "C05-S06",
+     "t0": 301.62,
+     "t1": 312.0,
+     "size": "toàn",
+     "desc": "Đội thuyền Trần tiến gần khu vực Hàm Tử trong lớp phục dựng"
+    }
+   ]
+  },
+  {
+   "id": "C06",
+   "title": "Hàm Tử – đòn phản công trên sông",
+   "t0": 312.0,
+   "t1": 387.83,
+   "subs": [
+    [
+     312.0,
+     315.14,
+     "Những đoàn thuyền chiến của quân Trần tiến vào khu vực Hàm Tử."
+    ],
+    [
+     316.3,
+     318.92,
+     "Từng hàng quân giữ vững đội hình trên mặt nước,"
+    ],
+    [
+     318.92,
+     321.76,
+     "trong khi các lực lượng ở ven bờ chuẩn bị phối hợp."
+    ],
+    [
+     322.94,
+     326.73,
+     "Từ khoảng cách xa, tên và nỏ được sử dụng để chế áp đối phương."
+    ],
+    [
+     327.91,
+     331.99,
+     "Khi hai bên tiếp cận, cuộc giao tranh chuyển sang những trận giáp chiến quyết liệt."
+    ],
+    [
+     333.95,
+     338.54,
+     "Trên thuyền, chiến binh phải vừa giữ thăng bằng, vừa chiến đấu giữa dòng nước chuyển động."
+    ],
+    [
+     339.65,
+     342.14,
+     "Một mũi giáo đưa ra, một tấm khiên nâng lên,"
+    ],
+    [
+     342.14,
+     345.54,
+     "những mái chèo được ghì chặt để con thuyền không lệch hướng."
+    ],
+    [
+     346.67,
+     351.16,
+     "Từ bờ sông, quân ta tìm cách tạo thêm sức ép lên vị trí đóng giữ của quân Nguyên."
+    ],
+    [
+     353.18,
+     356.23,
+     "Chiến trường không đơn giản chỉ là hai hàng thuyền đối diện nhau."
+    ],
+    [
+     357.34,
+     360.13,
+     "Những lối vào bến, khoảng trống giữa các đội hình,"
+    ],
+    [
+     360.13,
+     363.15,
+     "hướng gió và dòng nước đều ảnh hưởng đến cách cơ động."
+    ],
+    [
+     364.28,
+     366.21,
+     "Khi đội hình đối phương bị xô lệch,"
+    ],
+    [
+     366.21,
+     369.35,
+     "khả năng phối hợp và bảo vệ tuyến vận chuyển bị suy giảm."
+    ],
+    [
+     371.39,
+     375.3,
+     "Dưới quyền chỉ huy của Trần Nhật Duật, quân ta giành thắng lợi ở Hàm Tử."
+    ],
+    [
+     376.49,
+     379.4,
+     "Một vị trí quan trọng phía nam Thăng Long đã bị đánh bật."
+    ],
+    [
+     380.53,
+     385.83,
+     "Nhưng giá trị lớn hơn cả chiến thắng tại một bến sông là tác động của nó lên toàn bộ thế trận."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C06-S01",
+     "t0": 312.0,
+     "t1": 322.11,
+     "size": "toàn",
+     "desc": "Hai đội thuyền tiến vào cự ly giao tranh trên mặt sông Hàm Tử"
+    },
+    {
+     "id": "C06-S02",
+     "t0": 322.11,
+     "t1": 333.91,
+     "size": "cận",
+     "desc": "Bàn tay kéo dây nỏ"
+    },
+    {
+     "id": "C06-S03",
+     "t0": 333.91,
+     "t1": 345.7,
+     "size": "trung",
+     "desc": "Mũi thuyền luồn qua sóng"
+    },
+    {
+     "id": "C06-S04",
+     "t0": 345.7,
+     "t1": 359.18,
+     "size": "cận",
+     "desc": "Khiên đỡ tên trên mạn thuyền"
+    },
+    {
+     "id": "C06-S05",
+     "t0": 359.18,
+     "t1": 372.66,
+     "size": "toàn",
+     "desc": "Hai bên tiếp cận bến"
+    },
+    {
+     "id": "C06-S06",
+     "t0": 372.66,
+     "t1": 387.83,
+     "size": "đại toàn",
+     "desc": "Vị trí Hàm Tử bị quân Nguyên bỏ lại"
+    }
+   ]
+  },
+  {
+   "id": "C07",
+   "title": "Sau Hàm Tử – thời cơ mở rộng",
+   "t0": 387.83,
+   "t1": 437.06,
+   "subs": [
+    [
+     387.83,
+     391.7,
+     "Tin thắng trận Hàm Tử truyền tới những cánh quân đang chuẩn bị tiến lên phía bắc."
+    ],
+    [
+     392.87,
+     395.23,
+     "Một vị trí chiến lược của quân Nguyên đã mất;"
+    ],
+    [
+     395.23,
+     398.06,
+     "mối liên hệ giữa các bộ phận của đối phương bị đe dọa."
+    ],
+    [
+     399.16,
+     404.17,
+     "Đây chính là thời điểm những cuộc tiến công riêng lẻ phải trở thành sức mạnh của cả một thế trận."
+    ],
+    [
+     406.13,
+     409.79,
+     "Quân Trần tiếp tục tạo áp lực ở những địa điểm khác trên tuyến sông Hồng."
+    ],
+    [
+     410.9,
+     415.67,
+     "Những toán thuyền chở quân cơ động, những cánh bộ binh vượt qua làng mạc và bờ đê,"
+    ],
+    [
+     415.67,
+     418.23,
+     "các sứ giả mang lệnh đi giữa các doanh trại."
+    ],
+    [
+     420.25,
+     421.7,
+     "Mục tiêu tiếp theo là Chương Dương."
+    ],
+    [
+     422.82,
+     427.04,
+     "Nếu Hàm Tử là đòn đánh mở đường, thì Chương Dương nằm gần Thăng Long hơn,"
+    ],
+    [
+     427.04,
+     430.97,
+     "trực tiếp đe dọa vị trí phòng thủ của quân Nguyên bảo vệ kinh thành."
+    ],
+    [
+     432.1,
+     435.07,
+     "Sức ép của cuộc chiến đang chuyển dần đến cửa ngõ của Thăng Long."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C07-S01",
+     "t0": 387.83,
+     "t1": 394.99,
+     "size": "cận",
+     "desc": "Trống lệnh chuyển nhịp sau thắng trận"
+    },
+    {
+     "id": "C07-S02",
+     "t0": 394.99,
+     "t1": 403.94,
+     "size": "trung",
+     "desc": "Sứ giả đến nhóm chỉ huy"
+    },
+    {
+     "id": "C07-S03",
+     "t0": 403.94,
+     "t1": 412.89,
+     "size": "đại toàn",
+     "desc": "Bản đồ kết nối Hàm Tử – Chương Dương và các điểm Tây Kết/A Lỗ"
+    },
+    {
+     "id": "C07-S04",
+     "t0": 412.89,
+     "t1": 420.95,
+     "size": "toàn",
+     "desc": "Thuyền và bộ binh cơ động lên phía bắc dọc hành lang sông"
+    },
+    {
+     "id": "C07-S05",
+     "t0": 420.95,
+     "t1": 429.0,
+     "size": "cận",
+     "desc": "Bàn tay cuộn bản đồ"
+    },
+    {
+     "id": "C07-S06",
+     "t0": 429.0,
+     "t1": 437.06,
+     "size": "toàn",
+     "desc": "Bến Chương Dương hiện ra từ xa"
+    }
+   ]
+  },
+  {
+   "id": "C08",
+   "title": "Chương Dương – tấm lá chắn của Thăng Long",
+   "t0": 437.06,
+   "t1": 496.97,
+   "subs": [
+    [
+     437.06,
+     440.12,
+     "Chương Dương nằm trên tuyến sông Hồng, ở phía nam Thăng Long."
+    ],
+    [
+     441.28,
+     441.75,
+     "Tại đây,"
+    ],
+    [
+     441.75,
+     446.86,
+     "quân Nguyên dựng một vị trí phòng thủ nhằm bảo vệ đường sông và che chắn cho kinh thành."
+    ],
+    [
+     447.99,
+     450.57,
+     "Từ mặt nước nhìn vào bến, những chiến thuyền,"
+    ],
+    [
+     450.57,
+     454.59,
+     "chòi canh và các lực lượng đóng giữ tạo thành một nút chặn quan trọng."
+    ],
+    [
+     456.57,
+     458.9,
+     "Trần Quang Khải được giao chỉ huy cuộc tiến công."
+    ],
+    [
+     460.08,
+     465.07,
+     "Trong những lực lượng tham chiến có Hoài Văn hầu Trần Quốc Toản và các cánh quân của triều đình,"
+    ],
+    [
+     465.07,
+     466.58,
+     "cùng dân binh các địa phương."
+    ],
+    [
+     467.73,
+     472.34,
+     "Sau chiến thắng Hàm Tử, lực lượng Trần Nhật Duật cũng tham gia hỗ trợ trên hướng chiến dịch."
+    ],
+    [
+     474.37,
+     478.14,
+     "Với quân Trần, đánh Chương Dương không đơn thuần là chiếm một bến sông."
+    ],
+    [
+     479.26,
+     483.31,
+     "Nếu vị trí này thất thủ, sức bảo vệ phía nam Thăng Long sẽ suy yếu."
+    ],
+    [
+     484.5,
+     490.29,
+     "Nhưng một cuộc tiến công gần kinh thành cũng có nghĩa là quân địch có thể tìm cách kéo viện binh từ phía bắc xuống."
+    ],
+    [
+     491.46,
+     495.0,
+     "Tốc độ, hiệp đồng và thời cơ đều trở thành yếu tố quyết định."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C08-S01",
+     "t0": 437.06,
+     "t1": 445.62,
+     "size": "đại toàn",
+     "desc": "Toàn cảnh địa hình Chương Dương"
+    },
+    {
+     "id": "C08-S02",
+     "t0": 445.62,
+     "t1": 455.89,
+     "size": "toàn",
+     "desc": "Căn cứ Chương Dương dựng có chòi canh và thuyền Nguyên dưới bến"
+    },
+    {
+     "id": "C08-S03",
+     "t0": 455.89,
+     "t1": 466.16,
+     "size": "cận",
+     "desc": "Chi tiết dây neo"
+    },
+    {
+     "id": "C08-S04",
+     "t0": 466.16,
+     "t1": 476.43,
+     "size": "trung",
+     "desc": "Trần Quang Khải ra hiệu trên bản đồ"
+    },
+    {
+     "id": "C08-S05",
+     "t0": 476.43,
+     "t1": 486.7,
+     "size": "cận",
+     "desc": "Bàn tay nâng cờ lệnh “Phá cường địch"
+    },
+    {
+     "id": "C08-S06",
+     "t0": 486.7,
+     "t1": 496.97,
+     "size": "toàn",
+     "desc": "Đội thuyền quân Trần tỏa các hướng chuẩn bị đánh bến"
+    }
+   ]
+  },
+  {
+   "id": "C09",
+   "title": "Chương Dương – đoạt giáo giặc",
+   "t0": 496.97,
+   "t1": 575.62,
+   "subs": [
+    [
+     496.97,
+     498.73,
+     "Cuộc tiến công Chương Dương bùng nổ."
+    ],
+    [
+     499.84,
+     503.56,
+     "Từ phía sông, các đội thuyền quân Trần áp sát vị trí đóng giữ."
+    ],
+    [
+     504.71,
+     509.63,
+     "Trên bờ, lực lượng phối hợp đánh vào những nơi đối phương phải phân tán để phòng thủ."
+    ],
+    [
+     510.8,
+     511.89,
+     "Tiếng trống lệnh dồn dập."
+    ],
+    [
+     513.03,
+     514.56,
+     "Những mũi tên vụt qua mặt nước."
+    ],
+    [
+     515.7,
+     518.72,
+     "Khi thuyền vừa cập bến, chiến binh lập tức lao lên,"
+    ],
+    [
+     518.72,
+     522.1,
+     "giành từng khoảng đất để mở đường cho lực lượng phía sau."
+    ],
+    [
+     524.07,
+     528.07,
+     "Trận đánh chuyển từ mặt sông lên bến nước và các vị trí phòng ngự lân cận."
+    ],
+    [
+     529.17,
+     530.25,
+     "Giáo, kiếm, khiên,"
+    ],
+    [
+     530.25,
+     535.74,
+     "nỏ và những vật dụng quen thuộc của chiến trận thời Trần hiện rõ trong từng cuộc giáp chiến."
+    ],
+    [
+     536.9,
+     542.29,
+     "Lá cờ của một đơn vị bị đẩy lùi; một mũi quân khác tiến lên, tạo sức ép từ hướng mới."
+    ],
+    [
+     544.28,
+     546.69,
+     "Trần Quang Khải chỉ huy đòn đánh then chốt."
+    ],
+    [
+     547.82,
+     551.67,
+     "Hoài Văn hầu Trần Quốc Toản cùng các đơn vị chiến đấu trong đội hình phối hợp."
+    ],
+    [
+     552.8,
+     556.63,
+     "Cuộc tiến công của quân ta làm cho căn cứ Chương Dương không thể giữ vững."
+    ],
+    [
+     557.75,
+     560.66,
+     "Vị trí phòng thủ quan trọng trên sông Hồng bị đánh bại."
+    ],
+    [
+     562.61,
+     566.96,
+     "Hai chữ “đoạt giáo” trong lời thơ về sau không chỉ gợi hình ảnh chiến lợi phẩm,"
+    ],
+    [
+     566.96,
+     569.94,
+     "mà còn gợi lại khoảnh khắc quân Trần từ thế phòng ngự,"
+    ],
+    [
+     569.94,
+     573.63,
+     "rút lui chuyển sang giành quyền chủ động ngay trước cửa kinh thành."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C09-S01",
+     "t0": 496.97,
+     "t1": 506.22,
+     "size": "toàn",
+     "desc": "Thuyền quân Trần áp sát bến Chương Dương giữa tiếng trống"
+    },
+    {
+     "id": "C09-S02",
+     "t0": 506.22,
+     "t1": 517.33,
+     "size": "cận",
+     "desc": "Mũi nỏ và đầu tên thời Trần"
+    },
+    {
+     "id": "C09-S03",
+     "t0": 517.33,
+     "t1": 532.13,
+     "size": "trung",
+     "desc": "Binh sĩ từ thuyền đổ lên bến"
+    },
+    {
+     "id": "C09-S04",
+     "t0": 532.13,
+     "t1": 546.01,
+     "size": "cận",
+     "desc": "Cận giáo"
+    },
+    {
+     "id": "C09-S05",
+     "t0": 546.01,
+     "t1": 560.82,
+     "size": "trung",
+     "desc": "Trần Quốc Toản thúc cánh quân"
+    },
+    {
+     "id": "C09-S06",
+     "t0": 560.82,
+     "t1": 575.62,
+     "size": "đại toàn",
+     "desc": "Cứ điểm quân Nguyên mất quyền kiểm soát"
+    }
+   ]
+  },
+  {
+   "id": "C10",
+   "title": "Thế trận quân Nguyên đổ vỡ",
+   "t0": 575.62,
+   "t1": 642.34,
+   "subs": [
+    [
+     575.62,
+     577.14,
+     "Sau thất bại ở Chương Dương,"
+    ],
+    [
+     577.14,
+     581.31,
+     "hệ thống phòng thủ của quân Nguyên quanh Thăng Long chịu một cú đánh nặng nề."
+    ],
+    [
+     582.44,
+     588.65,
+     "Những vị trí từng dùng để che chắn và tiếp ứng cho kinh thành giờ trở thành nơi quân Trần có thể tiến qua."
+    ],
+    [
+     589.81,
+     593.85,
+     "Nếu tiếp tục cố giữ từng cứ điểm, đối phương có nguy cơ bị đánh chia cắt."
+    ],
+    [
+     594.96,
+     599.97,
+     "Nếu rút quân, họ phải đối mặt với những cuộc truy kích trên đường rời khỏi vùng châu thổ."
+    ],
+    [
+     601.91,
+     603.77,
+     "Quân ta không dừng lại để ăn mừng."
+    ],
+    [
+     604.9,
+     607.14,
+     "Những đạo quân từ các hướng tiếp tục cơ động;"
+    ],
+    [
+     607.14,
+     612.03,
+     "những cuộc tiến công ở nơi khác khiến đối phương khó tập trung toàn bộ lực lượng vào một trận địa."
+    ],
+    [
+     613.11,
+     617.95,
+     "Đây là sức mạnh của kế hoạch phản công: một chiến thắng mở đường cho chiến thắng tiếp theo,"
+    ],
+    [
+     617.95,
+     621.04,
+     "buộc quân Nguyên phải đối phó trong thế ngày càng bị động."
+    ],
+    [
+     623.06,
+     627.48,
+     "Trên sa bàn chiến lược, những mũi tiến công của quân Trần tiến gần Thăng Long,"
+    ],
+    [
+     627.48,
+     630.32,
+     "còn đường rút của quân Nguyên kéo dài về phía bắc."
+    ],
+    [
+     631.5,
+     634.71,
+     "Một kinh thành từng phải tạm bỏ lại nay hiện ra phía trước."
+    ],
+    [
+     635.83,
+     640.37,
+     "Nhưng việc giành lại Thăng Long vẫn cần những cuộc chiến đấu và phối hợp của nhiều cánh quân."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C10-S01",
+     "t0": 575.62,
+     "t1": 585.63,
+     "size": "toàn",
+     "desc": "Quân Nguyên điều động quanh khu vực Thăng Long"
+    },
+    {
+     "id": "C10-S02",
+     "t0": 585.63,
+     "t1": 595.64,
+     "size": "cận",
+     "desc": "Lính Nguyên tháo dây neo thuyền"
+    },
+    {
+     "id": "C10-S03",
+     "t0": 595.64,
+     "t1": 608.15,
+     "size": "đại toàn",
+     "desc": "Các hướng phản công nhà Trần đồng loạt nổi bật quanh Thăng Long"
+    },
+    {
+     "id": "C10-S04",
+     "t0": 608.15,
+     "t1": 619.82,
+     "size": "trung",
+     "desc": "Nhóm dân binh hỗ trợ đưa quân nhu và dẫn đường"
+    },
+    {
+     "id": "C10-S05",
+     "t0": 619.82,
+     "t1": 630.66,
+     "size": "toàn",
+     "desc": "Đoàn quân Nguyên rời một vị trí phòng thủ theo hướng bắc"
+    },
+    {
+     "id": "C10-S06",
+     "t0": 630.66,
+     "t1": 642.34,
+     "size": "cận",
+     "desc": "Thanh giáo bị bỏ lại"
+    }
+   ]
+  },
+  {
+   "id": "C11",
+   "title": "Trở lại kinh thành",
+   "t0": 642.34,
+   "t1": 716.7,
+   "subs": [
+    [
+     642.34,
+     643.61,
+     "Thăng Long được giải phóng."
+    ],
+    [
+     644.73,
+     649.97,
+     "Những con đường từng im lìm trong thời gian quân Nguyên chiếm đóng lại vang tiếng bước chân quân Trần."
+    ],
+    [
+     651.08,
+     653.14,
+     "Cờ hiệu xuất hiện trên các cửa thành,"
+    ],
+    [
+     653.14,
+     656.2,
+     "đoàn người từ những làng ven sông hướng mắt về kinh đô."
+    ],
+    [
+     657.32,
+     660.52,
+     "Đây không phải cái kết ngẫu nhiên của một trận tập kích,"
+    ],
+    [
+     660.52,
+     663.33,
+     "mà là kết quả của cả một quá trình giữ lực lượng,"
+    ],
+    [
+     663.33,
+     666.36,
+     "làm suy yếu đối phương và nắm đúng thời cơ phản công."
+    ],
+    [
+     668.35,
+     671.58,
+     "Từ Hàm Tử đến Chương Dương, rồi các trận đánh nối tiếp,"
+    ],
+    [
+     671.58,
+     673.98,
+     "thế trận quân Nguyên đã thay đổi căn bản."
+    ],
+    [
+     675.08,
+     677.94,
+     "Đạo quân của Thoát Hoan phải tìm đường rút khỏi Đại Việt."
+    ],
+    [
+     679.06,
+     685.75,
+     "Ở những hướng khác, chiến cuộc vẫn tiếp tục cho đến khi cuộc xâm lược năm 1285 bị đánh bại."
+    ],
+    [
+     687.7,
+     691.98,
+     "Hưng Đạo Vương Trần Quốc Tuấn là người giữ vai trò tổ chức và chỉ đạo chiến lược."
+    ],
+    [
+     693.13,
+     695.82,
+     "Trần Nhật Duật, Trần Quang Khải, Trần Quốc Toản,"
+    ],
+    [
+     695.82,
+     699.86,
+     "Nguyễn Khoái và nhiều tướng sĩ khác đóng góp ở những chiến trường riêng."
+    ],
+    [
+     701.01,
+     704.61,
+     "Sau tên tuổi của các vị tướng là sức người, sức thuyền,"
+    ],
+    [
+     704.61,
+     707.03,
+     "lương thực và sự bền bỉ của muôn dân."
+    ],
+    [
+     708.24,
+     714.63,
+     "Chính sức mạnh ấy đã đưa nhà Trần từ những ngày rút lui gian khó trở về kinh thành trong thế của người chiến thắng."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C11-S01",
+     "t0": 642.34,
+     "t1": 652.84,
+     "size": "đại toàn",
+     "desc": "Thăng Long sau giải phóng trong lớp mô phỏng"
+    },
+    {
+     "id": "C11-S02",
+     "t0": 652.84,
+     "t1": 665.09,
+     "size": "trung",
+     "desc": "Quân Trần tiến vào qua đường phố"
+    },
+    {
+     "id": "C11-S03",
+     "t0": 665.09,
+     "t1": 678.21,
+     "size": "cận",
+     "desc": "Cánh cửa gỗ mở"
+    },
+    {
+     "id": "C11-S04",
+     "t0": 678.21,
+     "t1": 692.2,
+     "size": "toàn",
+     "desc": "Lược đồ quân Nguyên rút về bắc"
+    },
+    {
+     "id": "C11-S05",
+     "t0": 692.2,
+     "t1": 704.45,
+     "size": "trung",
+     "desc": "Trần Quốc Tuấn cùng nhiều tướng đứng nhìn về Thăng Long"
+    },
+    {
+     "id": "C11-S06",
+     "t0": 704.45,
+     "t1": 716.7,
+     "size": "đại toàn",
+     "desc": "Mặt trời lên trên sông Hồng và Thăng Long"
+    }
+   ]
+  },
+  {
+   "id": "C12",
+   "title": "Thái bình nên gắng sức",
+   "t0": 716.7,
+   "t1": 791.0,
+   "subs": [
+    [
+     716.7,
+     719.33,
+     "Trên đường hộ giá hai vua Trần trở lại Thăng Long,"
+    ],
+    [
+     719.33,
+     723.86,
+     "Trần Quang Khải đã viết nên bài thơ lưu truyền đến hôm nay: “Đoạt sáo Chương Dương độ."
+    ],
+    [
+     724.98,
+     726.03,
+     "Cầm Hồ Hàm Tử quan."
+    ],
+    [
+     727.14,
+     728.14,
+     "Thái bình tu trí lực."
+    ],
+    [
+     729.26,
+     730.48,
+     "Vạn cổ thử giang san.”"
+    ],
+    [
+     732.46,
+     737.04,
+     "Từ bến Chương Dương đến cửa Hàm Tử, những thắng lợi ấy cho thấy một điều sâu sắc:"
+    ],
+    [
+     737.04,
+     740.26,
+     "sức mạnh không chỉ nằm ở số quân đông hay vũ khí sắc bén."
+    ],
+    [
+     741.4,
+     745.25,
+     "Sức mạnh còn ở chỗ hiểu rõ thời cơ, biết gìn giữ lực lượng,"
+    ],
+    [
+     745.25,
+     749.37,
+     "biết hợp sức giữa các đạo quân và dựa vào nhân dân để giữ nước."
+    ],
+    [
+     751.42,
+     755.96,
+     "Năm 1285, Đại Việt đã vượt qua một cuộc xâm lược lớn."
+    ],
+    [
+     757.09,
+     759.89,
+     "Nhưng người xưa không kết thúc lời thơ bằng sự tự mãn."
+    ],
+    [
+     761.02,
+     766.14,
+     "Họ nhắc phải gắng sức dựng xây ngay trong thời bình, để non sông được bền vững qua muôn đời."
+    ],
+    [
+     768.12,
+     769.49,
+     "Dòng sông Hồng vẫn chảy."
+    ],
+    [
+     770.6,
+     773.64,
+     "Những bãi bồi có thể đổi thay, tên làng có thể khác trước."
+    ],
+    [
+     774.76,
+     781.45,
+     "Còn Hàm Tử và Chương Dương vẫn ở lại trong lịch sử như hai dấu mốc của một cuộc phản công làm thay đổi vận mệnh đất nước."
+    ]
+   ],
+   "shots": [
+    {
+     "id": "C12-S01",
+     "t0": 716.7,
+     "t1": 727.6,
+     "size": "đặc tả",
+     "desc": "Bút lông viết chữ “Đoạt sáo Chương Dương độ” trên giấy dó"
+    },
+    {
+     "id": "C12-S02",
+     "t0": 727.6,
+     "t1": 739.49,
+     "size": "trung",
+     "desc": "Trần Quang Khải đứng bên thuyền trong cảnh hồi tưởng"
+    },
+    {
+     "id": "C12-S03",
+     "t0": 739.49,
+     "t1": 751.37,
+     "size": "toàn",
+     "desc": "Mặt sông Chương Dương chuyển sang Hàm Tử"
+    },
+    {
+     "id": "C12-S04",
+     "t0": 751.37,
+     "t1": 763.26,
+     "size": "cận",
+     "desc": "Cận giáo"
+    },
+    {
+     "id": "C12-S05",
+     "t0": 763.26,
+     "t1": 777.13,
+     "size": "đại toàn",
+     "desc": "Đồng bằng ven sông"
+    },
+    {
+     "id": "C12-S06",
+     "t0": 777.13,
+     "t1": 791.0,
+     "size": "toàn",
+     "desc": "Thẻ tiêu đề HỌC LỊCH SỬ và kết phim: Hàm Tử – Chương Dương 1285"
+    }
+   ]
+  }
+ ],
+ "voice": {
+  "file": "audio/voice.mp3",
+  "nguon": "Vbee \"Trường Thắng Documentary\", HamTuChuongDuong1285/voice/hamtu1285-voice-v1.mp3; mốc câu đo bằng build/cau.json",
+  "cau": [
+   [
+    0,
+    5.02
+   ],
+   [
+    6.23,
+    9.52
+   ],
+   [
+    10.7,
+    11.87
+   ],
+   [
+    12.97,
+    14.19
+   ],
+   [
+    15.3,
+    26.13
+   ],
+   [
+    28.09,
+    29.2
+   ],
+   [
+    30.31,
+    35.66
+   ],
+   [
+    36.87,
+    43.21
+   ],
+   [
+    45.18,
+    53.86
+   ],
+   [
+    55.83,
+    61.11
+   ],
+   [
+    62.28,
+    66.88
+   ],
+   [
+    67.98,
+    71.84
+   ],
+   [
+    72.94,
+    77.26
+   ],
+   [
+    79.31,
+    82.92
+   ],
+   [
+    84.04,
+    91.7
+   ],
+   [
+    92.81,
+    99.38
+   ],
+   [
+    101.37,
+    115.03
+   ],
+   [
+    116.97,
+    118.4
+   ],
+   [
+    119.53,
+    120.99
+   ],
+   [
+    122.09,
+    128.18
+   ],
+   [
+    129.36,
+    132.93
+   ],
+   [
+    134.05,
+    141.79
+   ],
+   [
+    143.79,
+    149.18
+   ],
+   [
+    150.34,
+    155.06
+   ],
+   [
+    156.18,
+    162.32
+   ],
+   [
+    164.29,
+    169.61
+   ],
+   [
+    170.73,
+    176.91
+   ],
+   [
+    178.04,
+    180.95
+   ],
+   [
+    182.07,
+    185.58
+   ],
+   [
+    187.55,
+    192.24
+   ],
+   [
+    193.4,
+    202.5
+   ],
+   [
+    204.53,
+    207.52
+   ],
+   [
+    208.67,
+    217.36
+   ],
+   [
+    218.54,
+    225.15
+   ],
+   [
+    227.1,
+    229.8
+   ],
+   [
+    230.97,
+    232.64
+   ],
+   [
+    233.83,
+    235.99
+   ],
+   [
+    237.15,
+    243.51
+   ],
+   [
+    245.48,
+    253.84
+   ],
+   [
+    255.8,
+    261.34
+   ],
+   [
+    262.45,
+    267.49
+   ],
+   [
+    268.64,
+    274.43
+   ],
+   [
+    276.44,
+    283.16
+   ],
+   [
+    284.31,
+    292.7
+   ],
+   [
+    294.73,
+    297.34
+   ],
+   [
+    298.45,
+    301.1
+   ],
+   [
+    302.29,
+    310.03
+   ],
+   [
+    312.0,
+    315.14
+   ],
+   [
+    316.3,
+    321.76
+   ],
+   [
+    322.94,
+    326.73
+   ],
+   [
+    327.91,
+    331.99
+   ],
+   [
+    333.95,
+    338.54
+   ],
+   [
+    339.65,
+    345.54
+   ],
+   [
+    346.67,
+    351.16
+   ],
+   [
+    353.18,
+    356.23
+   ],
+   [
+    357.34,
+    363.15
+   ],
+   [
+    364.28,
+    369.35
+   ],
+   [
+    371.39,
+    375.3
+   ],
+   [
+    376.49,
+    379.4
+   ],
+   [
+    380.53,
+    385.83
+   ],
+   [
+    387.83,
+    391.7
+   ],
+   [
+    392.87,
+    398.06
+   ],
+   [
+    399.16,
+    404.17
+   ],
+   [
+    406.13,
+    409.79
+   ],
+   [
+    410.9,
+    418.23
+   ],
+   [
+    420.25,
+    421.7
+   ],
+   [
+    422.82,
+    430.97
+   ],
+   [
+    432.1,
+    435.07
+   ],
+   [
+    437.06,
+    440.12
+   ],
+   [
+    441.28,
+    446.86
+   ],
+   [
+    447.99,
+    454.59
+   ],
+   [
+    456.57,
+    458.9
+   ],
+   [
+    460.08,
+    466.58
+   ],
+   [
+    467.73,
+    472.34
+   ],
+   [
+    474.37,
+    478.14
+   ],
+   [
+    479.26,
+    483.31
+   ],
+   [
+    484.5,
+    490.29
+   ],
+   [
+    491.46,
+    495.0
+   ],
+   [
+    496.97,
+    498.73
+   ],
+   [
+    499.84,
+    503.56
+   ],
+   [
+    504.71,
+    509.63
+   ],
+   [
+    510.8,
+    511.89
+   ],
+   [
+    513.03,
+    514.56
+   ],
+   [
+    515.7,
+    522.1
+   ],
+   [
+    524.07,
+    528.07
+   ],
+   [
+    529.17,
+    535.74
+   ],
+   [
+    536.9,
+    542.29
+   ],
+   [
+    544.28,
+    546.69
+   ],
+   [
+    547.82,
+    551.67
+   ],
+   [
+    552.8,
+    556.63
+   ],
+   [
+    557.75,
+    560.66
+   ],
+   [
+    562.61,
+    573.63
+   ],
+   [
+    575.62,
+    581.31
+   ],
+   [
+    582.44,
+    588.65
+   ],
+   [
+    589.81,
+    593.85
+   ],
+   [
+    594.96,
+    599.97
+   ],
+   [
+    601.91,
+    603.77
+   ],
+   [
+    604.9,
+    612.03
+   ],
+   [
+    613.11,
+    621.04
+   ],
+   [
+    623.06,
+    630.32
+   ],
+   [
+    631.5,
+    634.71
+   ],
+   [
+    635.83,
+    640.37
+   ],
+   [
+    642.34,
+    643.61
+   ],
+   [
+    644.73,
+    649.97
+   ],
+   [
+    651.08,
+    656.2
+   ],
+   [
+    657.32,
+    666.36
+   ],
+   [
+    668.35,
+    673.98
+   ],
+   [
+    675.08,
+    677.94
+   ],
+   [
+    679.06,
+    685.75
+   ],
+   [
+    687.7,
+    691.98
+   ],
+   [
+    693.13,
+    699.86
+   ],
+   [
+    701.01,
+    707.03
+   ],
+   [
+    708.24,
+    714.63
+   ],
+   [
+    716.7,
+    723.86
+   ],
+   [
+    724.98,
+    726.03
+   ],
+   [
+    727.14,
+    728.14
+   ],
+   [
+    729.26,
+    730.48
+   ],
+   [
+    732.46,
+    740.26
+   ],
+   [
+    741.4,
+    749.37
+   ],
+   [
+    751.42,
+    755.96
+   ],
+   [
+    757.09,
+    759.89
+   ],
+   [
+    761.02,
+    766.14
+   ],
+   [
+    768.12,
+    769.49
+   ],
+   [
+    770.6,
+    773.64
+   ],
+   [
+    774.76,
+    781.45
+   ]
+  ]
+ }
+}

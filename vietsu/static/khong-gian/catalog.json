@@ -157,6 +157,16 @@
       "year": 1947,
       "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-viet-bac-1947",
       "status": "thu-nghiem"
+    },
+    {
+      "id": "ham-tu-chuong-duong-1285",
+      "version": "1.0.0",
+      "kind": "battle",
+      "title": "Hàm Tử – Chương Dương 1285",
+      "period": "tran",
+      "year": 1285,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=ham-tu-chuong-duong-1285",
+      "status": "thu-nghiem"
     }
   ]
 }
