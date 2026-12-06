@@ -75,6 +75,21 @@
    "mau": "dân công Biên Giới 1950 (vac, ganh, khieng, xedap, di, chay, keo, day), V0.5: hòm đạn động tác vac dời sang vai phải (bg50/nhan_vat/sua_dan_cong_nvz.py)",
    "ngay": "2026-12-06",
    "soi": "vac: hòm trên vai phải, không chèn vào đầu, tay phải đỡ hòm; khieng: hai tay buông dọc thân ngang tầm đòn cáng (CANG_Y 0,9 m trong rieng.js); không cầm súng"
+  },
+  "8c505471fc3c177b4d561e08446d2c0057c9332e74af600015141ce60973ca0c": {
+   "mau": "lính Pháp Biên Giới 1950 (mẫu cũ V0.3, mũ sắt) cầm MAT-49 báng kéo như bộ đội — doi_sung_phap.py thay súng trường cũ, 06/12/2026",
+   "ngay": "2026-12-06",
+   "soi": "súng mới đặt đúng phép quay/dời của súng cũ từng khung (sai khớp 0,7 mm): tì vai ở ngam, ban, quy; khoác chéo ở dung, di; tù binh: súng cất"
+  },
+  "1369edd762d0161d3eef9fe40ab385411807faec2f550c8cf8c8985bf1c3344a": {
+   "mau": "như trên, lưới thưa",
+   "ngay": "2026-12-06",
+   "soi": "như trên"
+  },
+  "fef22be6b0cead2b8e184493fdbe93742be34892c958ceb9ff6abf0c69e1851f": {
+   "mau": "Chủ tịch Hồ Chí Minh 1950 (mẫu anh Thắng dựng, bac-ho-1950 v3), không súng: dung, noi (nói chuyện, dựng tay), vay",
+   "ngay": "2026-12-06",
+   "soi": "đứng thẳng, tay phải co trước bụng-ngực nhịp theo lời nói, tay trái thả; vẫy tay phải"
   }
  },
  "loi": {

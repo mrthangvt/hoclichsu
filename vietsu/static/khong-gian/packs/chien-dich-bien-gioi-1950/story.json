@@ -1123,9 +1123,18 @@
      "id": "C04-04",
      "t0": 304.83,
      "size": "Trung",
-     "desc": "Chủ tịch Hồ Chí Minh tại đài quan sát Nà Lạn",
+     "desc": "Chủ tịch Hồ Chí Minh lên thăm, bộ đội tập hợp thành hàng giữa núi đá",
      "kt": "",
-     "t1": 310.14
+     "t1": 307.6
+    },
+    {
+     "id": "C04-04.2",
+     "t0": 307.6,
+     "t1": 310.14,
+     "size": "Trung",
+     "desc": "Bác đứng trước hàng quân nói chuyện, động viên bộ đội",
+     "kt": "",
+     "goc": "C04-04"
     },
     {
      "id": "C04-05",

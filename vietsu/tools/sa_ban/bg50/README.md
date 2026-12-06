@@ -35,6 +35,21 @@ Nhẹ mà đẹp: ảnh màu KTX2 (ETC1S), bóng nướng sẵn trên ảnh màu
 ## Vị trí ước lượng / minh hoạ (sources.json › viTri)
 Đồn chính Đông Khê trên đồi ~480 m bắc thị trấn; vị trí phụ Yên Ngựa, Phìa Khóa, Cạm Phầy (vị trí minh hoạ); Nà Lạn 22,408 · 106,464; Cốc Xá 22,400 · 106,371; điểm cao 477 = đỉnh 475 m DEM 22,3929 · 106,3443; Nậm Nàng 22,4997 · 106,3855; Na Pá 22,385 · 106,430; đường mòn Quang Liệt, đường Le Page sang Cốc Xá, sở chỉ huy, kho, quân y, bãi tập, trận địa pháo, cầu tạm: minh hoạ.
 
+## V0.6 (anh Thắng 06/12, 2 góp ý)
+
+- **Quân Pháp dùng chung súng với bộ đội**: `nhan_vat/doi_sung_phap.py <vào.nvz> <ra.nvz> [DOI]` — mẫu lính Pháp cũ (V0.3) không còn .glb gốc nên thay súng thẳng trong .nvz:
+  480 đỉnh cuối (súng trường `sung_truong_phap.json`, uv.y = 32/576) → mỗi khung tìm phép quay + tỉ lệ + dời (Umeyama, sai khớp 0,7 mm) rồi đặt MAT-49 báng kéo (`sung_mat49_bang.json`) bằng đúng phép đó,
+  dời lên `DOI` 0,04 m theo nòng (báng MAT-49 dài hơn 8 cm, không đâm vào vai lúc tì vai). Súng cất (tù binh tay trên đầu) giữ thu về một điểm.
+- **Bác Hồ lên thăm bộ đội** (C04-04 Trung bao quát, C04-04.2 Trung cận Bác — 304,8–310,1 s, câu "Chủ tịch Hồ Chí Minh cũng ra mặt trận… động viên bộ đội"):
+  - Mẫu `units/bac-ho.nvz` từ `_KHO-CHUNG/nhan-vat-mpfb/bac-ho-1950/BacHo_1950.fbx` (bản v3 anh dựng, cùng khung Mixamo với bộ đội):
+    `tay_mixamo.py BacHo_1950.fbx cam mx_cam.glb` → `TAY_CUNG=1 khop_rig.py linh_balo.raw.glb Rig_QDND_V2 QDND_V2_Nguoi mx_cam.glb bac_cam.glb`
+    → `chuyen_dong_tac.py bac_cam.glb bac_dt.glb <fbx> "dung=Standing Idle.fbx:tc:pp" "vay=Waving.fbx:tc"`
+    → `nhan_vat/them_noi_chuyen.py bac_dt.glb bac_dt2.glb` (dựng đứng động tác Mixamo bản "with skin" bị nằm ngửa; thêm 'noi': kho chưa có Mixamo Talking nên dựng tay trên nền Standing Idle — tay phải co trước bụng-ngực nhịp theo lời, đầu gật nhẹ)
+    → `KHONG_SUNG=1 nuong_nvz.py bac_dt2.glb bac-ho.nvz bac-ho.jpg 6000 1.68 dung=dung:8 noi=noi:12 vay=vay:8`.
+  - Bãi tập hợp `BT` (rieng.js): chỗ ít dốc nhất cách đài quan sát Nà Lạn ~80 m (MINH HOẠ); bộ đội 4 hàng × 9 nhìn lên Bác, Bác đứng trên dốc 6,5 m trước hàng đầu, hai cán bộ hai bên;
+    quanh bãi: 13 tháp đá tai mèo 22–48 m, 10 khối vừa, 16 tảng nhỏ (lưới dựng theo nhiễu, vách gần đứng, rêu ở chân và hốc), cỏ tranh thành khóm, rừng chung mọc ngoài vùng trống.
+  - Sang C04-05 (ống nhòm) Bác đứng ở đài quan sát nhìn về Đông Khê; ghim tên "Chủ tịch Hồ Chí Minh" trong cảnh thăm.
+
 ## V0.5 (anh Thắng 06/12, 9 góp ý)
 
 - Giữ mẫu lính Pháp cũ (units/linh-phap*.nvz của V0.3); công cụ lính Pháp MPFB (`nuong_v03.sh ph|phx`) để dành.

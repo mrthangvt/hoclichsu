@@ -1,6 +1,6 @@
 {
  "id": "chien-dich-bien-gioi-1950",
- "version": "0.5.0",
+ "version": "0.6.0",
  "engine": "^2.2",
  "kind": "battle",
  "title": "Chiến dịch Biên Giới Thu – Đông 1950",
@@ -94,7 +94,13 @@
    "file": "units/linh-phap.nvz",
    "image": "units/linh-phap.jpg",
    "side": 1,
-   "note": "lính Pháp (mũ sắt, súng trường) — mẫu lính Pháp 1954 trong kho, quân phục MINH HOẠ (anh Thắng 06/12: giữ mẫu này); lưới thưa units/linh-phap-x.nvz"
+   "note": "lính Pháp (mũ sắt) — mẫu lính Pháp 1954 trong kho, quân phục MINH HOẠ (anh Thắng 06/12: giữ mẫu này); V0.6: cầm chung MAT-49 báng kéo với bộ đội (doi_sung_phap.py); lưới thưa units/linh-phap-x.nvz"
+  },
+  "bac-ho": {
+   "file": "units/bac-ho.nvz",
+   "image": "units/bac-ho.jpg",
+   "side": 0,
+   "note": "Chủ tịch Hồ Chí Minh — mẫu anh Thắng dựng (_KHO-CHUNG/nhan-vat-mpfb/bac-ho-1950, bản v3); đứng, nói chuyện (động tác dựng tay, MINH HOẠ), vẫy tay"
   }
  },
  "placement": "placement.json",

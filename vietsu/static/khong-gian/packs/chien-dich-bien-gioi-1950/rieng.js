@@ -268,7 +268,7 @@ KHO.soHieu = (obj, so) => { const thap = obj.getObjectByName('thap'); if (!thap)
     const p = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.31), m); p.position.copy(h.point).addScaledVector(n, 0.012); p.lookAt(p.position.clone().add(n));
     p.updateMatrix(); p.applyMatrix4(inv); thap.add(p); } };
 /* KHO-KT>> */
-if (true) { dongNap('qgpA', 'linh-bd50', 'linh-bd50', 320); dongNap('qgpB', 'linh-bd50', 'linh-bd50', 320); dongNap('dan0', 'dan-cong', 'dan-cong', 220); dongNap('dan1', 'dan-cong', 'dan-cong', 220); dongNap('dan2', 'dan-cong', 'dan-cong', 220); dongNap('giap', 'dai-tuong', 'dai-tuong', 4);
+if (true) { dongNap('qgpA', 'linh-bd50', 'linh-bd50', 320); dongNap('qgpB', 'linh-bd50', 'linh-bd50', 320); dongNap('dan0', 'dan-cong', 'dan-cong', 220); dongNap('dan1', 'dan-cong', 'dan-cong', 220); dongNap('dan2', 'dan-cong', 'dan-cong', 220); dongNap('giap', 'dai-tuong', 'dai-tuong', 4); dongNap('bac', 'bac-ho', 'bac-ho', 3, [[1, 1, 1]]);
   // V1.5: hai mức chi tiết — gần máy (< 45 m × tỉ lệ) dùng mẫu 4.700 tam giác (không thủng), xa dùng mẫu 1.570 tam giác (nhẹ cho card đồ hoạ)
   dongNap('qgpAx', 'linh-bd50-x', 'linh-bd50', 700); dongNap('qgpBx', 'linh-bd50-x', 'linh-bd50', 700); dongNap('my', 'linh-phap', 'linh-phap', 300); dongNap('myx', 'linh-phap-x', 'linh-phap', 600);   /* 'my' = lính VNCH (Tây Nguyên 1975) */
   // anh Thắng V1.2: bộ đội ta dùng hai mẫu lính Thành cổ (mũ tai bèo / đầu trần, tools/thanh_co_quang_tri/nhan-vat), lấy động tác của mẫu QĐND cùng bộ xương; 'qgp' chia đều hai mẫu
@@ -2074,6 +2074,43 @@ const VT = {};
       dai([[c.x - W / 2 - 1, c.z], [c.x + W / 2 + 1, c.z]], D + 2, 0x7a6448, 0.03); } }
   // ---- đài quan sát Nà Lạn (ước lượng): mỏm đất trống, lán nhỏ
   { const c = P.nalan; KHONG_CAY.push([c.x, c.z, 18]); const l = VT.leu(4, 3); l.position.set(c.x - 6, hG(c.x - 6, c.z + 5), c.z + 5); scene.add(l); }
+  // ---- V0.6 (anh Thắng 06/12): Bác Hồ lên thăm bộ đội — bãi cỏ trên sườn gần đài quan sát Nà Lạn (chỗ ít dốc nhất trong 100 m, vị trí MINH HOẠ),
+  //      bộ đội đứng thành hàng lối, Bác đứng phía trên dốc trước hàng quân nói chuyện; quanh là núi đá vôi, cây, cỏ
+  const BT = {}; KS.BT = BT;
+  { const c = P.nalan, x = c.x - 20, z = c.z + 80, e = 8, gx_ = hG(x + e, z) - hG(x - e, z), gz_ = hG(x, z + e) - hG(x, z - e), l = Math.hypot(gx_, gz_) || 1;
+    const xd = [-gx_ / l, -gz_ / l], ng = [-xd[1], xd[0]];                         /* xd: hướng xuống dốc (Bác đứng trên dốc nhìn xuống hàng quân), ng: dọc hàng */
+    BT.c = V3(x, hG(x, z), z); BT.xd = xd; BT.ng = ng; BT.d = (a, b) => { const X = x + xd[0] * a + ng[0] * b, Z = z + xd[1] * a + ng[1] * b; return V3(X, hG(X, Z), Z); };
+    BT.bac = BT.d(-6.5, 0); BT.yaw = Math.atan2(xd[0], xd[1]);                   /* Bác: 6,5 m trên hàng đầu, mặt nhìn xuống hàng quân */
+    KHONG_CAY.push([x, z, 24], [BT.bac.x, BT.bac.z, 10]);
+    /* núi đá vôi: khối tai mèo dựng đứng (khối cầu lồi lõm theo nhiễu, thớ đá dọc sẫm, rêu xanh ở chân và hốc), cây bụi bám vách */
+    let sd = 7; const rd = () => { sd = (sd * 16807) % 2147483647; return sd / 2147483647; };
+    const hs3 = (a, b, c) => { const v = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return v - Math.floor(v); };
+    const da = (r, h) => { const nr = h > 5 ? 16 : 7, nh = h > 5 ? 12 : 3, g = new THREE.CylinderGeometry(1, 1, 1, nr, nh), p = g.attributes.position, cl = [], k1 = rd() * 9, k = Math.floor(rd() * 999), lx = (rd() - 0.5) * 0.25, lz = (rd() - 0.5) * 0.25;
+      for (let i = 0; i < p.count; i++) { const X0 = p.getX(i), Z0 = p.getZ(i), t = p.getY(i) + 0.5, rr = Math.hypot(X0, Z0), a = Math.atan2(Z0, X0), ia = ((Math.round(a / 6.2832 * nr) % nr) + nr) % nr, it = Math.round(t * nh);
+        /* tháp đá tai mèo: vách gần đứng, thắt dần lên đỉnh, mặt lởm chởm (nhiễu theo từng đỉnh lưới), rãnh nước chảy dọc */
+        const prof = (1 - 0.5 * t * t) * (t > 0.8 ? 1 - (t - 0.8) * 2.6 : 1), jag = 0.72 + 0.56 * hs3(ia, it, k), fl = 0.86 + 0.14 * Math.abs(Math.sin(a * 4 + k1)), R = r * rr * prof * jag * fl;
+        const yy = rr < 0.01 && t > 0.5 ? h * (0.92 + 0.2 * hs3(k, 1, 2)) : t * h * (0.96 + 0.08 * hs3(ia, it, k + 1));
+        p.setXYZ(i, Math.cos(a) * R + lx * yy, yy - Math.min(h * 0.08, 1.5), Math.sin(a) * R + lz * yy);
+        const rau = t < 0.15 || (hs3(ia, it, k + 3) > 0.72 && t < 0.85), v = 0.1 + 0.04 * hs3(ia, it, k + 5) - (Math.sin(a * 7 + t * 2) > 0.6 ? 0.035 : 0) + 0.03 * t;
+        const C = rau ? new THREE.Color(0.04 + v * 0.1, 0.07 + v * 0.12, 0.025) : new THREE.Color(v * 1.02, v * 1.01, v * 0.95); cl.push(C.r, C.g, C.b); }
+      g.setAttribute('color', new THREE.Float32BufferAttribute(cl, 3)); return g; };
+    const G = [];
+    const dat = (g, a, b) => { const q = BT.d(a, b); g.rotateY(rd() * 6.28); g.translate(q.x - x, q.y - BT.c.y, q.z - z); G.push(g); };
+    /* vòng núi đá phía sau Bác và hai bên (để trống phía máy quay và lối xuống dốc): tháp lớn ở xa, khối vừa ở gần */
+    for (let i = 0; i < 13; i++) { const a = -2.5 + (i / 12) * 5.0 + (rd() - 0.5) * 0.2, R = 48 + rd() * 45, A = -Math.cos(a) * R, B = Math.sin(a) * R, h = 22 + rd() * 26, r = 6 + rd() * 5;
+      dat(da(r, h), A, B); }
+    for (let i = 0; i < 10; i++) { const a = -2.3 + (i / 9) * 4.6 + (rd() - 0.5) * 0.3, R = 28 + rd() * 14, A = -Math.cos(a) * R, B = Math.sin(a) * R, h = 5 + rd() * 9, r = 2 + rd() * 2.5;
+      dat(da(r, h), A, B); }
+    /* tảng đá nhỏ lẫn trong cỏ quanh bãi */
+    for (let i = 0; i < 16; i++) { const a = rd() * 6.28, R = 13 + rd() * 14; dat(da(0.5 + rd() * 0.8, 0.5 + rd() * 1.2), Math.cos(a) * R - 3, Math.sin(a) * R); }
+    const m = new THREE.Mesh(merge(G), VT.vc); m.position.copy(BT.c); scene.add(m); BT.da = m;
+    /* cây gỗ quanh chân núi đá: lớp rừng chung (RUNG) tự mọc ngoài vùng trống; cỏ tranh mọc thành khóm trên bãi (thưa ở chỗ đứng) */
+    const L = [];
+    for (let i = 0; i < 260; i++) { const a = rd() * 6.28, R = 3 + Math.sqrt(rd()) * 34, A = Math.cos(a) * R, B = Math.sin(a) * R;
+      if (A > -8 && A < 5.5 && Math.abs(B) < 7) continue;                         /* chỗ hàng quân và Bác đứng: cỏ đã giẫm thấp */
+      const q = BT.d(A, B), hh = 0.25 + rd() * 0.35, cc = rd() < 0.5 ? 0x4d5a28 : rd() < 0.5 ? 0x6a6634 : 0x3e5224;
+      for (let k = 0; k < 5; k++) L.push(colored(new THREE.ConeGeometry(0.035, hh, 3).translate(0, hh / 2, 0).rotateZ((rd() - 0.5) * 0.6).rotateX((rd() - 0.5) * 0.6).translate(q.x - x + (rd() - 0.5) * 0.4, q.y - BT.c.y, q.z - z + (rd() - 0.5) * 0.4).toNonIndexed(), cc)); }
+    const m2 = new THREE.Mesh(merge(L), VT.vc); m2.position.copy(BT.c); scene.add(m2); BT.cay = m2; }
   // ---- kho, trạm quân y, bãi tập (MINH HOẠ)
   const KHO_ = {}; { const c = P.kho; KHONG_CAY.push([c.x, c.z, 28]); const g = new THREE.Group(); for (let k = 0; k < 24; k++) { const m = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.4, 0.55), mat(k % 3 ? 0xc8b88a : 0x5a5a36)); m.position.set((k % 6 - 2.5) * 1.0, 0.2 + Math.floor(k / 6) * 0.42, (Math.floor(k / 12)) * 1.4); g.add(m); }
     g.position.copy(c); scene.add(g); const l = VT.leu(9, 6); l.position.copy(c).add(V3(0, 0, -8)); l.position.y = hG(l.position.x, l.position.z); scene.add(l); KHO_.g = g; }
@@ -2245,7 +2282,13 @@ const VT = {};
       if (id === 'C03') { const c = P.baitap, u = ((w - T0) % 14); xungPhong('qgp', c.clone().add(V3(-34, 0, 24)), c.clone().add(V3(8, 0, -4)), w - u + 2, w, 9, 5460, c.clone().add(V3(18, 0, -10)), 18);
         for (let i = 0; i < 6; i++) { const p = c.clone().add(V3(-40 + i * 3, 0, -30)); dd('qgp', 'dung', w, ph(i), p.x, hG(p.x, p.z), p.z, 0.9, 1, 5480 + i); } } }
     // ---- HỒI 4: Nà Lạn (nhóm người quan sát — không dựng chân dung), bộ đội vào trận địa đêm, chuyển đạn
-    if (id === 'C04') { const c = P.nalan; nhom('qgp', c, [[0, 0, 'dung', huongTo(c, P.dongkhe)], [1.5, -0.8, 'dung', huongTo(c, P.dongkhe)], [-1.3, -1.0, 'dung', huongTo(c, P.dongkhe) + 0.2], [0.8, 3, 'dung', 2.8]], w, 0, 0, 5500);
+    if (id === 'C04') { const c = P.nalan, t5 = ST('C04-05').t0;
+      /* V0.6: Bác lên thăm — bộ đội đứng 4 hàng × 9, cách nhau 1 m, hàng cách hàng 1,3 m, nhìn lên Bác; hai cán bộ đứng hai bên sau Bác. Sang cú ống nhòm (C04-05) Bác ở đài quan sát nhìn về Đông Khê */
+      if (w < t5) { if (ganMay(BT.c.x, BT.c.z, 900)) { let j = 0; for (let r = 0; r < 4; r++) for (let k = 0; k < 9; k++) { const q = BT.d(r * 1.3 + (k % 2) * 0.05, (k - 4) * 1.0); dd('qgp', 'dung', w, ph(j), q.x, q.y, q.z, BT.yaw + Math.PI + (bam(j, 5, 2) - 0.5) * 0.08, 1, 5600 + j); j++; }
+          for (const s_ of [-1, 1]) { const q = BT.d(-7.6, s_ * 2.4); dd('qgp', 'dung', w, ph(40 + s_), q.x, q.y, q.z, BT.yaw + s_ * 0.25, 1, 5650 + s_); }
+          dd('bac', 'noi', w, 0.2, BT.bac.x, BT.bac.y, BT.bac.z, BT.yaw, 1, 0); } }
+      else dd('bac', 'dung', w, 0.4, c.x, hG(c.x, c.z), c.z, huongTo(c, P.dongkhe), 1, 0);
+      nhom('qgp', c, [[1.5, -0.8, 'dung', huongTo(c, P.dongkhe)], [-1.3, -1.0, 'dung', huongTo(c, P.dongkhe) + 0.2], [0.8, 3, 'dung', 2.8]], w, 0, 0, 5500);
       if (w > M('C04', 7) - 1) { const s0 = (w - M('C04', 7) + 1) * TOC_DI; theoQ('qgp', TC, Math.min(TC.L - 2, s0 + 40), 34, 2.4, s0 + 40 < TC.L - 2 ? 'di' : 'dung', w, 5520, 0.8); }
       if (w > M('C04', 10)) { doanDC(MON_TA, Math.min(MON_TA.L - 4, (w - M('C04', 10)) * TOC_DI + 260), 12, 3.2, w, 5560, 0.9);
         for (const k of ['phao1', 'phao2']) nhom('qgp', P[k], [[-7, -2.6, 'dung', 0], [-5.4, -3.0, 'dung', 0], [7, -2.6, 'dung', 0], [8.6, -3.0, 'dung', 0]], w, 0, huongTo(P[k], P.dongkhe), 5580 + (k === 'phao2') * 4); } }
@@ -2403,6 +2446,8 @@ const VT = {};
       for (const [dx, dz, ten] of [[-1.7, 0.3, 'Đại tướng Võ Nguyên Giáp — Chỉ huy trưởng, Bí thư Đảng uỷ chiến dịch'], [1.8, 0.4, 'Hoàng Văn Thái — Tham mưu trưởng'],
         [0.4, 1.6, 'Trần Đăng Ninh — Chủ nhiệm Cung cấp'], [0.5, -1.7, 'Lê Liêm — Chủ nhiệm Chính trị']]) {
         const L = gx(ten, () => V3(c.x + dx, hG(c.x + dx, c.z + dz) + 1.9, c.z + dz), 0.3, 260, dx < 0 ? 'hero ly ten-tuong' : 'hero ly'); L.show = () => HOP.has(sceneAt(T).id); } }
+    { const L = gx('Chủ tịch Hồ Chí Minh — lên thăm, động viên bộ đội trước chiến dịch (cảnh MINH HOẠ)', () => V3(BT.bac.x, BT.bac.y + 2.1, BT.bac.z), 0.3, 300, 'hero ly ten-tuong');
+      L.show = () => sceneAt(T).id === 'C04' && T < ST('C04-05').t0; }
     for (const [k, ten] of [['lp', 'Trung tá Le Page — chỉ huy binh đoàn từ Thất Khê lên'], ['ct', 'Trung tá Charton — chỉ huy binh đoàn rút khỏi Cao Bằng']]) {
       const L = gx(ten, () => { const q = TPH[k]; return q ? V3(q.x, hG(q.x, q.z) + 2.3, q.z) : null; }, 0.3, 700, 'hero ly dich'); L.show = () => !!TPH[k]; }
     for (const h of HAO) if (h.ten) { const q = haoDiem(h.pts, 0.5); const L = gx(h.ten, () => V3(q.x, hG(q.x, q.z), q.z), 3, 900); L.show = () => appMode !== 'film'; }
@@ -2512,7 +2557,9 @@ const VT = {};
   C['C04-08'] = (u) => { const c = SCH.ban.position; return [cao(c.clone().add(V3(-4.6, 0, 2.6 - u * 0.6)), 1.75), c.clone().setY(c.y + 1.3).add(V3(-1.2, 0, 0.2)), 44]; };
   const tu = (w0, f) => (u, t) => (TW(t) < w0() ? null : f(u, t));
   C['C04-06'] = theoHang(TC, (w) => Math.min(TC.L - 2, Math.max(0, w - M('C04', 7) + 1) * TOC_DI + 40), 14, -7, 2.4, 4, 46);
-  C['C04-04'] = (u) => { const c = P.nalan, v = V3(DKc.x - c.x, 0, DKc.z - c.z).normalize(); return [cao(c.clone().add(V3(v.x * 9 + v.z * 5, 0, v.z * 9 - v.x * 5)), 2.2), c.clone().setY(c.y + 1.5), 46]; };
+  /* V0.6: Bác lên thăm — Toàn: máy sau hàng quân, cao trên đầu bộ đội, nhìn lên Bác và vách núi đá; Trung: máy đứng giữa Bác và hàng đầu (lệch bên), nhìn Bác nói chuyện */
+  C['C04-04'] = (u) => { const q = BT.d(4 * 1.3 + 5.5 - u * 2, 3.5 - u * 1.2); q.y = Math.max(q.y, hG(q.x, q.z)) + 3.6 - u * 0.6; const b = BT.bac; return [q, V3(b.x, b.y + 3.2, b.z), 46]; };
+  C['C04-04b'] = (u) => { const q = BT.d(-2.6, 3.4 + u * 0.4); q.y = Math.max(BT.bac.y, hG(q.x, q.z)) + 1.55; const b = BT.bac; return [q, V3(b.x, b.y + 1.35, b.z), 34]; };
   C['C04-05'] = quaVai(P.nalan, DKc, 2.0, 1.6, 30);
   C['C04-09'] = theoHang(MON_TA, (w) => Math.min(MON_TA.L - 4, Math.max(0, w - M('C04', 10)) * TOC_DI + 260), 6, 4, 2, 3, 46);
   C['C04-10'] = quanh(DKc, 900, 320, 3.2, 3.5, 44);
@@ -2630,7 +2677,7 @@ const VT = {};
   KHO_CU.C10 = [canXe(() => XP.c10[2], 0), canXe(() => XP.c10[4], 1), C['C10-04'], canXe(() => XP.c10[0], 5), canXe(() => XP.c10[3], 7), canXe(() => XP.c10[5], 4), C['C10-11'], C['C10-08'], C['C10-03']];
   KHO_CU.C11 = [C['C11-01'], C['C11-03'], C['C11-10'], C['C11-02'], C['C11-06'], C['C11-08']];
   KHO_CU.C12 = [C['C12-02'], C['C12-03'], (u) => { const c = KS.dkDoi; return [cao(c.clone().add(V3(9, 0, 4)), 1.8), c.clone().add(V3(0, 0, 2)).setY(hG(c.x, c.z) + 1.5), 48]; }, C['C12-09']];
-  { const dem = {}; for (const c of STORY.scenes) for (const s of c.shots) { if (!s.goc) continue; if (s.goc === 'C01-01') { C[s.id] = C['C01-01']; continue; }   /* V0.5: cú mở đầu bay liền một mạch (không cắt sang máy bám xe) */ const L = KHO_CU[c.id] || []; if (!L.length) continue; dem[c.id] = dem[c.id] || 0; const i0 = dem[c.id]++;
+  { const dem = {}; for (const c of STORY.scenes) for (const s of c.shots) { if (!s.goc) continue; if (s.goc === 'C01-01') { C[s.id] = C['C01-01']; continue; } if (s.goc === 'C04-04') { C[s.id] = C['C04-04b']; continue; }   /* V0.5: cú mở đầu bay liền một mạch (không cắt sang máy bám xe) */ const L = KHO_CU[c.id] || []; if (!L.length) continue; dem[c.id] = dem[c.id] || 0; const i0 = dem[c.id]++;
       C[s.id] = (u, t) => { for (let k = 0; k < L.length; k++) { const j = i0 + k, r = L[j % L.length](u, t); if (!r) continue;
           const vong = Math.floor(j / L.length); if (vong > 0) { const p = r[0].clone(), l = r[1]; r[0] = p; const a = (vong % 2 ? 0.75 : -0.75) * Math.ceil(vong / 2), dx = p.x - l.x, dz = p.z - l.z, c = Math.cos(a), s_ = Math.sin(a), kd = vong % 2 ? 0.8 : 1.15;   /* cú dùng lại trong hồi: xoay máy quanh chủ thể, đổi cự li — không lặp khuôn hình */
             p.x = l.x + (dx * c + dz * s_) * kd; p.z = l.z + (-dx * s_ + dz * c) * kd; p.y = Math.max(p.y, hG(p.x, p.z) + 1.2); }
