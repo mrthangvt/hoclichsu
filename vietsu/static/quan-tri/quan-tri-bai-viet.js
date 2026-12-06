@@ -31,7 +31,7 @@ QT.trang['bai-viet']=async(v,phanSau='')=>{
     (ds.bai.length?'<table class="bang"><tr><th style="width:84px"></th><th>Tiêu đề</th><th class="an-nho">Chuyên mục</th><th class="an-nho">Tác giả</th><th>Ngày</th></tr>'+ds.bai.map(b=>
       '<tr><td>'+(b.anh_dai_dien?'<img src="'+esc(nho(b.anh_dai_dien))+'" alt="" style="width:72px;height:48px;object-fit:cover;border-radius:6px">':'<div style="width:72px;height:48px;border-radius:6px;background:#eee"></div>')+'</td>'+
       '<td><a href="#viet-bai/'+b.id+'" style="font-weight:600;text-decoration:none">'+esc(b.tieu_de)+'</a>'+(b.hien_thi!=='xuat-ban'?' <span class="nhan'+(b.hien_thi==='thung-rac'?' khoa':' sua')+'">'+esc(TT[b.hien_thi||hienThi(b)]||'')+'</span>':'')+
-      '<div class="phu-dong" style="margin-top:4px"><a href="#viet-bai/'+b.id+'">Sửa</a> · '+((b.hien_thi||hienThi(b))==='xuat-ban'?'<a href="/bai-viet/'+esc(b.duong_dan)+'" target="_blank" rel="noopener">Xem</a>':'<a href="/bai-viet/xem-truoc/'+b.id+'" target="_blank">Xem trước</a>')+
+      '<div class="phu-dong" style="margin-top:4px"><a href="#viet-bai/'+b.id+'">Sửa</a> · '+((b.hien_thi||hienThi(b))==='xuat-ban'?'<a href="/bai-viet-su/#mo-bai='+esc(b.duong_dan)+'" target="_blank" rel="noopener">Xem</a>':'<a href="/bai-viet-su/#xem-truoc='+b.id+'" target="_blank" rel="noopener">Xem trước</a>')+
       ' · <a href="#" data-xoa="'+b.id+'" style="color:#b3412e">'+(b.trang_thai==='thung-rac'?'Xóa vĩnh viễn':'Bỏ vào thùng rác')+'</a>'+(b.trang_thai==='thung-rac'?' · <a href="#" data-khoi="'+b.id+'">Khôi phục</a>':'')+'</div></td>'+
       '<td class="an-nho phu-dong">'+esc(b.chuyen_muc.join(', '))+'</td><td class="an-nho phu-dong">'+esc(b.tac_gia)+'</td><td class="phu-dong">'+(b.trang_thai==='xuat-ban'?((b.hien_thi||hienThi(b))==='da-len-lich'?'Hẹn đăng (GMT+7)<br>':'Đã đăng (GMT+7)<br>')+esc(ngay(b.xuat_ban_luc)):'Sửa<br>'+esc(ngay(b.sua_luc)))+'</td></tr>').join('')+'</table>'
       :'<div class="the"><p class="phu-dong" style="margin:0">Chưa có bài viết nào.</p></div>')+
@@ -352,7 +352,7 @@ QT.trang['viet-bai']=async(v,id)=>{
   $('#btNhap').onclick=()=>luu('nhap');
   $('#btDang').onclick=()=>luu('xuat-ban');
   $('#btXem').onclick=async()=>{const w=window.open('about:blank','_blank');const r=b.id&&!QT.chanRoi()?b:await luu(b.trang_thai);
-    if(r&&w)w.location='/bai-viet/'+(hienThi(r)==='xuat-ban'?r.duong_dan:'xem-truoc/'+r.id);else if(w)w.close();};
+    if(r&&w)w.location='/bai-viet-su/#xem-truoc='+encodeURIComponent(r.id);else if(w)w.close();};
   if($('#btRac'))$('#btRac').onclick=async e=>{e.preventDefault();if(!confirm('Bỏ bài này vào thùng rác?'))return;
     try{await api('/api/v6/bai-viet/'+b.id,{method:'DELETE'});QT.chanRoi=null;bao('Đã bỏ vào thùng rác.');location.hash='bai-viet';}catch(err){bao(err.message,true);}};
   if($('#btBan'))$('#btBan').onclick=async e=>{e.preventDefault();const ds=await api('/api/v6/bai-viet/'+b.id+'/ban-sua');
