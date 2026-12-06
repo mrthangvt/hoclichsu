@@ -198,8 +198,14 @@ def _ban_sua(con, bai_id: int, ai: str) -> None:
 @router.get("/api/v6/bai-viet")
 def ds_bai(request: Request, trang_thai: str = "", q: str = "", chuyen_muc: int = 0, trang: int = 0, tac_gia: int = 0):
     can_vai_tro(request, *VAI_TRO_SUA)
+    moc = now()
     dk, ts = ["1=1"], []
-    if trang_thai in TRANG_THAI:
+    hen_gio = "b.trang_thai='xuat-ban' AND b.xuat_ban_luc<>'' AND b.xuat_ban_luc>?"
+    if trang_thai == "da-len-lich":
+        dk.append(hen_gio); ts.append(moc)
+    elif trang_thai == "xuat-ban":
+        dk.append(_cong_khai_dk()); ts.append(moc)
+    elif trang_thai in TRANG_THAI:
         dk.append("b.trang_thai=?"); ts.append(trang_thai)
     else:
         dk.append("b.trang_thai<>'thung-rac'")
@@ -210,14 +216,17 @@ def ds_bai(request: Request, trang_thai: str = "", q: str = "", chuyen_muc: int 
     if tac_gia > 0:
         dk.append("b.tac_gia_id=?"); ts.append(tac_gia)
     w = " AND ".join(dk)
+    thu_tu = "b.xuat_ban_luc ASC, b.id ASC" if trang_thai == "da-len-lich" else "b.sua_luc DESC, b.id DESC"
     with db() as con:
         tong = con.execute(f"SELECT COUNT(*) FROM bai_viet b WHERE {w}", ts).fetchone()[0]
         rows = con.execute(f"""SELECT b.id, b.tieu_de, b.duong_dan, b.trang_thai, b.tac_gia, b.sua_luc, b.xuat_ban_luc,
-                               b.anh_dai_dien, b.tu_khoa FROM bai_viet b WHERE {w} ORDER BY b.sua_luc DESC LIMIT 30 OFFSET ?""",
-                           ts + [max(0, trang) * 30]).fetchall()
-        dem = {r["trang_thai"]: r["n"] for r in con.execute(
-            "SELECT trang_thai, COUNT(*) n FROM bai_viet" + (" WHERE tac_gia_id=?" if tac_gia > 0 else "") + " GROUP BY trang_thai",
-            (tac_gia,) if tac_gia > 0 else ())}
+                               b.anh_dai_dien, b.tu_khoa, CASE WHEN {hen_gio} THEN 'da-len-lich' ELSE b.trang_thai END AS hien_thi
+                               FROM bai_viet b WHERE {w} ORDER BY {thu_tu} LIMIT 30 OFFSET ?""",
+                           [moc] + ts + [max(0, trang) * 30]).fetchall()
+        dem = {r["hien_thi"]: r["n"] for r in con.execute(
+            f"SELECT CASE WHEN {hen_gio} THEN 'da-len-lich' ELSE b.trang_thai END hien_thi, COUNT(*) n FROM bai_viet b"
+            + (" WHERE b.tac_gia_id=?" if tac_gia > 0 else "") + " GROUP BY hien_thi",
+            [moc] + ([tac_gia] if tac_gia > 0 else []))}
         cm = {}
         for r in con.execute("SELECT c.bai_id, m.ten FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id"):
             cm.setdefault(r["bai_id"], []).append(r["ten"])
@@ -257,7 +266,10 @@ def sua_bai(bai_id: int, item: BaiVietIn, request: Request):
         cu = _bai(con, bai_id)
         d["duong_dan"] = _dd_duy_nhat(con, d["duong_dan"], bai_id)
         if d["trang_thai"] == "xuat-ban" and not d["xuat_ban_luc"]:
-            d["xuat_ban_luc"] = cu["xuat_ban_luc"] or now()
+            # Xóa giờ hẹn tương lai rồi lưu: đăng ngay. Bài đã đăng giữ ngày đăng gốc.
+            moc = now()
+            cu_luc = cu["xuat_ban_luc"] or ""
+            d["xuat_ban_luc"] = cu_luc if cu_luc and cu_luc <= moc else moc
         con.execute(f"UPDATE bai_viet SET {', '.join(k + '=?' for k in d)}, sua_luc=? WHERE id=?",
                     list(d.values()) + [now(), bai_id])
         _luu_cm(con, bai_id, item.chuyen_muc)
