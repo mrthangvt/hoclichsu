@@ -695,7 +695,7 @@
      "id": "C03-03",
      "t0": 180.78,
      "size": "Trung",
-     "desc": "Bộ đội công binh sửa cầu, mở đường",
+     "desc": "Bộ đội công binh sửa đường, mở đường",
      "kt": "",
      "t1": 184.96
     },
@@ -787,7 +787,7 @@
      "id": "C03-11",
      "t0": 220.7,
      "size": "Toàn",
-     "desc": "Dân công bám đường, nối nhau qua cầu tạm",
+     "desc": "Dân công bám đường, nối nhau ra mặt trận",
      "kt": "Dân công",
      "t1": 225.0
     },
@@ -1123,9 +1123,18 @@
      "id": "C04-04",
      "t0": 304.83,
      "size": "Trung",
-     "desc": "Chủ tịch Hồ Chí Minh tại đài quan sát Nà Lạn",
+     "desc": "Chủ tịch Hồ Chí Minh lên thăm, bộ đội tập hợp thành hàng giữa núi đá",
      "kt": "",
-     "t1": 310.14
+     "t1": 307.6
+    },
+    {
+     "id": "C04-04.2",
+     "t0": 307.6,
+     "t1": 310.14,
+     "size": "Trung",
+     "desc": "Bác đứng trước hàng quân nói chuyện, động viên bộ đội",
+     "kt": "",
+     "goc": "C04-04"
     },
     {
      "id": "C04-05",

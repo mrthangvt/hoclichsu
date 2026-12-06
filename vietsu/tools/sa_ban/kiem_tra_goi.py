@@ -39,6 +39,21 @@ def nhan_vat(D, loi, canh):
         if co_sung: canh.append(f"units/{f.name}: mẫu cầm súng CHƯA DUYỆT tay cầm súng — soi bằng nhan_vat_lai/soi_nvz.py rồi ghi vào nhan_vat_chuan.json")
         else: canh.append(f"units/{f.name}: mẫu chưa có trong nhan_vat_chuan.json (soi dáng đứng, đi trước khi dùng)")
 
+def nhip_buoc(D, loi, canh):
+    """VB47 06/12/2026 (anh Thắng: lính Pháp dính chân — "sửa triệt để để các trận sau không dính lại"): chân trụ của động tác bước
+    (di, chay, xung) phải trôi ra sau đúng tốc độ dời chỗ của bộ máy (TOC_DI 1,0, TOC_CHAY 3,3 m/s); động tác ít khung (< 24) thì chân giật
+    theo từng khung. Sửa: python3 vietsu/tools/sa_ban/khop_nhip_nvz.py --sua --chen <gói>/units/*.nvz"""
+    try:
+        sys.path.insert(0, str(Path(__file__).parent)); import khop_nhip_nvz as K
+    except Exception as e: canh.append(f"không đo được nhịp bước: {e}"); return
+    for f in sorted((D / "units").glob("*.nvz")) if (D / "units").is_dir() else []:
+        try: r = K.do_nvz(str(f)); H = K.doc(str(f))[0]
+        except Exception as e: canh.append(f"units/{f.name}: không đo được nhịp bước ({e})"); continue
+        for ten, v in r.items():
+            lech = v["v"] / v["can"] - 1
+            if abs(lech) > 0.08: loi.append(f"units/{f.name} › {ten}: chân trôi {v['v']} m/s, bộ máy dời {v['can']} m/s ({lech:+.0%}) → trượt / dính chân. Sửa: khop_nhip_nvz.py --sua --chen")
+            elif H["clips"][ten]["n"] < 24: canh.append(f"units/{f.name} › {ten}: {H['clips'][ten]['n']} khung/chu kỳ — chân giật theo khung, nên chèn khung (khop_nhip_nvz.py --sua --chen)")
+
 def main():
     arg = sys.argv[1] if len(sys.argv) > 1 else "ngoc-hoi-dong-da"
     D = Path(arg) if Path(arg).is_dir() else KG / "packs" / arg
@@ -63,7 +78,7 @@ def main():
         print(f"  Tải lần đầu (gzip, không tính âm thanh): {(eng + goi)/1e6:.1f} MB (bộ máy {eng/1e6:.1f} + gói {goi/1e6:.1f}) · ngân sách {ns} MB · âm thanh {am:.1f} MB")
         if sau: print(f"  Tải sau khi đã hiện (taiSau, {len(sau)} tệp): {goi_sau/1e6:.1f} MB")
         if (eng + goi) / 1e6 > ns: loi.append("vượt ngân sách tải lần đầu")
-        canh = []; nhan_vat(D, loi, canh)
+        canh = []; nhan_vat(D, loi, canh); nhip_buoc(D, loi, canh)
         for c in canh: print("  ⚠", c)
         for l in loi: print("  ✗", l)
         if not loi: print("  ✓ Gói hợp lệ")
@@ -137,7 +152,7 @@ def main():
     print(f"  Tải lần đầu (gzip, không tính âm thanh): {tong:.1f} MB  (bộ máy {tong_eng/1e6:.1f} + gói {tong_goi/1e6:.1f}) · ngân sách {ns} MB")
     print(f"  Toàn gói (gzip, không tính âm thanh): {tat_ca:.1f} MB · âm thanh {am:.1f} MB")
     if tong > ns: loi.append(f"tải lần đầu {tong:.1f} MB vượt ngân sách {ns} MB")
-    nhan_vat(D, loi, canh)
+    nhan_vat(D, loi, canh); nhip_buoc(D, loi, canh)
     for c in canh: print("  ⚠", c)
     for l in loi: print("  ✗", l)
     if not loi: print("  ✓ Gói hợp lệ")
