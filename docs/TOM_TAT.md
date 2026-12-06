@@ -1,4 +1,4 @@
-> **Đợt bài 01 — lịch 07–21/12/2026:** 45 bài biên tập lại, trung bình 406 chữ thân bài, 206–517 chữ. Lịch 07:30/12:15/20:00 GMT+7; nhập một lần, tự giữ nháp nếu quá giờ hoặc trùng lịch, bỏ qua slug/tiêu đề đã có. Liên kết đọc mở rộng theo URL hồ sơ đã đối chiếu danh mục, chưa triển khai liên kết ngược. Duyệt PR trước khi triển khai, chưa xác minh CMS thật. Xem docs/LICH_BAI_VIET_DOT01.md.
+> **Đợt bài 01 — lịch 07–21/12/2026:** 45 bài biên tập lại, trung bình 472 chữ (không tính mục nguồn), 318–664 chữ. Lịch 07:30/12:15/20:00 GMT+7; nhập một lần, tự giữ nháp nếu quá giờ hoặc trùng lịch, bỏ qua slug/tiêu đề đã có. Liên kết đọc mở rộng theo URL hồ sơ đã đối chiếu danh mục, chưa triển khai liên kết ngược. Duyệt PR trước khi triển khai, chưa xác minh CMS thật. Xem docs/LICH_BAI_VIET_DOT01.md.
 
 > **Lịch xuất bản CMS (06/12/2026):** tab Đã lên lịch tách bài tương lai khỏi bài công khai, sắp lịch gần nhất trước; trạng thái suy ra từ `xuat_ban_luc`, không đổi schema hay dữ liệu cũ. Trình soạn dùng GMT+7, nút Đặt lịch và xem trước đúng trạng thái. Thêm test hồi quy `vietsu/tests/test_lich_bai_viet.py`. Chưa nhập gói bài mới trong PR này.
 
