@@ -266,7 +266,10 @@ def sua_bai(bai_id: int, item: BaiVietIn, request: Request):
         cu = _bai(con, bai_id)
         d["duong_dan"] = _dd_duy_nhat(con, d["duong_dan"], bai_id)
         if d["trang_thai"] == "xuat-ban" and not d["xuat_ban_luc"]:
-            d["xuat_ban_luc"] = cu["xuat_ban_luc"] or now()
+            # Xóa giờ hẹn tương lai rồi lưu: đăng ngay. Bài đã đăng giữ ngày đăng gốc.
+            moc = now()
+            cu_luc = cu["xuat_ban_luc"] or ""
+            d["xuat_ban_luc"] = cu_luc if cu_luc and cu_luc <= moc else moc
         con.execute(f"UPDATE bai_viet SET {', '.join(k + '=?' for k in d)}, sua_luc=? WHERE id=?",
                     list(d.values()) + [now(), bai_id])
         _luu_cm(con, bai_id, item.chuyen_muc)
