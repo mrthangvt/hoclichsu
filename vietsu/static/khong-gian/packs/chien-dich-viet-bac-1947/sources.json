@@ -1,0 +1,74 @@
+{
+ "reconstruction": "Tái dựng mô phỏng; mốc ngày theo nguồn (7/10 nhảy dù Bắc Kạn; 9/10 bắn rơi máy bay ở Cao Bằng; 23 – 24/10 Đoan Hùng; 30/10 Bông Lau; 10/11 Khe Lau; 21/11 Pháp rút; 15/12 Đèo Giàng; 20/12 kết thúc), vị trí, đội hình, số lượng là MINH HOẠ trừ khi ghi nguồn.",
+ "sources": [
+  {
+   "id": "S01",
+   "title": "Báo QĐND — Chiến thắng Việt Bắc Thu – Đông 1947: bước trưởng thành của lực lượng vũ trang nhân dân Việt Nam",
+   "url": "https://www.qdnd.vn",
+   "used_for": "hướng tiến công của Pháp, diễn biến, mốc 20/12, kết quả"
+  },
+  {
+   "id": "S02",
+   "title": "Báo QĐND — Chiến thắng Việt Bắc Thu – Đông 1947, bước trưởng thành của Bộ Tổng Tham mưu",
+   "url": "https://www.qdnd.vn",
+   "used_for": "trận bắn rơi máy bay ở Cao Bằng 9/10, kế hoạch thu được; Đường số 4, sông Lô, Khe Lau"
+  },
+  {
+   "id": "S03",
+   "title": "Cục Hậu cần, Báo QĐND — Công tác hậu cần chiến dịch phản công Việt Bắc 1947",
+   "url": "https://hc.qdnd.vn",
+   "used_for": "dân công, chỉ thị 15/10, mốc 21/11"
+  },
+  {
+   "id": "S04",
+   "title": "Báo QĐND — Chiến dịch phản công Việt Bắc Thu – Đông 1947: vận dụng cách đánh sáng tạo, linh hoạt",
+   "url": "https://www.qdnd.vn",
+   "used_for": "cách đánh phục kích, tập kích; Bông Lau 30/10; Đèo Giàng, Phủ Thông"
+  },
+  {
+   "id": "S05",
+   "title": "Báo QĐND — Chủ động trong tạo lập thế trận (Khe Lau 10/11)",
+   "url": "https://www.qdnd.vn",
+   "used_for": "trận Khe Lau, sơn pháo 75 mm bắn tàu"
+  },
+  {
+   "id": "S06",
+   "title": "Báo QĐND — dân quân sông Lô (trận Đoan Hùng 23 – 24/10; giai thoại thuỷ lôi chưa thẩm định — không dựng)",
+   "url": "https://www.qdnd.vn",
+   "used_for": "trận pháo sông Lô ở Đoan Hùng"
+  },
+  {
+   "id": "S07",
+   "title": "Bảo tàng Lịch sử Quốc gia — Chiến thắng Việt Bắc Thu – Đông 1947: chiến lược \"đánh nhanh, thắng nhanh\" bị thất bại",
+   "url": "https://baotanglichsu.vn",
+   "used_for": "mốc kết thúc, số liệu tổng kết"
+  },
+  {
+   "id": "S08",
+   "title": "Wikipedia — Operation Léa (đối chiếu phía Pháp: 7/10 nhảy dù Bắc Kạn, Chợ Mới, Chợ Đồn; binh đoàn Beaufre, Communal)",
+   "url": "https://en.wikipedia.org/wiki/Operation_L%C3%A9a",
+   "used_for": "đối chiếu tên chiến dịch, cánh quân, loại máy bay"
+  },
+  {
+   "id": "M1",
+   "title": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org",
+   "used_for": "sông, đường (QL4A ≈ Đường số 4, QL3 ≈ Đường số 3), bản hôm nay — © OpenStreetMap contributors (ODbL)"
+  },
+  {
+   "id": "M2",
+   "title": "AWS Terrain Tiles (Terrarium)",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used_for": "độ cao"
+  }
+ ],
+ "viTri": {
+  "Thị xã Bắc Kạn, bãi nhảy dù": "Thị xã 22,1514 B · 105,8377 Đ (OSM); bãi nhảy dù đặt trên cánh đồng lòng thung phía tây nam thị xã — MINH HOẠ.",
+  "Đồi cao xạ Cao Bằng (9/10/1947)": "ƯỚC LƯỢNG 22,670 B · 106,244 Đ, đồi tây bắc thị xã; loại súng (12,7 mm) và chỗ máy bay rơi MINH HOẠ.",
+  "Ngã ba Đoan Hùng (sông Lô – sông Chảy)": "21,6432 B · 105,1905 Đ (hợp lưu theo OSM); trận địa pháo ven bờ MINH HOẠ.",
+  "Khe Lau (ngã ba sông Lô – sông Gâm)": "21,9046 B · 105,1923 Đ (hợp lưu theo OSM, xã Thắng Quân); trận địa sơn pháo MINH HOẠ.",
+  "Đèo Bông Lau – Lũng Phầy (Đường số 4)": "ƯỚC LƯỢNG ~22,32 B · 106,457 Đ trên QL4A giữa Đông Khê và Thất Khê; đoạn phục kích MINH HOẠ.",
+  "Đèo Giàng (Đường số 3)": "ƯỚC LƯỢNG ~22,318 B · 105,886 Đ trên QL3 phía bắc Phủ Thông; chỗ phục kích MINH HOẠ.",
+  "Sở chỉ huy, cơ quan đầu não (ATK Định Hóa)": "MINH HOẠ trong rừng phía bắc Chợ Chu (21,930 B · 105,628 Đ), không theo toạ độ thật của các cơ quan."
+ }
+}

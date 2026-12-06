@@ -1,0 +1,138 @@
+{
+ "id": "chien-dich-viet-bac-1947",
+ "version": "0.1.0",
+ "engine": "^2.2",
+ "kind": "battle",
+ "title": "Chiến dịch Việt Bắc Thu – Đông 1947",
+ "subtitle": "7/10 – 20/12/1947 · Bắc Kạn, sông Lô – Đoan Hùng – Khe Lau, Đường số 4 – Bông Lau, Đường số 3 – Đèo Giàng · đánh bại \"đánh nhanh, thắng nhanh\"",
+ "label": "Tái dựng mô phỏng lịch sử – đối chiếu tư liệu",
+ "period": "vndcch",
+ "year": 1947,
+ "storyLabel": "Kịch bản 12 hồi",
+ "script": "rieng.js",
+ "coords": {
+  "system": "blender",
+  "note": "MỘT sa bàn liền: nền tâm 22,150 B · 105,830 Đ, R 92 km (Cao Bằng – Bắc Kạn – Tuyên Quang – Đoan Hùng – Thất Khê) + bảy mảnh chi tiết terrain/vung/: bac-kan (R 5 km: thị xã, bãi nhảy dù), doan-hung (R 3,6 km: ngã ba Lô – Chảy), khe-lau (R 3,2 km: ngã ba Lô – Gâm), bong-lau (R 3,6 km: Đường số 4), cao-bang (R 2,6 km: đồi cao xạ), deo-giang (R 3 km: Đường số 3), atk (R 2,6 km: căn cứ Định Hóa). Dựng bằng tools/sa_ban/vb47/dung_dia_hinh_vb47.py. Vị trí trận địa, chỗ phục kích, sở chỉ huy là ƯỚC LƯỢNG — xem sources.json › viTri."
+ },
+ "ui": {
+  "layers": [
+   [
+    "nv",
+    "Người, xe, pháo",
+    true
+   ],
+   [
+    "muiten",
+    "Mũi tên (hướng minh hoạ)",
+    true
+   ],
+   [
+    "nhac",
+    "Nhạc nền",
+    true
+   ]
+  ],
+  "legend": [
+   [
+    "w",
+    "Mũi tên trắng: hướng tiến công của quân Pháp, hướng phản công, rút quân — quy ước đồ hoạ, MINH HOẠ, không phải tuyến GPS",
+    "width:22px;height:8px;border-radius:3px;background:#fff"
+   ],
+   [
+    "g",
+    "Mốc vàng: thị xã, ngã ba sông, đèo (\"ước lượng\" là vị trí chưa chốt theo bản đồ lịch sử)"
+   ],
+   [
+    "p",
+    "Mốc đỏ: ghi chú review của nhóm"
+   ]
+  ],
+  "legendNote": "Sa bàn tương tác tái dựng mô phỏng, chưa phải tư liệu hiện trường chính thống. Vị trí sở chỉ huy, trận địa pháo, chỗ phục kích, số tàu, số xe, số máy bay, số người trên sa bàn là MINH HOẠ theo mô tả trong nguồn (sources.json); mốc ngày và số liệu kết quả theo tổng kết phía Việt Nam. Nhân vật, khí tài dùng mẫu kho chung (bộ đội, lính Pháp — mẫu Biên Giới 1950; máy bay C-47 thay cho Ju 52 / AAC.1 dùng trong cuộc nhảy dù năm 1947; tàu LCVP, tàu chiến thu nhỏ; sơn pháo 75 mm; súng máy 12,7 mm; GMC, Jeep Willys).",
+  "gauge": false,
+  "notePlaceholder": "VD: Dời trận địa sơn pháo sang bờ tây sông Lô",
+  "loaderHtml": "\n  <div id=\"ldgo\" hidden><button id=\"bstart\" class=\"go\" aria-label=\"Phát phim\">▶ Xem phim</button><button id=\"bexplore\" class=\"go2\">🧭 Khám phá sa bàn</button><small>12 hồi · khoảng 13 phút · có lời dẫn và phụ đề · Tái dựng mô phỏng lịch sử – đối chiếu tư liệu</small></div>",
+  "css": "body:not(.ready) #splay { visibility: hidden; } #views .tang { font-weight: 700; }\n/* V1.5 không gian trưng bày khí tài: ghim phía Mỹ / VNCH nền xanh, thẻ thông tin, nút vào đi bộ */\n.lbl.hero.btmy b { border-color: #9db8e8; background: rgba(28, 52, 104, .9); color: #eef3ff; cursor: pointer; }\n.lbl.hero.ly b { cursor: pointer; }\n#btThe { position: fixed; right: 16px; top: 72px; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 140px); overflow: auto; z-index: 40; background: rgba(22, 17, 12, .95); color: #f1e8d6; border: 1px solid #c9a24a; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 8px 30px rgba(0,0,0,.5); }\n#btThe h3 { margin: 0 28px 4px 0; font-size: 17px; color: #ffe9a8; }\n#btThe .ben { font-size: 12px; margin-bottom: 8px; padding: 2px 8px; border-radius: 99px; display: inline-block; }\n#btThe .ben.qgp { background: #8e1c14; color: #ffe9a8; } #btThe .ben.my, #btThe .ben.vnch { background: #1c3468; color: #eef3ff; }\n#btThe table { width: 100%; border-collapse: collapse; margin: 6px 0; } #btThe td { padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; } #btThe td:first-child { color: #c9b88f; width: 42%; }\n#btThe .mh { color: #f0c040; font-size: 12.5px; } #btThe .src { color: #a99d86; font-size: 11.5px; margin-top: 8px; }\n#btThe .dong { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: #f1e8d6; font-size: 22px; cursor: pointer; }\n#btVao { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 35; background: #b8862a; color: #1a130b; border: 0; border-radius: 99px; padding: 12px 22px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.45); }\n#btVao.nho { left: auto; right: 16px; bottom: auto; top: 128px; transform: none; padding: 8px 14px; font-size: 13px; }\n#btVao.cuoi { left: auto; right: 24px; bottom: 104px; transform: none; }\n#btVe { position: fixed; left: 24px; bottom: 104px; z-index: 35; background: rgba(28, 22, 15, .92); color: #f1e2b8; border: 1px solid #c9a24a; border-radius: 99px; padding: 12px 20px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.45); }\n@media (max-width: 640px) { #btVao.cuoi, #btVe { bottom: 120px; padding: 10px 14px; font-size: 13px; } #btVao.cuoi { right: 10px; } #btVe { left: 10px; } }\n/* V1.8: thẻ khí tài ở giữa màn hình; nút quay về trên thẻ tiêu đề */\n#btThe { right: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100vw - 28px)); max-height: min(78vh, 640px); z-index: 60; box-shadow: 0 0 0 100vmax rgba(0,0,0,.35), 0 12px 40px rgba(0,0,0,.6); }\n#btLui { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; border: 1px solid #c9a24a; background: rgba(201,162,74,.15); color: #f1e2b8; font: 700 14px system-ui, sans-serif; cursor: pointer; vertical-align: middle; padding: 0; }\n#btLui:hover { background: rgba(201,162,74,.35); }\n\n/* V2.1: thẻ bảng thống kê số liệu (rộng hơn, chia mục) */\n#btThe.tk { width: min(640px, calc(100vw - 24px)); max-height: min(84vh, 760px); }\n#btThe .phu { color: #c9b88f; font-size: 12.5px; margin-bottom: 6px; }\n#btThe h4 { margin: 12px 0 2px; font-size: 14px; color: #f0c040; border-bottom: 1px solid rgba(201,162,74,.45); padding-bottom: 3px; }\n#btThe.tk td:first-child { width: 36%; }\n#btThe .ng { color: #8f8470; font-size: 11px; white-space: nowrap; }\n@media (max-width: 640px) { #btThe.tk { font-size: 12.5px; padding: 12px; } #btThe.tk td { padding: 3px 4px; } }",
+  "theChuong": false,
+  "trangChu": "/"
+ },
+ "views": [],
+ "roles": [],
+ "sides": [
+  {
+   "id": "qdnd",
+   "name": "Vệ quốc quân (Quân đội quốc gia Việt Nam), dân quân du kích, dân công",
+   "flag": "props/co-qgp.png",
+   "note": "cờ đỏ sao vàng"
+  },
+  {
+   "id": "phap",
+   "name": "Quân viễn chinh Pháp (cánh dù, binh đoàn Beaufre trên Đường số 4, binh đoàn Communal trên sông Lô)",
+   "flag": "props/co-phap.png",
+   "note": "cờ tam tài"
+  }
+ ],
+ "units": {
+  "linh-bd50": {
+   "file": "units/linh-bd50.nvz",
+   "image": "units/linh-bd50.jpg",
+   "side": 0,
+   "note": "Vệ quốc quân (mũ lá, súng MAT-49) — mẫu Biên Giới 1950 đã duyệt (tay phải tay cầm có cò, tay trái ốp lót); quân phục 1947 MINH HOẠ"
+  },
+  "dan-cong": {
+   "file": "units/dan-cong.nvz",
+   "image": "units/dan-cong.jpg",
+   "side": 0,
+   "note": "dân công, du kích (áo nâu) — mẫu Biên Giới 1950"
+  },
+  "dai-tuong": {
+   "file": "units/dai-tuong.nvz",
+   "image": "units/dai-tuong.jpg",
+   "side": 0,
+   "note": "Võ Nguyên Giáp (năm 1947 chưa phong Đại tướng) — mẫu Điện Biên Phủ, hình dáng MINH HOẠ, chỉ dùng ở bàn bản đồ"
+  },
+  "linh-phap": {
+   "file": "units/linh-phap.nvz",
+   "image": "units/linh-phap.jpg",
+   "side": 1,
+   "note": "lính Pháp (mũ sắt, MAT-49) — mẫu Biên Giới 1950 V0.6; quân phục lính dù 1947 MINH HOẠ"
+  }
+ },
+ "placement": "placement.json",
+ "story": "story.json",
+ "audio": {
+  "dir": "audio/",
+  "voice": "audio/voice.mp3",
+  "music": "audio/nhac/",
+  "credits": "Lời dẫn: voice Vbee giọng \"Trường Thắng Documentary\" (06/12/2026) theo kịch bản ChatGPT \"Việt Bắc Thu – Đông 1947\" (12 cảnh, 72 shot). Nhạc nền, tiếng súng, nổ, xe, pháo, máy bay: _KHO-CHUNG/nhac-nen, dùng lại qua gói Biên Giới 1950."
+ },
+ "budget": {
+  "firstLoadMB": 15
+ },
+ "sources": "sources.json",
+ "taiSau": [
+  "terrain/color.ktx2",
+  "terrain/vung/*/color.ktx2",
+  "props/dat*.webp",
+  "props/khi-tai/*.glb",
+  "props/nha/*.glb",
+  "units/*.nvz",
+  "units/*.jpg",
+  "terrain/vung/*/color.jpg"
+ ],
+ "terrain": {
+  "data": "terrain/meta.json",
+  "height": "terrain/height.png",
+  "image": "terrain/color.jpg",
+  "phongDai": 1.0,
+  "vung": [
+   "terrain/vung/bac-kan/",
+   "terrain/vung/doan-hung/",
+   "terrain/vung/khe-lau/",
+   "terrain/vung/bong-lau/",
+   "terrain/vung/cao-bang/",
+   "terrain/vung/deo-giang/",
+   "terrain/vung/atk/"
+  ],
+  "note": "Lọc 1947 sơ bộ: bỏ hồ thủy điện (Tuyên Quang, Thác Bà nằm ngoài), đường mới; Đường số 4 theo QL4A, Đường số 3 theo QL3 hôm nay; rừng, đá vôi, ruộng, bản là MINH HOẠ. PHỎNG DỰNG."
+ }
+}
