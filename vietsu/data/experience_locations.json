@@ -158,5 +158,15 @@
     "year": 1964,
     "category": "Chiến dịch – sa bàn",
     "source_note": "Vị trí đại diện: khu dân cư Bình Giã (Châu Đức, Bà Rịa – Vũng Tàu); vị trí ấp chiến lược, đồn, bãi đáp, Quảng Giới trong sa bàn là ước lượng."
+  },
+  {
+    "id": "chien-dich-viet-bac-1947",
+    "kind": "battle",
+    "lat": 22.147,
+    "lon": 105.834,
+    "name": "Bắc Kạn – Việt Bắc",
+    "year": 1947,
+    "category": "Chiến dịch – sa bàn",
+    "source_note": "Vị trí đại diện: thị xã Bắc Kạn, nơi quân dù Pháp nhảy xuống ngày 7/10/1947; vị trí Đoan Hùng, Khe Lau, Bông Lau, Đèo Giàng và các điểm khác trong sa bàn là ước lượng."
   }
 ]
