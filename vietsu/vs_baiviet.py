@@ -62,6 +62,7 @@ def init_bai_viet() -> None:
         _nhap_goi_bai_viet(con, "sa-ban-seo-20261205", "bai_viet_sa_ban_20261205.json", "Sự kiện", "su-kien")
         _nhap_goi_bai_viet(con, "bao-tang-3d-seo-20261205", "bai_viet_bao_tang_20261205.json",
                           "Bảo tàng Quân sự 3D", "bao-tang-quan-su-3d")
+        _nhap_lich_dot_01(con)
 
 
 def _nhap_goi_bai_viet(con, goi: str, ten_tep: str, ten_cm: str, dd_cm: str) -> None:
@@ -93,6 +94,60 @@ def _nhap_goi_bai_viet(con, goi: str, ten_tep: str, ten_cm: str, dd_cm: str) -> 
         _luu_cm(con, cur.lastrowid, [cm])
         _ban_sua(con, cur.lastrowid, "Học Lịch Sử")
     con.execute("INSERT INTO bai_viet_goi (ma, luc) VALUES (?,?)", (goi, luc))
+
+
+def _nhap_lich_dot_01(con) -> None:
+    """Gói biên tập đã được chủ dự án yêu cầu; chỉ nhập một lần, không ghi đè.
+    Nếu triển khai muộn hoặc trùng giờ công khai, giữ bài đó ở nháp để quản trị đặt lại.
+    """
+    import logging
+    goi = "lich-bai-viet-dot01-20261207"
+    if con.execute("SELECT 1 FROM bai_viet_goi WHERE ma=?", (goi,)).fetchone():
+        return
+    tep = Path(__file__).resolve().parent / "data" / "bai_viet_lich_dot01_20261207.json"
+    if not tep.is_file():
+        return
+    con.execute("SAVEPOINT lich_dot_01")
+    try:
+        ds = json.loads(tep.read_text(encoding="utf-8"))
+        if len(ds) != 45 or len({x["duong_dan"] for x in ds}) != 45:
+            raise ValueError("Gói lịch cần 45 slug duy nhất")
+        sach = [(x, _chuan_bai(BaiVietIn(**{k: v for k, v in x.items() if k in BaiVietIn.model_fields}))) for x in ds]
+        if len({b["xuat_ban_luc"] for _, b in sach}) != 45 or any(not b["xuat_ban_luc"] or b["trang_thai"] != "xuat-ban" for _, b in sach):
+            raise ValueError("Giờ hẹn không hợp lệ")
+        luc = now()
+        da_nhap = da_nhap_nhap = bo_qua = 0
+        co_articles = con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='articles'").fetchone()
+        for x, b in sach:
+            if con.execute("SELECT 1 FROM bai_viet WHERE duong_dan=? OR tieu_de=?", (b["duong_dan"], b["tieu_de"])).fetchone():
+                bo_qua += 1
+                continue
+            if co_articles and con.execute("SELECT 1 FROM articles WHERE slug=?", (b["duong_dan"],)).fetchone():
+                bo_qua += 1
+                continue
+            # Không đăng bù hàng loạt hoặc tranh giờ bài đã đặt lịch.
+            if b["xuat_ban_luc"] <= luc or con.execute("SELECT 1 FROM bai_viet WHERE trang_thai='xuat-ban' AND xuat_ban_luc=?", (b["xuat_ban_luc"],)).fetchone():
+                b.update(trang_thai="nhap", cho_index=0)
+                da_nhap_nhap += 1
+            else:
+                da_nhap += 1
+            dd_cm = x["chuyen_muc_slug"]
+            if dd_cm not in ("hoc-su", "nhan-vat", "su-kien", "di-tich-di-san", "tin-tuc"):
+                raise ValueError("Chuyên mục ngoài danh sách cho phép")
+            con.execute("INSERT OR IGNORE INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", (x["chuyen_muc_ten"], dd_cm))
+            cm = con.execute("SELECT id FROM chuyen_muc WHERE duong_dan=?", (dd_cm,)).fetchone()["id"]
+            b.update(tac_gia="Học Lịch Sử", tao_luc=luc, sua_luc=luc)
+            cols = tuple(b)
+            cur = con.execute("INSERT INTO bai_viet (" + ",".join(cols) + ") VALUES (" + ",".join("?" for _ in cols) + ")", tuple(b.values()))
+            _luu_cm(con, cur.lastrowid, [cm])
+            _ban_sua(con, cur.lastrowid, "Học Lịch Sử")
+        con.execute("INSERT INTO bai_viet_goi (ma, luc) VALUES (?,?)", (goi, luc))
+        con.execute("RELEASE SAVEPOINT lich_dot_01")
+        logging.getLogger(__name__).info("Gói %s: %d hẹn giờ, %d nháp, %d bỏ qua", goi, da_nhap, da_nhap_nhap, bo_qua)
+    except Exception:
+        con.execute("ROLLBACK TO SAVEPOINT lich_dot_01")
+        con.execute("RELEASE SAVEPOINT lich_dot_01")
+        logging.getLogger(__name__).exception("Chưa nhập được gói %s; không đổi bài đã có", goi)
 
 
 # ------------------------------------------------------------------ tiện ích
