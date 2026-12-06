@@ -2,6 +2,12 @@
 "ghi_chu": "Tạo bằng tools/xuat_duong_dan.py — không sửa tay.",
 "duong_dan": [
 {
+"duong": "bai-viet-su/",
+"ten": "Bài viết sử",
+"loai": "muc",
+"mo_ta": ""
+},
+{
 "duong": "bao-tang-quan-su/",
 "ten": "Bảo tàng quân sự",
 "loai": "muc",
@@ -891,6 +897,15 @@
 "ten": "Chiến dịch Tây Nguyên 1975",
 "phu": "4 – 24/3/1975",
 "mo_ta": "Sa bàn Chiến dịch Tây Nguyên (4 – 24/3/1975): nghi binh ở Kon Tum, Pleiku, cắt các đường 14, 19, 21, đòn quyết định vào Buôn Ma Thuột 10 – 11/3, đánh bại cuộc phản kích ở Phước An, truy kích Quân đoàn II rút chạy…",
+"loai": "khong-gian",
+"nhan": "Không gian lịch sử",
+"anh": ""
+},
+{
+"duong": "khong-gian-lich-su/chien-dich-viet-bac-1947/",
+"ten": "Chiến dịch Việt Bắc Thu – Đông 1947",
+"phu": "7/10 – 20/12/1947",
+"mo_ta": "Sa bàn Chiến dịch Việt Bắc Thu – Đông 1947 (7/10 – 20/12/1947): quân dù Pháp nhảy xuống Bắc Kạn, cánh quân thủy ngược sông Lô bị đánh chìm tàu ở Đoan Hùng, Khe Lau, cánh bộ bị phục kích trên đường số 4 ở Bông Lau và…",
 "loai": "khong-gian",
 "nhan": "Không gian lịch sử",
 "anh": ""

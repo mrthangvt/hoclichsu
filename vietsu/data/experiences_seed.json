@@ -557,5 +557,53 @@
         "text": "Đánh thủy quân lục chiến ngày 31/12/1964."
       }
     ]
+  },
+  {
+    "id": "chien-dich-viet-bac-1947",
+    "title": "Chiến dịch Việt Bắc Thu – Đông 1947",
+    "period": "7/10 – 20/12/1947",
+    "entity_id": "",
+    "timeline_year": 1947,
+    "mode": "battle3d",
+    "reconstruction_level": "concept",
+    "asset_url": "/khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-viet-bac-1947",
+    "notes": "Sa bàn 3D (bộ máy 2.2.0, gói packs/chien-dich-viet-bac-1947) — tái dựng mô phỏng theo lời dẫn thu âm; số liệu, mốc thời gian theo nguồn trong sources.json; vị trí, số người, số xe là minh họa.",
+    "source_urls": [],
+    "status": "prototype",
+    "hotspots": [
+      {
+        "id": "bac-kan",
+        "name": "Bắc Kạn",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Quân dù Pháp nhảy xuống Bắc Kạn 7/10/1947."
+      },
+      {
+        "id": "song-lo",
+        "name": "Sông Lô – Khe Lau",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Đánh chìm tàu chiến, ca nô Pháp trên sông Lô (10 – 11/1947)."
+      },
+      {
+        "id": "bong-lau",
+        "name": "Bông Lau – Đèo Giàng",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Phục kích đoàn xe Pháp trên đường số 4 và đường số 3."
+      }
+    ]
   }
 ]

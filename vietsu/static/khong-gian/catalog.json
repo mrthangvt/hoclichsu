@@ -147,6 +147,16 @@
       "year": 1964,
       "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-binh-gia-1964",
       "status": "thu-nghiem"
+    },
+    {
+      "id": "chien-dich-viet-bac-1947",
+      "version": "0.2.0",
+      "kind": "battle",
+      "title": "Chiến dịch Việt Bắc 1947",
+      "period": "vndcch",
+      "year": 1947,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-viet-bac-1947",
+      "status": "thu-nghiem"
     }
   ]
 }
