@@ -19,7 +19,8 @@ const API='/api/v6/bai-viet-su';
 const ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h9.5L19 7v13.5H6z"/><path d="M15.5 3.5V7H19"/><path d="M9 10.5h7M9 13.5h7M9 16.5h4.5"/></svg>';
 const ICON_THEM='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><circle cx="16.75" cy="16.75" r="3.3"/></svg>';
 const SECTIONS=['mainHistory','hcmHistory','schoolHistory','spacesHistory','charactersHistory','vs52ExamView','vs65Museum'];
-let view=null,duLieu=null,tab='tat-ca';
+let view=null,duLieu=null,tab='tat-ca',q='',trang=0,so=0,lanDs=0,henTim=0;
+const SO_TRANG=[10,15,19,20,30,50];
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 /* ---------- Nút menu ---------- */
@@ -49,10 +50,14 @@ function prepare(){
  view=document.createElement('section');view.id='vs85Articles';view.hidden=true;
  view.innerHTML='<div class="vs85-head"><div class="eyebrow">HỌC LỊCH SỬ · CHUYÊN KHẢO · GÓC NHÌN</div><h1>Bài viết sử</h1>'
   +'<p>Những bài viết ngoài khuôn khổ dòng thời gian và hồ sơ nhân vật: chuyên khảo, góc nhìn, di tích – di sản, kinh nghiệm học sử và tin tức của Học Lịch Sử.</p></div>'
+  +'<div class="vs85-tim-wrap"><label class="vs85-tim"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="vs85Tim" type="search" maxlength="200" aria-label="Tìm kiếm bài viết sử" placeholder="Tìm bài viết, sự kiện, nhân vật…"></label><label class="vs85-so">Hiển thị <select id="vs85So" aria-label="Số bài mỗi trang">'+SO_TRANG.map(n=>'<option value="'+n+'">'+n+' bài</option>').join('')+'</select></label></div>'
   +'<div class="vs85-tabs" id="vs85Tabs" role="tablist" aria-label="Chuyên mục bài viết"></div>'
   +'<div class="vs85-ds" id="vs85Ds" aria-live="polite"><div class="vs85-cho">Đang tải bài viết…</div></div>'
+  +'<nav id="vs85Trang" class="vs85-trang" aria-label="Phân trang bài viết" hidden></nav>'
   +'<article class="vs85-doc" id="vs85Doc" hidden></article>';
  host.insertAdjacentElement('afterend',view);
+ $('vs85Tim').oninput=e=>{q=e.target.value;trang=0;clearTimeout(henTim);henTim=setTimeout(veDs,250);};
+ $('vs85So').onchange=e=>{so=+e.target.value;trang=0;clearTimeout(henTim);veDs();};
  // bấm thẻ bài (trong danh sách hoặc "Bài liên quan") → đọc trong khung; Ctrl/⌘/chuột giữa vẫn mở thẻ mới
  view.addEventListener('click',e=>{
   const a=e.target.closest&&e.target.closest('a[data-bai]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
@@ -62,25 +67,24 @@ function prepare(){
  });
 }
 function taiDuLieu(){
- if(duLieu)return duLieu;
- if(!WEB){duLieu=Promise.resolve(null);return duLieu;}
- duLieu=fetch(API,{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null).then(d=>{if(!d)duLieu=null;return d;});
- return duLieu;
+ if(!WEB)return Promise.resolve(null);
+ const p=new URLSearchParams({phan_trang:'true',q,cm:tab,trang:String(trang),so:String(so)});
+ return fetch(API+'?'+p.toString(),{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null);
 }
 function veTabs(d){
  const box=$('vs85Tabs');
  const cms=(d&&d.chuyen_muc)||[];
- const tong=(d&&d.bai||[]).length;
+ const tong=Number(d&&d.tong_tat_ca)||0;
  const ds=[{duong_dan:'tat-ca',ten:'Tất cả',so_bai:tong}].concat(cms);
  if(!ds.some(c=>c.duong_dan===tab))tab='tat-ca';
  box.innerHTML=ds.map(c=>'<button type="button" role="tab" data-tab="'+esc(c.duong_dan)+'" aria-selected="'+(c.duong_dan===tab)+'"'
   +(c.duong_dan===tab?' class="on"':'')+'>'+esc(c.ten)+'<small>'+(+c.so_bai||0)+'</small></button>').join('');
- box.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;veTabs(d);veDs();
+ box.querySelectorAll('button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;trang=0;veTabs(d);veDs();
   const on=box.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});});
 }
 const GOC=()=>(window.HLS_GOC||'/').replace(/\/?$/,'/');
 const lienKet=b=>GOC()+'bai-viet-su/'+encodeURIComponent(b.duong_dan)+'/';
-function tenCm(dd){const c=((duLieu&&duLieu.__d&&duLieu.__d.chuyen_muc)||[]).find(x=>x.duong_dan===dd);return c?c.ten:'';}
+function tenCm(dd){const c=((duLieu&&duLieu.chuyen_muc)||[]).find(x=>x.duong_dan===dd);return c?c.ten:'';}
 function anh(b,lon){
  const u=lon?(b.anh||b.anh_nho):(b.anh_nho||b.anh);
  return u?'<span class="vs85-anh"><img src="'+esc(u)+'" alt="" loading="lazy" decoding="async"></span>'
@@ -101,24 +105,36 @@ function the(b,kieu){
   +(lon?'<em>Đọc bài ›</em>':'')+'</span></a>';
 }
 function veDs(){
- const box=$('vs85Ds');if(!box)return;
+ const box=$('vs85Ds'),pg=$('vs85Trang');if(!box||!pg)return;
+ const lan=++lanDs;
+ pg.hidden=true;box.innerHTML='<div class="vs85-cho">Đang tải bài viết…</div>';
  taiDuLieu().then(d=>{
+  if(lan!==lanDs)return;
   if(!d){
-   box.innerHTML='<div class="vs85-trong"><span>'+ICON+'</span><p>'+(WEB?'Chưa tải được bài viết, vui lòng tải lại trang sau ít phút.'
-    :'Bài viết sử cần kết nối máy chủ Học Lịch Sử.')+'</p><a href="https://hoclichsu.com/bai-viet-su/">Mở trên hoclichsu.com ›</a></div>';
+   box.innerHTML='<div class="vs85-trong"><span>'+ICON+'</span><p>'+(WEB?'Chưa tải được bài viết, vui lòng tải lại trang sau ít phút.':'Bài viết sử cần kết nối máy chủ Học Lịch Sử.')+'</p><a href="https://hoclichsu.com/bai-viet-su/">Mở trên hoclichsu.com ›</a></div>';
    return;
   }
-  duLieu.__d=d;
-  if(!$('vs85Tabs').children.length)veTabs(d);
-  const ds=(d.bai||[]).filter(b=>tab==='tat-ca'||(b.chuyen_muc||[]).includes(tab));
-  box.className='vs85-ds vs85-bc-a';
+  duLieu=d;veTabs(d);trang=Number(d.trang)||0;
+  $('vs85So').value=SO_TRANG.includes(d.so)?d.so:15;
+  const ds=d.bai||[],bc=(d.cau_hinh||{}).bo_cuc||'tap-chi';
+  box.className='vs85-ds '+(bc==='dong-tin'?'vs85-bc-c':bc==='luoi'?'vs85-bc-b':'vs85-bc-a');
   if(!ds.length){
-   box.innerHTML='<div class="vs85-trong"><span>'+ICON+'</span><p>Chuyên mục này chưa có bài viết. Bài mới sẽ xuất hiện ở đây ngay khi ban biên tập đăng.</p></div>';
+   box.innerHTML='<div class="vs85-trong"><span>'+ICON+'</span><p>'+(q.trim()?'Không tìm thấy bài viết phù hợp.':'Chuyên mục này chưa có bài viết.')+'</p></div>';
    return;
   }
-   const [dau,...sau]=ds;const phu=sau.slice(0,2),con=sau.slice(2);
-   box.innerHTML='<div class="vs85-a-tren">'+the(dau,'noi')+(phu.length?'<div class="vs85-a-phu">'+phu.map(b=>the(b,'phu')).join('')+'</div>':'')+'</div>'
-    +(con.length?'<h2 class="vs85-nhom">Bài viết khác</h2><div class="vs85-luoi">'+con.map(b=>the(b,'thuong')).join('')+'</div>':'');
+  if(bc==='tap-chi'&&trang===0&&!q.trim()){
+   const [dau,...sau]=ds,phu=sau.slice(0,2),con=sau.slice(2);
+   box.innerHTML='<div class="vs85-a-tren">'+the(dau,'noi')+(phu.length?'<div class="vs85-a-phu">'+phu.map(b=>the(b,'phu')).join('')+'</div>':'')+'</div>'+
+    (con.length?'<h2 class="vs85-nhom">Bài viết khác</h2><div class="vs85-luoi">'+con.map(b=>the(b,'thuong')).join('')+'</div>':'');
+  }else box.innerHTML='<div class="vs85-luoi">'+ds.map(b=>the(b,'thuong')).join('')+'</div>';
+  const tong=Number(d.tong)||0,n=Number(d.so_trang)||1;
+  pg.innerHTML='<span>'+tong.toLocaleString('vi-VN')+' bài · Trang '+(trang+1)+'/'+n+'</span><div><button type="button" data-trang="'+(trang-1)+'"'+(!trang?' disabled':'')+'>‹ Trước</button>'+
+    '<select aria-label="Chọn trang">'+Array.from({length:n},(_,i)=>'<option value="'+i+'"'+(i===trang?' selected':'')+'>'+(i+1)+'</option>').join('')+'</select>'+
+    '<button type="button" data-trang="'+(trang+1)+'"'+(trang>=n-1?' disabled':'')+'>Sau ›</button></div>';
+  pg.hidden=false;
+  const chuyen=t=>{trang=t;veDs();$('vs85Tim').scrollIntoView({block:'nearest',behavior:'smooth'});};
+  pg.querySelectorAll('button').forEach(b=>b.onclick=()=>chuyen(+b.dataset.trang));
+  pg.querySelector('select').onchange=e=>chuyen(+e.target.value);
   danhDauDaHoc();
  });
 }
@@ -143,7 +159,7 @@ function open(dd){
  if(!hienMuc())return;
  view.classList.remove('vs85-dang-doc');$('vs85Doc').hidden=true;
  datCrumb('');
- taiDuLieu().then(d=>{if(d)veTabs(d);veDs();});
+ veDs();
  window.scrollTo({top:0,behavior:'smooth'});
  try{window.dispatchEvent(new CustomEvent('hls:bai-viet-su',{detail:{}}));}catch(_){}
 }
@@ -183,7 +199,7 @@ function moBai(dd){
   const than=doc.querySelector('.vs85-doc-bai');than.innerHTML=b.noi_dung||'';   // đã làm sạch phía máy chủ (vs_lamsach.py)
   try{window.HLS_NOI_DUNG&&window.HLS_NOI_DUNG.trangTri(than,'');}catch(e){console.warn(e);}
   doc.querySelectorAll('[data-vs85-ve]').forEach(a=>a.onclick=e=>{e.preventDefault();open();});
-  const nc=doc.querySelector('.vs85-doc-cm');if(nc)nc.onclick=()=>{tab=nc.dataset.cm;open();};
+  const nc=doc.querySelector('.vs85-doc-cm');if(nc)nc.onclick=()=>{tab=nc.dataset.cm;trang=0;open();};
   const ch=doc.querySelector('[data-vs85-chia]');if(ch)ch.onclick=()=>{if(typeof window.v24ShareCurrent==='function')window.v24ShareCurrent();};
   document.title=b.tieu_de+' – Học Lịch Sử';   // v69.js giữ đúng tiêu đề này theo h1 của bài
   datCrumb(b.tieu_de);
@@ -235,7 +251,7 @@ function moPopup(dd){
    body.scrollTop=0;
    const dong=()=>{if(typeof window.closeModal==='function')window.closeModal();};
    const t=body.querySelector('[data-vs85-toan]');if(t)t.onclick=()=>{dong();moBai(dd);};
-   const c=body.querySelector('[data-vs85-cm]');if(c)c.onclick=()=>{dong();tab=c.dataset.vs85Cm;open();};
+   const c=body.querySelector('[data-vs85-cm]');if(c)c.onclick=()=>{dong();tab=c.dataset.vs85Cm;trang=0;open();};
    body.querySelectorAll('[data-vs85-bai]').forEach(x=>x.onclick=()=>moPopup(x.dataset.vs85Bai));
   }
  });

@@ -9,7 +9,9 @@ from __future__ import annotations
 import html
 import json
 import re
+import unicodedata
 from datetime import datetime, timezone
+from pathlib import Path
 
 from fastapi import APIRouter, HTTPException, Request
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -51,30 +53,32 @@ def init_bai_viet() -> None:
             id INTEGER PRIMARY KEY AUTOINCREMENT, bai_id INTEGER NOT NULL REFERENCES bai_viet(id) ON DELETE CASCADE,
             du_lieu TEXT NOT NULL, sua_boi TEXT, luc TEXT NOT NULL);
         """)
+        # Tuần tự hóa các lượt khởi tạo trước khi kiểm tra và nhập gói.
+        con.execute("BEGIN IMMEDIATE")
         if not con.execute("SELECT 1 FROM chuyen_muc LIMIT 1").fetchone():
             for ten, dd in (("Tin tức", "tin-tuc"), ("Nhân vật", "nhan-vat"), ("Sự kiện", "su-kien"),
                             ("Di tích – Di sản", "di-tich-di-san"), ("Học Sử", "hoc-su")):
                 con.execute("INSERT INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", (ten, dd))
-        _nhap_goi_sa_ban_20261205(con)
+        _nhap_goi_bai_viet(con, "sa-ban-seo-20261205", "bai_viet_sa_ban_20261205.json", "Sự kiện", "su-kien")
+        _nhap_goi_bai_viet(con, "bao-tang-3d-seo-20261205", "bai_viet_bao_tang_20261205.json",
+                          "Bảo tàng Quân sự 3D", "bao-tang-quan-su-3d")
 
 
-def _nhap_goi_sa_ban_20261205(con) -> None:
+def _nhap_goi_bai_viet(con, goi: str, ten_tep: str, ten_cm: str, dd_cm: str) -> None:
     """Nhập một lần theo yêu cầu chủ dự án; không ghi đè bài đã có hoặc khôi phục bài đã xóa."""
-    from pathlib import Path
-    goi = "sa-ban-seo-20261205"
     con.execute("CREATE TABLE IF NOT EXISTS bai_viet_goi (ma TEXT PRIMARY KEY, luc TEXT NOT NULL)")
     if con.execute("SELECT 1 FROM bai_viet_goi WHERE ma=?", (goi,)).fetchone():
         return
-    tep = Path(__file__).resolve().parent / "data" / "bai_viet_sa_ban_20261205.json"
+    tep = Path(__file__).resolve().parent / "data" / ten_tep
     if not tep.is_file():
         return
     ds = json.loads(tep.read_text(encoding="utf-8"))
     if len(ds) != 10 or len({x["duong_dan"] for x in ds}) != 10:
-        raise ValueError("Gói bài sa bàn phải có đúng 10 đường dẫn duy nhất.")
+        raise ValueError(f"Gói {goi} phải có đúng 10 đường dẫn duy nhất.")
     # Xác thực toàn bộ trước khi ghi dữ liệu. Các hàm được định nghĩa đầy đủ trước khi main.initialize gọi.
     sach = [_chuan_bai(BaiVietIn(**{k: v for k, v in x.items() if k in BaiVietIn.model_fields})) for x in ds]
-    con.execute("INSERT OR IGNORE INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", ("Sự kiện", "su-kien"))
-    cm = con.execute("SELECT id FROM chuyen_muc WHERE duong_dan='su-kien'").fetchone()["id"]
+    con.execute("INSERT OR IGNORE INTO chuyen_muc (ten, duong_dan) VALUES (?,?)", (ten_cm, dd_cm))
+    cm = con.execute("SELECT id FROM chuyen_muc WHERE duong_dan=?", (dd_cm,)).fetchone()["id"]
     luc = now()
     for b in sach:
         # Không sửa bản hiện hữu, kể cả bản nháp, thùng rác hay bài CMS đời trước.
@@ -83,7 +87,7 @@ def _nhap_goi_sa_ban_20261205(con) -> None:
         if con.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='articles'").fetchone():
             if con.execute("SELECT 1 FROM articles WHERE slug=?", (b["duong_dan"],)).fetchone():
                 continue
-        b.update(tac_gia="Học Lịch Sử", tao_luc=luc, sua_luc=luc, xuat_ban_luc=luc)
+        b.update(tac_gia="Học Lịch Sử", tao_luc=luc, sua_luc=luc, xuat_ban_luc=b["xuat_ban_luc"] or luc)
         cols = tuple(b)
         cur = con.execute("INSERT INTO bai_viet (" + ",".join(cols) + ") VALUES (" + ",".join("?" for _ in cols) + ")", tuple(b.values()))
         _luu_cm(con, cur.lastrowid, [cm])
@@ -192,7 +196,7 @@ def _ban_sua(con, bai_id: int, ai: str) -> None:
 
 
 @router.get("/api/v6/bai-viet")
-def ds_bai(request: Request, trang_thai: str = "", q: str = "", chuyen_muc: int = 0, trang: int = 0):
+def ds_bai(request: Request, trang_thai: str = "", q: str = "", chuyen_muc: int = 0, trang: int = 0, tac_gia: int = 0):
     can_vai_tro(request, *VAI_TRO_SUA)
     dk, ts = ["1=1"], []
     if trang_thai in TRANG_THAI:
@@ -203,13 +207,17 @@ def ds_bai(request: Request, trang_thai: str = "", q: str = "", chuyen_muc: int 
         dk.append("(b.tieu_de LIKE ? OR b.the LIKE ?)"); ts += [f"%{q.strip()}%"] * 2
     if chuyen_muc:
         dk.append("EXISTS (SELECT 1 FROM bai_viet_cm c WHERE c.bai_id=b.id AND c.cm_id=?)"); ts.append(chuyen_muc)
+    if tac_gia > 0:
+        dk.append("b.tac_gia_id=?"); ts.append(tac_gia)
     w = " AND ".join(dk)
     with db() as con:
         tong = con.execute(f"SELECT COUNT(*) FROM bai_viet b WHERE {w}", ts).fetchone()[0]
         rows = con.execute(f"""SELECT b.id, b.tieu_de, b.duong_dan, b.trang_thai, b.tac_gia, b.sua_luc, b.xuat_ban_luc,
                                b.anh_dai_dien, b.tu_khoa FROM bai_viet b WHERE {w} ORDER BY b.sua_luc DESC LIMIT 30 OFFSET ?""",
                            ts + [max(0, trang) * 30]).fetchall()
-        dem = {r["trang_thai"]: r["n"] for r in con.execute("SELECT trang_thai, COUNT(*) n FROM bai_viet GROUP BY trang_thai")}
+        dem = {r["trang_thai"]: r["n"] for r in con.execute(
+            "SELECT trang_thai, COUNT(*) n FROM bai_viet" + (" WHERE tac_gia_id=?" if tac_gia > 0 else "") + " GROUP BY trang_thai",
+            (tac_gia,) if tac_gia > 0 else ())}
         cm = {}
         for r in con.execute("SELECT c.bai_id, m.ten FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id"):
             cm.setdefault(r["bai_id"], []).append(r["ten"])
@@ -496,13 +504,44 @@ def bai_moi(so: int = 6):
 
 
 @router.get("/api/v6/bai-viet-su")
-def bai_viet_su():
+def bai_viet_su(phan_trang: bool = False, q: str = "", cm: str = "", trang: int = 0, so: int = 0):
     """Công khai (V8.5, menu “Bài viết sử” trên trang chính): các chuyên mục + bài đã xuất bản (tối đa 300, mới nhất trước).
     Mỗi bài có tóm tắt ngắn, ảnh nhỏ, phút đọc và đường dẫn chuyên mục để trang chia tab không cần gọi thêm."""
     with db() as con:
         cms = con.execute("SELECT id, ten, duong_dan, mo_ta FROM chuyen_muc ORDER BY ten").fetchall()
+        moc = now()
+        dk, ts = [_cong_khai_dk()], [moc]
+        cau_hinh = {"bo_cuc": "tap-chi", "so": 15}
+        cfg = con.execute("SELECT du_lieu FROM noi_dung WHERE loai='cai-dat' AND ma='bai-viet-su'").fetchone()
+        if cfg:
+            try:
+                c = json.loads(cfg["du_lieu"])
+                if c.get("bo_cuc") in ("tap-chi", "luoi", "dong-tin"): cau_hinh["bo_cuc"] = c["bo_cuc"]
+                if c.get("so") in (10, 15, 19, 20, 30, 50): cau_hinh["so"] = c["so"]
+            except (ValueError, AttributeError):
+                pass
+        so = so if so in (10, 15, 19, 20, 30, 50) else cau_hinh["so"]
+        def bo_dau(s):
+            return "".join(c for c in unicodedata.normalize("NFD", str(s or "").lower().replace("đ", "d")) if not unicodedata.combining(c))
+        if phan_trang and q.strip():
+            con.create_function("hls_bo_dau", 1, bo_dau)
+            for tu in bo_dau(q.strip()[:200]).split()[:12]:
+                dk.append("instr(hls_bo_dau(b.tieu_de || ' ' || b.tom_tat || ' ' || b.the || ' ' || b.tu_khoa || ' ' || b.tac_gia), ?) > 0")
+                ts.append(tu)
+        w_tim = " AND ".join(dk)
+        tong_all = con.execute(f"SELECT COUNT(*) FROM bai_viet b WHERE {w_tim}", ts).fetchone()[0]
+        dem_cm = {r["duong_dan"]: r["n"] for r in con.execute(
+            f"SELECT m.duong_dan, COUNT(*) n FROM bai_viet b JOIN bai_viet_cm c ON c.bai_id=b.id JOIN chuyen_muc m ON m.id=c.cm_id WHERE {w_tim} GROUP BY m.duong_dan", ts)}
+        if phan_trang and cm and cm != "tat-ca":
+            dk.append("EXISTS (SELECT 1 FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id WHERE c.bai_id=b.id AND m.duong_dan=?)")
+            ts.append(cm)
+        w = " AND ".join(dk)
+        tong = con.execute(f"SELECT COUNT(*) FROM bai_viet b WHERE {w}", ts).fetchone()[0]
+        so_trang = max(1, (tong + so - 1) // so)
+        trang = min(max(0, trang), so_trang - 1) if phan_trang else 0
         rows = con.execute(f"""SELECT b.id, b.tieu_de, b.duong_dan, b.anh_dai_dien, b.tom_tat, b.noi_dung, b.tac_gia, b.tac_gia_id, b.xuat_ban_luc
-                               FROM bai_viet b WHERE {_cong_khai_dk()} ORDER BY b.xuat_ban_luc DESC LIMIT 300""", (now(),)).fetchall()
+                               FROM bai_viet b WHERE {w} ORDER BY b.xuat_ban_luc DESC, b.id DESC LIMIT ? OFFSET ?""",
+                           ts + [so if phan_trang else 300, trang*so]).fetchall()
         tg = {r["id"]: ten_tac_gia(con, r) for r in rows}
         theo_bai: dict[int, list[str]] = {}
         for r in con.execute("SELECT c.bai_id, m.duong_dan FROM bai_viet_cm c JOIN chuyen_muc m ON m.id=c.cm_id"):
@@ -520,8 +559,9 @@ def bai_viet_su():
                     "tom_tat": (r["tom_tat"] or chu[:220]).strip(), "tac_gia": tg[r["id"]],
                     "ngay": _ngay(r["xuat_ban_luc"]), "xuat_ban_luc": r["xuat_ban_luc"],
                     "phut_doc": max(1, round(len(chu.split()) / 220)), "chuyen_muc": cm})
-    return JSONResponse({"chuyen_muc": [{**dict(c), "so_bai": dem.get(c["duong_dan"], 0)} for c in cms], "bai": bai},
-                        headers={"Cache-Control": "public, max-age=120"})
+    return JSONResponse({"chuyen_muc": [{**dict(c), "so_bai": dem_cm.get(c["duong_dan"], 0)} for c in cms], "bai": bai,
+                         "tong": tong, "tong_tat_ca": tong_all, "trang": trang, "so": so, "so_trang": so_trang, "cau_hinh": cau_hinh},
+                        headers={"Cache-Control": "no-cache" if phan_trang else "public, max-age=120"})
 
 
 @router.get("/api/v6/bai-viet-su/{dd}")
