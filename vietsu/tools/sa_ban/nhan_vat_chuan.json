@@ -90,6 +90,36 @@
    "mau": "Chủ tịch Hồ Chí Minh 1950 (mẫu anh Thắng dựng, bac-ho-1950 v3), không súng: dung, noi (nói chuyện, dựng tay), vay",
    "ngay": "2026-12-06",
    "soi": "đứng thẳng, tay phải co trước bụng-ngực nhịp theo lời nói, tay trái thả; vẫy tay phải"
+  },
+  "02b25f5598eb4c70980f71f9911c4ad20e7db07c6d7c212a80bb823c9b02e40b": {
+   "mau": "dân công Biên Giới 1950 (vac, ganh, khieng, xedap, di, chay, keo, day), V0.5: hòm đạn động tác vac dời sang vai phải (bg50/nhan_vat/sua_dan_cong_nvz.py) — VB47: khớp nhịp bước + chèn khung ×3 (khop_nhip_nvz.py --sua --chen, cùng lưới, cùng tay súng)",
+   "ngay": "2026-12-06",
+   "soi": "vac: hòm trên vai phải, không chèn vào đầu, tay phải đỡ hòm; khieng: hai tay buông dọc thân ngang tầm đòn cáng (CANG_Y 0,9 m trong rieng.js); không cầm súng",
+   "goc": "0e0b3dec3c3100d3c7541940f594ec23d1576ba40cbe06ea7c390835858d980c"
+  },
+  "2675ae3c1f95243f3f8c68084d1771031177bbf5797c7b0a413d7d5d8b5f8b87": {
+   "mau": "như linh-bd50 V0.5, bản xa 1.300 tam giác thân — VB47: khớp nhịp bước + chèn khung ×3 (khop_nhip_nvz.py --sua --chen, cùng lưới, cùng tay súng)",
+   "ngay": "2026-12-06",
+   "soi": "thế tì vai (ngam, ban, quy) như V0.4; V0.5 (anh Thắng 06/12): chạy, xung phong → báng kẹp nách phải, mũi súng hướng trước hơi ngẩng, tay phải nắm tay cầm, tay trái đỡ ống bọc nòng (SUNG_DANG chay:hong,xung:hong)",
+   "goc": "98948beee12dc8ed205d79387c73bafc50d37578b6b85a5c22a44004f6346971"
+  },
+  "e0d796a8f8f590b3368debce4301e02464bb81f7456dba5e6d648dd504007c4e": {
+   "mau": "bộ đội ĐBP 1954 mới cầm MAT-49 báng kéo, Biên Giới 1950 V0.5, 4.000 tam giác thân — VB47: khớp nhịp bước + chèn khung ×3 (khop_nhip_nvz.py --sua --chen, cùng lưới, cùng tay súng)",
+   "ngay": "2026-12-06",
+   "soi": "thế tì vai (ngam, ban, quy) như V0.4; V0.5 (anh Thắng 06/12): chạy, xung phong → báng kẹp nách phải, mũi súng hướng trước hơi ngẩng, tay phải nắm tay cầm, tay trái đỡ ống bọc nòng (SUNG_DANG chay:hong,xung:hong)",
+   "goc": "5cb14528d4da35b58e2f478f2b1fa0117bd04f8a02057140fec7755ef3c63e14"
+  },
+  "65ec75a4d7a17148e749f9b15c5fc7d0fd9d6c94fc95ea5858e2fc60e2affa46": {
+   "mau": "như trên, lưới thưa — VB47: khớp nhịp bước + chèn khung ×3 (khop_nhip_nvz.py --sua --chen, cùng lưới, cùng tay súng)",
+   "ngay": "2026-12-06",
+   "soi": "như trên",
+   "goc": "1369edd762d0161d3eef9fe40ab385411807faec2f550c8cf8c8985bf1c3344a"
+  },
+  "19e878908f1a74ce1a749a53a2ed7e0024b7f77078cc4ba0a3089be4672fb738": {
+   "mau": "lính Pháp Biên Giới 1950 (mẫu cũ V0.3, mũ sắt) cầm MAT-49 báng kéo như bộ đội — doi_sung_phap.py thay súng trường cũ, 06/12/2026 — VB47: khớp nhịp bước + chèn khung ×3 (khop_nhip_nvz.py --sua --chen, cùng lưới, cùng tay súng)",
+   "ngay": "2026-12-06",
+   "soi": "súng mới đặt đúng phép quay/dời của súng cũ từng khung (sai khớp 0,7 mm): tì vai ở ngam, ban, quy; khoác chéo ở dung, di; tù binh: súng cất",
+   "goc": "8c505471fc3c177b4d561e08446d2c0057c9332e74af600015141ce60973ca0c"
   }
  },
  "loi": {
