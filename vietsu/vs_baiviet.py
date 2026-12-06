@@ -62,6 +62,7 @@ def init_bai_viet() -> None:
         _nhap_goi_bai_viet(con, "sa-ban-seo-20261205", "bai_viet_sa_ban_20261205.json", "Sự kiện", "su-kien")
         _nhap_goi_bai_viet(con, "bao-tang-3d-seo-20261205", "bai_viet_bao_tang_20261205.json",
                           "Bảo tàng Quân sự 3D", "bao-tang-quan-su-3d")
+        _bo_sung_anh_bia_dot_01(con)
         _nhap_lich_dot_01(con)
 
 
@@ -94,6 +95,48 @@ def _nhap_goi_bai_viet(con, goi: str, ten_tep: str, ten_cm: str, dd_cm: str) -> 
         _luu_cm(con, cur.lastrowid, [cm])
         _ban_sua(con, cur.lastrowid, "Học Lịch Sử")
     con.execute("INSERT INTO bai_viet_goi (ma, luc) VALUES (?,?)", (goi, luc))
+
+
+def _bo_sung_anh_bia_dot_01(con) -> None:
+    """Bổ sung ảnh cho gói đã nhập; chỉ điền ảnh còn trống, giữ lịch và nội dung đã sửa."""
+    import logging
+    goi = "anh-bia-dot01-20261206"
+    if con.execute("SELECT 1 FROM bai_viet_goi WHERE ma=?", (goi,)).fetchone():
+        return
+    # Nếu gói bài chưa nhập, JSON gốc đã có ảnh. Không ghi dấu để lần sau đối chiếu được.
+    if not con.execute("SELECT 1 FROM bai_viet_goi WHERE ma='lich-bai-viet-dot01-20261207'").fetchone():
+        return
+    tep = Path(__file__).resolve().parent / "data" / "anh_bia_dot01_20261206.json"
+    if not tep.is_file():
+        return
+    con.execute("SAVEPOINT anh_bia_dot01")
+    try:
+        ds = json.loads(tep.read_text(encoding="utf-8"))
+        if len(ds) != 41 or len({x["slug"] for x in ds}) != 41:
+            raise ValueError("Gói ảnh đợt 01 cần 41 slug duy nhất")
+        dem = 0
+        for x in ds:
+            r = con.execute("SELECT * FROM bai_viet WHERE duong_dan=?", (x["slug"],)).fetchone()
+            if not r or r["trang_thai"] == "thung-rac" or r["anh_dai_dien"] or r["tieu_de"] != x["tieu_de"]:
+                continue
+            anh = _url_anh(x["anh"])
+            if not anh:
+                raise ValueError("Thiếu URL ảnh")
+            noi_dung = r["noi_dung"] or ""
+            if x["nguon"] not in noi_dung:
+                noi_dung = lam_sach(x["chu_thich_html"]) + "\n" + noi_dung
+            _ban_sua(con, r["id"], "Trước bổ sung ảnh bìa")
+            con.execute("UPDATE bai_viet SET anh_dai_dien=?, anh_mxh=?, noi_dung=?, sua_luc=? WHERE id=?",
+                        (anh, r["anh_mxh"] or anh, noi_dung, now(), r["id"]))
+            _ban_sua(con, r["id"], "Học Lịch Sử – ảnh tư liệu")
+            dem += 1
+        con.execute("INSERT INTO bai_viet_goi (ma, luc) VALUES (?,?)", (goi, now()))
+        con.execute("RELEASE SAVEPOINT anh_bia_dot01")
+        logging.getLogger(__name__).info("Gói %s: bổ sung %s ảnh bìa; giữ nguyên giờ đăng", goi, dem)
+    except Exception:
+        con.execute("ROLLBACK TO SAVEPOINT anh_bia_dot01")
+        con.execute("RELEASE SAVEPOINT anh_bia_dot01")
+        logging.getLogger(__name__).exception("Chưa cập nhật được gói %s", goi)
 
 
 def _nhap_lich_dot_01(con) -> None:
