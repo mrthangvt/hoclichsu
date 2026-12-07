@@ -390,6 +390,7 @@ function veThuyen(B, x, z, yaw, t, j, o = {}) {
     let c = 0; const K = NVK['linh-cheo-thuyen'], Cc = K && (K.clips.cheo || K.clips.dung);
     for (const s of B.seats) {
       if (s.k % 3 === 0 || c >= o.crew * 2) continue; c++;
+      if (o.an === s) continue;
       const p = _cp.set(s.x * 0.92, s.y - 0.4, s.z).multiplyScalar(S).applyQuaternion(_bq).add(_bv);
       const tt = o.row === false ? 0.4 : t, ph = rnd(j * 40 + s.k, s.trai ? 1 : 2) * 0.12;
       nvPut('linh-cheo-thuyen', 'cheo', tt, ph, p, yaw, EXAG, null, 0, j + s.k, roll, 0, 1, s.trai);
@@ -1094,10 +1095,18 @@ function setWalk(on) {
   } else { W.keys = {}; W.joy.x = W.joy.y = 0; controls.enablePan = true; controls.minDistance = 4; controls.maxDistance = 40000; controls.minPolarAngle = 0; controls.maxPolarAngle = Math.PI * 0.47; flyTo(W.pos.x, W.pos.z, 500); }
 }
 //@@ s45
+// Khám phá: xuống nước sâu thì người đi bộ ngồi vào chỗ chèo đầu tiên của một thuyền chiến nhỏ (cùng ba bạn chèo), thuyền đi theo mình
+const _avB = new THREE.Vector3(), _avBq = new THREE.Quaternion();
 function drawAvatar() {
-  if (!W.on || W.fp) return;
+  if (!W.on) return;
   const kind = $('role').value, now = performance.now() / 1000;
-  if (W.boat) { const p = W.pos.clone(); nvPut('linh-cheo-thuyen', 'cheo', W.moving ? now : 0.35, 0, p, W.yaw, EXAG, null); return; }
+  if (W.boat) {
+    const sAv = TT2.seats.find((s) => s.k % 3 !== 0); if (!sAv) return;
+    _avBq.setFromAxisAngle(_dY, W.yaw); _avB.set(sAv.x * 0.92, 0, sAv.z).multiplyScalar(TT2.s).applyQuaternion(_avBq);
+    veThuyen(TT2, W.pos.x - _avB.x, W.pos.z - _avB.z, W.yaw, now, 77, { crew: 2, row: W.moving, an: W.fp ? sAv : null });
+    TT2.end(); oarCan.instanceMatrix.needsUpdate = oarBan.instanceMatrix.needsUpdate = true; return;
+  }
+  if (W.fp) return;
   const clip = W.moving ? (W.runNow ? 'chay' : 'di') : 'dung';
   nvPut(kind, clip, now, 0, W.pos, W.yaw, EXAG, null, 0, 0);
 }
