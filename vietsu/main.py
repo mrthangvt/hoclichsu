@@ -12,9 +12,11 @@ from __future__ import annotations
 
 import html
 import json
+import logging
 import os
 import re
 import sqlite3
+from contextlib import asynccontextmanager
 from pathlib import Path
 from urllib.parse import quote
 
@@ -34,7 +36,6 @@ import vs_do_luong
 import vs_bao_sai
 import vs_tien_do
 import vs_dang_nhap_them
-import vs_thong_bao
 import avatar_v46
 import periods_v47
 from vs_core import (ALLOWED_HOSTS, BASE, DATA, ENABLE_DOCS, MAX_BODY_BYTES, SITE_URL, STATIC, UPLOADS, VERSION,
@@ -42,7 +43,39 @@ from vs_core import (ALLOWED_HOSTS, BASE, DATA, ENABLE_DOCS, MAX_BODY_BYTES, SIT
                      is_safe_url, now, read_json, require_role, site_is_public, slugify, tep_du_lieu, write_json)
 from vs_render import ad_slot_html, esc, markdown_safe, page_shell, plain_text
 
-app = FastAPI(title="Học Lịch Sử CMS", version=VERSION,
+# Thông báo email là chức năng bổ sung: lỗi riêng của module không được làm sập CMS/đăng nhập.
+log = logging.getLogger("hls.cms")
+try:
+    import vs_thong_bao
+except Exception:
+    log.exception("Không tải được module thông báo email; CMS vẫn hoạt động")
+    vs_thong_bao = None
+
+thu_san_sang = False
+
+
+@asynccontextmanager
+async def lifespan(_app):
+    # Lifespan tương thích FastAPI/Starlette mới, thay add_event_handler đã lỗi thời.
+    da_bat = False
+    if thu_san_sang and vs_thong_bao is not None:
+        try:
+            if vs_thong_bao._enabled():
+                vs_thong_bao.start_worker()
+                da_bat = True
+        except Exception:
+            log.exception("Không khởi động được hàng đợi email; CMS vẫn hoạt động")
+    try:
+        yield
+    finally:
+        if da_bat:
+            try:
+                vs_thong_bao.stop_worker()
+            except Exception:
+                log.exception("Lỗi dừng hàng đợi email")
+
+
+app = FastAPI(title="Học Lịch Sử CMS", version=VERSION, lifespan=lifespan,
               docs_url="/docs" if ENABLE_DOCS else None, redoc_url=None,
               openapi_url="/openapi.json" if ENABLE_DOCS else None)
 
@@ -224,7 +257,14 @@ def initialize():
     vs_tien_do.init_tien_do()
     vs_dang_nhap_them.init_dang_nhap_them()
     vs_bao_sai.init_bao_sai()
-    vs_thong_bao.init_thong_bao()
+    global thu_san_sang
+    thu_san_sang = False
+    if vs_thong_bao is not None:
+        try:
+            vs_thong_bao.init_thong_bao()
+            thu_san_sang = True
+        except Exception:
+            log.exception("Không khởi tạo được bảng email; CMS vẫn hoạt động")
 
 
 initialize()
@@ -238,9 +278,12 @@ app.include_router(vs_dang_nhap_them.router)   # V7.2: quên mật khẩu (thư)
 app.include_router(vs_tien_do.router)   # V7.0: tiến độ học tập, EXP, cấp bậc khoa cử
 app.include_router(vs_bao_sai.router)   # V8.4: báo sai sót (chân trang) + quản trị
 app.include_router(vs_do_luong.router)  # V6.8: Google Analytics / Tag Manager, bảng số liệu trong /admin
-app.include_router(vs_thong_bao.router)  # Thông báo thành viên
-app.add_event_handler('startup', vs_thong_bao.start_worker)
-app.add_event_handler('shutdown', vs_thong_bao.stop_worker)
+if thu_san_sang:
+    try:
+        app.include_router(vs_thong_bao.router)  # Thông báo thành viên
+    except Exception:
+        thu_san_sang = False
+        log.exception("Không đăng ký được API email; CMS vẫn hoạt động")
 
 
 # ============================================================ models
