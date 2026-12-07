@@ -120,16 +120,16 @@ const TOKENS = [];
 {
   const g = new THREE.Group();
   const tent = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 8, 5.5, 4, 1, true).rotateY(Math.PI / 4), new THREE.MeshStandardMaterial({ color: 0x8a5a3a, roughness: 1, side: THREE.DoubleSide })); tent.position.set(-10, 2.75, 7); g.add(tent);
-  const tbl = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.12, 3.4), new THREE.MeshStandardMaterial({ map: colorTex, roughness: 0.8 })); tbl.position.set(0, 1.15, 0); g.add(tbl);
-  for (const lx of [-1.5, 1.5]) for (const lz of [-1.5, 1.5]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.1, 0.12), propMat); leg.position.set(lx, 0.55, lz); g.add(leg); }
+  const tbl = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.1, 2.2), new THREE.MeshStandardMaterial({ map: colorTex, roughness: 0.8 })); tbl.position.set(0, 0.82, 0); g.add(tbl);
+  for (const lx of [-0.98, 0.98]) for (const lz of [-0.98, 0.98]) { const leg = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.78, 0.1), propMat); leg.position.set(lx, 0.39, lz); g.add(leg); }
   for (const [fx, fz] of [[-5, -4], [5, -5], [7, 6]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 8, 5), propMat); p.position.set(fx, 4, fz); g.add(p); }
-  cpLamp.position.set(0.8, 2.6, 0.6); g.add(cpLamp);
-  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffc070 })); lamp.position.set(1.4, 1.3, 1.3); g.add(lamp);
+  cpLamp.position.set(0.8, 2.1, 0.6); g.add(cpLamp);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffc070 })); lamp.position.set(0.92, 0.96, 0.92); g.add(lamp);
   // thẻ quân trên bàn bản đồ (đỏ: quân Trần, xanh lam: quân Nguyên) — bàn trải ảnh địa hình cả vùng 8,8 km
-  const tok = (x, z, col) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.08, 10), new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })); m.position.set((x / (2 * HALF)) * 3.4, 1.25, (z / (2 * HALF)) * 3.4); g.add(m); TOKENS.push(m); return m; };
+  const tok = (x, z, col) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.08, 10), new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })); m.position.set((x / (2 * HALF)) * 2.2, 0.91, (z / (2 * HALF)) * 2.2); g.add(m); TOKENS.push(m); return m; };
   tok(FHT.x, FHT.z, 0x2a55b0); tok(FCD.x, FCD.z, 0x2a55b0);
   for (let k = 0; k < 4; k++) { const p = rv(S_HT + 900 + k * 120, -BO_HT * 0.3); tok(p.x, p.z, 0xc8281e); }
-  g.position.copy(CP); g.scale.setScalar(1.6); scene.add(g); tableTop.set(CP.x, CP.y + 1.25 * 1.6, CP.z);
+  g.position.copy(CP); g.scale.setScalar(1.6); scene.add(g); tableTop.set(CP.x, CP.y + 0.87 * 1.6, CP.z);
 }
 // đồn Nguyên: lều theo hàng, rào gỗ, chòi canh
 const FORT_T = [], FORT_P = [], TOWERS = [];
@@ -670,7 +670,7 @@ function updateLand(t) {
   const c4 = t >= 186 && t < 255;
   QT.visible = c4 || (t >= 641 && t < 716); NDU.visible = NDU.visible || c4;
   if (c4) {
-    place(QT, CP.x, CP.z - 3.6, 0); place(NDU, CP.x - 3.4, CP.z + 1.6, 2.1); if (!QK.userData.boat) place(QK, CP.x + 3.4, CP.z + 1.6, -2.1);
+    place(QT, CP.x, CP.z - 2.7, 0); place(NDU, CP.x - 2.6, CP.z + 1.2, 2.1); if (!QK.userData.boat) place(QK, CP.x + 2.6, CP.z + 1.2, -2.1);
     nvPut('tran-quoc-tuan', t < 236 ? 'chihuy' : 'dung', t, 0, QT.position, QT.rotation.y, EXAG, null);
     nvPut('tran-quoc-tuan', 'dung', t, 0.3, NDU.position, NDU.rotation.y, EXAG * 0.97, null, 0, 1);
     nvPut('tran-quang-khai', 'dung', t, 0.6, QK.position, QK.rotation.y, EXAG, null);
@@ -875,10 +875,10 @@ const SHOTS = {
   'C03-S04': fly(riv(S_CD - 600, BO_CD + 500, 420), riv(S_CD, BO_CD + 420, 300), riv(S_CD - 200, 0, 0), riv(S_CD + 300, 0, 0), 45),
   'C03-S05': fly(fv(fl(FCD, 0, FCD.d / 2 + 160), 26), fv(fl(FCD, 60, FCD.d / 2 + 120), 18), fv(FCD, 0), fv(fl(FCD, 40, 0), 0), 42),
   'C03-S06': fly(V3(2500, 9500, 9000), V3(1200, 8000, 7500), V3(0, 0, -800), V3(0, 0, 0), 48),
-  'C04-S01': (u) => [V3(CP.x + 8.5 - u * 1.8, CP.y + 5.6, CP.z + 8 - u * 1.5), V3(CP.x, CP.y + 2.2, CP.z - 1), 40],
-  'C04-S02': (u) => [V3(CP.x + 0.5, CP.y + 5.6 - u * 0.6, CP.z + 2.2), V3(CP.x, CP.y + 1.9, CP.z - 0.2), 40],
+  'C04-S01': (u) => [V3(CP.x + 8.5 - u * 1.8, CP.y + 5.6, CP.z + 8 - u * 1.5), V3(CP.x, CP.y + 1.6, CP.z - 1), 40],
+  'C04-S02': (u) => [V3(CP.x + 0.5, CP.y + 4.8 - u * 0.6, CP.z + 2.0), V3(CP.x, CP.y + 1.4, CP.z - 0.2), 40],
   'C04-S03': fly(V3(CP.x - 2500, 3200, CP.z + 2500), V3(CP.x - 1200, 2400, CP.z + 800), V3((FHT.x + FCD.x) / 2, 0, (FHT.z + FCD.z) / 2), V3(FCD.x, 0, FCD.z), 46),
-  'C04-S04': orbit(V3(CP.x, CP.y + 1.8, CP.z), 7.5, 1.4, 0.6, 2.0, 38),
+  'C04-S04': orbit(V3(CP.x, CP.y + 1.5, CP.z), 7.5, 1.4, 0.6, 2.0, 38),
   'C04-S05': fly(riv(CPs - 10, CPB + 30, 8), riv(CPs + 20, CPB + 22, 6), riv(CPs, CPB - 10, 1), riv(CPs + 10, CPB - 30, 1), 40),
   'C04-S06': fly(V3(CP.x, 7000, CP.z + 6000), V3(0, 9000, 6000), V3(0, 0, 0), V3(-400, 0, -1500), 48),
   'C05-S01': fly(riv(S_HT - 400, -BO_HT - 900, 900), riv(S_HT - 100, -BO_HT - 700, 620), fv(FHT, 0), fv(FHT.B, 0), 45),
