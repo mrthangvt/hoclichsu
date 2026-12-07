@@ -168,5 +168,15 @@
     "year": 1947,
     "category": "Chiến dịch – sa bàn",
     "source_note": "Vị trí đại diện: thị xã Bắc Kạn, nơi quân dù Pháp nhảy xuống ngày 7/10/1947; vị trí Đoan Hùng, Khe Lau, Bông Lau, Đèo Giàng và các điểm khác trong sa bàn là ước lượng."
+  },
+  {
+    "id": "ham-tu-chuong-duong-1285",
+    "kind": "battle",
+    "lat": 20.8508,
+    "lon": 105.9422,
+    "name": "Hàm Tử – Chương Dương",
+    "year": 1285,
+    "category": "Trận đánh – sa bàn",
+    "source_note": "Vị trí đại diện: bến Hàm Tử (Khoái Châu, Hưng Yên); đồn, bến Hàm Tử – Chương Dương, số thuyền, quân số trong sa bàn là minh họa, dòng sông là sông Hồng hiện nay."
   }
 ]
