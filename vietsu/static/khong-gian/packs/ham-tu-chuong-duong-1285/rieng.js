@@ -161,7 +161,9 @@ const towers = new THREE.InstancedMesh(towerGeo, tentMat, TOWERS.length); scene.
 TOWERS.forEach((p, i) => { dummy.position.set(p.x, hG(p.x, p.z), p.z); dummy.rotation.set(0, p.F.yaw, 0); dummy.scale.setScalar(1); dummy.updateMatrix(); towers.setMatrixAt(i, dummy.matrix); });
 // bến gỗ trước mỗi đồn (cầu tàu nhô ra sông)
 const pierGeo = merge([colored(new THREE.BoxGeometry(5, 0.35, 46).translate(0, 1.1, 23), 0x6a5238)].concat([0, 1, 2, 3, 4, 5].flatMap((k) => [colored(new THREE.CylinderGeometry(0.18, 0.18, 4.5, 5).translate(-2.3, -1, 4 + k * 8), 0x4a3a28), colored(new THREE.CylinderGeometry(0.18, 0.18, 4.5, 5).translate(2.3, -1, 4 + k * 8), 0x4a3a28)])));
-for (const F of [FHT, FCD]) for (const a of [-60, 60]) { const p = fl(F, a, F.d / 2 + 125); const m = new THREE.Mesh(pierGeo, tentMat); m.position.set(p.x, 0, p.z); m.rotation.y = F.yaw; scene.add(m); }
+// chân bến bám mép đất: dò từ đồn ra sông tới chỗ đất xuống dưới mặt nước, lùi 4 m vào bờ
+function benB(F, a) { for (let b = F.d / 2 + 10; b < F.d / 2 + 600; b += 1) { const q = fl(F, a, b); if (hG(q.x, q.z) < 0.4) return b - 4; } return F.d / 2 + 125; }
+for (const F of [FHT, FCD]) for (const a of [-60, 60]) { const p = fl(F, a, benB(F, a)); const m = new THREE.Mesh(pierGeo, tentMat); m.position.set(p.x, 0, p.z); m.rotation.y = F.yaw; scene.add(m); }
 
 //@@ s10
 async function loadModel(name) {
@@ -1127,7 +1129,7 @@ const POV_VAI = [
   ['Hưng Đạo Vương (chương 4, 11)', () => (QT.visible ? eyeOf(QT, 1.66) : null)],
   ['Võ quan Nguyên giữ đồn Chương Dương', () => (T >= 400 && T < 600 ? eyeOf(TUONG_NG, 1.66) : null)],
 ];
-const POV_DD = [['Trên bến gỗ Hàm Tử', fl(FHT, -60, FHT.d / 2 + 150).x, fl(FHT, -60, FHT.d / 2 + 150).z, 3.2], ['Trên bến gỗ Chương Dương', fl(FCD, 60, FCD.d / 2 + 150).x, fl(FCD, 60, FCD.d / 2 + 150).z, 3.2], ['Giữa dòng sông Hồng', rv((S_HT + S_CD) / 2, 0).x, rv((S_HT + S_CD) / 2, 0).z, -1], ['Trong đồn Chương Dương', FCD.x, FCD.z, 2.0]];
+const POV_DD = [['Trên bến gỗ Hàm Tử', fl(FHT, -60, benB(FHT, -60) + 30).x, fl(FHT, -60, benB(FHT, -60) + 30).z, 3.2], ['Trên bến gỗ Chương Dương', fl(FCD, 60, benB(FCD, 60) + 30).x, fl(FCD, 60, benB(FCD, 60) + 30).z, 3.2], ['Giữa dòng sông Hồng', rv((S_HT + S_CD) / 2, 0).x, rv((S_HT + S_CD) / 2, 0).z, -1], ['Trong đồn Chương Dương', FCD.x, FCD.z, 2.0]];
 //@@ s47
 function povTick() {
   let E = null;
