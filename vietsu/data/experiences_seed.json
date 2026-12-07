@@ -653,5 +653,53 @@
         "text": "Quân Trần tiến về giải phóng kinh thành."
       }
     ]
+  },
+  {
+    "id": "bach-dang-1288",
+    "title": "Bạch Đằng 1288",
+    "period": "9/4/1288 (8/3 Mậu Tý)",
+    "entity_id": "",
+    "timeline_year": 1288,
+    "mode": "battle3d",
+    "reconstruction_level": "concept",
+    "asset_url": "/khong-gian/engine/2.2.0/sa-ban.html?goi=bach-dang-1288",
+    "notes": "Sa bàn 3D (bộ máy 2.2.0, gói packs/bach-dang-1288) — tái dựng mô phỏng, cần đối chiếu tư liệu; theo kịch bản 12 cảnh, 72 góc máy và lời dẫn thu âm. Bãi cọc, đội hình, số thuyền, mực triều là giả định.",
+    "source_urls": [],
+    "status": "prototype",
+    "hotspots": [
+      {
+        "id": "bai-coc",
+        "name": "Bãi cọc",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Bãi cọc (giả định) chờ nước triều rút; các bãi cọc Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa là chứng cứ khảo cổ."
+      },
+      {
+        "id": "phuc-binh",
+        "name": "Phục binh sông Giá, sông Chanh",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Thuyền Trần từ các nhánh sông đổ ra khi đoàn thuyền Nguyên vướng cọc."
+      },
+      {
+        "id": "van-don",
+        "name": "Vân Đồn",
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "kind": "battle",
+        "text": "Trần Khánh Dư đánh đoàn thuyền lương — trận riêng, trước Bạch Đằng."
+      }
+    ]
   }
 ]
