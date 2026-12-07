@@ -197,6 +197,7 @@ const SACKS = [];
   for (const [x, z] of [[-4, -8], [-7, -7]]) { const m = new THREE.Mesh(xe, wm); m.position.set(x, 0, z); m.rotation.y = 0.4; g.add(m); }
   g.position.copy(KHO); g.scale.setScalar(1.36); scene.add(g); LAYER.nha.push(g);
 }
+
 //@@ s10
 async function loadModel(name) {
   const d = await getJSON('models/' + name + '.mesh.json');
@@ -217,21 +218,33 @@ async function loadModel(name) {
 
 //@@ s11
 // nhân vật kho chung nướng sẵn (HamTuChuongDuong1285/build/nv/nuong_htcd.py): vũ khí đã gắn trong tay; mặt nhìn +Z; khung hình lưu số nguyên × q
+// V2.1 (anh Thắng: Artifact trên điện thoại chỉ phát được đoạn đầu): trước đây mỗi loại người giải nén MỌI khung hình của MỌI động tác ra Float32
+// (≈275 MB trên CPU + bản sao trên GPU, cộng bộ đệm nvz giữ sống ≈150 MB) → điện thoại hết bộ nhớ, trang bị tắt rồi mở lại từ đầu.
+// Nay: chỉ giải nén một động tác khi lần đầu cần tới; dựng hình từng khung lúc cần; tải lên GPU xong thì bỏ bản trên CPU.
+const nvCopy = (Z, ref, T) => ref ? Z.arr(ref, T).slice() : null;
+const nvFree = (a) => a.onUpload(function () { this.array = null; });
 async function nvLoad(kind, cap) {
   const Z = await nvzRead('nhanvat/' + kind + '.nvz'), H = Z.H, q = H.q || 1;
   const map = await texLoader.loadAsync('nhanvat/' + kind + '.jpg'); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
   const mat = new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, emissiveMap: map, emissive: new THREE.Color(0.22, 0.22, 0.22) }); clipList.push(mat);   // V1.3: mặt khuất sáng không đen xì
-  const index = new THREE.BufferAttribute(H.idx32 ? Z.arr(H.idx, Uint32Array) : Z.arr(H.idx, Uint16Array), 1);
-  const uv = new THREE.BufferAttribute(Z.arr(H.uv, Float32Array), 2);
+  const index = new THREE.BufferAttribute(H.idx32 ? nvCopy(Z, H.idx, Uint32Array) : nvCopy(Z, H.idx, Uint16Array), 1);
+  const uv = new THREE.BufferAttribute(nvCopy(Z, H.uv, Float32Array), 2);
   const clips = {};
   for (const [name, c] of Object.entries(H.clips)) {
-    const frames = nvzFrames(Z, c.pos, c.nor, c.n, q).map(([pos, nor]) => {
+    // chép riêng phần dữ liệu của động tác này (để bộ đệm nvz lớn được giải phóng); giải nén khi lần đầu có người dùng động tác
+    let D = { arr: (ref, T) => new T(Z0[ref === c.pos ? 0 : 1].buffer) }; const Z0 = [Z.arr(c.pos, Int16Array).slice(), Z.arr(c.nor, Int8Array).slice()];
+    let raw = null; const built = new Array(c.n);
+    const make = (f) => {
+      if (!raw) { raw = nvzFrames(D, c.pos, c.nor, c.n, q); D = null; Z0.length = 0; }
+      const [pos, nor] = raw[f]; raw[f] = null;
       const p = new Float32Array(pos.length); for (let i = 0; i < pos.length; i++) p[i] = pos[i] * q;
       const g = new THREE.BufferGeometry(); g.setIndex(index); g.setAttribute('uv', uv);
-      g.setAttribute('position', new THREE.BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3, true));
+      const pa = new THREE.BufferAttribute(p, 3), na = new THREE.BufferAttribute(nor, 3, true); nvFree(pa); nvFree(na);
+      g.setAttribute('position', pa); g.setAttribute('normal', na);
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 3); return g;
-    });
-    clips[name] = { fps: c.fps, once: !!c.once, frames, mg: Z.arr(c.mg, Float32Array), mt: c.mt ? Z.arr(c.mt, Float32Array) : null, ims: [], hip: c.hip };
+    };
+    const frames = new Proxy(built, { get: (o, k) => { if (typeof k === 'string' && k.length && k.charCodeAt(0) <= 57 && k.charCodeAt(0) >= 48) { const f = +k; return o[f] || (o[f] = make(f)); } return o[k]; } });
+    clips[name] = { fps: c.fps, once: !!c.once, frames, mg: nvCopy(Z, c.mg, Float32Array), mt: nvCopy(Z, c.mt, Float32Array), ims: [], hip: c.hip };
   }
   const matM = new THREE.MeshLambertMaterial({ map, side: THREE.BackSide, emissiveMap: map, emissive: new THREE.Color(0.22, 0.22, 0.22) }); clipList.push(matM);
   matM.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <defaultnormal_vertex>', THREE.ShaderChunk.defaultnormal_vertex.replace(/transformedNormal = - transformedNormal;/g, '')); };
@@ -1324,10 +1337,17 @@ const NHAC_CH = ['chien', 'dem', 'binh', 'dem', 'hung', 'dem', 'binh', 'hung', '
 const MUS = { g: {}, out: null };
 async function amPrefetch() { await Promise.all([...AM_BED2, ...AM_ONE, ...NHAC.map((n) => 'nhac-' + n)].map(async (n) => { try { const r = await fetch('am/' + n + '.mp3'); if (r.ok) AM_RAW[n] = await r.arrayBuffer(); } catch (e) { console.warn('âm thanh', n, e); } })); }
 async function amLoad() {
+  // V2.1: trên điện thoại nhạc nền không giải mã hết ra bộ nhớ (4 bản ≈ 9 phút ≈ 200 MB PCM) mà phát luồng bằng thẻ audio qua bộ trộn;
+  // tạo và bấm phát ngay trong cú chạm của người xem (trước mọi await) để iPhone cho phép phát.
+  if (MAY_CAM_UNG && !MUS.out) { MUS.out = AM.ctx.createGain(); MUS.out.gain.value = 0; MUS.out.connect(AM.out); MUS.el = [];
+    for (const n of NHAC) { const raw = AM_RAW['nhac-' + n]; if (!raw) continue;
+      try { const el = new Audio(URL.createObjectURL(new Blob([raw], { type: 'audio/mpeg' }))); el.loop = true; el.preload = 'auto'; el.setAttribute('playsinline', '');
+        const g = AM.ctx.createGain(); g.gain.value = 0; AM.ctx.createMediaElementSource(el).connect(g).connect(MUS.out); MUS.g[n] = g; MUS.el.push(el); el.play().catch(() => {}); delete AM_RAW['nhac-' + n];
+      } catch (e) { console.warn('nhạc nền', n, e); } } }
   await Promise.all([...AM_BED2, ...AM_ONE].map(async (n) => { try { const ab = AM_RAW[n] ? AM_RAW[n].slice(0) : await (await fetch('am/' + n + '.mp3')).arrayBuffer(); AM.buf[n] = await AM.ctx.decodeAudioData(ab); } catch (e) { console.warn('âm thanh', n, e); } }));
   for (const n of AM_BED2) { if (!AM.buf[n] || AM.beds[n]) continue; const s = AM.ctx.createBufferSource(); s.buffer = AM.buf[n]; s.loop = true; const g = AM.ctx.createGain(); g.gain.value = 0; s.connect(g).connect(AM.sfx); s.start(0, Math.random() * AM.buf[n].duration); AM.beds[n] = g; }
-  MUS.out = AM.ctx.createGain(); MUS.out.gain.value = 0; MUS.out.connect(AM.out);
-  await Promise.all(NHAC.map(async (n) => { try { const ab = AM_RAW['nhac-' + n] ? AM_RAW['nhac-' + n].slice(0) : await (await fetch('am/nhac-' + n + '.mp3')).arrayBuffer(); const b = await AM.ctx.decodeAudioData(ab);
+  if (!MUS.out) { MUS.out = AM.ctx.createGain(); MUS.out.gain.value = 0; MUS.out.connect(AM.out); }
+  if (!MUS.el) await Promise.all(NHAC.map(async (n) => { try { const ab = AM_RAW['nhac-' + n] ? AM_RAW['nhac-' + n].slice(0) : await (await fetch('am/nhac-' + n + '.mp3')).arrayBuffer(); const b = await AM.ctx.decodeAudioData(ab);
     const s = AM.ctx.createBufferSource(); s.buffer = b; s.loop = true; const g = AM.ctx.createGain(); g.gain.value = 0; s.connect(g).connect(MUS.out); s.start(0); MUS.g[n] = g; } catch (e) { console.warn('nhạc nền', n, e); } }));
   AM.ready = true;
 }
