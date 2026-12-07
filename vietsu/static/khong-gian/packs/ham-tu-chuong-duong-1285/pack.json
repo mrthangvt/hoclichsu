@@ -105,7 +105,11 @@
  "roles": [
   [
    "linh-tran-giao",
-   "Vai: Lính Trần"
+   "Vai: Lính Trần cầm giáo"
+  ],
+  [
+   "linh-tran-guom",
+   "Vai: Lính Trần cầm gươm"
   ],
   [
    "linh-nguyen-giao",
@@ -156,7 +160,8 @@
   "linh-tran-giao": {
    "file": "units/linh-tran-giao.nvz",
    "image": "units/linh-tran-giao.jpg",
-   "side": 0
+   "side": 0,
+   "note": "lính Trần cầm giáo, khiên mộc"
   },
   "ngua-nguyen": {
    "file": "units/ngua-nguyen.nvz",
@@ -207,6 +212,12 @@
    "file": "units/thuyen-nguyen.glb",
    "side": 1,
    "note": "ChienThuyenNguyen (kho chung)"
+  },
+  "linh-tran-guom": {
+   "file": "units/linh-tran-guom.nvz",
+   "image": "units/linh-tran-guom.jpg",
+   "side": 0,
+   "note": "lính Trần cầm gươm, khiên mộc"
   }
  },
  "terrain": {

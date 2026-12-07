@@ -206,8 +206,8 @@ async function nvLoad(kind, cap) {
   NVK[kind] = { clips, mat, matM, cap, seat: H.seat || null, toc: H.toc || {} };
 }
 const NV_KINDS = [['linh-nguyen-giao', 700], ['linh-nguyen-giao2', 700], ['linh-nguyen-no', 500], ['thuy-binh-nguyen', 300], ['vo-quan-nguyen', 12], ['ky-binh-nguyen', 60],
-  ['ngua-nguyen', 60], ['ngua-tran', 30], ['linh-tran-giao', 900], ['linh-ban-cung', 600], ['linh-cheo-thuyen', 800], ['tran-quoc-tuan', 4], ['tran-quang-khai', 4]];
-const NV_FIRST = { 'linh-cheo-thuyen': 20, 'ky-binh-nguyen': 70, 'ngua-nguyen': 70, 'linh-nguyen-giao': 120, 'linh-tran-giao': 130, 'linh-ban-cung': 130, 'linh-nguyen-giao2': 150, 'linh-nguyen-no': 150, 'tran-quoc-tuan': 190, 'tran-quang-khai': 190, 'thuy-binh-nguyen': 255, 'vo-quan-nguyen': 255, 'ngua-tran': 380 };
+  ['ngua-nguyen', 60], ['ngua-tran', 30], ['linh-tran-giao', 700], ['linh-tran-guom', 900], ['linh-ban-cung', 600], ['linh-cheo-thuyen', 800], ['tran-quoc-tuan', 4], ['tran-quang-khai', 4]];
+const NV_FIRST = { 'linh-cheo-thuyen': 20, 'ky-binh-nguyen': 70, 'ngua-nguyen': 70, 'linh-nguyen-giao': 120, 'linh-tran-giao': 130, 'linh-tran-guom': 130, 'linh-ban-cung': 130, 'linh-nguyen-giao2': 150, 'linh-nguyen-no': 150, 'tran-quoc-tuan': 190, 'tran-quang-khai': 190, 'thuy-binh-nguyen': 255, 'vo-quan-nguyen': 255, 'ngua-tran': 380 };
 const NV_CAP = Object.fromEntries(NV_KINDS), NV_DANG = {};
 function nvNeed(kind) {
   if (NVK[kind] || NV_DANG[kind] || !(kind in NV_CAP)) return NV_DANG[kind];
@@ -256,9 +256,9 @@ function wpPut(type, C, f, Mc, clip, side = 1, nguyen = false, qt = false) {
   _wm2.multiplyMatrices(Mc, _wb); im.setMatrixAt(im.count++, _wm2);
   if (type === 'co') { const fm = qt ? coFlagQT : nguyen ? coFlagT : coFlag; if (fm.count < fm.instanceMatrix.count) fm.setMatrixAt(fm.count++, _wm2); }
 }
-const NV_TINT = { 'linh-tran-giao': [0xffffff, 0xeee2d0, 0xe0d4c2].map((c) => new THREE.Color(c)), 'linh-cheo-thuyen': [0xffffff, 0xe8dccb, 0xd9cdb8].map((c) => new THREE.Color(c)), 'linh-nguyen-giao': [0xffffff, 0xe6e6ea, 0xd6d6dc].map((c) => new THREE.Color(c)) };
+const NV_TINT = { 'linh-tran-giao': [0xffffff, 0xeee2d0, 0xe0d4c2].map((c) => new THREE.Color(c)), 'linh-tran-guom': [0xffffff, 0xeee2d0, 0xe0d4c2].map((c) => new THREE.Color(c)), 'linh-cheo-thuyen': [0xffffff, 0xe8dccb, 0xd9cdb8].map((c) => new THREE.Color(c)), 'linh-nguyen-giao': [0xffffff, 0xe6e6ea, 0xd6d6dc].map((c) => new THREE.Color(c)) };
 //@@ s16
-const NV_ALIAS = { di: 'chay', ban: 'dung', dam: 'chem', chem: 'dam', chem2: 'chem', thu: 'dung', nga: 'chet', chet: 'nga', chihuy: 'dung', cheo: 'dung', cuoi: 'dung', kieu: 'di', phi: 'kieu' };
+const NV_ALIAS = { di: 'chay', ban: 'dung', dam: 'chem', chem: 'dam', chem2: 'chem', chem3: 'chem2', thu: 'dung', nga: 'chet', chet: 'nga', chihuy: 'dung', cheo: 'dung', cuoi: 'dung', kieu: 'di', phi: 'kieu' };
 function nvPut(kind, clip, t, ph, pos, yaw, scale, wpn, tSeg = 0, vi = 0, roll = 0, pitch = 0, side = 1, mir = false) {
   const K = NVK[kind]; if (!K) { nvNeed(kind); return; }
   if (!K.clips[clip] && NV_ALIAS[clip]) clip = NV_ALIAS[clip];
@@ -570,7 +570,8 @@ function updateRiver(t, level) {
 // ---- quân trên bộ: đồn Nguyên, đổ bộ, giáp chiến, tháo chạy; đoàn kỵ binh Nguyên; quân Trần hành quân
 // ---- quân trên bộ (V1.2): ra vào đồn qua CỔNG (cổng trước nhìn ra sông, cổng sau để rút chạy), không đi xuyên rào / chông / lều.
 // Giáp lá cà: lính giáo, kiếm hai bên đứng ĐỐI MẶT theo từng cột; quân Trần dồn 2–3 người vào một lính Nguyên, hạ xong tiến lên hàng sau; cung thủ đứng xa ở hai cánh.
-const DANH = ['dam', 'chem', 'chem2', 'chem3'], DANH_NG = ['do', 'chem', 'trung', 'dam', 'chem3', 'do'];
+const DANH = ['dam', 'chem', 'chem2', 'chem3'], DANH_GIAO = ['dam', 'dam', 'chem', 'dam'],   // V1.3: lính giáo đâm là chính
+  DANH_NG = ['do', 'chem', 'trung', 'dam', 'chem3', 'do'];
 const locF = (F, x, z) => { const dx = x - F.x, dz = z - F.z; return { a: F.cs * dx - F.sn * dz, b: F.sn * dx + F.cs * dz }; };
 const GA = 9;                                        // nửa bề rộng lối đi qua cổng (cổng rộng 32 m)
 // đi trong đồn theo lối trống: ra lối ngang gần nhất (giữa hai hàng lều), theo lối dọc giữa đồn (không có lều), rồi tới đích
@@ -593,10 +594,11 @@ function tranDia(F, FL, tAlarm, tLand, tRout, tWin, seed, st0, n) {
   const melee = ng.filter((u) => u.kind !== 'linh-nguyen-no'), no = ng.filter((u) => u.kind === 'linh-nguyen-no');
   // quân Trần đổ bộ (giáo / cung) — điểm nhảy lên bờ
   const tr = []; FL.filter((f) => f.beach).forEach((f) => { const e = f.bp.p, st = st0(f), yb = Math.atan2(e.x - st.x, e.z - st.z), sx = Math.sin(yb), cz = Math.cos(yb), deckY = tideAt(tLand) + 1.13 * BOAT_S;
-    for (let i = 0; i < 12; i++) { const kind = i % 4 === 3 ? 'linh-ban-cung' : 'linh-tran-giao', lat = ((i % 3) - 1) * 1.1, fw = TT2.len * 0.5 - 2.5 - Math.floor(i / 3) * 1.6;
+    for (let i = 0; i < 12; i++) { const r3 = Math.floor(i / 3), kind = r3 === 3 ? 'linh-ban-cung' : r3 === 0 ? 'linh-tran-giao' : 'linh-tran-guom',   // V1.3: hàng đầu giáo, hai hàng gươm, hàng cuối cung
+      lat = ((i % 3) - 1) * 1.1, fw = TT2.len * 0.5 - 2.5 - Math.floor(i / 3) * 1.6;
       const p0 = { x: e.x + sx * fw + cz * lat, z: e.z + cz * fw - sx * lat }, s0 = rv(f.bp.s + ((i % 6) - 2.5) * 2.4, F.lat * (bo(f.bp.s, F.lat) - 3 + Math.floor(i / 6) * 2));
       tr.push({ f, i, id: f.k * 12 + i, kind, p0, s0, yb, deckY, tJ: tLand + 0.3 + i * 0.32, a: locF(F, s0.x, s0.z).a }); } });
-  const trM = tr.filter((u) => u.kind === 'linh-tran-giao').sort((x, y) => x.a - y.a), trB = tr.filter((u) => u.kind === 'linh-ban-cung');
+  const trM = tr.filter((u) => u.kind !== 'linh-ban-cung').sort((x, y) => x.a - y.a), trB = tr.filter((u) => u.kind === 'linh-ban-cung');
   // cột c: ai đánh cột này, tới lúc nào
   const col = Array.from({ length: NCOL }, () => ({ who: [], arr: 1e9 }));
   trM.forEach((u, j) => { const c = Math.min(NCOL - 1, Math.floor(j * NCOL / trM.length)); u.c = c; u.m = col[c].who.length; col[c].who.push(u); });
@@ -627,7 +629,7 @@ function tranDia(F, FL, tAlarm, tLand, tRout, tWin, seed, st0, n) {
     let t = u.L0.tEnd, done = false;
     for (let r = 0; r < NROW && !done; r++) { const v = slotOf.get(u.c + ',' + r); if (!v) break; const S = slotAB(F, u.c, r), q = fl(F, S.a + (u.m - (cnt - 1) / 2) * 1.4, S.b + 1.9 + (u.m % 2) * 0.5), vq = fl(F, S.a, S.b);
       st.push(['go', q.x, q.z, 'chay']); const yw = Math.atan2(vq.x - q.x, vq.z - q.z), tE = Math.min(v.tHit < 1e8 ? v.tHit + 0.6 : tRout + 1, dead ? tDie : 1e9);
-      danhLuan(st, DANH, Math.max(t, 0), tE, yw, u.id + r); t = tE; if (dead && t >= tDie - 0.01) done = 'chet'; else if (!(v.tHit < 1e8)) done = true; }
+      danhLuan(st, u.kind === 'linh-tran-giao' ? DANH_GIAO : DANH, Math.max(t, 0), tE, yw, u.id + r); t = tE; if (dead && t >= tDie - 0.01) done = 'chet'; else if (!(v.tHit < 1e8)) done = true; }
     if (done === 'chet') st.push(['die', 'nga']);
     else { const ag = clamp(locF(F, u.s0.x, u.s0.z).a, -GA, GA), ia = (((u.id * 7) % 48) - 23.5) * 4, ib = [-46, -22, 2, 26][u.id % 4] + (rnd(u.id, seed + 1) - 0.5) * 2; st.push(['to', tWin, 'dung'], ...quaCong(F, ag, true, 'di', false), ...trongDon(F, ag, F.d / 2 - 7, ia, ib, 'di'), ['to', 1e6, 'dung']); }
     TR.push({ kind: u.kind, L: lich(u.p0.x, u.p0.z, u.yb, 0, st), i: u.id, F, cờ: u.i === 0 && u.f.k % 3 === 0 });
@@ -652,7 +654,7 @@ function ngoaiDon(p, k, dc) { for (const F of [FHT, FCD]) { const { a, b } = loc
 const duongBo = (sA, sB, lat, off, k, dc) => { const n = Math.max(2, Math.ceil(Math.abs(sB - sA) / 40)), P = []; for (let i = 0; i <= n; i++) { const s = lerp(sA, sB, i / n); P.push(ngoaiDon(rv(s, lat * (boC(s, lat) + off)), k, dc)); } return P; };
 const diTheo = (P, t0, clip, horse = false) => lich(P[0].x, P[0].z, 0, t0, P.slice(1).map((q) => ['go', q.x, q.z, clip]), horse);
 // bộ binh Trần hành quân (C03 lui về Nam, C07 tiến lên Bắc, C11 về Thăng Long) — men bờ Tây; đội hình giãn: 5 hàng dọc cách 3,6 m, hàng ngang cách 4,2 m
-const cot = (sA, sB, t0, n, off, clip, wpnEvery, cols = 5, dc = 3.6, dr = 4.2) => Array.from({ length: n }, (_, i) => { const r = Math.floor(i / cols), c = i % cols, sg = Math.sign(sB - sA); return { kind: c === cols - 1 ? 'linh-ban-cung' : 'linh-tran-giao', co: i % wpnEvery === 1, L: diTheo(duongBo(sA - sg * r * dr, sB - sg * r * dr, 1, off + c * dc, cols - 1 - c, dc), t0, clip), i }; });
+const cot = (sA, sB, t0, n, off, clip, wpnEvery, cols = 5, dc = 3.6, dr = 4.2) => Array.from({ length: n }, (_, i) => { const r = Math.floor(i / cols), c = i % cols, sg = Math.sign(sB - sA); return { kind: r % 4 === 3 ? 'linh-ban-cung' : r % 4 === 0 ? 'linh-tran-giao' : 'linh-tran-guom', co: i % wpnEvery === 1 && r % 4 !== 3, L: diTheo(duongBo(sA - sg * r * dr, sB - sg * r * dr, 1, off + c * dc, cols - 1 - c, dc), t0, clip), i }; });
 // kỵ binh Trần đi đầu đoàn quân (ngựa yếm đỏ)
 const kyDau = (sA, sB, t0, n, off, cols = 3, dc = 6, dr = 7) => Array.from({ length: n }, (_, i) => { const r = Math.floor(i / cols), c = i % cols, sg = Math.sign(sB - sA); return { i, co: i === 1, L: diTheo(duongBo(sA + sg * (14 + 4 * dr) - sg * r * dr, sB + sg * (14 + 4 * dr) - sg * r * dr, 1, off + 1.8 + c * dc, cols - 1 - c, dc * 0.7), t0, 'kieu', true) }; });
 const MARCH_C03 = cot(S_CD - 200, S_CD + 400, 118, 60, 12, 'di', 15);
@@ -678,7 +680,7 @@ function updateLand(t) {
     nvPut('tran-quang-khai', 'dung', t, 0.6, QK.position, QK.rotation.y, EXAG, null);
     for (let k = 0; k < 6; k++) { const a = k * 1.05, p = V3(CP.x + Math.sin(a) * 9, 0, CP.z + Math.cos(a) * 9); p.y = hG(p.x, p.z); nvPut(k % 2 ? 'linh-tran-giao' : 'linh-ban-cung', 'dung', t, k * 0.2, p, a + Math.PI, EXAG, null, 0, k); }
     // sứ giả lên thuyền (C04-S05)
-    for (let k = 0; k < 8; k++) { const s = CPs - 40 + k * 4, a = rv(s, CPB + 60), b = rv(s, CPB - 4); const L = lich(a.x, a.z, 0, 232 + k * 1.2, [['go', b.x, b.z, 'di']]); veLich(L, t, 'linh-tran-giao', k); }
+    for (let k = 0; k < 8; k++) { const s = CPs - 40 + k * 4, a = rv(s, CPB + 60), b = rv(s, CPB - 4); const L = lich(a.x, a.z, 0, 232 + k * 1.2, [['go', b.x, b.z, 'di']]); veLich(L, t, k % 2 ? 'linh-tran-guom' : 'linh-tran-giao', k); }
   }
   cpLamp.intensity = c4 ? 30 : 0;
   // Trần Nhật Duật / Trần Quang Khải đứng chỉ huy trên soái thuyền
