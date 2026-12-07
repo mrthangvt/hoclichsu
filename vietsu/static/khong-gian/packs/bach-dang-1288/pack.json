@@ -12,7 +12,7 @@
  "script": "rieng.js",
  "coords": {
   "system": "blender",
-  "note": "Sa bàn tròn: tâm 20,9651 B, 106,7640 Đ, bán kính 4180 m; độ cao phóng đại 1,6 lần (terrain/meta.json)"
+  "note": "Sa bàn tròn: tâm 20,9381 B, 106,7707 Đ (bãi cọc), bán kính 6400 m; độ cao phóng đại 1,6 lần (terrain/meta.json). V2.1: toạ độ = khung sa bàn 938 trừ (700, 2990)."
  },
  "ui": {
   "layers": [
@@ -224,6 +224,18 @@
    "image": "units/linh-tran-guom.jpg",
    "side": 0,
    "note": "lính Trần cầm gươm, khiên mộc"
+  },
+  "vua-tran": {
+   "file": "units/vua-tran.nvz",
+   "image": "units/vua-tran.jpg",
+   "side": 0,
+   "note": "Vua Trần Nhân Tông (kho chung TranNhanTong)"
+  },
+  "dan-binh": {
+   "file": "units/dan-binh.nvz",
+   "image": "units/dan-binh.jpg",
+   "side": 0,
+   "note": "dân, thợ (mẫu sa bàn Bạch Đằng 938)"
   }
  },
  "terrain": {

@@ -19,6 +19,9 @@ function angLerp(a, b, t) { let d = ((b - a + Math.PI * 3) % (Math.PI * 2)) - Ma
 function rnd(i, k = 0) { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); }
 
 //@@ s3
+// V2.1 (anh Thắng: mở rộng sa bàn, bãi cọc vào giữa): địa hình dựng lại, tâm sa bàn dời tới giữa bãi cọc. Toạ độ mới = toạ độ sa bàn 938 − (OX, OZ);
+// các mốc viết theo toạ độ cũ đi qua OV()/− OX, − OZ để giữ đúng chỗ.
+const OX = 700, OZ = 2990, OV = (x, y, z) => new THREE.Vector3(x - OX, y, z - OZ);
 const STAKE_TOP = -1.0;              // đỉnh cọc (m, so với mực nước trung bình) — giả định
 const LOW = -2.6, HIGH = 2.2;        // triều rút / triều lên (mô phỏng khái niệm, không phải số đo năm 1288)
 // "thời gian thế giới": diễn biến trên sa bàn chạy theo một trục riêng (13 chặng, giữ từ bản dựng V1 + chặng 12 chuẩn bị cọc);
@@ -83,12 +86,13 @@ const tmpQ = new THREE.Quaternion(), tmpE = new THREE.Euler(), tmpM = new THREE.
 const CH = INST.song, CHS = [0];
 for (let i = 1; i < CH.length; i++) CHS.push(CHS[i - 1] + Math.hypot(CH[i][0] - CH[i - 1][0], CH[i][1] - CH[i - 1][1]));
 const CHW = INST.song_w.slice();
+const CHTG = CH.map((_, i) => { let x = 0, z = 0; for (let j = Math.max(1, i - 3); j <= Math.min(CH.length - 1, i + 4); j++) { const a = CH[j - 1], b = CH[j], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; x += (b[0] - a[0]) / l; z += (b[1] - a[1]) / l; } const l = Math.hypot(x, z) || 1; return [x / l, z / l]; });
 function rv(s, off) {
   s = Math.min(Math.max(s, 0), CHS[CHS.length - 1] - 0.01);
   let lo = 0, hi = CHS.length - 1; while (hi - lo > 1) { const m = (lo + hi) >> 1; if (CHS[m] <= s) lo = m; else hi = m; }
   const f = (s - CHS[lo]) / (CHS[hi] - CHS[lo]);
   const x = CH[lo][0] + (CH[hi][0] - CH[lo][0]) * f, z = CH[lo][1] + (CH[hi][1] - CH[lo][1]) * f;
-  let dx = CH[hi][0] - CH[lo][0], dz = CH[hi][1] - CH[lo][1]; const L = Math.hypot(dx, dz); dx /= L; dz /= L;
+  let dx = CHTG[lo][0] * (1 - f) + CHTG[hi][0] * f, dz = CHTG[lo][1] * (1 - f) + CHTG[hi][1] * f; const L = Math.hypot(dx, dz) || 1; dx /= L; dz /= L;   // V2.1: hướng nội suy mượt (trước: đổi hướng đột ngột ở mỗi đỉnh → thuyền giật)
   return { x: x - dz * off, z: z + dx * off, dx, dz, w: CHW[lo] * (1 - f) + CHW[hi] * f };
 }
 const S_END = CHS[CHS.length - 1];
@@ -103,13 +107,13 @@ const yawTo = (a, b) => Math.atan2(b.x - a.x, b.z - a.z);
 const CR = INST.creeks;                       // lạch nhánh (OSM): gia, chanh, thai, uong, lieu — điểm 0 ở chỗ nhập dòng chính
 function polyPt(P, d) { let a = 0; for (let i = 1; i < P.length; i++) { const L = Math.hypot(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]); if (a + L >= d) { const f = (d - a) / L; return { x: lerp(P[i - 1][0], P[i][0], f), z: lerp(P[i - 1][1], P[i][1], f), yaw: Math.atan2(P[i][0] - P[i - 1][0], P[i][1] - P[i - 1][1]) }; } a += L; } const n = P.length - 1; return { x: P[n][0], z: P[n][1], yaw: Math.atan2(P[n][0] - P[n - 1][0], P[n][1] - P[n - 1][1]) }; }
 // mốc dọc sông: bãi cọc (giả định, z 2 760 – 3 220), ngã ba sông Giá (bờ Tây), sông Chanh (bờ Đông), cửa sông
-const S_STK0 = sAtZ(2760), S_STK1 = sAtZ(3220), S_GIA = sNear(686.5, 2594.6), S_CHANH = sNear(699.5, 3224.2), S_MOUTH = S_END - 60;
+const S_STK0 = sAtZ(2760 - OZ), S_STK1 = sAtZ(3220 - OZ), S_GIA = sNear(686.5 - OX, 2594.6 - OZ), S_CHANH = sNear(699.5 - OX, 3224.2 - OZ), S_MOUTH = S_END - 60;
 // sở chỉ huy Hưng Đạo Vương (giả định, minh họa): gò đất bờ Tây nhìn xuống bãi cọc; hố khai quật mô phỏng ở bờ Đông (phía Yên Giang, Quảng Yên)
-const CP = new THREE.Vector3(-640, 0, 2930); CP.y = hAt(CP.x, CP.z);
-const PIT = new THREE.Vector3(1600, 0, 2800); PIT.y = hAt(PIT.x, PIT.z);
-const KHO = new THREE.Vector3(-1560, 0, -170); KHO.y = hAt(KHO.x, KHO.z);        // làng, kho lương (C03)
+const CP = OV(-640, 0, 2930); CP.y = hAt(CP.x, CP.z);
+const PIT = OV(1600, 0, 2800); PIT.y = hAt(PIT.x, PIT.z);
+const KHO = OV(-1560, 0, -170); KHO.y = hAt(KHO.x, KHO.z);        // làng, kho lương (C03)
 const KEEP_CLEAR = [[CP.x, CP.z, 70], [PIT.x, PIT.z, 60], [KHO.x, KHO.z, 45]];
-const MARCH0 = [[-2514, -133], [-2350, -142], [-2187, -133], [-2024, -107], [-1869, -56], [-1714, -116], [-1551, -116], [-1422, -219], [-1259, -262], [-1096, -296], [-932, -296], [-795, -391], [-668, -440]];   // đường đất bờ Tây (A* trên bản đồ cao độ, sa bàn 938)
+const MARCH0 = [[-2514, -133], [-2350, -142], [-2187, -133], [-2024, -107], [-1869, -56], [-1714, -116], [-1551, -116], [-1422, -219], [-1259, -262], [-1096, -296], [-932, -296], [-795, -391], [-780, -300], [-720, -180]].map(([x, z]) => [x - OX, z - OZ]);   // đường đất bờ Tây (A* trên bản đồ cao độ, sa bàn 938)
 function clearOf(p) { for (const [x, z, r] of KEEP_CLEAR) if (Math.hypot(p[0] - x, p[1] - z) < r) return false; for (let i = 1; i < MARCH0.length; i++) { const [ax, az] = MARCH0[i - 1], [bx, bz] = MARCH0[i]; const dx = bx - ax, dz = bz - az, L2 = dx * dx + dz * dz, u = clamp(((p[0] - ax) * dx + (p[1] - az) * dz) / L2, 0, 1); if (Math.hypot(p[0] - ax - dx * u, p[1] - az - dz * u) < 26) return false; } return true; }
 const LAYER = { cay: [], nha: [], coc: [], nv: [], co: [] };
 LAYER.nha.push(scatter(INST.hut.filter(clearOf), hutGeo, 1, -0.1, [0.1, 0.02, 0.12]));
@@ -119,7 +123,7 @@ const STAKES = [];
 {
   const step = 5.7;
   for (let z = 2740, r = 0; z <= 3240; z += step * 0.87, r++) for (let x = -300 + (r % 2) * step * 0.5; x <= 1700; x += step) {
-    const jx = x + (rnd(x * 0.37 + z, 90) - 0.5) * step * 0.7, jz = z + (rnd(x + z * 0.53, 91) - 0.5) * step * 0.7;
+    const jx = x + (rnd(x * 0.37 + z, 90) - 0.5) * step * 0.7 - OX, jz = z + (rnd(x + z * 0.53, 91) - 0.5) * step * 0.7 - OZ;
     if (!isWater(jx, jz)) continue; const b = hAt(jx, jz); if (b > -1.7) continue;
     const tilt = 0.3 + rnd(jx, jz) * 0.16, a = Math.atan2(-0.367, -0.93) + (rnd(jz, jx) - 0.5) * 0.35;
     const top = STAKE_TOP + (rnd(jx + 3, 92) - 0.5) * 0.5, L = (top - b) / Math.cos(tilt);
@@ -155,7 +159,7 @@ const TOKENS = [];
   cpLamp.position.set(0.8, 1.9, 0.6); g.add(cpLamp);
   const tok = (x, z, col) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.08, 10), new THREE.MeshStandardMaterial({ color: col, roughness: 0.5 })); m.position.set((x / (2 * HALF)) * 2.2, 0.71, (z / (2 * HALF)) * 2.2); g.add(m); TOKENS.push(m); return m; };
   for (let k = 0; k < 5; k++) { const p = rv(S_STK0 - 1800 - k * 160, ((k % 2) - 0.5) * 300); tok(p.x, p.z, 0x2a55b0); }
-  for (const [x, z] of [[-480, 2200], [-900, 1900], [1500, 3400], [2000, 3470], [700, 3900]]) tok(x, z, 0xc8281e);
+  for (const [x, z] of [[-480, 2200], [-900, 1900], [1500, 3400], [2000, 3470], [700, 3900]]) tok(x - OX, z - OZ, 0xc8281e);
   g.position.copy(CP); g.scale.setScalar(1.6); scene.add(g); tableTop.set(CP.x, CP.y + 0.67 * 1.6, CP.z);
 }
 // hố khai quật mô phỏng (C07, C12): hố đất, vài cọc lộ trên đáy hố, thước gỗ không số; bên cạnh một cọc dựng lại để đặc tả (bản sao số)
@@ -222,6 +226,7 @@ async function loadModel(name) {
 // (≈275 MB trên CPU + bản sao trên GPU, cộng bộ đệm nvz giữ sống ≈150 MB) → điện thoại hết bộ nhớ, trang bị tắt rồi mở lại từ đầu.
 // Nay: chỉ giải nén một động tác khi lần đầu cần tới; dựng hình từng khung lúc cần; tải lên GPU xong thì bỏ bản trên CPU.
 const nvCopy = (Z, ref, T) => ref ? Z.arr(ref, T).slice() : null;
+const NV_REMAP = { 'linh-ban-cung': { ban: [20, 31] } };
 const nvFree = (a) => a.onUpload(function () { this.array = null; });
 async function nvLoad(kind, cap) {
   const Z = await nvzRead('nhanvat/' + kind + '.nvz'), H = Z.H, q = H.q || 1;
@@ -243,16 +248,20 @@ async function nvLoad(kind, cap) {
       g.setAttribute('position', pa); g.setAttribute('normal', na);
       g.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 3); return g;
     };
-    const frames = new Proxy(built, { get: (o, k) => { if (typeof k === 'string' && k.length && k.charCodeAt(0) <= 57 && k.charCodeAt(0) >= 48) { const f = +k; return o[f] || (o[f] = make(f)); } return o[k]; } });
-    clips[name] = { fps: c.fps, once: !!c.once, frames, mg: nvCopy(Z, c.mg, Float32Array), mt: nvCopy(Z, c.mt, Float32Array), ims: [], hip: c.hip };
+    // V2.1 (anh Thắng: lính bắn cung bị gập người): động tác 'ban' gốc ngồi khom → chỉ dùng các khung đứng thẳng (20..31), chạy đi chạy lại
+    const RM = (NV_REMAP[kind] || {})[name], M = RM ? (() => { const a = []; for (let i = RM[0]; i <= RM[1]; i++) a.push(i); for (let i = RM[1] - 1; i > RM[0]; i--) a.push(i); return a; })() : null;
+    const remapA = (A) => { if (!A || !M) return A; const B = new Float32Array(M.length * 9); M.forEach((f, i) => B.set(A.subarray(f * 9, f * 9 + 9), i * 9)); return B; };
+    const tgt = M ? new Array(M.length) : built, mk = M ? (f) => built[M[f]] || (built[M[f]] = make(M[f])) : make;
+    const frames = new Proxy(tgt, { get: (o, k) => { if (typeof k === 'string' && k.length && k.charCodeAt(0) <= 57 && k.charCodeAt(0) >= 48) { const f = +k; return o[f] || (o[f] = mk(f)); } return o[k]; } });
+    clips[name] = { fps: c.fps, once: !!c.once, frames, mg: remapA(nvCopy(Z, c.mg, Float32Array)), mt: remapA(nvCopy(Z, c.mt, Float32Array)), ims: [], hip: c.hip };
   }
   const matM = new THREE.MeshLambertMaterial({ map, side: THREE.BackSide, emissiveMap: map, emissive: new THREE.Color(0.22, 0.22, 0.22) }); clipList.push(matM);
   matM.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <defaultnormal_vertex>', THREE.ShaderChunk.defaultnormal_vertex.replace(/transformedNormal = - transformedNormal;/g, '')); };
   NVK[kind] = { clips, mat, matM, cap, seat: H.seat || null, toc: H.toc || {} };
 }
 const NV_KINDS = [['linh-nguyen-giao', 700], ['linh-nguyen-giao2', 700], ['linh-nguyen-no', 500], ['thuy-binh-nguyen', 300], ['vo-quan-nguyen', 12], ['ky-binh-nguyen', 60],
-  ['ngua-nguyen', 60], ['ngua-tran', 30], ['linh-tran-giao', 700], ['linh-tran-guom', 900], ['linh-ban-cung', 600], ['linh-cheo-thuyen', 800], ['tran-quoc-tuan', 4], ['tran-quang-khai', 4]];
-const NV_FIRST = { 'linh-cheo-thuyen': 20, 'ky-binh-nguyen': 70, 'ngua-nguyen': 70, 'linh-nguyen-giao': 120, 'linh-tran-giao': 130, 'linh-tran-guom': 130, 'linh-ban-cung': 130, 'linh-nguyen-giao2': 150, 'linh-nguyen-no': 150, 'tran-quoc-tuan': 190, 'tran-quang-khai': 190, 'thuy-binh-nguyen': 255, 'vo-quan-nguyen': 255, 'ngua-tran': 380 };
+  ['ngua-nguyen', 60], ['ngua-tran', 30], ['linh-tran-giao', 700], ['linh-tran-guom', 900], ['linh-ban-cung', 600], ['linh-cheo-thuyen', 800], ['tran-quoc-tuan', 4], ['tran-quang-khai', 4], ['vua-tran', 4], ['dan-binh', 140]];
+const NV_FIRST = { 'linh-cheo-thuyen': 20, 'ky-binh-nguyen': 70, 'ngua-nguyen': 70, 'linh-nguyen-giao': 120, 'linh-tran-giao': 130, 'linh-tran-guom': 130, 'linh-ban-cung': 130, 'linh-nguyen-giao2': 150, 'linh-nguyen-no': 150, 'tran-quoc-tuan': 190, 'tran-quang-khai': 190, 'vua-tran': 190, 'dan-binh': 160, 'thuy-binh-nguyen': 255, 'vo-quan-nguyen': 255, 'ngua-tran': 380 };
 const NV_CAP = Object.fromEntries(NV_KINDS), NV_DANG = {};
 function nvNeed(kind) {
   if (NVK[kind] || NV_DANG[kind] || !(kind in NV_CAP)) return NV_DANG[kind];
@@ -363,6 +372,7 @@ const { mergeGeometries } = await import('@@ENGINE@@vendor/three/addons/utils/Bu
 function goSam(m, k) {
   m.onBeforeCompile = (sh) => { sh.uniforms.uSam = { value: k }; sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uSam;').replace('#include <map_fragment>', '#include <map_fragment>\n{ float l = dot(diffuseColor.rgb, vec3(0.3, 0.59, 0.11)); diffuseColor.rgb = mix(diffuseColor.rgb, vec3(l) * vec3(1.0, 0.8, 0.62), uSam) * (1.0 - 0.38 * uSam); }'); };
 }
+const _chC = new THREE.Color(), _chD = new THREE.Color(0.13, 0.11, 0.1);   // V2.1: thuyền cháy sạm đen dần
 async function thuyenTai(file, cap, sc, sam, bo = /^mai_cheo/, them = null) {
   const g = await glbLoad(PU(file)); const root = g.scene; root.updateMatrixWorld(true);
   const by = new Map(), seats = [], box = {}, coc = {};
@@ -385,7 +395,7 @@ async function thuyenTai(file, cap, sc, sam, bo = /^mai_cheo/, them = null) {
   for (const s_ of seats) s_.coc = coc['cheo_' + (s_.trai ? 'trai' : 'phai') + '_' + String(s_.k).padStart(2, '0')] || null;
   seats.sort((a, b) => b.z - a.z);
   let L0 = 1e9, L1 = -1e9; for (const im of parts) { im.geometry.computeBoundingBox(); L0 = Math.min(L0, im.geometry.boundingBox.min.z); L1 = Math.max(L1, im.geometry.boundingBox.max.z); }
-  return { parts, seats, box, s: sc, len: (L1 - L0) * sc, n: 0, cap, put(M) { if (this.n >= this.cap) return; for (const im of this.parts) im.setMatrixAt(this.n, M); this.n++; }, begin() { this.n = 0; }, end() { for (const im of this.parts) { im.count = this.n; im.instanceMatrix.needsUpdate = true; } } };
+  return { parts, seats, box, s: sc, len: (L1 - L0) * sc, n: 0, cap, put(M, ch = 0) { if (this.n >= this.cap) return; _chC.setRGB(1, 1, 1).lerp(_chD, ch); for (const im of this.parts) { im.setMatrixAt(this.n, M); im.setColorAt(this.n, _chC); } this.n++; }, begin() { this.n = 0; }, end() { for (const im of this.parts) { im.count = this.n; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true; } } };
 }
 const OAR_N = 1800, oarMat = new THREE.MeshLambertMaterial({ color: 0x5a4330 }); clipList.push(oarMat);
 const oarCan = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.045, 1, 5).translate(0, 0.5, 0), oarMat, OAR_N), oarBan = new THREE.InstancedMesh(new THREE.BoxGeometry(0.05, 0.95, 0.3).translate(0, -0.42, 0), oarMat, OAR_N);
@@ -417,7 +427,8 @@ function veThuyen(B, x, z, yaw, t, j, o = {}) {
   const level = tideNow, sk = o.sink || 0, S = B.s;
   const y = (o.y !== undefined ? o.y : level + Math.sin(t * 1.3 + j) * 0.05) - sk * 3.4, roll = (o.roll || 0) + (o.y !== undefined ? 0 : Math.sin(t * 1.1 + j) * 0.02) + sk * 0.25 * (j % 2 ? 1 : -1), pitch = (o.pitch || 0) + sk * 0.12;
   tmpE.set(pitch, yaw, roll, 'YXZ'); _bq.setFromEuler(tmpE); _bv.set(x, y, z); _bs.setScalar(S);
-  const M = tmpM.compose(_bv, _bq, _bs).clone(); B.put(M);
+  const M = tmpM.compose(_bv, _bq, _bs).clone(); B.put(M, o.char || 0);
+  if (o.hang && B === TT2) for (let i = 0; i < 10; i++) cpPutM('bao', M, (i % 2 ? 0.42 : -0.42), 1.3 + (i % 4 > 1 ? 0.3 : 0), -5 + Math.floor(i / 2) * 2.4, 1, 1, 1, Math.PI / 2);
   if (sk > 0.85) return M;
   if (!o.khongCo) boatFlag(M, o.nguyen, B === TNG ? 13 : B === TT4 ? 5.5 : 3.6, B === TNG ? -11 : B === TT4 ? -14 : -9.5);
   if (o.crew && !o.nguyen && B === TT2) {
@@ -483,8 +494,8 @@ try {
   cayRai(CAY_TR, INST.tree.filter(clearOf), 1.05);
   cayRai(CAY_TR, GR.filter((p, i) => i % 4 !== 0), 0.72);
   cayRai(CAY_DUA, GR.filter((p, i) => i % 4 === 0), 0.95);
+  cayRai(CAY_TR, INST.mangrove.filter((p, i) => i % 9 === 0 && clearOf(p)), 0.5);   // V2.1: bỏ cây không tán (đước que), thay bằng ít cây tán Blender nhỏ ven bờ
 } catch (e) { console.warn('cây', e); }
-LAYER.cay.push(scatter(INST.mangrove.filter(clearOf), mangroveGeo, 0.85, -0.25, [0.3, 0.05, 0.16]));
 const _boC = new Map(), boC = (s, lat) => { const s8 = Math.round(s / 8) * 8, k = s8 * 10 + lat; if (!_boC.has(k)) _boC.set(k, bo(s8, lat)); return _boC.get(k); };
 {
   const cv = document.createElement('canvas'); cv.width = 128; cv.height = 128; const c = cv.getContext('2d');
@@ -599,6 +610,7 @@ function updateRiver(t, level) {
   // C01: một thuyền chiến nhỏ ngược dòng buổi sớm; C03: thuyền Trần chở lương xuôi sông; C12: thuyền neo bên bờ Tây, không cờ
   if (inC(0, t) && uC(0, t) > 0.45) { const s = 7950 - (t - CT(0, 0.45)) * 4, p = rv(s, 120); put(40, p.x, p.z, yawS(p, -1), TT2, { crew: 8 }); }
   if (inC(2, t) && uC(2, t) > 0.55) for (let j = 0; j < 4; j++) { const s = 4800 + (t - CT(2, 0.55)) * 5 + j * 70, p = rv(s, 140 - (j % 2) * 110); put(40 + j, p.x, p.z, yawS(p, 1), TT2, { crew: 8 }); }
+  thuyenLuong(t, put);
   if (inC(11, t) || inC(12, t)) for (let j = 0; j < 3; j++) { const s = 6880 + j * 55, p = rv(s, boC(s, 1) - 26); put(40 + j, p.x, p.z, yawS(p, -1), TT2, { crew: 8, row: false, khongCo: true }); }
   // ---- đạo thủy quân Nguyên
   for (const f of NGF) {
@@ -609,14 +621,16 @@ function updateRiver(t, level) {
       const k = sstep(0, 10, st), S_ = STUCK[f.k]; y = Math.max(level + Math.sin(t * 1.3 + f.k) * 0.04, STAKE_TOP + 1.4);
       let roll = S_.roll * k, pitch = S_.pitch * k;
       const burn = BURN.has(f.k) ? sstep(CT(8, 0.55), CT(8, 0.75), t) : 0; roll += burn * 0.16 * Math.sign(S_.roll || 1); pitch += burn * 0.05;
-      Object.assign(o, { y: y - burn * 0.6, roll, pitch });
+      Object.assign(o, { y: y - burn * 0.6, roll, pitch, char: burn * 0.92 });
       if (t >= CT(9, 0.45) && !BURN.has(f.k)) o.nguyen = false;     // C10: thuyền bị thu, cắm cờ Trần
     }
-    const u8 = inC(8, t) ? uC(8, t) : -1, u7 = inC(7, t) ? uC(7, t) : -1;
-    const fight = (u7 > 0.38 && u7 < 0.6 && f.r === 0) || (u8 > 0.3 && u8 < 0.7);
+    const u8 = inC(8, t) ? uC(8, t) : -1, u7 = inC(7, t) ? uC(7, t) : -1, u9 = inC(9, t) ? uC(9, t) : -1;
+    const fight = (u7 > 0.38 && u7 < 0.6 && f.r <= 1) || (u8 > 0.22 && u8 < 0.85) || (u9 >= 0 && u9 < 0.3 && !BURN.has(f.k));   // V2.1: quân Nguyên trên thuyền bắn trả cả khi mắc cọc
     let dich = null;
     if (fight) { const tg = u7 >= 0 ? rv(lureS(LURE[1], t), 0) : rv(f.r < 3 ? 7960 : 7205, f.off * 0.8); dich = { x: tg.x, z: tg.z, r: 40 }; }
-    o.dung = fight ? [['linh-nguyen-no', 'ban', 1.8, 2], ['linh-nguyen-no', 'ban', -1.8, -2], ['linh-nguyen-no', 'ban', 1.5, 8], ['thuy-binh-nguyen', 'dung', 0, 6]] : [['thuy-binh-nguyen', 'dung', 0, 5], ['linh-nguyen-no', 'dung', 1.6, -2]];
+    // V2.1 (anh Thắng: trên boong phải có quân đứng, đầu, giữa, cuối trận): mỗi thuyền 7 người; khi giao chiến 4 nỏ thủ bắn trả
+    o.dung = fight ? [['linh-nguyen-no', 'ban', 1.8, 2], ['linh-nguyen-no', 'ban', -1.8, -2], ['linh-nguyen-no', 'ban', 1.5, 8], ['linh-nguyen-no', 'ban', -1.6, 7], ['linh-nguyen-giao', 'dung', 1.4, -6], ['linh-nguyen-giao2', 'dung', -1.4, -7], ['thuy-binh-nguyen', 'dung', 0, 5]]
+      : [['thuy-binh-nguyen', 'dung', 0, 5], ['linh-nguyen-no', 'dung', 1.6, -2], ['linh-nguyen-giao', 'dung', -1.6, -2], ['linh-nguyen-giao2', 'dung', 1.5, 8], ['linh-nguyen-giao', 'dung', -1.5, 9], ['linh-nguyen-no', 'dung', 1.3, -7], ['thuy-binh-nguyen', 'dung', -1.2, -8]];
     o.dich = dich; if (p.mv) o.row = true;
     veThuyen(TNG, c.x, c.z, yaw, t, 60 + f.k, o);
     if ((f.k === K_OMN || f.k === K_PTI) && (inC(7, t) || inC(8, t)) && t < CT(8, 0.8)) deckPut(TNG, yaw, [[f.k === K_OMN ? OMN : PTI, 'vo-quan-nguyen', 0, -5.5, 'dung', 1.04]], t);
@@ -628,7 +642,7 @@ function updateRiver(t, level) {
     const u = uC(3, t);
     for (const v of VD) {
       const s = v.s0 - 260 * ease(sstep(0.05, 0.5, u)), p = rv(s, v.off), sk = sstep(v.sinkT, v.sinkT + 14, t);
-      veThuyen(TNG, p.x, p.z, yawS(p, -1), t, 90 + v.k, { nguyen: true, sink: sk, dung: [['thuy-binh-nguyen', 'dung', 0, 5]] });
+      veThuyen(TNG, p.x, p.z, yawS(p, -1), t, 90 + v.k, { nguyen: true, sink: sk, dung: [['thuy-binh-nguyen', 'dung', 0, 5], ['linh-nguyen-giao', 'dung', 1.5, -3], ['linh-nguyen-no', 'dung', -1.5, 2], ['linh-nguyen-giao2', 'dung', 1.4, 8]] });
       Object.assign(VDPOS[v.k], { x: p.x, y: level, z: p.z, vis: true }); if (sk < 0.5) NGS.push({ x: p.x, z: p.z });
     }
     if (u > 0.28) for (let j = 0; j < 10; j++) {
@@ -665,7 +679,7 @@ function updateRiver(t, level) {
       if (u8 >= 0 && u8 < 0.3) continue;
       const w = u8 >= 0 ? ease(sstep(CT(8, 0.3), CT(8, 0.58), t)) : 1, a = rv(8600, off), b = rv(8180, off), x = lerp(a.x, b.x, w), z = lerp(a.z, b.z, w);
       if (inC(9, t) && j === 30) continue;                         // C10: thuyền 30 chở tướng Nguyên bị bắt (bên dưới)
-      put(j, x, z, Math.atan2(b.x - a.x, b.z - a.z), TT4, { crew: 10, row: w < 1, dung: BOONG(ban && w >= 1 ? 'ban' : 'dung', true), dich: ban ? (() => { const tg = ngGan(x, z); return tg ? { x: tg.x, z: tg.z, r: 18 } : null; })() : null, tuong: [[V, 'tran-quang-khai', 0, -6.2, ban ? 'chihuy' : 'dung']] });
+      put(j, x, z, Math.atan2(b.x - a.x, b.z - a.z), TT4, { crew: 10, row: w < 1, dung: BOONG(ban && w >= 1 ? 'ban' : 'dung', true), dich: ban ? (() => { const tg = ngGan(x, z); return tg ? { x: tg.x, z: tg.z, r: 18 } : null; })() : null, tuong: [[V, V === VUA2 ? 'vua-tran' : 'tran-quang-khai', 0, -6.2, ban ? 'chihuy' : 'dung']] });
     }
     // C10: Ô Mã Nhi, Phàn Tiếp bị giải trên thuyền lớn về bờ Tây (gần gò chỉ huy)
     if (inC(9, t)) {
@@ -719,13 +733,13 @@ const BK5 = (() => { const s = 2350, p = rv(s, boC(s, 1) + 34); return { x: p.x,
 const WORK = Array.from({ length: 14 }, (_, k) => { const s = 7380 + k * 17 + rnd(k, 61) * 8, wet = k % 3 !== 2, p = rv(s, boC(s, 1) + (wet ? -6 - rnd(k, 62) * 10 : 8 + rnd(k, 63) * 10)); return { x: p.x, z: p.z, s, wet, yaw: Math.atan2(-(p.x - rv(s, 0).x), -(p.z - rv(s, 0).z)) + Math.PI + (rnd(k, 64) - 0.5), kind: k % 2 ? 'linh-tran-guom' : 'linh-tran-giao' }; });
 { const L = []; for (let k = 0; k < 4; k++) { const s = 7420 + k * 45, p = rv(s, boC(s, 1) + 22); for (let j = 0; j < 7; j++) L.push(colored(new THREE.CylinderGeometry(0.22, 0.26, 7, 6).rotateZ(Math.PI / 2).rotateY(rnd(k, 70) * 0.3).translate(p.x + (j % 4 - 1.5) * 0.5, hG(p.x, p.z) + 0.25 + Math.floor(j / 4) * 0.45, p.z + (j % 4 - 1.5) * 0.15), 0x6b4a2e)); }
   const m = new THREE.Mesh(merge(L), new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.9 })); scene.add(m); LAYER.coc.push(m); }
-const DAN = Array.from({ length: 10 }, (_, k) => { const p = roadPt(900 + k * 21, (k % 2 ? 1 : -1) * (10 + (k % 3) * 2)); return { x: p.x, z: p.z, yaw: rnd(k, 8) * 6.28 }; });   // dân trở lại làng (đứng, trò chuyện)
+const DAN = Array.from({ length: 16 }, (_, k) => { const p = roadPt(900 + k * 13, (k % 2 ? 1 : -1) * (10 + (k % 3) * 2)); return { x: p.x, z: p.z, yaw: rnd(k, 8) * 6.28 }; });   // dân trở lại làng (đứng, trò chuyện)
 // tướng quanh bàn sa bàn: Hưng Đạo Vương ở đầu bàn, hai vua hai bên (đứng thẳng, nhìn vào bàn)
 function quanhBan(t, clipQT) {
   const sc = 1.6; place(QT, CP.x, CP.z - 2.4 * sc, 0); place(VUA1, CP.x - 2.3 * sc, CP.z + 0.9 * sc, 1.95); place(VUA2, CP.x + 2.3 * sc, CP.z + 0.9 * sc, -1.95);
   nvPut('tran-quoc-tuan', clipQT, t, 0, QT.position, QT.rotation.y, EXAG, null);
   nvPut('tran-quang-khai', 'dung', t, 0.4, VUA1.position, VUA1.rotation.y, EXAG, null, 0, 1);
-  nvPut('tran-quang-khai', 'dung', t, 0.8, VUA2.position, VUA2.rotation.y, EXAG, null, 0, 2);
+  nvPut('vua-tran', 'dung', t, 0.8, VUA2.position, VUA2.rotation.y, EXAG, null, 0, 2);   // V2.1: mẫu Vua Trần Nhân Tông dựng riêng (kho chung TranNhanTong)
 }
 function updateLand(t) {
   for (const G of [QT, THH]) G.visible = false;
@@ -734,17 +748,17 @@ function updateLand(t) {
   if (inC(1, t)) { veDoan(D02, t, 'ngua-nguyen', 'ky-binh-nguyen', 1); const p = lichAt(D02.KY[1].L, t); place(THH, p.x, p.z, p.yaw); THH.position.y += 1.5 * EXAG; }
   if (inC(2, t)) veDoan(D03, t, 'ngua-tran', 'linh-tran-giao', 2);
   if (inC(10, t)) { veDoan(D11, t, 'ngua-nguyen', 'ky-binh-nguyen', 3); veDoan(D11T, t, 'ngua-tran', 'linh-tran-giao', 4); const p = lichAt(D11.KY[1].L, t); place(THH, p.x, p.z, p.yaw); THH.position.y += 1.5 * EXAG;
-    if (uC(10, t) > 0.45) DAN.forEach((d, k) => { _hp.set(d.x, hG(d.x, d.z), d.z); nvPut('linh-cheo-thuyen', 'dung', t, k * 0.3, _hp, d.yaw, EXAG, null, 0, 500 + k); }); }
+    if (uC(10, t) > 0.45) DAN.forEach((d, k) => { _hp.set(d.x, hG(d.x, d.z), d.z); nvPut(k % 4 === 3 ? 'linh-cheo-thuyen' : 'dan-binh', 'dung', t, k * 0.3, _hp, d.yaw, EXAG, null, 0, 500 + k); }); }   // V2.1: dân làng (mẫu dân binh) đón quân trở về
   // gò chỉ huy: C02 (cuối), C08, C09 (Hưng Đạo Vương), C11 (chân dung nhóm cuối chương)
   const cpOn = (inC(1, t) && uC(1, t) > 0.55) || inC(7, t) || inC(8, t) || (inC(10, t) && uC(10, t) > 0.7) || inC(12, t);
-  if (inC(12, t)) WORK.forEach((w, k) => { _hp.set(w.x, Math.max(hG(w.x, w.z), tideNow - 0.7), w.z); nvPut(w.kind, w.wet ? 'chem' : 'dung', t, k * 0.37, _hp, w.yaw, EXAG, null, 0, 600 + k); });
+  if (inC(12, t)) WORK.forEach((w, k) => { _hp.set(w.x, Math.max(hG(w.x, w.z), tideNow - 0.7), w.z); nvPut(k % 3 === 0 ? w.kind : 'dan-binh', w.wet ? (k % 2 ? 'day' : 'keo') : 'dung', t, k * 0.37, _hp, w.yaw, EXAG, null, 0, 600 + k); });
   if (cpOn) {
     if (inC(8, t)) { place(QT, CP.x, CP.z - 2.4 * 1.6, 0); nvPut('tran-quoc-tuan', uC(8, t) > 0.3 && uC(8, t) < 0.8 ? 'chihuy' : 'dung', t, 0, QT.position, QT.rotation.y, EXAG, null); }
     else if (inC(10, t) || inC(12, t)) {           // Hưng Đạo Vương và hai vua đứng thành hàng trên gò, nhìn ra sông (không có Trần Khánh Dư: ông không ở Bạch Đằng)
       const yw = Math.PI / 2 - 0.15, ax = Math.cos(yw), az = -Math.sin(yw), b = (k) => [CP.x + 9 + ax * k * 3.2, CP.z - 4 + az * k * 3.2];
       const P0 = b(0), P1 = b(-1), P2 = b(1), P3 = b(2);
       place(QT, P0[0], P0[1], yw); place(VUA1, P1[0], P1[1], yw); place(VUA2, P2[0], P2[1], yw);
-      nvPut('tran-quoc-tuan', 'dung', t, 0, QT.position, yw, EXAG, null); for (const [G, k] of [[VUA1, 1], [VUA2, 2]]) nvPut('tran-quang-khai', 'dung', t, k * 0.3, G.position, yw, EXAG, null, 0, k);
+      nvPut('tran-quoc-tuan', 'dung', t, 0, QT.position, yw, EXAG, null); for (const [G, k] of [[VUA1, 1], [VUA2, 2]]) nvPut(k === 2 ? 'vua-tran' : 'tran-quang-khai', 'dung', t, k * 0.3, G.position, yw, EXAG, null, 0, k);
     } else quanhBan(t, inC(1, t) ? 'chiban' : (uC(7, t) > 0.15 && uC(7, t) < 0.45 ? 'chiban' : 'dung'));
     GUARD.forEach((g, k) => { _hp.set(g.x, hG(g.x, g.z), g.z); nvPut(g.kind, 'dung', t, k * 0.2, _hp, g.yaw, EXAG, k === 2 ? 'co' : null, 0, k); });
   }
@@ -767,6 +781,201 @@ function updateLand(t) {
   }
 }
 function isNight() { return false; }
+
+// ================================================================== V2.1 — CẢNH PHỤ (anh Thắng, 08/12/2026)
+// xưởng hậu cần bờ Tây: đẽo gỗ bằng rìu, vác cây, lò rèn đầu sắt bịt cọc (tiếng leng keng), dân và quân cùng đóng thuyền, thuyền chở lương;
+// sơ tán làng (quang gánh, cáng lương thực — vườn không nhà trống); hỗn chiến tốp nhỏ trên đường đất, quân Trần vừa đánh vừa rút.
+// Nhân vật dân dùng mẫu dan-binh của sa bàn Bạch Đằng 938 (rìu, búa là vật cầm tay rời). Bố cục minh họa, không phải vị trí lịch sử.
+WPGEO.bua = merge([colored(new THREE.CylinderGeometry(0.02, 0.022, 0.62, 5).translate(0, 0.18, 0), WOOD), colored(new THREE.BoxGeometry(0.2, 0.1, 0.1).translate(0, 0.48, 0), DARK)]);
+WPGEO.riu = merge([colored(new THREE.CylinderGeometry(0.022, 0.024, 0.85, 5).translate(0, 0.28, 0), WOOD), colored(new THREE.BoxGeometry(0.2, 0.15, 0.025).translate(-0.09, 0.62, 0), IRON)]);
+for (const [k, cap] of [['bua', 40], ['riu', 40]]) { const im = new THREE.InstancedMesh(WPGEO[k], wpMat, cap); im.frustumCulled = false; im.count = 0; scene.add(im); WP[k] = im; }
+const _tM = new THREE.Matrix4(), _tQ = new THREE.Quaternion(), _tS = new THREE.Vector3(), _tE = new THREE.Euler(), _tV = new THREE.Vector3();
+function nvTool(kind, clip, t, ph, pos, yaw, type) {          // vật cầm tay theo đúng hướng bàn tay (không dựng thẳng cán)
+  const K = NVK[kind], C = K && (K.clips[clip] || K.clips.dung), im = WP[type]; if (!C || !C.mg || !im || im.count >= im.instanceMatrix.count) return;
+  const f = nvFrame(C, t, ph, 0); _tE.set(0, yaw, 0, 'YXZ'); _tQ.setFromEuler(_tE); _tM.compose(pos, _tQ, _tS.setScalar(EXAG));
+  _wm2.multiplyMatrices(_tM, nvGrip(C, f, false, 0)); im.setMatrixAt(im.count++, _wm2);
+}
+function nvTay(kind, clip, t, ph, pos, yaw) {                 // vị trí bàn tay phải trong không gian
+  const K = NVK[kind], C = K && (K.clips[clip] || K.clips.dung); if (!C || !C.mg) return _tV.set(pos.x, pos.y + 1.4 * EXAG, pos.z);
+  const f = nvFrame(C, t, ph, 0), o = f * 9; _tE.set(0, yaw, 0, 'YXZ'); _tQ.setFromEuler(_tE); _tM.compose(pos, _tQ, _tS.setScalar(EXAG));
+  return _tV.set(C.mg[o + 6], C.mg[o + 7], C.mg[o + 8]).applyMatrix4(_tM);
+}
+// ---- vật dụng rời (bao lương, gióng, thúng, gỗ, ván, sườn thuyền, đầu sắt) — một lần vẽ mỗi khung
+const CPM = new THREE.MeshLambertMaterial({ vertexColors: true }); clipList.push(CPM);
+const cpIM = (geo, cap) => { const im = new THREE.InstancedMesh(geo, CPM, cap); im.frustumCulled = false; im.count = 0; scene.add(im); LAYER.nha.push(im); return im; };
+const CP_ = {
+  bao: cpIM(colored(new THREE.BoxGeometry(0.62, 0.34, 0.42), 0xc4ad80), 1400),                         // bao lương
+  thung: cpIM(colored(new THREE.CylinderGeometry(0.33, 0.24, 0.42, 9), 0x8a6a3c), 200),               // thúng quang gánh
+  gong: cpIM(colored(new THREE.CylinderGeometry(0.028, 0.028, 1, 5).rotateZ(Math.PI / 2), 0x7a5a36), 600),   // gióng, đòn gánh, đòn cáng (dài 1 m theo trục X)
+  go: cpIM(colored(new THREE.CylinderGeometry(0.2, 0.25, 1, 8).rotateZ(Math.PI / 2), 0x6b4a2e), 160),       // thân gỗ (dài 1 m theo X)
+  van: cpIM(colored(new THREE.BoxGeometry(1, 0.06, 0.28), 0x8a6a44), 400),                             // ván, mặt cáng
+  suon: cpIM(colored(new THREE.BoxGeometry(0.16, 1, 0.16), 0x6e4e30), 200),                            // sườn thuyền, cột
+  sat: cpIM(colored(new THREE.ConeGeometry(0.16, 0.6, 7), 0x2c2a28), 120),                             // đầu sắt bịt cọc
+};
+function cpBegin() { for (const k in CP_) CP_[k].count = 0; }
+function cpEnd() { for (const k in CP_) CP_[k].instanceMatrix.needsUpdate = true; }
+const _cpE = new THREE.Euler(), _cpQ = new THREE.Quaternion(), _cpP = new THREE.Vector3(), _cpS = new THREE.Vector3(), _cpM = new THREE.Matrix4();
+function cpPut(k, x, y, z, yaw, sx = 1, sy = 1, sz = 1, pitch = 0, roll = 0) {
+  const im = CP_[k]; if (im.count >= im.instanceMatrix.count) return;
+  _cpE.set(pitch, yaw, roll, 'YXZ'); _cpQ.setFromEuler(_cpE); _cpM.compose(_cpP.set(x, y, z), _cpQ, _cpS.set(sx, sy, sz)); im.setMatrixAt(im.count++, _cpM);
+}
+function cpPutM(k, M, lx, ly, lz, sx = 1, sy = 1, sz = 1, yaw = 0) {   // theo ma trận thuyền
+  const im = CP_[k]; if (im.count >= im.instanceMatrix.count) return;
+  _cpE.set(0, yaw, 0); _cpQ.setFromEuler(_cpE); _cpM.compose(_cpP.set(lx, ly, lz), _cpQ, _cpS.set(sx, sy, sz)); _cpM.premultiply(M); im.setMatrixAt(im.count++, _cpM);
+}
+// gỗ nối hai điểm (đòn gánh, đòn cáng, cây gỗ trên vai)
+const _ga = new THREE.Vector3(), _gb = new THREE.Vector3(), _gx1 = new THREE.Vector3(1, 0, 0);
+function cpLine(k, a, b, thick = 1) {
+  const im = CP_[k]; if (im.count >= im.instanceMatrix.count) return;
+  _ga.subVectors(b, a); const L = _ga.length(); if (L < 1e-3) return; _ga.divideScalar(L); _cpQ.setFromUnitVectors(_gx1, _ga);
+  _cpM.compose(_gb.addVectors(a, b).multiplyScalar(0.5), _cpQ, _cpS.set(L, thick, thick)); im.setMatrixAt(im.count++, _cpM);
+}
+// ---- cửa sổ thời gian theo shot phim (cảnh phụ gắn với lời bình); ở chế độ khám phá: theo chặng thế giới
+const shIn = (...ids) => { for (const id of ids) { const h = SH[id]; if (h && T >= h.t0 && T < h.t1) return true; } return false; };
+const shRel = (id) => T - SH[id].t0;
+// ---- khung toạ độ xưởng: gốc ở mép bờ Tây, trục al dọc sông (xuôi), trục inl vào đất liền
+const XS = 6800, XB = (() => { const c = rv(XS, 0); let b = 0; for (let o = 0; o < 2000; o += 4) { const q = rv(XS, o); if (hG(q.x, q.z) > 1.0) { b = o - 4; break; } } return { x: c.x - c.dz * b, z: c.z + c.dx * b, ax: c.dx, az: c.dz, nx: -c.dz, nz: c.dx, yaw: Math.atan2(c.dx, c.dz) }; })();
+const XP = (al, inl) => ({ x: XB.x + XB.ax * al + XB.nx * inl, z: XB.z + XB.az * al + XB.nz * inl });
+const XG = (al, inl) => { const p = XP(al, inl); return _hp.set(p.x, Math.max(hG(p.x, p.z), tideNow - 0.6), p.z); };
+const XY = (a) => XB.yaw + a;                                  // hướng theo khung xưởng (0: xuôi dòng, π/2: vào bờ... theo quy ước yaw = atan2(dx, dz))
+const yawTo2 = (ax, az, bx, bz) => Math.atan2(bx - ax, bz - az);
+const HEW = [[-34, 30], [-27, 34], [-20, 30], [-13, 34]];
+const BOATB = { al: 8, inl: 20, L: 15 };
+const FORGE_P = [34, 36];
+const PILE = [52, 22];
+const forgeG = new THREE.Group(); {
+  const base = new THREE.Mesh(new THREE.CylinderGeometry(1.1, 1.35, 1.0, 10), new THREE.MeshLambertMaterial({ color: 0x5c4f45 })); base.position.y = 0.5; forgeG.add(base);
+  const coal = new THREE.Mesh(new THREE.CylinderGeometry(0.82, 0.82, 0.14, 10), new THREE.MeshStandardMaterial({ color: 0x220a02, emissive: 0xff5a12, emissiveIntensity: 2.6 })); coal.position.y = 1.04; forgeG.add(coal);
+  const anvil = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.62, 0.45), new THREE.MeshStandardMaterial({ color: 0x2f2f30, metalness: 0.7, roughness: 0.45 })); anvil.position.set(2.2, 0.31, 0.2); forgeG.add(anvil);
+  const roof = new THREE.Mesh(colored(new THREE.CylinderGeometry(0.01, 3.6, 1.6, 4, 1).rotateY(Math.PI / 4).translate(0, 4.2, 0), 0x9b8456), new THREE.MeshLambertMaterial({ vertexColors: true })); forgeG.add(roof);
+  for (const [x, z] of [[-2.2, -2.2], [2.2, -2.2], [-2.2, 2.2], [2.2, 2.2]]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 3.5, 5), propMat); p.position.set(x, 1.75, z); forgeG.add(p); }
+  const glow = new THREE.PointLight(0xff7a2a, 30, 16, 2); glow.position.y = 1.9; forgeG.add(glow); forgeG.userData.glow = glow;
+  forgeG.scale.setScalar(EXAG * 0.85); const p = XP(FORGE_P[0], FORGE_P[1]); forgeG.position.set(p.x, hG(p.x, p.z), p.z); forgeG.rotation.y = XB.yaw; forgeG.visible = false; scene.add(forgeG); LAYER.nha.push(forgeG);
+}
+const ANVIL_W = (() => { const v = new THREE.Vector3(2.2, 0, 0.2).multiplyScalar(EXAG * 0.85).applyAxisAngle(new THREE.Vector3(0, 1, 0), XB.yaw); return { x: forgeG.position.x + v.x, z: forgeG.position.z + v.z }; })();
+// tiếng gõ đúng lúc lưỡi rìu, búa bổ xuống (khung 7 của động tác dam)
+const STRIKE2 = new Map();
+function strikeAt(id, ph, t, pos, kind) {
+  const K = NVK['dan-binh']; if (!K) return; const C = K.clips.dam, f = nvFrame(C, t, ph, 0), prev = STRIKE2.get(id); STRIKE2.set(id, f);
+  if (prev === undefined || prev === f || f !== 7 || !(playing || appMode === 'explore')) return;
+  const d = camera.position.distanceTo(pos); if (d < 220 && typeof sfxStrike === 'function') sfxStrike(kind, clamp(1 - d / 220, 0, 1));
+}
+const xuongOn = () => shIn('C03-S05', 'C07-S03', 'C07-S04', 'C07-S05') || (appMode === 'explore' && (inC(2, WT) || inC(12, WT)));
+function xuong(t) {
+  const on = xuongOn(); forgeG.visible = on; if (!on) return;
+  forgeG.userData.glow.intensity = 26 + 8 * Math.sin(t * 9) * Math.sin(t * 5.3);
+  // 1) đẽo gỗ: mỗi thân gỗ ba người bổ rìu
+  HEW.forEach(([al, inl], g) => {
+    const c = XP(al, inl), a0 = XB.yaw + Math.PI / 2 + 0.3 * (g % 2 ? 1 : -1), ca = Math.sin(a0), cz = Math.cos(a0);
+    cpPut('go', c.x, hG(c.x, c.z) + 0.3, c.z, a0 - Math.PI / 2, 5.6, 1, 1);
+    for (let k = 0; k < 3; k++) {
+      const along = (k - 1) * 1.7, sd = k === 1 ? -1 : 1, x = c.x + ca * along + cz * 1.3 * sd, z = c.z + cz * along - ca * 1.3 * sd, yaw = yawTo2(x, z, c.x + ca * along, c.z + cz * along);
+      _hp.set(x, hG(x, z), z); const ph = rnd(g * 3 + k, 61);
+      nvPut('dan-binh', 'dam', t, ph, _hp, yaw, EXAG, null, 0, 30 + g * 3 + k); nvTool('dan-binh', 'dam', t, ph, _hp, yaw, 'riu'); strikeAt('go' + g + k, ph, t, _hp, 'go');
+    }
+  });
+  // đống gỗ đã đẽo nhọn
+  for (let i = 0; i < 9; i++) { const p = XP(-46 + (i % 3) * 0.1, 26 + (i % 3) * 0.55); cpPut('go', p.x, hG(p.x, p.z) + 0.28 + Math.floor(i / 3) * 0.45, p.z + 0, XB.yaw + Math.PI / 2, 6, 1, 1); }
+  // 2) vác cây: hai người một cây, từ bãi gỗ xuống mép nước rồi quay về
+  for (let g = 0; g < 3; g++) {
+    const A = XP(-40 + g * 4, 24), B = XP(-30 + g * 9, 1.5), L = Math.hypot(B.x - A.x, B.z - A.z), v = 1.25 * EXAG, per = 2 * L / v, ph = (((t + g * per * 0.37) % per) + per) % per / per;
+    const fwd = ph < 0.5, u = fwd ? ph * 2 : 2 - ph * 2, dx = (B.x - A.x) / L, dz = (B.z - A.z) / L, yaw = Math.atan2(dx, dz) + (fwd ? 0 : Math.PI), dir = fwd ? 1 : -1, ps = [];
+    for (let k = 0; k < 2; k++) {
+      const off = (k ? -1.4 : 1.4) * dir * EXAG, x = A.x + dx * (u * L + off), z = A.z + dz * (u * L + off); _hp.set(x, Math.max(hG(x, z), tideNow - 0.7), z);
+      const clip = fwd ? 'vac' : 'di'; nvPut('dan-binh', clip, t, k * 0.5, _hp, yaw, EXAG, null, 0, 50 + g * 2 + k);
+      if (fwd) ps.push(nvTay('dan-binh', 'vac', t, k * 0.5, _hp, yaw).clone());
+    }
+    if (fwd) { const m = ps[0].clone().add(ps[1]).multiplyScalar(0.5); m.y -= 0.12 * EXAG; const d = ps[0].clone().sub(ps[1]).normalize(); cpLine('go', m.clone().addScaledVector(d, 3), m.clone().addScaledVector(d, -3), 0.8); }
+  }
+  // 3) lò rèn: ba người đập búa quanh đe (rèn đầu sắt bịt cọc), một người giữ lửa
+  for (let k = 0; k < 4; k++) {
+    const a = XB.yaw - 0.9 + k * 1.25, r = 1.35 * EXAG * 0.85; let x = ANVIL_W.x + Math.sin(a) * r, z = ANVIL_W.z + Math.cos(a) * r, yaw = a + Math.PI;
+    if (k === 3) { const p = XP(FORGE_P[0] - 2.6, FORGE_P[1] + 0.8); x = p.x; z = p.z; yaw = yawTo2(x, z, forgeG.position.x, forgeG.position.z); }
+    _hp.set(x, hG(x, z), z); const ph = k * 0.31;
+    nvPut('dan-binh', k === 3 ? 'dung' : 'dam', t, ph, _hp, yaw, EXAG, null, 0, 44 + k); if (k < 3) { nvTool('dan-binh', 'dam', t, ph, _hp, yaw, 'bua'); strikeAt('sat' + k, ph, t, _hp, 'sat'); }
+  }
+  for (let i = 0; i < 14; i++) { const p = XP(FORGE_P[0] + 4.5 + (i % 7) * 0.45, FORGE_P[1] - 1.5 + Math.floor(i / 7) * 0.6); cpPut('sat', p.x, hG(p.x, p.z) + 0.3, p.z, 0); }
+  // 4) dân và quân cùng đóng thuyền: sống thuyền, sườn, ván; thợ dân đóng đinh, lính chèo thuyền đỡ ván
+  { const { al, inl, L } = BOATB, c = XP(al, inl), y0 = hG(c.x, c.z);
+    cpPut('van', c.x, y0 + 0.35, c.z, XB.yaw + Math.PI / 2, L, 3, 1.4);       // sống thuyền
+    for (let i = 0; i < 9; i++) { const q = XP(al - L / 2 + 1 + i * (L - 2) / 8, inl), w = 1.6 * Math.sin(Math.PI * (0.12 + 0.76 * i / 8)) + 0.4;
+      for (const s of [-1, 1]) { const x = q.x + XB.ax * 0 + XB.nx * w * s * 0.5, z = q.z + XB.nz * w * s * 0.5; cpPut('suon', x, y0 + 1.0, z, XB.yaw, 1, 1.5, 1, 0, s * 0.35); } }
+    for (let j = 0; j < 3; j++) for (const s of [-1, 1]) { const q = XP(al, inl), w = 0.75 + j * 0.28; cpPut('van', q.x + XB.nx * w * s, y0 + 0.55 + j * 0.32, q.z + XB.nz * w * s, XB.yaw + Math.PI / 2, L * (0.92 - j * 0.12), 1, 1); }
+    const W2 = [[-4, 1], [1, 1], [5, -1], [-2, -1]];
+    W2.forEach(([da, s], k) => { const p = XP(al + da, inl + s * 2.1), yaw = XB.yaw + (s > 0 ? Math.PI : 0) * 1 + Math.PI / 2 * (s > 0 ? -1 : 1) * 0 ; _hp.set(p.x, hG(p.x, p.z), p.z); const yw = yawTo2(p.x, p.z, XP(al + da, inl).x, XP(al + da, inl).z);
+      nvPut('dan-binh', 'dam', t, 0.2 + k * 0.27, _hp, yw, EXAG, null, 0, 70 + k); nvTool('dan-binh', 'dam', t, 0.2 + k * 0.27, _hp, yw, 'bua'); strikeAt('th' + k, 0.2 + k * 0.27, t, _hp, 'go'); });
+    for (let k = 0; k < 3; k++) { const p = XP(al - 3 + k * 4, inl + (k % 2 ? 3.4 : -3.4)); _hp.set(p.x, hG(p.x, p.z), p.z); nvPut('linh-cheo-thuyen', 'dung', t, k * 0.4, _hp, yawTo2(p.x, p.z, c.x, c.z), EXAG, null, 0, 80 + k);
+      const h = nvTay('linh-cheo-thuyen', 'dung', t, k * 0.4, _hp, yawTo2(p.x, p.z, c.x, c.z)); cpPut('van', h.x, h.y + 0.05, h.z, XB.yaw + Math.PI / 2, 3.2, 1, 1); }
+  }
+  // 5) lương thực: đống bao trên bờ, dân vác bao từ thuyền lên
+  for (let i = 0; i < 30; i++) { const p = XP(PILE[0] + (i % 6) * 0.66, PILE[1] + Math.floor(i / 6) % 3 * 0.46); cpPut('bao', p.x, hG(p.x, p.z) + 0.17 + Math.floor(i / 18) * 0.34, p.z, XB.yaw); }
+  for (let g = 0; g < 4; g++) {
+    const A = XP(PILE[0] - 2, PILE[1] - 1), B = XP(PILE[0] - 6 + g * 3, -2), L = Math.hypot(B.x - A.x, B.z - A.z), v = 1.25 * EXAG, per = 2 * L / v, ph = (((t + g * per * 0.29) % per) + per) % per / per;
+    const up = ph < 0.5, u = up ? ph * 2 : 2 - ph * 2, x = lerp(B.x, A.x, u), z = lerp(B.z, A.z, u), yaw = up ? yawTo2(B.x, B.z, A.x, A.z) : yawTo2(A.x, A.z, B.x, B.z);
+    _hp.set(x, Math.max(hG(x, z), tideNow - 0.7), z); nvPut('dan-binh', up ? 'vac' : 'di', t, g * 0.3, _hp, yaw, EXAG, null, 0, 90 + g);
+    if (up) { const h = nvTay('dan-binh', 'vac', t, g * 0.3, _hp, yaw); cpPut('bao', h.x, h.y - 0.08, h.z, yaw + Math.PI / 2, 1.3, 1.3, 1.3); }
+  }
+}
+// thuyền chở lương của lính chèo thuyền ghé bến xưởng (gọi trong updateRiver)
+function thuyenLuong(t, put) {
+  if (!xuongOn()) return;
+  for (let j = 0; j < 4; j++) {
+    const moored = j < 2, al = moored ? PILE[0] - 8 + j * 16 : -200 + ((t * 3.2 + j * 110) % 420), p = XP(al, moored ? -11 : -55 - (j % 2) * 35);
+    put(44 + j, p.x, p.z, XB.yaw, TT2, { crew: 8, row: !moored, hang: true, khongCo: moored });
+  }
+}
+// ---- sơ tán: dân gánh lương, khiêng cáng rời làng theo đường đất về phía Tây (vườn không nhà trống)
+const evacOn = () => shIn('C04-S02') || (appMode === 'explore' && inC(3, WT));
+function soTan(t) {
+  if (!evacOn()) return;
+  const v = 1.25 * EXAG, tt = (SH["C04-S02"] ? T - SH["C04-S02"].t0 : t) + 40, N = 30, span = 150;
+  for (let k = 0; k < N; k++) {
+    const d = 1000 - ((tt * v + k * (span / N)) % span), lat = (k % 2 ? 1 : -1) * (2.2 + (k % 3) * 0.6), p = roadPt(d, lat), yaw = polyPt(MARCH0, d).yaw + Math.PI;
+    const sx = Math.sin(yaw), cz = Math.cos(yaw), y = hG(p.x, p.z), kind = k % 3;
+    if (kind === 0) {                                          // quang gánh: đòn trên vai, hai thúng lương trước sau
+      _hp.set(p.x, y, p.z); nvPut('dan-binh', 'di', t, k * 0.17, _hp, yaw, EXAG, null, 0, 120 + k);
+      const sh = new THREE.Vector3(p.x + cz * 0.18 * EXAG, y + 1.42 * EXAG, p.z - sx * 0.18 * EXAG), a = sh.clone().add(new THREE.Vector3(sx, 0, cz).multiplyScalar(0.95 * EXAG)), b = sh.clone().add(new THREE.Vector3(sx, 0, cz).multiplyScalar(-0.95 * EXAG));
+      const bob = Math.sin(t * 6.3 + k) * 0.04 * EXAG; a.y += bob; b.y -= bob; cpLine('gong', a, b, 1.2);
+      for (const e of [a, b]) { cpPut('thung', e.x, e.y - 0.78 * EXAG, e.z, yaw, EXAG * 0.9, EXAG * 0.9, EXAG * 0.9); cpPut('bao', e.x, e.y - 0.55 * EXAG, e.z, yaw, EXAG * 0.8, EXAG * 0.8, EXAG * 0.8); cpLine('gong', e, new THREE.Vector3(e.x, e.y - 0.6 * EXAG, e.z), 0.4); }
+    } else if (kind === 1) {                                   // cáng lương: hai người khiêng một cáng có bao lương
+      const ps = [];
+      for (const s of [1, -1]) { const x = p.x + sx * s * 1.15 * EXAG, z = p.z + cz * s * 1.15 * EXAG; _hp.set(x, hG(x, z), z); nvPut('dan-binh', 'di', t, k * 0.17 + (s > 0 ? 0 : 0.5), _hp, yaw, EXAG, null, 0, 140 + k * 2 + (s > 0 ? 0 : 1)); ps.push(_hp.clone()); }
+      const hy = 0.82 * EXAG, mid = ps[0].clone().add(ps[1]).multiplyScalar(0.5);
+      for (const sd of [-1, 1]) { const o = new THREE.Vector3(cz * sd * 0.32 * EXAG, hy, -sx * sd * 0.32 * EXAG); cpLine('gong', ps[0].clone().add(o).addScaledVector(new THREE.Vector3(sx, 0, cz), 0.25 * EXAG), ps[1].clone().add(o).addScaledVector(new THREE.Vector3(sx, 0, cz), -0.25 * EXAG), 1.3); }
+      cpPut('van', mid.x, mid.y + hy, mid.z, yaw + Math.PI / 2, 1.5 * EXAG, 1, 2.3 * EXAG * 0.9);
+      for (let i = 0; i < 3; i++) { const o = (i - 1) * 0.5 * EXAG; cpPut('bao', mid.x + sx * o, mid.y + hy + 0.22 * EXAG, mid.z + cz * o, yaw + Math.PI / 2, EXAG * 0.9, EXAG * 0.9, EXAG * 0.9); }
+    } else {                                                   // vác bao lương trên vai
+      _hp.set(p.x, y, p.z); nvPut('dan-binh', 'vac', t, k * 0.17, _hp, yaw, EXAG, null, 0, 160 + k);
+      const h = nvTay('dan-binh', 'vac', t, k * 0.17, _hp, yaw); cpPut('bao', h.x, h.y - 0.08, h.z, yaw + Math.PI / 2, 1.3, 1.3, 1.3);
+    }
+  }
+}
+// ---- hỗn chiến tốp nhỏ trên đường đất (C04-S01: tốp nhỏ hai bên lao vào nhau; từ 3:36 quân Trần vừa đánh vừa rút, giữ đội hình)
+const MELEE_D = 330;
+const meleeOn = () => shIn('C04-S01') || (SH['C04-S05'] && T >= SH['C04-S05'].t0 && T < lerp(SH['C04-S05'].t0, SH['C04-S05'].t1, 0.3));
+const MELEE_SPLIT = 216;                                       // 3:36 phim
+function hoanChien(t) {
+  if (!meleeOn()) return;
+  const inS1 = shIn('C04-S01'), r = inS1 ? T - SH['C04-S01'].t0 : T - SH['C04-S05'].t0 + 1.5, rs = inS1 ? MELEE_SPLIT - SH['C04-S01'].t0 : 1e9;
+  const c = polyPt(MARCH0, MELEE_D), ax = Math.sin(c.yaw), az = Math.cos(c.yaw), nx = az, nz = -ax;
+  // mặt trận: tiến dần về phía quân Trần khi họ rút (mỗi nhịp 4 giây lùi 5 m)
+  const cyc = Math.max(0, r - rs), ncyc = Math.floor(cyc / 4), fc = cyc % 4, back = r > rs ? (ncyc * 5 + (fc < 1.6 ? sstep(0, 1.6, fc) * 5 : 5)) * EXAG * 0.6 : 0, retreating = r > rs && fc < 1.6;
+  for (let g = 0; g < 5; g++) for (let k = 0; k < 3; k++) {
+    const lat = (g - 2) * 9 + (k - 1) * 2.4 + rnd(g * 3 + k, 7) * 1.2, j = g * 3 + k, gap = 1.05 * EXAG;
+    const charge = clamp(r / 4.2, 0, 1), e = ease(charge), stag = rnd(j, 9) * 3;
+    const tranA = lerp(28 + stag, gap, e) + back, ngA = -lerp(28 + stag, gap, e) + back;
+    const P = (a) => ({ x: c.x + ax * a + nx * lat, z: c.z + az * a + nz * lat });
+    const pt = P(tranA), pn = P(ngA), ytn = Math.atan2(pn.x - pt.x, pn.z - pt.z), ynt = ytn + Math.PI;
+    let ct, cn, yt = ytn;
+    if (charge < 1) { ct = 'chay'; cn = 'chay'; }
+    else if (retreating) { ct = 'chay'; cn = 'chay'; yt = ytn + Math.PI; }
+    else { ct = ['chem', 'chem2', 'dam'][j % 3]; cn = ['dam', 'chem', 'do'][(j + 1) % 3]; }
+    _hp.set(pt.x, hG(pt.x, pt.z), pt.z); nvPut(j % 2 ? 'linh-tran-giao' : 'linh-tran-guom', ct, t, rnd(j, 11), _hp, yt, EXAG, j === 4 ? 'co' : null, 0, 200 + j);
+    _hp.set(pn.x, hG(pn.x, pn.z), pn.z); nvPut(j % 2 ? 'linh-nguyen-giao' : 'linh-nguyen-giao2', cn, t, rnd(j, 12), _hp, ynt, EXAG, j === 10 ? 'co' : null, 0, 230 + j);
+  }
+}
+const MELEE_C = () => { const c = polyPt(MARCH0, MELEE_D); return { x: c.x, z: c.z, yaw: c.yaw }; };
+function canhPhu(t) { xuong(t); soTan(t); hoanChien(t); }
 //@@ s23
 function updateSmoke(t) {
   // khói: thuyền Nguyên bốc khói khi mắc cọc (C09–C10), thuyền lương chìm (C04), khói bếp mỏng trong làng (C02, C03, C11)
@@ -804,19 +1013,42 @@ function updateArrows(t) {
   arrows.instanceMatrix.needsUpdate = true;
 }
 //@@ s25
-const FIRE_N = 8;
+const FIRE_N = 900;   // V2.1: lửa cháy trên thuyền Nguyên mắc cọc + tên lửa từ hai bờ (anh Thắng: hoả công, thuyền cháy đen, khói bốc)
 //@@ s26
-function updateFire(t) { for (let i = 0; i < FIRE_N; i++) fireA[i] = 0; fireGeo.attributes.aA.needsUpdate = true; fireLight.intensity = 0; }
+function updateFire(t) {
+  const on = sstep(CT(8, 0.5), CT(8, 0.58), t) * (1 - sstep(CT(9, 0.45), CT(9, 0.75), t)), arrOn = t >= CT(8, 0.47) && t < CT(8, 0.68);
+  const BL = [...BURN]; let lx = 0, lz = 0, ln = 0;
+  for (let i = 0; i < FIRE_N; i++) {
+    fireA[i] = 0;
+    if (i < 720) {                                   // ngọn lửa trên boong, mạn, buồm các thuyền trúng tên lửa
+      if (!on) continue; const P = NGPOS[BL[i % BL.length]]; if (!P.vis) continue;
+      const k = Math.floor(i / BL.length), lz0 = (rnd(k, 71) - 0.5) * 22, lx0 = (rnd(k, 72) - 0.5) * 4.6, life = 0.7 + rnd(k, 73) * 0.9, age = ((t + rnd(k, 74) * life) % life) / life;
+      const sx = Math.sin(P.yaw), cz = Math.cos(P.yaw), sc = EXAG * 0.7;
+      firePos[i * 3] = P.x + (sx * lz0 + cz * lx0) * sc; firePos[i * 3 + 1] = P.y + (2 + rnd(k, 75) * 5 + age * 3.5) * sc; firePos[i * 3 + 2] = P.z + (cz * lz0 - sx * lx0) * sc;
+      fireA[i] = on * (1 - age) * (0.55 + 0.45 * rnd(k, 76)); fireS[i] = (7 + rnd(k, 77) * 7) * (1 - age * 0.45); fireH[i] = 0.35 + age * 0.65;
+      if ((i & 31) === 0) { lx += P.x; lz += P.z; ln++; }
+    } else if (arrOn) {                              // tên lửa: đốm lửa bay theo đường cung từ cung thủ hai bờ tới thuyền
+      const j = i - 720, b = BANK[j % 30 + (j % 2) * 30], P = NGPOS[BL[j % BL.length]]; if (!b || !P.vis) continue;
+      const tx = P.x + (rnd(j, 81) - 0.5) * 14, tz = P.z + (rnd(j, 82) - 0.5) * 14, dist = Math.hypot(tx - b.x, tz - b.z), per = 1.4 + dist / 70, u = ((t + rnd(j, 83) * per) % per) / per;
+      const y0 = hG(b.x, b.z) + 2.4, y1 = P.y + 3, arc = dist * 0.16;
+      firePos[i * 3] = lerp(b.x, tx, u); firePos[i * 3 + 1] = lerp(y0, y1, u) + Math.sin(u * Math.PI) * arc; firePos[i * 3 + 2] = lerp(b.z, tz, u);
+      fireA[i] = 1; fireS[i] = 3.2; fireH[i] = 0.15;
+    }
+  }
+  fireGeo.attributes.position.needsUpdate = fireGeo.attributes.aA.needsUpdate = fireGeo.attributes.aS.needsUpdate = fireGeo.attributes.aH.needsUpdate = true;
+  if (ln) { fireLight.position.set(lx / ln, tideNow + 14, lz / ln); fireLight.intensity = 900 * on * (0.85 + 0.15 * Math.sin(t * 7)); } else fireLight.intensity = 0;
+}
 //@@ s27
 // mốc hướng ở chân trời (chỉ hướng, không theo tỉ lệ; vị trí các di tích ngoài sa bàn là gần đúng)
+const bp2 = (deg, d) => bearingPt(deg, Math.max(d + 1800, R + 1500));   // V2.1: sa bàn rộng hơn → mốc hướng lùi ra ngoài mép
 const MARK = {
-  thanglong: { p: bearingPt(272, 12500), t: 'Kinh thành Thăng Long (hướng Tây, ~95 km)' },
-  vankiep: { p: bearingPt(293, 11000), t: 'Vạn Kiếp (hướng Tây Bắc, ~40 km)' },
-  vandon: { p: bearingPt(78, 12000), t: 'Vân Đồn – Cửa Lục (hướng Đông Bắc · ngoài sa bàn)' },
-  trangkenh: { p: bearingPt(318, 5600), t: 'Tràng Kênh (hướng gần đúng)' },
-  caoquy: { p: bearingPt(276, 7600), t: 'Bãi cọc Cao Quỳ, Hải Phòng (hướng gần đúng)' },
-  bac: { p: bearingPt(340, 15000), t: 'Hướng biên giới phía Bắc' },
-  bien: { p: bearingPt(165, 9000), t: 'Hướng ra biển' },
+  thanglong: { p: bp2(272, 12500), t: 'Kinh thành Thăng Long (hướng Tây, ~95 km)' },
+  vankiep: { p: bp2(293, 11000), t: 'Vạn Kiếp (hướng Tây Bắc, ~40 km)' },
+  vandon: { p: bp2(78, 12000), t: 'Vân Đồn – Cửa Lục (hướng Đông Bắc · ngoài sa bàn)' },
+  trangkenh: { p: bp2(318, 5600), t: 'Tràng Kênh (hướng gần đúng)' },
+  caoquy: { p: bp2(276, 7600), t: 'Bãi cọc Cao Quỳ, Hải Phòng (hướng gần đúng)' },
+  bac: { p: bp2(340, 15000), t: 'Hướng biên giới phía Bắc' },
+  bien: { p: bp2(165, 9000), t: 'Hướng ra biển' },
 };
 const markMat = new THREE.MeshStandardMaterial({ color: 0xc9a46a, emissive: 0x6b4c1c, emissiveIntensity: 0.6, roughness: 0.6 });
 function roofGeo(w, d, h, col) { return colored(new THREE.CylinderGeometry(0.01, 1, h, 4, 1).rotateY(Math.PI / 4).scale(w * 0.72, 1, d * 0.72), col); }
@@ -861,12 +1093,12 @@ const riv = (s, off, y) => { const p = rv(s, off); return V3(p.x, y, p.z); };
 const TLp = MARK.thanglong.p.clone().setY(80), my = (k, y = 120) => MARK[k].p.clone().setY(y);
 const XANH = 0x2f6ee0, DO = 0xd8352a;
 // C02: quân Nguyên tràn vào từ phía Bắc (bộ) và theo đường biển, ngược sông (thủy)
-const rNgBo = muiTen([my('bac'), V3(-7000, 160, -9000), TLp.clone().add(V3(1400, 0, 500))], XANH, 110);
+const rNgBo = muiTen([my('bac'), OV(-7000, 160, -9000), TLp.clone().add(V3(1400, 0, 500))], XANH, 110);
 const rNgThuy = muiTen([my('bien'), riv(S_END, 0, 70), riv(6000, 0, 60), riv(2500, 0, 60), riv(0, 0, 60), my('vankiep')], XANH, 60);
 // C04: thủy quân Trần (Trần Khánh Dư) chặn đánh đoàn thuyền lương ở Vân Đồn — mũi chỉ hướng, ngoài sa bàn
-const rVD = muiTen([riv(7900, 0, 80), V3(4000, 130, 4800), my('vandon')], DO, 70);
+const rVD = muiTen([riv(7900, 0, 80), OV(4000, 130, 4800), my('vandon')], DO, 70);
 // C05, C11: quân Nguyên rút — đường bộ (Thoát Hoan) về phía Bắc; đường thủy (Ô Mã Nhi) xuôi sông ra biển
-const rRutBo = muiTen([my('vankiep'), V3(-9000, 160, -8000), my('bac')], XANH, 100);
+const rRutBo = muiTen([my('vankiep'), OV(-9000, 160, -8000), my('bac')], XANH, 100);
 const rRutThuy = muiTen([my('vankiep'), riv(0, 0, 60), riv(3000, 0, 50), riv(6500, 0, 45), riv(7700, 0, 40)], XANH, 55);
 // C08: thuyền Trần ra khiêu chiến, giả thua lui về hạ lưu; thuyền Nguyên đuổi theo vào bãi cọc
 const rNhu = muiTen([riv(8250, 150, 14), riv(6300, 150, 14)], DO, 9), rNhuLui = muiTen([riv(6250, -150, 14), riv(8350, -150, 14)], DO, 9);
@@ -932,44 +1164,44 @@ const ngCam = (k, side, up, fw0, fw1, fov = 40) => (u) => { const P = NGPOS[k], 
 const CAM = {
   'C01-S01': (u) => [V3(STK_P.x + 3.2 - u * 1.4, STK_P.y + 2.7 - u * 0.3, STK_P.z + 3.6 - u * 1.6), V3(STK_P.x, STK_P.y + 2.4, STK_P.z), 34],
   'C01-S02': fly(V3(STK_P.x + 1.6, STK_P.y + 4.6, STK_P.z + 1.9), V3(STK_P.x - 90, STK_P.y + 170, STK_P.z + 260), V3(STK_P.x, STK_P.y + 3.6, STK_P.z), riv(7600, 0, 0), 36),
-  'C01-S03': fly(V3(-2600, 2300, 5600), V3(-1700, 1900, 4800), riv(7300, 0, 0), riv(6900, 0, 0), 46),
+  'C01-S03': fly(OV(-2600, 2300, 5600), OV(-1700, 1900, 4800), riv(7300, 0, 0), riv(6900, 0, 0), 46),
   'C01-S04': fly(riv(7000, 700, 140), riv(7400, 700, 110), riv(7300, 0, 0), riv(7600, 0, 0), 42),
-  'C01-S05': orbit(V3(200, 0, 800), 6800, 5600, 0.35, -0.2, 45),
+  'C01-S05': orbit(V3(0, 0, -400), 9400, 7600, 0.35, -0.2, 45),
   'C01-S06': fly(riv(8350, 0, 46), riv(8100, 0, 30), riv(7400, 0, 2), riv(7300, 0, 2), 42),
-  'C02-S01': fly(V3(-1500, 5000, 3500), V3(-5000, 15000, 12000), V3(-1000, 0, 0), V3(-6000, 0, -3000), 48),
+  'C02-S01': fly(OV(-1500, 5000, 3500), OV(-5000, 15000, 12000), OV(-1000, 0, 0), OV(-6000, 0, -3000), 48),
   'C02-S02': fly(TLM.clone().add(V3(3200, 2400, 2800)), TLM.clone().add(V3(2200, 1700, 1900)), TLM.clone().setY(150), TLM.clone().setY(60), 42),
-  'C02-S03': fly(V3(3000, 10000, 9000), V3(2000, 8000, 7000), V3(-1000, 0, 0), V3(-1500, 0, -500), 48),
+  'C02-S03': fly(OV(3000, 10000, 9000), OV(2000, 8000, 7000), OV(-1000, 0, 0), OV(-1500, 0, -500), 48),
   'C02-S04': lichCam(D02.KY[4].L, 4, 7, 30, 6, 2),
   'C02-S05': (u, t) => { const sf = lerp(8550, 3600, ease(sstep(0.3, 1, uC(1, t)))); return [riv(sf + 260, -420, 55), riv(sf + 120, 0, 4), 44]; },
   'C02-S06': orbit(V3(CP.x, CP.y + 2.4, CP.z), 10, 3.2, 0.3, 1.3, 38),
   'C03-S01': fly(TLM.clone().add(V3(4500, 3600, 4300)), TLM.clone().add(V3(3000, 2400, 3000)), TLM.clone().setY(150), TLM.clone().setY(60), 42),
   'C03-S02': (u) => [kloc(9 - u * 1.5, 3.2, 7), kloc(4.5, 0.8, -4), 40],
   'C03-S03': (u, t) => { const p = lichAt(D03.BO[22].L, t), sx = Math.sin(p.yaw), cz = Math.cos(p.yaw), y = hG(p.x, p.z), d = 10 + u * 26; return [V3(p.x + sx * d + cz * 6, y + 5 + u * 7, p.z + cz * d - sx * 6), V3(p.x, y + 1.8, p.z), 40]; },
-  'C03-S04': fly(V3(-6000, 10000, 4000), V3(-3000, 9000, 6000), V3(-3000, 0, -1500), V3(1000, 0, 2000), 48),
+  'C03-S04': fly(OV(-6000, 10000, 4000), OV(-3000, 9000, 6000), OV(-3000, 0, -1500), OV(1000, 0, 2000), 48),
   'C03-S05': (u) => [kloc(-1 - u * 7, 1.9, -14), kloc(-6, 0.8, -8), 38],
-  'C03-S06': fly(riv(4800, 300, 320), riv(7600, 200, 380), riv(6000, 0, 0), V3(900, 0, 6500), 46),
-  'C04-S01': fly(V3(6000, 14000, 9000), V3(2600, 5200, 7600), V3(1500, 0, 3000), V3(800, 0, 3700), 48),
+  'C03-S06': fly(riv(4800, 300, 320), riv(7600, 200, 380), riv(6000, 0, 0), OV(900, 0, 6500), 46),
+  'C04-S01': fly(OV(6000, 14000, 9000), OV(2600, 5200, 7600), OV(1500, 0, 3000), OV(800, 0, 3700), 48),
   'C04-S02': (u) => { const P = VDPOS[0]; return [V3(P.x - 70 + u * 30, tideNow + 5, P.z + 55), V3(P.x, tideNow + 3, P.z), 40]; },
   'C04-S03': (u) => [kloc(5 + u * 1.2, 1.9, -2.8), kloc(5.8, 0.6, -5.6), 34],
   'C04-S04': front(TKD, 16, 5, 6, 1.7, 36),
   'C04-S05': fly(riv(8200, -500, 70), riv(8400, -480, 60), riv(8350, 0, 0), riv(8450, 0, 0), 42),
-  'C04-S06': fly(V3(2600, 5200, 7600), V3(6000, 15000, 9000), V3(800, 0, 3700), V3(2000, 0, 2000), 48),
-  'C05-S01': fly(V3(-2500, 9000, 6000), V3(-5000, 9500, 3000), V3(-2000, 0, -1500), V3(-5000, 0, -2500), 48),
+  'C04-S06': fly(OV(2600, 5200, 7600), OV(6000, 15000, 9000), OV(800, 0, 3700), OV(2000, 0, 2000), 48),
+  'C05-S01': fly(OV(-2500, 9000, 6000), OV(-5000, 9500, 3000), OV(-2000, 0, -1500), OV(-5000, 0, -2500), 48),
   'C05-S02': (u) => { const p = THH.position, a = THH.rotation.y + 0.5 + u * 0.9; return [V3(p.x + Math.sin(a) * 10, p.y + 3.2, p.z + Math.cos(a) * 10), V3(p.x, p.y + 2.5, p.z), 38]; },
   'C05-S03': (u) => { const A = u < 0.5 ? OMN : PTI, B = u < 0.5 ? PTI : OMN, w = sstep(0.35, 0.65, u), p = A.position.clone().lerp(B.position, w), y = THH.rotation.y; return [V3(p.x + Math.sin(y) * 11, p.y + 3, p.z + Math.cos(y) * 11), V3(p.x, p.y + 2.4, p.z), 36]; },
   'C05-S04': (u) => [kloc(7 - u * 0.6, 2.2, -1.8), kloc(5.6, 0.5, -5.6), 34],
-  'C05-S05': fly(V3(1500, 11000, 8000), V3(0, 12000, 6000), V3(-1000, 0, -1000), V3(-1500, 0, -1500), 50),
+  'C05-S05': fly(OV(1500, 11000, 8000), OV(0, 12000, 6000), OV(-1000, 0, -1000), OV(-1500, 0, -1500), 50),
   'C05-S06': fly(riv(2500, 0, 500), riv(6500, 0, 650), riv(4000, 0, 0), riv(8600, 0, 0), 46),
   'C06-S01': orbit(riv(7300, 0, 0), 4000, 3200, -0.5, 0.3, 46),
-  'C06-S02': fly(V3(-1100, 300, 2400), V3(-300, 40, 2750), V3(400, 0, 2900), V3(600, 0, 2950), 42),
+  'C06-S02': fly(OV(-1100, 300, 2400), OV(-300, 40, 2750), OV(400, 0, 2900), OV(600, 0, 2950), 42),
   'C06-S03': (u) => { const s = lerp(6950, 7250, u), p = rv(s, boC(s, 1) - 28), q = rv(s + 80, boC(s, 1) + 10); return [V3(p.x, tideNow + 1.4, p.z), V3(q.x, tideNow + 1.2, q.z), 44]; },
-  'C06-S04': () => [V3(280, 14, 2660), V3(640, -1.5, 2960), 44],
-  'C06-S05': fly(V3(650, 7400, 3400), V3(650, 6200, 3300), V3(650, 0, 2950), V3(650, 0, 2950), 40),
+  'C06-S04': () => [OV(280, 14, 2660), OV(640, -1.5, 2960), 44],
+  'C06-S05': fly(OV(650, 7400, 3400), OV(650, 6200, 3300), OV(650, 0, 2950), OV(650, 0, 2950), 40),
   'C06-S06': orbit(V3(PIT.x, PIT.y - 0.5, PIT.z), 20, 9, 0.4, 1.8, 40),
   'C07-S01': orbit(V3(STK_P.x, STK_P.y + 2.3, STK_P.z), 4.8, 0.5, 0, 1.7, 34),
   'C07-S02': fly(V3(PIT.x - 13, PIT.y + 6, PIT.z - 9), V3(PIT.x + 12, PIT.y + 6, PIT.z - 10), V3(PIT.x - 3, PIT.y - 1.4, PIT.z), V3(PIT.x + 3, PIT.y - 1.4, PIT.z), 40),
-  'C07-S03': fly(V3(2700, 1900, 5500), V3(2400, 1500, 4700), V3(2100, 0, 2600), V3(2100, 0, 2500), 46),
-  'C07-S04': fly(V3(800, 2400, 5600), V3(200, 2200, 5200), V3(-2000, 0, 1000), V3(-4000, 0, 500), 48),
+  'C07-S03': fly(OV(2700, 1900, 5500), OV(2400, 1500, 4700), OV(2100, 0, 2600), OV(2100, 0, 2500), 46),
+  'C07-S04': fly(OV(800, 2400, 5600), OV(200, 2200, 5200), OV(-2000, 0, 1000), OV(-4000, 0, 500), 48),
   'C07-S05': (u) => [V3(PIT.x + 4 - u, PIT.y + 2.2, PIT.z + 5 - u), V3(PIT.x - 1, PIT.y - 1.3, PIT.z - 1), 36],
   'C07-S06': fly(V3(PIT.x + 10, PIT.y + 22, PIT.z + 28), V3(PIT.x - 500, 900, PIT.z + 1500), V3(PIT.x, PIT.y, PIT.z), riv(7600, 0, 0), 44),
   'C08-S01': fly(riv(6950, -150, 28), riv(7100, -150, 22), riv(7700, 0, 2), riv(7750, 0, 2), 42),
@@ -988,20 +1220,20 @@ const CAM = {
   'C10-S02': (u) => { const O = OARS[0]; return [V3(O.x + 12 - u * 3, tideNow + 5, O.z + 10), V3(O.x, tideNow, O.z), 38]; },
   'C10-S03': (u) => { const p = OMN_B.position, y = OMN_B.rotation.y, sx = Math.sin(y), cz = Math.cos(y), f = -4 + u * 8; return [V3(p.x + cz * 12 + sx * f, p.y + 4, p.z - sx * 12 + cz * f), V3(p.x, p.y + 2.2, p.z), 38]; },
   'C10-S04': fly(riv(7900, 420, 140), riv(7500, 450, 120), riv(7650, 0, 0), riv(7450, 0, 0), 44),
-  'C10-S05': fly(riv(7600, 300, 600), V3(-1000, 12000, 9000), riv(7600, 0, 0), V3(-2000, 0, -1000), 48),
-  'C10-S06': fly(V3(-1000, 6000, 3000), V3(-3000, 9000, -2000), V3(-2000, 0, -2000), MARK.bac.p.clone().setY(0), 48),
-  'C11-S01': fly(V3(0, 12000, 10000), V3(-2000, 13000, 8000), V3(-1500, 0, -1500), V3(-2500, 0, -2500), 50),
+  'C10-S05': fly(riv(7600, 300, 600), OV(-1000, 12000, 9000), riv(7600, 0, 0), OV(-2000, 0, -1000), 48),
+  'C10-S06': fly(OV(-1000, 6000, 3000), OV(-3000, 9000, -2000), OV(-2000, 0, -2000), MARK.bac.p.clone().setY(0), 48),
+  'C11-S01': fly(OV(0, 12000, 10000), OV(-2000, 13000, 8000), OV(-1500, 0, -1500), OV(-2500, 0, -2500), 50),
   'C11-S02': lichCam(D11.BO[30].L, -40, 5, 60, 20, 2.2),
-  'C11-S03': fly(V3(-4000, 5000, 8000), V3(-3000, 4200, 6500), V3(0, 0, 1500), V3(300, 0, 2000), 46),
+  'C11-S03': fly(OV(-4000, 5000, 8000), OV(-3000, 4200, 6500), OV(0, 0, 1500), OV(300, 0, 2000), 46),
   'C11-S04': (u) => { const d = DAN[4], y = hG(d.x, d.z); return [V3(d.x + 16 - u * 4, y + 5, d.z + 14), V3(d.x, y + 1.6, d.z), 40]; },
   'C11-S05': fly(riv(6200, 500, 260), riv(7200, 500, 220), riv(6800, 0, 0), riv(7700, 0, 0), 44),
   'C11-S06': (u) => { const p = QT.position.clone().lerp(VUA2.position, 0.5), y = QT.rotation.y + lerp(-0.5, 0.4, u); return [V3(p.x + Math.sin(y) * 16, p.y + 4, p.z + Math.cos(y) * 16), V3(p.x, p.y + 2.4, p.z), 36]; },
-  'C12-S01': orbit(V3(400, 0, 1500), 7000, 5800, -0.3, 0.2, 46),
+  'C12-S01': orbit(V3(0, 0, -600), 9600, 7900, -0.3, 0.2, 46),
   'C12-S02': (u) => [V3(STK_P.x - 2.4 + u * 2.6, STK_P.y + 2.8, STK_P.z + 3), V3(STK_P.x, STK_P.y + 2.2, STK_P.z), 34],
   'C12-S03': fly(V3(PIT.x - 60, 30, PIT.z + 60), V3(PIT.x - 20, 18, PIT.z + 40), V3(PIT.x, PIT.y, PIT.z), V3(STK_P.x, STK_P.y + 2, STK_P.z), 42),
   'C12-S04': () => [riv(7900, 420, 90), riv(7400, 0, 0), 44],
   'C12-S05': fly(riv(7800, 300, 300), riv(7000, 600, 1400), riv(7500, 0, 0), riv(6500, 0, 0), 46),
-  'C12-S06': orbit(V3(300, 0, 1800), 7600, 6200, 0.2, -0.15, 45),
+  'C12-S06': orbit(V3(0, 0, -300), 10400, 8500, 0.2, -0.15, 45),
 };
 // góc máy bổ sung cho kịch bản V2 (cận cảnh giao chiến, thuyền nhử, Vân Đồn, chuẩn bị cọc)
 const bankCam = (i, back, up, side, fov = 38) => (u, t) => { const b = BANK[i], tg = ngGan(b.x, b.z) || rv(b.s, 0), y = hG(b.x, b.z), a = Math.atan2(tg.x - b.x, tg.z - b.z), sx = Math.sin(a), cz = Math.cos(a), sd = side + u * 1.5;
@@ -1012,6 +1244,13 @@ const vdCam = (k, d, up, a0, a1, fov = 40) => (u) => { const P = VDPOS[k], a = l
 const workCam = (k, d, up, a0, a1, fov = 38) => (u) => { const w = WORK[k], y = Math.max(hG(w.x, w.z), tideNow), a = w.yaw + lerp(a0, a1, u); return [V3(w.x + Math.sin(a) * d, y + up, w.z + Math.cos(a) * d), V3(w.x, y + 1.6, w.z), fov]; };
 const ngShipCam = (k, d, up, a0, a1, fov = 40) => (u) => { const P = NGPOS[k], a = P.yaw + lerp(a0, a1, u); return [V3(P.x + Math.sin(a) * d, tideNow + up, P.z + Math.cos(a) * d), V3(P.x, P.y + 4, P.z), fov]; };
 const fixed = (p0, p1, l0, l1, fov) => fly(p0, p1, l0, l1, fov);
+// V2.1: góc máy cảnh phụ — xưởng hậu cần (khung xưởng XB), hỗn chiến tốp nhỏ, đoàn sơ tán
+const xCam = (al, inl, d, up, a0, a1, fov = 38, ly = 1.6) => (u) => { const p = XP(al, inl), y = Math.max(hG(p.x, p.z), tideNow), a = lerp(a0, a1, u), dx = -XB.nx * Math.cos(a) + XB.ax * Math.sin(a), dz = -XB.nz * Math.cos(a) + XB.az * Math.sin(a);
+  return [V3(p.x + dx * d, y + up, p.z + dz * d), V3(p.x, y + ly * EXAG, p.z), fov]; };
+const meleeCam = (d, up, al0, al1, side = 1, fov = 40) => (u) => { const c = MELEE_C(), ax = Math.sin(c.yaw), az = Math.cos(c.yaw), nx = az * side, nz = -ax * side, a = lerp(al0, al1, u), y = hG(c.x, c.z);
+  return [V3(c.x + ax * a + nx * d, y + up, c.z + az * a + nz * d), V3(c.x + ax * a * 0.6, y + 1.8, c.z + az * a * 0.6), fov]; };
+const evacCam = (d0, d1, side, up, fov = 40) => (u) => { const dd = lerp(d0, d1, u), p = roadPt(dd, 0), q = roadPt(dd, side), y = hG(p.x, p.z);
+  return [V3(q.x, y + up, q.z), V3(p.x, y + 1.6, p.z), fov]; };
 // kịch bản V2: mỗi góc máy = [phần bắt đầu (0..1 trong góc), góc máy, chặng thế giới, u0, u1?]
 // không có u1: thế giới chạy đúng nhịp thời gian thật từ CT(chặng, u0); có u1: tua nhanh/chậm từ u0 tới u1 trong phần đó
 const V2MAP = {
@@ -1021,16 +1260,16 @@ const V2MAP = {
   'C02-S05': [[0, 'C02-S05', 1, 0.55], [0.6, lichCam(D02.KY[1].L, 10, 4, 7, 4, 2.4), 1, 0.45]],
   'C03-S01': [[0, lichCam(D02.BO[22].L, -30, 9, 26, 12, 2), 1, 0.62], [0.55, 'C02-S05', 1, 0.75]], 'C03-S02': [[0, 'C04-S02', 3, 0.08]],
   'C03-S03': [[0, 'C08-S03', 7, 0.18]], 'C03-S04': [[0, (u) => { const p = VUA2.position; return [V3(p.x - 3.5, p.y + 3.2, p.z + 5), V3(p.x, p.y + 2.5, p.z), 34]; }, 7, 0.2], [0.45, 'C08-S02', 7, 0.25]],
-  'C03-S05': [[0, 'C03-S05', 2, 0.6], [0.3, 'C03-S02', 2, 0.6], [0.55, 'C03-S03', 2, 0.35]],
-  'C04-S01': [[0, 'C11-S02', 10, 0.22]], 'C04-S02': [[0, 'C11-S04', 10, 0.55]], 'C04-S03': [[0, 'C03-S01', 2, 0.1]], 'C04-S04': [[0, 'C05-S02', 4, 0.55]],
-  'C04-S05': [[0, lichCam(D11T.BO[10].L, -24, 6, 20, 10, 2), 10, 0.3], [0.55, 'C04-S01', 3, 0.0, 0.08]],
+  'C03-S05': [[0, lichCam(D03.BO[45].L, 34, 16, 24, 10, 2), 2, 0.6], [0.26, xCam(FORGE_P[0] + 1, FORGE_P[1], 11, 4.5, -0.5, -0.2, 36), 2, 0.64], [0.5, xCam(BOATB.al, BOATB.inl, 18, 7, 0.35, 0.1, 38), 2, 0.66], [0.75, xCam(PILE[0], -6, 28, 7, 2.75, 3.1, 40), 2, 0.7]],
+  'C04-S01': [[0, meleeCam(34, 11, -6, 0, 1, 42), 3, 0.03], [0.55, meleeCam(22, 6, 4, 12, -1, 40), 3, 0.06]], 'C04-S02': [[0, evacCam(935, 895, 30, 11, 42), 3, 0.1]], 'C04-S03': [[0, 'C03-S01', 2, 0.1]], 'C04-S04': [[0, 'C05-S02', 4, 0.55]],
+  'C04-S05': [[0, meleeCam(16, 4, -3, 3, 1, 38), 3, 0.08], [0.3, lichCam(D11T.BO[10].L, 30, 10, 22, 10, 2), 10, 0.3], [0.55, 'C04-S01', 3, 0.0, 0.08]],
   'C05-S01': [[0, 'C04-S06', 3, 0.3, 0.36]], 'C05-S02': [[0, front(TKD, 14, 4, 5, 1.7, 36), 3, 0.12]], 'C05-S03': [[0, front(TKD, 7, 2.2, 2.5, 1.7, 30), 3, 0.2], [0.5, 'C04-S02', 3, 0.26]],
   'C05-S04': [[0, vdCam(2, 60, 6, 0.6, 1.1), 3, 0.3]], 'C05-S05': [[0, vdCam(4, 90, 10, 2.2, 2.6, 44), 3, 0.42]], 'C05-S06': [[0, front(TKD, 11, 3.5, -4, 1.6, 40), 3, 0.48], [0.5, vdCam(1, 40, 4, -0.4, 0.2), 3, 0.56]],
   'C05-S07': [[0, 'C04-S05', 3, 0.72], [0.6, 'C05-S04', 4, 0.5]],
   'C06-S01': [[0, 'C05-S04', 4, 0.45], [0.5, 'C05-S03', 4, 0.4]], 'C06-S02': [[0, 'C05-S01', 4, 0.6]], 'C06-S03': [[0, 'C05-S02', 4, 0.3], [0.5, 'C08-S04', 7, 0.08]],
   'C06-S04': [[0, 'C11-S06', 12, 0.1], [0.45, 'C06-S01', 5, 0.05]],
-  'C07-S01': [[0, 'C06-S01', 12, 0.2]], 'C07-S02': [[0, 'C11-S06', 12, 0.25]], 'C07-S03': [[0, workCam(0, 16, 4, 0.4, 1.0), 12, 0.3], [0.5, workCam(5, 26, 7, -0.6, 0), 12, 0.4]],
-  'C07-S04': [[0, workCam(3, 9, 2.4, 0.9, 1.3, 36), 12, 0.45]], 'C07-S05': [[0, 'C06-S03', 12, 0.5], [0.5, 'C11-S06', 12, 0.6]],
+  'C07-S01': [[0, 'C06-S01', 12, 0.2]], 'C07-S02': [[0, 'C11-S06', 12, 0.25]], 'C07-S03': [[0, xCam(-32, 14, 20, 6, -0.6, -0.3, 40), 12, 0.3], [0.5, xCam(-24, 32, 26, 9, 0.2, 0.45, 40), 12, 0.4]],
+  'C07-S04': [[0, xCam(HEW[1][0], HEW[1][1], 5.5, 2.6, 0.5, 0.75, 34, 0.6), 12, 0.45]], 'C07-S05': [[0, xCam(BOATB.al, BOATB.inl, 14, 5, -0.3, -0.05, 38), 12, 0.5], [0.5, xCam(FORGE_P[0] + 1, FORGE_P[1], 9, 3.8, 0.3, 0.55, 36), 12, 0.55]],
   'C07-S06': [[0, () => [riv(7400, -150, 25), riv(5400, 0, 6), 40], 7, 0.02]],
   'C08-S01': [[0, 'C08-S05', 7, 0.06]], 'C08-S02': [[0, 'C08-S04', 7, 0.18]], 'C08-S03': [[0, ngShipCam(5, 22, 2, 1.2, 1.6, 36), 7, 0.24]], 'C08-S04': [[0, lureCam(0, 60, 16, 30, 44), 7, 0.36]],
   'C08-S05': [[0, lureCam(1, 14, 3.2, 4, 38), 7, 0.44]], 'C08-S06': [[0, lureCam(2, 90, 24, -60, 46), 7, 0.56]], 'C08-S07': [[0, 'C08-S06', 7, 0.8]],
@@ -1082,10 +1321,10 @@ const CARDS = [
 
 //@@ s38
 const ANCH = [
-  ['BaiCoc', 'Bãi cọc (giả định)', 690, 2990, 'Bãi cọc trên sa bàn là giả định để minh họa: lưới cọc nghiêng chĩa về thượng lưu, đỉnh cọc thấp hơn mặt nước trung bình. Hình dạng, phạm vi bãi cọc năm 1288 chưa được xác định chắc chắn.', true],
+  ['BaiCoc', 'Bãi cọc (giả định)', 690 - OX, 2990 - OZ, 'Bãi cọc trên sa bàn là giả định để minh họa: lưới cọc nghiêng chĩa về thượng lưu, đỉnh cọc thấp hơn mặt nước trung bình. Hình dạng, phạm vi bãi cọc năm 1288 chưa được xác định chắc chắn.', true],
   ['SoChiHuy', 'Gò chỉ huy (minh họa)', CP.x, CP.z, 'Nơi Hưng Đạo Vương và hai vua Trần đứng chỉ huy trên sa bàn là minh họa; sử không ghi rõ vị trí này.', false],
   ['HoKhaiQuat', 'Hố khai quật mô phỏng', PIT.x, PIT.z, 'Hố khai quật, thước và chiếc cọc dựng bên cạnh là mô hình số minh họa, không phải hiện vật thật.', false],
-  ['QuangYen', 'Bãi cọc Quảng Yên (gần đúng)', 2150, 2520, 'Các bãi cọc Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa (thị xã Quảng Yên, Quảng Ninh) đã được phát hiện và nghiên cứu. Nhãn đặt ở vị trí gần đúng, chưa theo tọa độ khai quật.', false],
+  ['QuangYen', 'Bãi cọc Quảng Yên (gần đúng)', 2150 - OX, 2520 - OZ, 'Các bãi cọc Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa (thị xã Quảng Yên, Quảng Ninh) đã được phát hiện và nghiên cứu. Nhãn đặt ở vị trí gần đúng, chưa theo tọa độ khai quật.', false],
   ['KhoLuong', 'Làng, kho lương (minh họa)', KHO.x, KHO.z, 'Kho lương, xe vận chuyển minh họa vai trò hậu cần; không mô phỏng chính xác từng làng.', false],
   ['TapKet', 'Nơi đoàn thuyền Nguyên tập kết (minh họa)', rv(2350, 0).x, rv(2350, 0).z, 'Đoạn sông thượng lưu dùng để minh họa đạo thủy quân Nguyên tập kết trước khi rút; vị trí thật không được ghi chép đầy đủ.', false],
 ];
@@ -1137,7 +1376,7 @@ function updateLabels() {
   }
 }
 //@@ s41
-const VIEWS = { all: [0, 1200, 9000, 180, 38], coc: [690, 2990, 1500, 200, 28], chihuy: [CP.x, CP.z, 70, 110, 24], khaiquat: [PIT.x, PIT.z, 90, 200, 30], cuasong: [rv(8300, 0).x, rv(8300, 0).z, 2200, 200, 30] };
+const VIEWS = { all: [0, 0, 13000, 180, 38], coc: [690 - OX, 2990 - OZ, 1500, 200, 28], chihuy: [CP.x, CP.z, 70, 110, 24], khaiquat: [PIT.x, PIT.z, 90, 200, 30], cuasong: [rv(8300, 0).x, rv(8300, 0).z, 2200, 200, 30] };
 //@@ s42
 function drawMinimap() {
   if ($('minimap').hidden || getComputedStyle($('minimap')).display === 'none') return;
@@ -1307,20 +1546,20 @@ $('ly-mm').onchange = (e) => { $('minimap').hidden = !e.target.checked; };
 $('ly-co').onchange = (e) => { coOn = e.target.checked; };
 for (const [id, key] of [['ly-cay', 'cay'], ['ly-nha', 'nha'], ['ly-coc', 'coc']]) if ($(id)) $(id).onchange = (e) => { for (const m of LAYER[key]) m.visible = e.target.checked; };
 //@@ s49
-const AM_BED2 = [...AM_BED, 'cheo'];
+const AM_BED2 = [...AM_BED, 'cheo', 'trongxk', 'luachay'];   // V2.1: trống xung kích, lửa cháy thuyền (tệp anh Thắng gửi, tiengdong.com)
 AM_ONE.push('ngua', 'nga', 'hoxung', 'tansat');
 function amPlan(i, u) {           // mức âm nền theo chương phim V2 (0..11) và tiến độ u; tiếng bước chân để nhỏ
   switch (i) {
-    case 0: return { song: 0.35, cheo: 0.25, trong: 0.6, hetxung: u < 0.75 ? 0.7 : 0.2, chientruong: u < 0.8 ? 0.45 : 0.1, danhkiem: u > 0.15 && u < 0.55 ? 0.25 : 0, noido: 0.25 };
+    case 0: return { trongxk: u < 0.7 ? 0.55 : 0.15, luachay: 0.4, song: 0.35, cheo: 0.25, trong: 0.6, hetxung: u < 0.75 ? 0.7 : 0.2, chientruong: u < 0.8 ? 0.45 : 0.1, danhkiem: u > 0.15 && u < 0.55 ? 0.25 : 0, noido: 0.25 };
     case 1: return { hanhquan: 0.14, buoc: 0.04, chim: 0.08, song: 0.1 };
     case 2: return { hanhquan: 0.12, buoc: 0.04, song: 0.2, cheo: u < 0.3 ? 0.2 : 0, trong: u > 0.25 && u < 0.6 ? 0.12 : 0, chim: u > 0.6 ? 0.25 : 0 };
     case 3: return { hanhquan: 0.1, buoc: 0.04, chientruong: u < 0.2 ? 0.2 : 0, thaochay: u > 0.15 && u < 0.35 ? 0.15 : 0, chim: 0.12, song: u > 0.7 ? 0.3 : 0 };
-    case 4: return { song: 0.45, cheo: u > 0.2 ? 0.3 : 0.1, trong: u > 0.5 && u < 0.8 ? 0.5 : 0.08, hetxung: u > 0.52 && u < 0.82 ? 0.6 : 0, chientruong: u > 0.52 && u < 0.85 ? 0.35 : 0 };
+    case 4: return { trongxk: u > 0.48 && u < 0.8 ? 0.5 : 0, luachay: u > 0.6 && u < 0.9 ? 0.3 : 0, song: 0.45, cheo: u > 0.2 ? 0.3 : 0.1, trong: u > 0.5 && u < 0.8 ? 0.5 : 0.08, hetxung: u > 0.52 && u < 0.82 ? 0.6 : 0, chientruong: u > 0.52 && u < 0.85 ? 0.35 : 0 };
     case 5: return { hanhquan: 0.08, chim: 0.15, song: 0.3 };
     case 6: return { song: 0.4, chim: 0.3, chem: 0 };
-    case 7: return { song: 0.45, cheo: 0.35, trong: u > 0.2 ? 0.45 : 0.15, hetxung: u > 0.38 && u < 0.85 ? 0.5 : 0, chientruong: u > 0.4 && u < 0.85 ? 0.25 : 0 };
-    case 8: return { song: 0.35, cheo: 0.3, trong: 0.6, hetxung: u > 0.2 ? 0.8 : 0.2, chientruong: u > 0.2 ? 0.5 : 0.1, danhkiem: u > 0.4 ? 0.2 : 0, noido: u > 0.5 ? 0.3 : 0 };
-    case 9: return { song: 0.35, cheo: 0.25, trong: 0.6, hetxung: 0.75, chientruong: 0.5, danhkiem: 0.15, noido: 0.35 };
+    case 7: return { trongxk: u > 0.35 ? 0.45 : 0, song: 0.45, cheo: 0.35, trong: u > 0.2 ? 0.45 : 0.15, hetxung: u > 0.38 && u < 0.85 ? 0.5 : 0, chientruong: u > 0.4 && u < 0.85 ? 0.25 : 0 };
+    case 8: return { trongxk: u < 0.65 ? 0.6 : 0.2, luachay: u > 0.4 ? 0.55 : 0, song: 0.35, cheo: 0.3, trong: 0.6, hetxung: u > 0.2 ? 0.8 : 0.2, chientruong: u > 0.2 ? 0.5 : 0.1, danhkiem: u > 0.4 ? 0.2 : 0, noido: u > 0.5 ? 0.3 : 0 };
+    case 9: return { trongxk: u < 0.5 ? 0.35 : 0, luachay: u < 0.7 ? 0.45 : 0.15, song: 0.35, cheo: 0.25, trong: 0.6, hetxung: 0.75, chientruong: 0.5, danhkiem: 0.15, noido: 0.35 };
     case 10: return { song: 0.4, chim: u > 0.4 ? 0.2 : 0.05, noido: u < 0.35 ? 0.25 : 0, hanhquan: u > 0.55 && u < 0.75 ? 0.1 : 0 };
     case 11: return { song: 0.4, chim: 0.35 };
   }
@@ -1337,6 +1576,7 @@ const NHAC_CH = ['chien', 'dem', 'binh', 'dem', 'hung', 'dem', 'binh', 'hung', '
 const MUS = { g: {}, out: null };
 async function amPrefetch() { await Promise.all([...AM_BED2, ...AM_ONE, ...NHAC.map((n) => 'nhac-' + n)].map(async (n) => { try { const r = await fetch('am/' + n + '.mp3'); if (r.ok) AM_RAW[n] = await r.arrayBuffer(); } catch (e) { console.warn('âm thanh', n, e); } })); }
 async function amLoad() {
+  if (AM.sfx) AM.sfx.gain.value = 0.72;                                                   // V2.1: tiếng động nhỏ lại để lời dẫn rõ
   // V2.1: trên điện thoại nhạc nền không giải mã hết ra bộ nhớ (4 bản ≈ 9 phút ≈ 200 MB PCM) mà phát luồng bằng thẻ audio qua bộ trộn;
   // tạo và bấm phát ngay trong cú chạm của người xem (trước mọi await) để iPhone cho phép phát.
   if (MAY_CAM_UNG && !MUS.out) { MUS.out = AM.ctx.createGain(); MUS.out.gain.value = 0; MUS.out.connect(AM.out); MUS.el = [];
@@ -1362,7 +1602,7 @@ let WT = 0, WT_PREV = 0;
 function amTick(dt) {
   if (!AM.ready || !AM.on) { AM.prevT = T; return; }
   const live = (appMode === 'film' && playing) || appMode === 'explore', i = sceneIdx(T), sc = SC[i], u = clamp((T - sc.t0) / (sc.t1 - sc.t0), 0, 1);
-  const plan = amPlan(i, u), k = live ? 1 : 0.2, now = AM.ctx.currentTime, voi = VOX.noi && VOX.el && !VOX.el.paused ? 0.7 : 1;
+  const plan = amPlan(i, u), k = live ? 1 : 0.2, now = AM.ctx.currentTime, voi = (VOX.noi && VOX.el && !VOX.el.paused ? 0.42 : 0.8)   /* V2.1: anh Thắng — nền to hơn lời dẫn */;
   for (const n in AM.beds) AM.beds[n].gain.setTargetAtTime((plan[n] || 0) * k * voi * (W.on ? 0.6 : 1), now, 0.8);
   if (live && T > AM.prevT && T - AM.prevT < 1) {
     if (WT > WT_PREV && WT - WT_PREV < 1) {
@@ -1380,7 +1620,7 @@ const MU = {
   tick() {
     if (!this.g || !MUS.out) return;
     const C = AM.ctx, now = C.currentTime, live = AM.on && (!$('ly-nhac') || $('ly-nhac').checked) && ((appMode === 'film' && playing) || appMode === 'explore');
-    MUS.out.gain.setTargetAtTime(live ? (W.on ? 0.22 : 0.32) * (VOX.noi && VOX.el && !VOX.el.paused ? 0.5 : 1) : 0, now, live ? (VOX.noi ? 0.4 : 1.2) : 0.5);
+    MUS.out.gain.setTargetAtTime(live ? (W.on ? 0.15 : 0.2) * (VOX.noi && VOX.el && !VOX.el.paused ? 0.35 : 1) : 0, now, live ? (VOX.noi ? 0.4 : 1.2) : 0.5);
     const want = NHAC_CH[sceneIdx(T)] || 'binh';
     for (const n in MUS.g) MUS.g[n].gain.setTargetAtTime(n === want ? 1 : 0, now, 2.5);
   },
@@ -1436,7 +1676,7 @@ function update(dt) {
   if (W.on) walkTick(dt);
   SHOOT.n = 0;
   { const gu = groundMat.uniforms; gu.uSk.value = sun.intensity * renderer.toneMappingExposure; gu.uHk.value = hemi.intensity * renderer.toneMappingExposure; gu.uHc.value.copy(hemi.color); }
-  nvBegin(); updateRiver(t, level); updateLand(t); drawAvatar(); nvEnd();
+  nvBegin(); cpBegin(); updateRiver(t, level); updateLand(t); canhPhu(t); drawAvatar(); cpEnd(); nvEnd();
   const nvOn = $('ly-nv').checked;
   for (const m of NV_IMS) if (!nvOn) m.visible = false;
   for (const k in WP) WP[k].visible = nvOn || k === 'co'; for (const m of LAYER.nv) m.visible = nvOn; coFlag.visible = coFlagT.visible = coFlagQT.visible = cpFlag.visible = coOn;
@@ -1456,7 +1696,7 @@ function update(dt) {
   for (const [m, a] of [[rGia, 0], [rChanh, 0]]) muiTenDat(m, !W.on && $('ly-arr').checked && far && ((t >= CT(8, 0.26) && t < CT(8, 0.7)) || (ex && wi === 8)), ex ? 1 : sstep(CT(8, 0.26), CT(8, 0.5), t));
   for (const m of BIG_ROUTES) if (m.visible && camH < 1400) muiTenDat(m, false);
   pulse.visible = false;
-  const pk = (t >= CT(5, 0.1) && t < CT(5, 0.3)) || (t >= CT(8, 0.12) && t < CT(8, 0.4)) ? { x: 690, z: 2990 } : null;
+  const pk = (t >= CT(5, 0.1) && t < CT(5, 0.3)) || (t >= CT(8, 0.12) && t < CT(8, 0.4)) ? { x: 690 - OX, z: 2990 - OZ } : null;
   if (pk && camera.position.y > 400 && !fa) { pulse.visible = true; pulse.position.x = pk.x; pulse.position.z = pk.z; pulse.material.opacity = 0.6 * (0.5 + 0.5 * Math.sin(t * 3)); pulse.scale.setScalar(0.4 + ((t * 0.6) % 1) * 1.2); }
   // máy quay
   let povDone = false;
