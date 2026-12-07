@@ -40,10 +40,11 @@ const outerTex = (() => {
   const t = new THREE.CanvasTexture(cv); t.flipY = false; t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = 4; return t;
 })();
 const groundMat = fogShader({
-  uniforms: { uGround: U.ground, uLight: U.light, uOuter: { value: outerTex } },
-  fpre: 'uniform vec3 uGround; uniform float uLight; uniform sampler2D uOuter;',
+  uniforms: { uGround: U.ground, uLight: U.light, uOuter: { value: outerTex }, uGrass: { value: new THREE.Color(0.198, 0.246, 0.058) }, uGk: { value: 0.3 }, uSk: { value: 2 }, uHk: { value: 1.3 }, uHw: { value: 1.6 }, uHc: { value: new THREE.Color(1, 1, 1) }, uSunCol: U.sunCol, uSunDir: U.sunDir },
+  fpre: 'uniform vec3 uGround; uniform float uLight; uniform sampler2D uOuter; uniform vec3 uGrass; uniform float uGk, uSk, uHk, uHw; uniform vec3 uHc, uSunCol, uSunDir;',
   fbody: `float r=length(vW.xz); float n=noise(vW.xz*0.0016)*0.55+noise(vW.xz*0.013)*0.3+noise(vW.xz*0.09)*0.15;
-    vec3 c=uGround*(0.82+0.32*n)*uLight; float rim=smoothstep(${(R + 900).toFixed(1)},${(R + 60).toFixed(1)},r); c*=1.0-0.18*rim; float rv=r>${R.toFixed(1)}?texture2D(uOuter,vW.xz/80000.+.5).r:0.; c=mix(c,vec3(0.36,0.3,0.22)*uLight,rv*0.85); outc=vec4(c,1.);`,
+    vec3 lit=(uSunCol*uSk*max(uSunDir.y,0.)+uHc*uHk*uHw)*uGk; vec3 g0=mix(uGrass,uGround*1.2,0.12)*lit;
+    vec3 c=g0*(0.86+0.24*n); float rim=smoothstep(${(R + 900).toFixed(1)},${(R + 60).toFixed(1)},r); c*=1.0-0.05*rim; float rv=r>${R.toFixed(1)}?texture2D(uOuter,vW.xz/80000.+.5).r:0.; c=mix(c,vec3(0.085,0.1,0.105)*lit,rv*0.9); outc=vec4(c,1.);`,
 });
 //@@ s7
 const water = new THREE.Mesh(new THREE.CircleGeometry(R - 0.3, 360), waterMat);
@@ -1281,6 +1282,7 @@ function update(dt) {
   scene.fog.density /= 1 + Math.max(0, camera.position.y - 600) / 900;
   if (W.on) walkTick(dt);
   SHOOT.n = 0;
+  { const gu = groundMat.uniforms; gu.uSk.value = sun.intensity * renderer.toneMappingExposure; gu.uHk.value = hemi.intensity * renderer.toneMappingExposure; gu.uHc.value.copy(hemi.color); }
   nvBegin(); updateRiver(t, level); updateLand(t); drawAvatar(); nvEnd();
   const nvOn = $('ly-nv').checked;
   for (const m of NV_IMS) if (!nvOn) m.visible = false;
@@ -1363,7 +1365,7 @@ T = clamp(QT0, 0, DUR - 0.01); update(0); renderer.render(scene, camera);
 renderList(); connectStore();
 const NV_XONG = nvNen();
 const STILL = location.hash === '#still';
-window.__sa = { NV_XONG, VOX, camera, controls, AM, MU, NVK, FHT, FCD, S_HT, S_CD, BO_HT, BO_CD, CP, boats, TT2, TT4, TNG, seek: (t) => { T = clamp(t, 0, DUR - 0.01); }, setPlaying, setAppMode, goView, get T() { return T; }, render: () => { update(0); renderer.render(scene, camera); }, ve: () => renderer.render(scene, camera), tinh: () => update(0), rv, bo, QT, NDU, QK, hG, lichAt, DV: { MARCH_C03, MARCH_C07, MARCH_C11, RUT_C10, NGQ_HT, NGQ_CD, TQ_HT, TQ_CD, BB_C02 }, KB: { KB_C10, KB_C02, KY_C07, KY_C11, KB_FORT }, FORT_T };
+window.__sa = { NV_XONG, VOX, camera, controls, AM, MU, NVK, FHT, FCD, S_HT, S_CD, BO_HT, BO_CD, CP, boats, TT2, TT4, TNG, seek: (t) => { T = clamp(t, 0, DUR - 0.01); }, setPlaying, setAppMode, goView, get T() { return T; }, render: () => { update(0); renderer.render(scene, camera); }, ve: () => renderer.render(scene, camera), tinh: () => update(0), rv, bo, QT, NDU, QK, hG, lichAt, DV: { MARCH_C03, MARCH_C07, MARCH_C11, RUT_C10, NGQ_HT, NGQ_CD, TQ_HT, TQ_CD, BB_C02 }, KB: { KB_C10, KB_C02, KY_C07, KY_C11, KB_FORT }, FORT_T, groundMat };
 function closeLoad() { $('load').classList.add('done'); setTimeout(() => $('load').remove(), 700); }
 if (STILL) { document.body.classList.add('ready'); closeLoad(); }
 else {
