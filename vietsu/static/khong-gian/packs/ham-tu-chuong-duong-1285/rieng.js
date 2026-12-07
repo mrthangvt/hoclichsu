@@ -163,7 +163,8 @@ TOWERS.forEach((p, i) => { dummy.position.set(p.x, hG(p.x, p.z), p.z); dummy.rot
 const pierGeo = merge([colored(new THREE.BoxGeometry(5, 0.35, 46).translate(0, 1.1, 23), 0x6a5238)].concat([0, 1, 2, 3, 4, 5].flatMap((k) => [colored(new THREE.CylinderGeometry(0.18, 0.18, 4.5, 5).translate(-2.3, -1, 4 + k * 8), 0x4a3a28), colored(new THREE.CylinderGeometry(0.18, 0.18, 4.5, 5).translate(2.3, -1, 4 + k * 8), 0x4a3a28)])));
 // chân bến bám mép đất: dò từ đồn ra sông tới chỗ đất xuống dưới mặt nước, lùi 4 m vào bờ
 function benB(F, a) { for (let b = F.d / 2 + 10; b < F.d / 2 + 600; b += 1) { const q = fl(F, a, b); if (hG(q.x, q.z) < 0.4) return b - 4; } return F.d / 2 + 125; }
-for (const F of [FHT, FCD]) for (const a of [-60, 60]) { const p = fl(F, a, benB(F, a)); const m = new THREE.Mesh(pierGeo, tentMat); m.position.set(p.x, 0, p.z); m.rotation.y = F.yaw; scene.add(m); }
+const PIERS = [];
+for (const F of [FHT, FCD]) for (const a of [-60, 60]) { const p = fl(F, a, benB(F, a)); const m = new THREE.Mesh(pierGeo, tentMat); m.position.set(p.x, 0, p.z); m.rotation.y = F.yaw; scene.add(m); PIERS.push({ x: p.x, z: p.z, Y: F.yaw }); }
 
 //@@ s10
 async function loadModel(name) {
@@ -188,7 +189,7 @@ async function loadModel(name) {
 async function nvLoad(kind, cap) {
   const Z = await nvzRead('nhanvat/' + kind + '.nvz'), H = Z.H, q = H.q || 1;
   const map = await texLoader.loadAsync('nhanvat/' + kind + '.jpg'); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 4;
-  const mat = new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide }); clipList.push(mat);
+  const mat = new THREE.MeshLambertMaterial({ map, side: THREE.DoubleSide, emissiveMap: map, emissive: new THREE.Color(0.22, 0.22, 0.22) }); clipList.push(mat);   // V1.3: mặt khuất sáng không đen xì
   const index = new THREE.BufferAttribute(H.idx32 ? Z.arr(H.idx, Uint32Array) : Z.arr(H.idx, Uint16Array), 1);
   const uv = new THREE.BufferAttribute(Z.arr(H.uv, Float32Array), 2);
   const clips = {};
@@ -201,7 +202,7 @@ async function nvLoad(kind, cap) {
     });
     clips[name] = { fps: c.fps, once: !!c.once, frames, mg: Z.arr(c.mg, Float32Array), mt: c.mt ? Z.arr(c.mt, Float32Array) : null, ims: [], hip: c.hip };
   }
-  const matM = new THREE.MeshLambertMaterial({ map, side: THREE.BackSide }); clipList.push(matM);
+  const matM = new THREE.MeshLambertMaterial({ map, side: THREE.BackSide, emissiveMap: map, emissive: new THREE.Color(0.22, 0.22, 0.22) }); clipList.push(matM);
   matM.onBeforeCompile = (sh) => { sh.vertexShader = sh.vertexShader.replace('#include <defaultnormal_vertex>', THREE.ShaderChunk.defaultnormal_vertex.replace(/transformedNormal = - transformedNormal;/g, '')); };
   NVK[kind] = { clips, mat, matM, cap, seat: H.seat || null, toc: H.toc || {} };
 }
@@ -412,7 +413,7 @@ function veThuyen(B, x, z, yaw, t, j, o = {}) {
     const ph = o.row === false ? 0 : t * 2.1;
     for (const s of B.seats) {
       const sg = s.trai ? 1 : -1, ak = o.row === false ? 0 : Math.sin(ph) * 0.38, e = o.row === false ? 0.2 : 0.42 + 0.14 * Math.cos(ph);
-      _op.set(sg * 3.3, 2.05, s.z).multiplyScalar(S).applyQuaternion(_bq).add(_bv);
+      _op.set(sg * 3.12, 1.3, s.z).multiplyScalar(S)   /* V1.3: lỗ chèo ở thân thuyền dưới sàn boong (y 2,13), cán chèo nằm trong khoang */.applyQuaternion(_bq).add(_bv);
       _oh.set(sg * Math.cos(ak) * Math.cos(e), -Math.sin(e), Math.sin(ak) * Math.cos(e)).applyQuaternion(_bq); _oh.multiplyScalar(-1.4 * S).add(_op);
       oarPut(_oh, _op, level, S);
     }
@@ -476,12 +477,13 @@ function doiHinh(S0, bw, lat, k, cot = 4) { const r = Math.floor(k / cot), c = k
 const HT_F = Array.from({ length: 16 }, (_, k) => ({ k, ...doiHinh(S_HT, BO_HT, -1, k), beach: k < 6 }));
 const CD_F = Array.from({ length: 18 }, (_, k) => ({ k, ...doiHinh(S_CD, BO_CD, 1, k), beach: k < 7 }));
 // điểm đổ bộ: tâm thuyền dừng cách mép đất ~16 m để mũi thuyền vừa chạm bờ (không chạy thuyền lên đất)
-const beachPt = (F, bw, k, n) => { const s = F.s + (k - (n - 1) / 2) * 44; return { s, p: rv(s, F.lat * (bo(s, F.lat) - 25)) }; };
+const beachPt = (F, bw, k, n) => { let o = (k - (n - 1) / 2) * 44; for (const a of [-60, 60]) if (Math.abs(o - a) < 26) o = a + (o < a ? -26 : 26);   // V1.3: tránh hai bến gỗ (a = ±60) để thuyền không xuyên cầu
+  const s = F.s + o; return { s, p: rv(s, F.lat * (bo(s, F.lat) - 25)) }; };
 HT_F.forEach((b) => { if (b.beach) b.bp = beachPt(FHT, BO_HT, b.k, 6); });
 CD_F.forEach((b) => { if (b.beach) b.bp = beachPt(FCD, BO_CD, b.k, 7); });
 // thuyền Nguyên neo trước đồn
 const NG_BOAT = [];
-for (const [F, bw, n] of [[FHT, BO_HT, 5], [FCD, BO_CD, 6]]) for (let k = 0; k < n; k++) { const s = F.s + (k - (n - 1) / 2) * 62, p = rv(s, F.lat * (bo(s, F.lat) - 40)); NG_BOAT.push({ F, k, x: p.x, z: p.z, yaw: Math.atan2(p.dx, p.dz) + (k % 2 ? Math.PI : 0), sinkT: F === FHT ? (k === 1 ? 352 : k === 3 ? 360 : 1e9) : (k === 2 ? 530 : k === 4 ? 541 : 1e9) }); }
+for (const [F, bw, n] of [[FHT, BO_HT, 5], [FCD, BO_CD, 6]]) for (let k = 0; k < n; k++) { let o = (k - (n - 1) / 2) * 62; for (const a of [-60, 60]) if (Math.abs(o - a) < 26) o = a + (o < a ? -26 : 26); const s = F.s + o, p = rv(s, F.lat * (bo(s, F.lat) - 40)); NG_BOAT.push({ F, k, x: p.x, z: p.z, yaw: Math.atan2(p.dx, p.dz) + (k % 2 ? Math.PI : 0), sinkT: F === FHT ? (k === 1 ? 352 : k === 3 ? 360 : 1e9) : (k === 2 ? 530 : k === 4 ? 541 : 1e9) }); }
 function fleetPos(F0, f, t, sA, sB, tA, tB) {             // thuyền tiến từ sA tới sB trong [tA, tB] (s tính tới đồn)
   const u = sstep(tA, tB, t), s = F0.s + lerp(sA, sB, u) + f.ds, p = rv(s, f.off); return { x: p.x, z: p.z, yaw: Math.atan2(-p.dx, -p.dz), mv: u > 0 && u < 1 };
 }
@@ -489,11 +491,21 @@ function fleetPos(F0, f, t, sA, sB, tA, tB) {             // thuyền tiến t�
 const songTruoc = (F, d) => rv(F.s, F.lat * (bo(F.s, F.lat) - d));
 // xếp chỗ thuyền: đẩy các thuyền chạm nhau ra xa (thuyền Nguyên neo cố định), rồi kéo thuyền về phía giữa dòng nếu mũi / lái chạm đất
 const _wet = (x, z) => hG(x, z) < tideNow - 0.35;
+// V1.3: không cho thuyền xuyên bến gỗ: đẩy ra ngoài đầu cầu (mềm, thuyền vòng qua); thuyền đã cập bờ thì đẩy ngang
+function tranhBen(A) {
+  for (const P of PIERS) { const dx = A.x - P.x, dz = A.z - P.z, cY = Math.cos(P.Y), sY = Math.sin(P.Y), lx = dx * cY - dz * sY, lz = dx * sY + dz * cY, r = A.yaw - P.Y, h = A.B.len * 0.46, w = A.B.len * 0.11;
+        const ex = Math.abs(Math.sin(r)) * h + Math.abs(Math.cos(r)) * w, ez = Math.abs(Math.cos(r)) * h + Math.abs(Math.sin(r)) * w, lim = 3.3 + ex;
+        if (lz + ez < 0 || lz - ez > 53) continue;
+        if (A.o.beached) { if (Math.abs(lx) < lim) { const nx = (lx < 0 ? -lim : lim) - lx; A.x += nx * cY; A.z -= nx * sY; } continue; }
+        const need = (53 + ez) * Math.min(1, Math.max(0, (lim + 30 - Math.abs(lx)) / 30));
+        if (lz < need) { const nz = need - lz; A.x += nz * sY; A.z += nz * cY; } }
+}
 function giaiCho(Q, NGS) {
   for (let it = 0; it < 4; it++) {
     for (let a = 0; a < Q.length; a++) {
       const A = Q[a], ra = A.B.len * 0.36, fa = A.o.beached;
       for (let b = a + 1; b < Q.length; b++) { const Bq = Q[b], fb = Bq.o.beached; if (fa && fb) continue; const rb = Bq.B.len * 0.36, dx = Bq.x - A.x, dz = Bq.z - A.z, d = Math.hypot(dx, dz) || 0.01, o = ra + rb - d; if (o > 0) { const ka = fa ? 0 : fb ? 1 : 0.5, kb = 1 - ka; A.x -= dx / d * o * ka; A.z -= dz / d * o * ka; Bq.x += dx / d * o * kb; Bq.z += dz / d * o * kb; } }
+      tranhBen(A);
       if (!fa) for (const N of NGS) { const dx = A.x - N.x, dz = A.z - N.z, d = Math.hypot(dx, dz) || 0.01, o = ra + TNG.len * 0.4 - d; if (o > 0) { A.x += dx / d * o; A.z += dz / d * o; } }
     }
   }
@@ -504,6 +516,7 @@ function giaiCho(Q, NGS) {
       if (_wet(A.x + bx, A.z + bz) && _wet(A.x - sx, A.z - sz) && _wet(A.x, A.z) && _wet(A.x + wx, A.z + wz) && _wet(A.x - wx, A.z - wz)) break;
       const c = rv(sNear(A.x, A.z), 0), dx = c.x - A.x, dz = c.z - A.z, d = Math.hypot(dx, dz) || 1; A.x += dx / d * 3; A.z += dz / d * 3;
     }
+    tranhBen(A);
   }
 }
 // lính trên boong đại thuyền: chỉ cung thủ và lính giáo (người chèo ở trong khoang)
@@ -675,7 +688,7 @@ function updateLand(t) {
   QT.visible = c4 || (t >= 641 && t < 716); NDU.visible = NDU.visible || c4;
   if (c4) {
     place(QT, CP.x, CP.z - 2.7, 0); place(NDU, CP.x - 2.6, CP.z + 1.2, 2.1); if (!QK.userData.boat) place(QK, CP.x + 2.6, CP.z + 1.2, -2.1);
-    nvPut('tran-quoc-tuan', t < 236 ? 'chihuy' : 'dung', t, 0, QT.position, QT.rotation.y, EXAG, null);
+    nvPut('tran-quoc-tuan', t < 236 ? 'chiban' : 'dung', t, 0, QT.position, QT.rotation.y, EXAG, null);   // V1.3: cầm gươm chỉ lên sa bàn
     nvPut('tran-quoc-tuan', 'dung', t, 0.3, NDU.position, NDU.rotation.y, EXAG * 0.97, null, 0, 1);
     nvPut('tran-quang-khai', 'dung', t, 0.6, QK.position, QK.rotation.y, EXAG, null);
     for (let k = 0; k < 6; k++) { const a = k * 1.05, p = V3(CP.x + Math.sin(a) * 9, 0, CP.z + Math.cos(a) * 9); p.y = hG(p.x, p.z); nvPut(k % 2 ? 'linh-tran-giao' : 'linh-ban-cung', 'dung', t, k * 0.2, p, a + Math.PI, EXAG, null, 0, k); }
@@ -1207,8 +1220,8 @@ function amPlan(i, u) {           // mức âm nền theo chương i (0..11) và
   return {};
 }
 // [chương, u0, u1, âm, mức, khoảng ngắn nhất, dài nhất]
-const AM_LAP = [[1, 0.1, 0.5, 'ngua', 0.25, 4, 9], [5, 0.15, 0.45, 'cung', 0.4, 0.3, 1.2], [5, 0.15, 0.5, 'muiten', 0.35, 0.4, 1.4], [5, 0.4, 0.8, 'chem', 0.4, 0.5, 1.6], [5, 0.45, 0.8, 'nga', 0.3, 2, 5], [5, 0.7, 0.9, 'ngua', 0.35, 2, 4], [5, 0.33, 0.78, 'hoxung', 0.6, 4, 8], [5, 0.45, 0.8, 'tansat', 0.45, 6, 11],
-  [8, 0.1, 0.4, 'cung', 0.45, 0.25, 1.0], [8, 0.1, 0.45, 'muiten', 0.4, 0.4, 1.2], [8, 0.35, 0.8, 'chem', 0.45, 0.4, 1.4], [8, 0.4, 0.8, 'nga', 0.3, 2, 5], [8, 0.7, 0.85, 'ngua', 0.35, 2, 4], [8, 0.25, 0.78, 'hoxung', 0.65, 4, 8], [8, 0.35, 0.8, 'tansat', 0.5, 6, 11], [9, 0.0, 0.6, 'ngua', 0.25, 4, 8], [10, 0.1, 0.9, 'ngua', 0.2, 5, 10]];
+const AM_LAP = [[1, 0.1, 0.5, 'ngua', 0.25, 4, 9], [5, 0.15, 0.45, 'cung', 0.4, 0.2, 0.8], [5, 0.15, 0.5, 'muiten', 0.35, 0.25, 0.9], [5, 0.4, 0.8, 'chem', 0.4, 0.5, 1.6], [5, 0.45, 0.8, 'nga', 0.3, 2, 5], [5, 0.7, 0.9, 'ngua', 0.35, 2, 4], [5, 0.33, 0.78, 'hoxung', 0.6, 4, 8], [5, 0.45, 0.8, 'tansat', 0.45, 6, 11],
+  [8, 0.1, 0.4, 'cung', 0.45, 0.18, 0.7], [8, 0.1, 0.45, 'muiten', 0.4, 0.25, 0.8], [8, 0.35, 0.8, 'chem', 0.45, 0.4, 1.4], [8, 0.4, 0.8, 'nga', 0.3, 2, 5], [8, 0.7, 0.85, 'ngua', 0.35, 2, 4], [8, 0.25, 0.78, 'hoxung', 0.65, 4, 8], [8, 0.35, 0.8, 'tansat', 0.5, 6, 11], [9, 0.0, 0.6, 'ngua', 0.25, 4, 8], [10, 0.1, 0.9, 'ngua', 0.2, 5, 10]];
 const AM_RAW = {};
 const NHAC = ['binh', 'hung', 'dem', 'chien'];
 const NHAC_CH = ['binh', 'dem', 'dem', 'dem', 'hung', 'chien', 'hung', 'dem', 'chien', 'hung', 'binh', 'binh'];   // bản nhạc theo từng chương — nhạc nền chạy suốt phim
@@ -1223,6 +1236,11 @@ async function amLoad() {
   AM.ready = true;
 }
 //@@ s50
+function amLoat(n, vol, k) {                       // V1.3: loạt tên — nhiều tiếng bật dây / tên bay chồng lên nhau, lệch nhau vài phần mười giây
+  const b = AM.buf[n]; if (!b || !AM.ready || !AM.on) return; const now = AM.ctx.currentTime;
+  for (let i = 0; i < k; i++) { const s = AM.ctx.createBufferSource(); s.buffer = b; s.playbackRate.value = 0.85 + Math.random() * 0.3; const g = AM.ctx.createGain(); g.gain.value = vol * (i ? 0.45 + Math.random() * 0.45 : 1);
+    s.connect(g).connect(AM.sfx); s.start(now + (i ? Math.random() * 0.6 : 0)); }
+}
 function amTick(dt) {
   if (!AM.ready || !AM.on) { AM.prevT = T; return; }
   const live = (appMode === 'film' && playing) || appMode === 'explore', i = sceneIdx(T), sc = SC[i], u = clamp((T - sc.t0) / (sc.t1 - sc.t0), 0, 1);
@@ -1232,7 +1250,7 @@ function amTick(dt) {
     for (const b of NG_BOAT) if (b.sinkT < 1e8 && AM.prevT < b.sinkT && T >= b.sinkT) amShot('tauchim', 0.6 * distVol(b.x, b.z));
     for (const tx of [336.5, 350.5, 516.5, 526.5]) if (AM.prevT < tx && T >= tx) amShot('hoxung', 0.9);
     const tt = performance.now() / 1000;
-    AM_LAP.forEach(([si, u0, u1, n, v, a, b], j) => { if (si !== i || u < u0 || u > u1) return; if (!(j in AM.next)) AM.next[j] = tt + Math.random() * a; if (tt >= AM.next[j]) { amShot(n, v * (0.7 + Math.random() * 0.3)); AM.next[j] = tt + a + Math.random() * (b - a); } });
+    AM_LAP.forEach(([si, u0, u1, n, v, a, b], j) => { if (si !== i || u < u0 || u > u1) return; if (!(j in AM.next)) AM.next[j] = tt + Math.random() * a; if (tt >= AM.next[j]) { if (n === 'cung' || n === 'muiten') amLoat(n, v * (0.7 + Math.random() * 0.3), 3 + Math.floor(Math.random() * 4)); else amShot(n, v * (0.7 + Math.random() * 0.3)); AM.next[j] = tt + a + Math.random() * (b - a); } });
   }
   AM.prevT = T;
 }
