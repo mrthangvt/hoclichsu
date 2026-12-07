@@ -1,2189 +1,2369 @@
 {
- "duration": 912.5,
+ "duration": 963.9,
  "scenes": [
   {
    "id": "C01",
-   "title": "Dòng sông còn kể chuyện",
+   "title": "Bạch Đằng – Dòng sông quyết chiến",
    "t0": 0.0,
-   "t1": 67.84,
+   "t1": 39.84,
    "subs": [
     [
      0.0,
-     2.27,
-     "Có những dòng sông không chỉ đưa nước ra biển."
+     3.07,
+     "Ngày 9 tháng 4 năm 1288."
     ],
     [
-     3.42,
-     5.78,
-     "Chúng còn mang theo ký ức của cả một dân tộc."
+     5.02,
+     9.52,
+     "Trên dòng sông Bạch Đằng, hàng trăm chiến thuyền quân Nguyên đang chìm trong biển lửa."
     ],
     [
-     6.88,
-     8.84,
-     "Bạch Đằng là một dòng sông như thế."
+     11.48,
+     13.25,
+     "Tiếng trống trận vang dội núi sông."
     ],
     [
-     10.02,
-     11.58,
-     "Nằm ở vùng cửa biển Đông Bắc,"
+     14.37,
+     19.16,
+     "Tiếng binh khí va chạm, tiếng gỗ vỡ, tiếng quân sĩ hò reo hòa vào tiếng sóng dữ."
     ],
     [
-     11.58,
-     15.62,
-     "nơi những nhánh sông gặp nhau và thủy triều làm thay đổi diện mạo mặt nước,"
+     21.13,
+     22.48,
+     "Giữa trận cuồng phong ấy,"
     ],
     [
-     15.62,
-     19.76,
-     "Bạch Đằng từng chứng kiến nhiều cuộc chiến bảo vệ nền độc lập của người Việt."
+     22.48,
+     28.85,
+     "quân dân Đại Việt đang tiến hành một trận quyết chiến với đạo quân của một trong những đế chế hùng mạnh nhất thế giới."
     ],
     [
-     21.78,
-     24.62,
-     "Những chiếc cọc gỗ đã nằm dưới lòng đất hàng trăm năm."
+     30.8,
+     33.88,
+     "Một trận đánh sẽ quyết định vận mệnh của cả một dân tộc."
     ],
     [
-     25.78,
-     28.03,
-     "Khi được đưa lên trong các cuộc khai quật,"
-    ],
-    [
-     28.03,
-     33.97,
-     "chúng trở thành những chứng tích giúp hậu thế hình dung về trận thủy chiến năm một nghìn hai trăm tám mươi tám."
-    ],
-    [
-     35.18,
-     36.99,
-     "Nhưng chỉ nhìn vào một chiếc cọc,"
-    ],
-    [
-     36.99,
-     41.77,
-     "chúng ta chưa thể hiểu hết vì sao một đạo thủy quân hùng mạnh lại thất bại tại nơi này."
-    ],
-    [
-     43.71,
-     45.78,
-     "Hãy cùng trở về cuối thế kỷ mười ba,"
-    ],
-    [
-     45.78,
-     50.14,
-     "khi Đại Việt dưới triều Trần đứng trước cuộc xâm lược thứ ba của nhà Nguyên."
-    ],
-    [
-     51.3,
-     55.02,
-     "Từ những biến động trên đất liền đến những con thuyền ngoài cửa biển,"
-    ],
-    [
-     55.02,
-     57.98,
-     "mỗi sự kiện đều góp phần tạo nên chiến thắng Bạch Đằng."
-    ],
-    [
-     59.1,
-     63.01,
-     "Đây là câu chuyện về một đất nước biết phát huy sức mạnh của mình,"
-    ],
-    [
-     63.01,
-     66.2,
-     "ngay cả khi đối mặt với một đối thủ lớn hơn rất nhiều."
+     35.84,
+     38.28,
+     "BẠCH ĐẰNG – 1288."
     ]
    ],
    "shots": [
     {
      "id": "C01-S01",
      "t0": 0.0,
-     "t1": 10.44,
-     "size": "đặc tả",
-     "desc": "Bề mặt cọc gỗ khảo cổ"
+     "t1": 4.72,
+     "size": "đại toàn",
+     "desc": "Dòng Bạch Đằng chìm trong khói lửa, chiến thuyền giao chiến"
     },
     {
      "id": "C01-S02",
-     "t0": 10.44,
-     "t1": 20.87,
-     "size": "cận",
-     "desc": "Vân gỗ chuyển nét sang bản đồ cửa sông"
+     "t0": 4.72,
+     "t1": 11.18,
+     "size": "toàn",
+     "desc": "Lướt sát mặt nước qua những cánh buồm cháy và thuyền chao đảo."
     },
     {
      "id": "C01-S03",
-     "t0": 20.87,
-     "t1": 32.35,
-     "size": "đại toàn",
-     "desc": "Toàn cảnh cửa sông ngày nay"
+     "t0": 11.18,
+     "t1": 20.83,
+     "size": "cận",
+     "desc": "Binh sĩ giương khiên, binh khí chạm nhau, gỗ vỡ"
     },
     {
      "id": "C01-S04",
-     "t0": 32.35,
-     "t1": 43.84,
+     "t0": 20.83,
+     "t1": 30.5,
      "size": "trung",
-     "desc": "Chuyển từ ảnh địa hình hiện nay sang lớp phục dựng thế kỷ XIII"
+     "desc": "Hưng Đạo Vương giữa chiến trường, ánh mắt kiên định, áo choàng lay động."
     },
     {
      "id": "C01-S05",
-     "t0": 43.84,
-     "t1": 55.32,
+     "t0": 30.5,
+     "t1": 39.84,
      "size": "đại toàn",
-     "desc": "Dòng thời gian 938"
-    },
-    {
-     "id": "C01-S06",
-     "t0": 55.32,
-     "t1": 67.84,
-     "size": "toàn",
-     "desc": "Tiêu đề Bạch Đằng 1288 hiện trên mặt sông"
+     "desc": "Toàn cảnh khói lửa, cắt tối"
     }
    ]
   },
   {
    "id": "C02",
-   "title": "Đại Việt trước cuộc xâm lược lần thứ ba",
-   "t0": 67.84,
-   "t1": 143.69,
+   "title": "Tham vọng của đế chế Đại Nguyên",
+   "t0": 39.84,
+   "t1": 120.31,
    "subs": [
     [
-     68.24,
-     70.36,
-     "Năm một nghìn hai trăm tám mươi lăm,"
+     40.24,
+     41.36,
+     "Thế kỷ thứ mười ba."
     ],
     [
-     70.36,
-     74.48,
-     "quân dân nhà Trần đã đẩy lui cuộc xâm lược lần thứ hai của nhà Nguyên."
+     43.34,
+     45.93,
+     "Từ những thảo nguyên rộng lớn ở phương Bắc,"
     ],
     [
-     75.61,
-     77.16,
-     "Những chiến thắng Hàm Tử,"
+     45.93,
+     50.34,
+     "người Mông Cổ đã xây dựng nên một đế chế trải dài từ châu Á sang châu Âu."
     ],
     [
-     77.16,
-     81.55,
-     "Chương Dương và Tây Kết đã góp phần khôi phục nền độc lập của Đại Việt."
+     52.3,
+     56.98,
+     "Những đạo kỵ binh thiện chiến từng vượt qua sa mạc, núi cao và những dòng sông lớn,"
     ],
     [
-     82.79,
-     84.81,
-     "Nhưng hòa bình chưa kéo dài được bao lâu."
+     56.98,
+     59.68,
+     "đánh bại nhiều vương quốc trên đường chinh phục."
     ],
     [
-     85.95,
-     88.8,
-     "Triều đình nhà Nguyên lại chuẩn bị một cuộc viễn chinh mới."
+     61.64,
+     64.4,
+     "Năm 1279, sau khi tiêu diệt nhà Nam Tống,"
     ],
     [
-     90.76,
-     94.95,
-     "Cuối năm một nghìn hai trăm tám mươi bảy, quân Nguyên tiến vào Đại Việt."
+     64.4,
+     70.46,
+     "Hốt Tất Liệt hoàn thành công cuộc thống nhất Trung Quốc dưới quyền cai trị của nhà Nguyên."
     ],
     [
-     96.09,
-     99.0,
-     "Thoát Hoan tiếp tục giữ vai trò chỉ huy cuộc xâm lược."
+     72.41,
+     75.04,
+     "Nhưng tham vọng của vị hoàng đế này chưa dừng lại."
     ],
     [
-     100.2,
-     103.8,
-     "Lực lượng tiến công lần này gồm cả quân trên bộ và thủy quân."
+     76.98,
+     77.75,
+     "Ở phương Nam,"
     ],
     [
-     104.92,
-     109.44,
-     "Những đoàn thuyền vận chuyển lương thực cũng được tổ chức để phục vụ một chiến dịch kéo dài."
+     77.75,
+     84.9,
+     "Đại Việt – một quốc gia tuy nhỏ hơn rất nhiều về lãnh thổ và dân số – đã hai lần đánh bại quân đội Mông Cổ và nhà Nguyên."
     ],
     [
-     111.42,
-     113.44,
-     "Ở phía Đại Việt, vua Trần Nhân Tông,"
+     86.86,
+     91.27,
+     "Thất bại năm 1258, rồi thất bại nặng nề năm 1285,"
     ],
     [
-     113.44,
-     118.56,
-     "Thượng hoàng Trần Thánh Tông và Hưng Đạo Vương Trần Quốc Tuấn đứng trước một thử thách lớn."
+     91.27,
+     95.85,
+     "vẫn không khiến Hốt Tất Liệt từ bỏ ý định xâm lược."
     ],
     [
-     119.69,
-     122.65,
-     "Họ đã có kinh nghiệm từ những lần chống giặc trước,"
+     97.86,
+     99.71,
+     "Một cuộc chiến tranh mới được chuẩn bị."
     ],
     [
-     122.65,
-     125.95,
-     "song không thể mặc nhiên cho rằng chiến thắng sẽ lặp lại."
+     101.65,
+     104.93,
+     "Lần này, nhà Nguyên huy động cả thủy quân, bộ binh,"
     ],
     [
-     127.06,
-     131.28,
-     "Điều cần bảo vệ không chỉ là kinh thành, mà còn là lực lượng quân đội,"
+     104.93,
+     108.65,
+     "kỵ binh và một lực lượng vận chuyển lương thực quy mô lớn."
     ],
     [
-     131.28,
-     133.82,
-     "nhân dân và khả năng tiếp tục kháng chiến."
+     110.63,
+     113.77,
+     "Thoát Hoan tiếp tục được giao trọng trách thống lĩnh đại quân."
     ],
     [
-     134.97,
-     139.23,
-     "Từ đây, cuộc đối đầu giữa hai bên diễn ra trên một không gian rộng lớn,"
-    ],
-    [
-     139.23,
-     142.11,
-     "từ miền núi đến đồng bằng và vùng biển Đông Bắc."
+     115.75,
+     118.76,
+     "Đại Việt một lần nữa đứng trước thử thách sống còn."
     ]
    ],
    "shots": [
     {
      "id": "C02-S01",
-     "t0": 67.84,
-     "t1": 78.96,
+     "t0": 39.84,
+     "t1": 52.0,
      "size": "đại toàn",
-     "desc": "Niên biểu 1285 chuyển sang 1287–1288"
+     "desc": "Thảo nguyên rộng, đoàn kỵ binh nhỏ dần về đường chân trời"
     },
     {
      "id": "C02-S02",
-     "t0": 78.96,
-     "t1": 91.1,
-     "size": "trung",
-     "desc": "Kinh thành thời Trần tái dựng"
+     "t0": 52.0,
+     "t1": 61.34,
+     "size": "toàn",
+     "desc": "Kỵ binh đi qua núi, sông"
     },
     {
      "id": "C02-S03",
-     "t0": 91.1,
-     "t1": 104.25,
-     "size": "đại toàn",
-     "desc": "Hiện hai thành phần thủy và bộ ở mức khái quát"
+     "t0": 61.34,
+     "t1": 76.68,
+     "size": "trung",
+     "desc": "Hốt Tất Liệt trong cung điện, bản đồ nhà Nam Tống chuyển sang nhà Nguyên"
     },
     {
      "id": "C02-S04",
-     "t0": 104.25,
-     "t1": 117.4,
+     "t0": 76.68,
+     "t1": 97.56,
      "size": "trung",
-     "desc": "Đoàn người ngựa thời Nguyên minh họa cuộc viễn chinh"
+     "desc": "Triều đình nhà Nguyên và hình ảnh quân kỳ"
     },
     {
      "id": "C02-S05",
-     "t0": 117.4,
-     "t1": 130.54,
-     "size": "toàn",
-     "desc": "Các thuyền trên biển"
-    },
-    {
-     "id": "C02-S06",
-     "t0": 130.54,
-     "t1": 143.69,
-     "size": "trung",
-     "desc": "Hai vua Trần và Hưng Đạo Vương trong cảnh biểu tượng"
+     "t0": 97.56,
+     "t1": 120.31,
+     "size": "đại toàn",
+     "desc": "Quân đội tập kết, đoàn thuyền rời bến, Thoát Hoan xuất hiện cuối shot."
     }
    ]
   },
   {
    "id": "C03",
-   "title": "Cuộc chiến không chỉ ở kinh thành",
-   "t0": 143.69,
-   "t1": 222.01,
+   "title": "Đại Việt trước cơn bão chiến tranh",
+   "t0": 120.31,
+   "t1": 206.05,
    "subs": [
     [
-     144.09,
-     147.57,
-     "Quân Nguyên tiến sâu vào vùng châu thổ và chiếm được Thăng Long."
+     120.71,
+     126.54,
+     "Cuối năm 1287, những đạo quân xâm lược bắt đầu vượt qua biên giới Đại Việt."
     ],
     [
-     148.7,
-     152.58,
-     "Nhưng chiếm một kinh thành không đồng nghĩa với việc khuất phục được một đất nước."
+     128.51,
+     131.82,
+     "Trên bộ, đại quân của Thoát Hoan tiến xuống từ phương Bắc."
     ],
     [
-     153.73,
-     157.94,
-     "Triều đình nhà Trần vẫn tồn tại, lực lượng kháng chiến vẫn tiếp tục hoạt động."
+     133.78,
+     138.06,
+     "Trên biển, Ô Mã Nhi và Phàn Tiếp chỉ huy một lực lượng thủy quân hùng hậu,"
     ],
     [
-     159.1,
-     163.9,
-     "Quân Nguyên không đạt được mục tiêu tiêu diệt bộ máy chỉ huy và lực lượng chủ yếu của đối phương."
+     138.06,
+     139.68,
+     "tiến vào vùng biển Đông Bắc."
     ],
     [
-     165.87,
-     169.79,
-     "Hãy nhìn những ngôi nhà, những kho lương và những con đường trên sa bàn."
+     141.65,
+     144.38,
+     "Theo sau là đoàn thuyền vận tải của Trương Văn Hổ,"
     ],
     [
-     170.94,
-     172.59,
-     "Trong chiến tranh thời trung đại,"
+     144.38,
+     146.89,
+     "mang theo nguồn lương thực phục vụ cuộc chiến."
     ],
     [
-     172.59,
-     175.55,
-     "một đội quân lớn cần được cung cấp lương thực thường xuyên."
+     148.9,
+     150.22,
+     "Tại kinh thành Thăng Long,"
     ],
     [
-     176.77,
-     179.26,
-     "Ngựa cần thức ăn, binh sĩ cần nghỉ ngơi,"
+     150.22,
+     155.5,
+     "vua Trần Nhân Tông cùng Thượng hoàng Trần Thánh Tông và các tướng lĩnh khẩn trương chuẩn bị kháng chiến."
     ],
     [
-     179.26,
-     182.56,
-     "thuyền bè và phương tiện vận chuyển cần được duy trì."
+     157.47,
+     161.2,
+     "Quốc công Tiết chế Trần Quốc Tuấn tiếp tục được giao thống lĩnh quân đội."
     ],
     [
-     183.72,
-     185.94,
-     "Khi quân đội tiến xa khỏi nơi xuất phát,"
+     163.13,
+     166.74,
+     "Khi nhà vua hỏi về thế giặc năm nay, Hưng Đạo Vương nhận định:"
     ],
     [
-     185.94,
-     188.83,
-     "việc bảo đảm những nhu cầu ấy càng trở nên khó khăn."
+     167.79,
+     169.3,
+     "“Năm nay đánh giặc nhàn.”"
     ],
     [
-     190.84,
-     195.45,
-     "Nhà Trần đã phát huy khả năng duy trì cuộc kháng chiến ngay cả khi phải rời kinh thành."
+     171.25,
+     174.19,
+     "Đó không phải sự chủ quan trước sức mạnh của quân Nguyên."
     ],
     [
-     196.57,
-     200.68,
-     "Nhiều vùng đất không còn cung cấp được những nguồn lực mà quân xâm lược mong đợi."
+     176.14,
+     180.21,
+     "Sau hai cuộc kháng chiến, quân dân Đại Việt đã hiểu rõ hơn đối phương,"
     ],
     [
-     201.89,
-     204.86,
-     "Cuộc chiến dần trở thành một thử thách về sức bền,"
+     180.21,
+     184.58,
+     "tích lũy được kinh nghiệm chiến đấu và chuẩn bị cho một cuộc chiến lâu dài."
     ],
     [
-     204.86,
-     207.48,
-     "chứ không đơn thuần là cuộc so sánh quân số."
+     186.53,
+     190.36,
+     "Khắp các làng mạc, nhân dân vận chuyển lương thực, rèn binh khí,"
     ],
     [
-     209.43,
-     212.6,
-     "Vạn Kiếp là một địa danh quan trọng trong diễn biến cuộc chiến."
+     190.36,
+     193.29,
+     "đóng thuyền và cùng quân đội chuẩn bị chống giặc."
     ],
     [
-     213.74,
-     217.65,
-     "Nhưng muốn hiểu điều gì khiến quân Nguyên phải tính đến việc rút lui,"
+     195.27,
+     200.21,
+     "Một đất nước nhỏ bé đang huy động sức mạnh của toàn dân để chống lại một đế chế lớn."
     ],
     [
-     217.65,
-     220.37,
-     "chúng ta cần nhìn xa hơn, về phía biển Đông Bắc."
+     202.24,
+     204.41,
+     "Cuộc chiến lần thứ ba chính thức bắt đầu."
     ]
    ],
    "shots": [
     {
      "id": "C03-S01",
-     "t0": 143.69,
-     "t1": 155.18,
+     "t0": 120.31,
+     "t1": 141.35,
      "size": "đại toàn",
-     "desc": "Kinh thành Thăng Long nhìn từ xa"
+     "desc": "Đại quân Nguyên tiến trên đường núi"
     },
     {
      "id": "C03-S02",
-     "t0": 155.18,
-     "t1": 167.71,
-     "size": "cận",
-     "desc": "Kho chứa lương và thúng gạo minh họa hậu cần"
+     "t0": 141.35,
+     "t1": 148.6,
+     "size": "toàn",
+     "desc": "Đoàn thuyền vận tải với hàng lương thực"
     },
     {
      "id": "C03-S03",
-     "t0": 167.71,
-     "t1": 181.28,
+     "t0": 148.6,
+     "t1": 162.83,
      "size": "trung",
-     "desc": "Đường làng thưa người"
+     "desc": "Triều đình Đại Việt, hai vua Trần và Trần Quốc Tuấn bàn việc quân."
     },
     {
      "id": "C03-S04",
-     "t0": 181.28,
-     "t1": 194.86,
-     "size": "đại toàn",
-     "desc": "Liên hệ Thăng Long"
+     "t0": 162.83,
+     "t1": 175.84,
+     "size": "cận",
+     "desc": "Cận vua Trần rồi Hưng Đạo Vương"
     },
     {
      "id": "C03-S05",
-     "t0": 194.86,
-     "t1": 208.43,
-     "size": "cận",
-     "desc": "Đồ đạc vận tải và bánh xe"
-    },
-    {
-     "id": "C03-S06",
-     "t0": 208.43,
-     "t1": 222.01,
+     "t0": 175.84,
+     "t1": 206.05,
      "size": "toàn",
-     "desc": "Chuyển từ sông nội địa ra biển"
+     "desc": "Thợ rèn, đóng thuyền, người dân vận lương, quân sĩ luyện tập"
     }
    ]
   },
   {
    "id": "C04",
-   "title": "Vân Đồn – biến cố của đoàn thuyền lương",
-   "t0": 222.01,
-   "t1": 297.54,
+   "title": "Thăng Long thất thủ – Cuộc chiến chưa kết thúc",
+   "t0": 206.05,
+   "t1": 275.14,
    "subs": [
     [
-     222.41,
-     226.91,
-     "Trên mặt biển Đông Bắc, một sự kiện đã làm thay đổi đáng kể tình thế của cuộc chiến."
+     206.45,
+     208.9,
+     "Trước sức tiến công mạnh mẽ của quân Nguyên,"
     ],
     [
-     228.03,
-     234.75,
-     "Đó là việc lực lượng nhà Trần do Trần Khánh Dư chỉ huy đánh bại đoàn thuyền chở lương của Trương Văn Hổ tại khu vực Vân Đồn."
+     208.9,
+     212.12,
+     "nhiều trận giao chiến diễn ra trên khắp miền Bắc Đại Việt."
     ],
     [
-     236.72,
-     239.69,
-     "Đoàn vận tải này không chỉ mang theo những bao lương thực."
+     214.09,
+     217.93,
+     "Quân đội nhà Trần vừa chiến đấu, vừa chủ động bảo toàn lực lượng."
     ],
     [
-     240.81,
-     245.14,
-     "Nó còn là một phần quan trọng trong khả năng duy trì cuộc viễn chinh của quân Nguyên."
+     219.89,
+     221.39,
+     "Những làng mạc được sơ tán."
     ],
     [
-     246.34,
-     248.6,
-     "Chiến thuyền có thể chở binh sĩ và vũ khí,"
+     222.52,
+     223.69,
+     "Lương thực được di chuyển."
     ],
     [
-     248.6,
-     253.88,
-     "nhưng một lực lượng đông đảo không thể tiếp tục chiến đấu lâu dài nếu không có nguồn cung ổn định."
+     224.83,
+     227.93,
+     "Quân dân Đại Việt thực hiện kế sách vườn không nhà trống."
     ],
     [
-     255.01,
-     258.63,
-     "Thất bại của đoàn thuyền lương khiến những khó khăn ấy trở nên nghiêm trọng hơn."
+     229.88,
+     231.76,
+     "Khi quân Nguyên tiến vào Thăng Long,"
     ],
     [
-     260.67,
-     263.9,
-     "Trần Khánh Dư là nhân vật cần được ghi nhớ trong câu chuyện Bạch Đằng."
+     231.76,
+     235.99,
+     "trước mắt chúng không phải là một kinh thành đông đúc với những kho lương đầy ắp."
     ],
     [
-     265.02,
-     267.96,
-     "Công lao của ông nằm ở chiến công trên vùng biển Vân Đồn,"
+     237.98,
+     239.49,
+     "Kinh thành đã được bỏ trống."
     ],
     [
-     267.96,
-     270.17,
-     "trước trận quyết chiến trên sông Bạch Đằng."
+     241.45,
+     245.98,
+     "Thoát Hoan chiếm được Thăng Long, nhưng không tiêu diệt được quân chủ lực nhà Trần,"
     ],
     [
-     271.3,
-     274.48,
-     "Không nên đồng nhất hai địa điểm này thành một chiến trường duy nhất."
+     245.98,
+     247.56,
+     "cũng không bắt được vua Trần."
     ],
     [
-     276.48,
-     278.65,
-     "Khi nhìn bản đồ toàn bộ cuộc kháng chiến,"
+     249.54,
+     254.28,
+     "Trong khi đó, bên ngoài kinh thành, các lực lượng Đại Việt vẫn không ngừng chiến đấu."
     ],
     [
-     278.65,
-     281.87,
-     "chúng ta thấy rõ mối liên hệ giữa những sự kiện cách xa nhau."
+     256.27,
+     261.36,
+     "Mỗi ngày trôi qua, việc duy trì một đội quân lớn trên đất đối phương càng trở nên khó khăn."
     ],
     [
-     283.04,
-     287.4,
-     "Một thất bại trên tuyến vận tải ngoài biển có thể ảnh hưởng đến cục diện trên đất liền."
+     263.31,
+     268.24,
+     "Sức mạnh của quân Nguyên phụ thuộc rất lớn vào đoàn thuyền chở lương đang tiến về Đại Việt."
     ],
     [
-     288.51,
-     291.96,
-     "Bạch Đằng vì thế không phải một chiến thắng xuất hiện bất ngờ,"
-    ],
-    [
-     291.96,
-     295.97,
-     "mà là kết quả của cả một quá trình làm thay đổi tương quan giữa hai bên."
+     270.2,
+     273.53,
+     "Và tại vùng biển Vân Đồn, một biến cố lớn sắp xảy ra."
     ]
    ],
    "shots": [
     {
      "id": "C04-S01",
-     "t0": 222.01,
-     "t1": 233.34,
-     "size": "đại toàn",
-     "desc": "Hiện vùng biển Vân Đồn và Cửa Lục"
+     "t0": 206.05,
+     "t1": 219.59,
+     "size": "toàn",
+     "desc": "Giao tranh trên đường đất, quân Trần giữ đội hình"
     },
     {
      "id": "C04-S02",
-     "t0": 233.34,
-     "t1": 245.61,
-     "size": "toàn",
-     "desc": "Thuyền vận tải gỗ"
+     "t0": 219.59,
+     "t1": 229.58,
+     "size": "trung",
+     "desc": "Dân làng rời nhà, đoàn người vận chuyển lương"
     },
     {
      "id": "C04-S03",
-     "t0": 245.61,
-     "t1": 257.89,
-     "size": "cận",
-     "desc": "Bao lương trong khoang"
+     "t0": 229.58,
+     "t1": 241.15,
+     "size": "đại toàn",
+     "desc": "Quân Nguyên tiến vào Thăng Long, đường phố vắng lặng."
     },
     {
      "id": "C04-S04",
-     "t0": 257.89,
-     "t1": 271.1,
+     "t0": 241.15,
+     "t1": 249.24,
      "size": "trung",
-     "desc": "Chân dung phục dựng Trần Khánh Dư"
+     "desc": "Thoát Hoan giữa kinh thành"
     },
     {
      "id": "C04-S05",
-     "t0": 271.1,
-     "t1": 284.32,
+     "t0": 249.24,
+     "t1": 275.14,
      "size": "toàn",
-     "desc": "Biển sau cuộc giao chiến"
-    },
-    {
-     "id": "C04-S06",
-     "t0": 284.32,
-     "t1": 297.54,
-     "size": "đại toàn",
-     "desc": "Liên kết Vân Đồn và chiến dịch Đại Việt"
+     "desc": "Giao tranh ở vùng ngoài kinh thành rồi chuyển sang biển Đông Bắc"
     }
    ]
   },
   {
    "id": "C05",
-   "title": "Vì sao quân Nguyên phải rút lui?",
-   "t0": 297.54,
-   "t1": 369.04,
+   "title": "Trần Khánh Dư – Đòn đánh tại Vân Đồn",
+   "t0": 275.14,
+   "t1": 363.55,
    "subs": [
     [
-     297.94,
-     300.36,
-     "Sau một thời gian tiến công và chiếm đóng,"
+     275.54,
+     276.81,
+     "Tại vùng biển Đông Bắc,"
     ],
     [
-     300.36,
-     303.88,
-     "quân Nguyên vẫn không buộc được triều đình nhà Trần đầu hàng."
+     276.81,
+     281.19,
+     "Nhân Huệ Vương Trần Khánh Dư được giao nhiệm vụ chống lại thủy quân nhà Nguyên."
     ],
     [
-     305.0,
-     306.64,
-     "Những khó khăn về lương thực,"
+     283.15,
+     287.79,
+     "Trong cuộc giao chiến ban đầu, quân của ông chịu tổn thất trước hạm đội Ô Mã Nhi."
     ],
     [
-     306.64,
-     313.72,
-     "sự chống trả liên tục và việc không đạt được mục tiêu chiến tranh đã khiến cục diện ngày càng bất lợi cho lực lượng xâm lược."
+     289.75,
+     292.16,
+     "Triều đình nhà Trần định triệu ông về chịu tội."
     ],
     [
-     315.69,
-     320.36,
-     "Cuối cùng, quân Nguyên tập trung về khu vực Vạn Kiếp và quyết định rút khỏi Đại Việt."
+     294.13,
+     297.63,
+     "Nhưng Trần Khánh Dư xin được ở lại để lập công chuộc lỗi."
     ],
     [
-     321.48,
-     323.69,
-     "Cánh quân trên bộ gắn với Thoát Hoan,"
+     299.6,
+     302.88,
+     "Ông nhận định rằng, sau khi đạo thủy quân chủ lực đi qua,"
     ],
     [
-     323.69,
-     327.44,
-     "còn cánh thủy quân do Ô Mã Nhi và các tướng nhà Nguyên chỉ huy."
+     302.88,
+     306.68,
+     "đoàn thuyền vận chuyển lương thực của địch nhất định sẽ xuất hiện."
     ],
     [
-     328.56,
-     330.98,
-     "Hai lực lượng rời chiến trường theo những hướng khác nhau."
+     308.65,
+     309.95,
+     "Và thời cơ ấy đã đến."
     ],
     [
-     332.98,
-     337.38,
-     "Trên sa bàn, chúng ta chỉ thể hiện sự phân chia này bằng sơ đồ khái quát."
+     311.91,
+     316.32,
+     "Những chiếc thuyền chở đầy lương thực của Trương Văn Hổ xuất hiện giữa vùng biển Vân Đồn."
     ],
     [
-     338.49,
-     343.4,
-     "Những vị trí chính xác của từng đoàn thuyền và từng đơn vị quân bộ không còn được ghi chép đầy đủ."
+     318.28,
+     319.86,
+     "Quân Trần bất ngờ tiến công."
     ],
     [
-     344.53,
-     351.26,
-     "Không một bản đồ hiện đại nào có thể tự mình trả lời tất cả các câu hỏi về cuộc hành quân cách đây hơn bảy thế kỷ."
+     321.83,
+     324.1,
+     "Tiếng trống trận vang lên giữa những hòn đảo."
     ],
     [
-     353.22,
-     358.16,
-     "Điều có thể khẳng định là quyết định rút lui đã mở ra một giai đoạn mới của cuộc kháng chiến."
+     325.2,
+     327.39,
+     "Những con thuyền lao vào nhau giữa sóng nước."
     ],
     [
-     359.35,
-     362.73,
-     "Với quân dân nhà Trần, đây là thời cơ giành thắng lợi quyết định."
+     328.54,
+     330.22,
+     "Quân sĩ hai bên giao chiến quyết liệt."
     ],
     [
-     363.85,
-     367.45,
-     "Và dòng sông Bạch Đằng sẽ trở thành nơi ghi dấu thời cơ đó."
+     332.21,
+     337.97,
+     "Đoàn thuyền vận tải nặng nề của quân Nguyên không thể chống đỡ trước sức tiến công của thủy quân Đại Việt."
+    ],
+    [
+     339.92,
+     341.49,
+     "Hàng loạt thuyền lương bị đánh mất."
+    ],
+    [
+     342.62,
+     344.48,
+     "Trương Văn Hổ phải tìm đường tháo chạy."
+    ],
+    [
+     346.44,
+     350.84,
+     "Chiến thắng Vân Đồn đã giáng một đòn nặng nề vào cuộc xâm lược của nhà Nguyên."
+    ],
+    [
+     352.8,
+     357.91,
+     "Đạo quân đông đảo của Thoát Hoan giờ đây phải đối mặt với nguy cơ thiếu lương thực nghiêm trọng."
+    ],
+    [
+     359.88,
+     362.0,
+     "Cục diện chiến tranh bắt đầu thay đổi."
     ]
    ],
    "shots": [
     {
      "id": "C05-S01",
-     "t0": 297.54,
-     "t1": 307.75,
+     "t0": 275.14,
+     "t1": 289.45,
      "size": "đại toàn",
-     "desc": "Đánh dấu Vạn Kiếp trong tương quan với đồng bằng"
+     "desc": "Vùng biển nhiều đảo, thủy quân nhà Trần và hạm đội Nguyên giao tranh minh họa."
     },
     {
      "id": "C05-S02",
-     "t0": 307.75,
-     "t1": 320.01,
+     "t0": 289.45,
+     "t1": 299.3,
      "size": "trung",
-     "desc": "Nhân vật Thoát Hoan minh họa"
+     "desc": "Trần Khánh Dư trong cảnh doanh trại, sứ giả triều đình"
     },
     {
      "id": "C05-S03",
-     "t0": 320.01,
-     "t1": 332.27,
-     "size": "trung",
-     "desc": "Nhân vật Ô Mã Nhi và Phàn Tiếp"
+     "t0": 299.3,
+     "t1": 311.61,
+     "size": "cận",
+     "desc": "Ánh mắt Trần Khánh Dư, chuyển nét ra mặt biển"
     },
     {
      "id": "C05-S04",
-     "t0": 332.27,
-     "t1": 344.53,
-     "size": "cận",
-     "desc": "Biểu tượng lương thực vơi dần"
+     "t0": 311.61,
+     "t1": 317.98,
+     "size": "toàn",
+     "desc": "Thuyền vận tải Trương Văn Hổ giữa sóng và đảo"
     },
     {
      "id": "C05-S05",
-     "t0": 344.53,
-     "t1": 355.76,
-     "size": "đại toàn",
-     "desc": "Hai hướng rút thủy và bộ ở cấp chiến dịch"
+     "t0": 317.98,
+     "t1": 321.53,
+     "size": "toàn",
+     "desc": "Trống trận nổi lên, các thuyền giao chiến"
     },
     {
      "id": "C05-S06",
-     "t0": 355.76,
-     "t1": 369.04,
-     "size": "toàn",
-     "desc": "Dòng sông mở rộng dần về hạ lưu"
+     "t0": 321.53,
+     "t1": 339.62,
+     "size": "cận",
+     "desc": "Cuộc giáp chiến trên boong, khiên và gỗ va chạm"
+    },
+    {
+     "id": "C05-S07",
+     "t0": 339.62,
+     "t1": 363.55,
+     "size": "đại toàn",
+     "desc": "Thuyền lương tan tác, hàng hóa trôi"
     }
    ]
   },
   {
    "id": "C06",
-   "title": "Địa thế của Bạch Đằng",
-   "t0": 369.04,
-   "t1": 447.63,
+   "title": "Thoát Hoan hạ lệnh rút quân",
+   "t0": 363.55,
+   "t1": 436.91,
    "subs": [
     [
-     369.44,
-     373.35,
-     "Để hiểu chiến thắng Bạch Đằng, trước hết hãy quan sát chính dòng sông."
+     363.95,
+     368.01,
+     "Tin thất bại của đoàn thuyền lương khiến tình thế quân Nguyên ngày càng khó khăn."
     ],
     [
-     374.51,
-     377.3,
-     "Đây không phải một con sông đơn độc chảy thẳng ra biển."
+     369.97,
+     371.09,
+     "Lương thực cạn dần."
     ],
     [
-     378.48,
-     380.89,
-     "Vùng hạ lưu có nhiều nhánh nước, bãi bồi,"
+     373.06,
+     376.1,
+     "Binh sĩ mệt mỏi sau nhiều tháng hành quân và chiến đấu."
     ],
     [
-     380.89,
-     384.53,
-     "ghềnh đá và những vùng đất thấp chịu ảnh hưởng của thủy triều."
+     378.07,
+     381.26,
+     "Các lực lượng nhà Trần liên tục tổ chức những trận đánh,"
     ],
     [
-     385.66,
-     389.96,
-     "Mực nước thay đổi khiến cảnh quan và khả năng di chuyển của thuyền bè cũng thay đổi theo."
+     381.26,
+     384.17,
+     "khiến quân Nguyên không thể ổn định thế chiếm đóng."
     ],
     [
-     391.98,
-     398.05,
-     "Trên sa bàn, chúng ta sẽ xem dòng sông từ trên cao, rồi hạ dần góc nhìn xuống sát mặt nước."
+     386.14,
+     389.42,
+     "Thoát Hoan buộc phải rời Thăng Long, lui quân về Vạn Kiếp."
     ],
     [
-     399.17,
-     403.54,
-     "Ở góc nhìn thứ nhất, người xem nhận biết được tương quan giữa những dãy núi,"
+     391.37,
+     395.39,
+     "Nhưng ngay cả tại đây, quân Nguyên cũng không thể duy trì cuộc chiến lâu dài."
     ],
     [
-     403.54,
-     404.98,
-     "bờ sông và vùng cửa biển."
+     397.33,
+     399.71,
+     "Cuối cùng, lệnh rút quân được ban ra."
     ],
     [
-     406.08,
-     410.58,
-     "Ở góc nhìn thứ hai, có thể thấy sự khác biệt giữa mặt nước khi dâng và khi rút."
+     401.65,
+     404.0,
+     "Thoát Hoan dẫn bộ binh trở về phương Bắc."
     ],
     [
-     412.55,
-     416.74,
-     "Tuy nhiên, cảnh quan hiện nay không hoàn toàn giống cảnh quan thế kỷ mười ba."
+     405.97,
+     409.45,
+     "Ô Mã Nhi và Phàn Tiếp chỉ huy đạo thủy quân tìm đường ra biển."
     ],
     [
-     417.87,
-     422.37,
-     "Phù sa bồi đắp, dòng chảy thay đổi, con người xây dựng đê điều và cải tạo đất."
+     411.46,
+     416.19,
+     "Đối với Hưng Đạo Vương, đây là thời cơ để giáng đòn quyết định vào đạo quân xâm lược."
     ],
     [
-     423.53,
-     424.95,
-     "Những nghiên cứu khảo cổ,"
+     418.16,
+     421.49,
+     "Ông quyết định chọn vùng sông nước Bạch Đằng làm nơi quyết chiến."
     ],
     [
-     424.95,
-     430.47,
-     "địa chất và trầm tích giúp các nhà khoa học từng bước nhận diện lại diện mạo cổ xưa của vùng này."
+     423.48,
+     428.71,
+     "Chính trên dòng sông này, ba trăm năm mươi năm trước, Ngô Quyền đã đánh bại quân Nam Hán,"
     ],
     [
-     432.46,
-     432.9,
-     "Vì vậy,"
+     428.71,
+     431.47,
+     "mở ra một thời đại độc lập lâu dài cho dân tộc."
     ],
     [
-     432.9,
-     438.85,
-     "hình ảnh phục dựng mà chúng ta đang xem là một cách diễn giải có căn cứ nhưng vẫn còn giới hạn."
-    ],
-    [
-     440.02,
-     445.97,
-     "Giá trị lớn nhất của sa bàn là giúp hình dung mối liên hệ giữa địa hình tự nhiên và diễn biến lịch sử."
+     433.42,
+     436.21,
+     "Giờ đây, lịch sử một lần nữa gọi tên Bạch Đằng."
     ]
    ],
    "shots": [
     {
      "id": "C06-S01",
-     "t0": 369.04,
-     "t1": 381.06,
-     "size": "đại toàn",
-     "desc": "Toàn vùng hạ lưu Bạch Đằng"
+     "t0": 363.55,
+     "t1": 385.84,
+     "size": "trung",
+     "desc": "Kho lương thưa dần, quân lính mệt mỏi, không khí doanh trại nặng nề."
     },
     {
      "id": "C06-S02",
-     "t0": 381.06,
-     "t1": 393.08,
+     "t0": 385.84,
+     "t1": 397.03,
      "size": "toàn",
-     "desc": "Hạ dần từ núi đá xuống vùng bãi bồi"
+     "desc": "Đại quân rời Thăng Long, Vạn Kiếp xuất hiện qua chuyển cảnh."
     },
     {
      "id": "C06-S03",
-     "t0": 393.08,
-     "t1": 406.95,
-     "size": "cận",
-     "desc": "Mặt nước và thảm thực vật ngập nước minh họa"
+     "t0": 397.03,
+     "t1": 411.16,
+     "size": "trung",
+     "desc": "Thoát Hoan với bộ binh"
     },
     {
      "id": "C06-S04",
-     "t0": 406.95,
-     "t1": 419.89,
-     "size": "toàn",
-     "desc": "So sánh hai trạng thái triều khái niệm"
-    },
-    {
-     "id": "C06-S05",
-     "t0": 419.89,
-     "t1": 433.76,
+     "t0": 411.16,
+     "t1": 436.91,
      "size": "đại toàn",
-     "desc": "Đối chiếu lớp hiện trạng và lớp giả thuyết cổ"
-    },
-    {
-     "id": "C06-S06",
-     "t0": 433.76,
-     "t1": 447.63,
-     "size": "trung",
-     "desc": "Mặt cắt trầm tích minh họa biến đổi cảnh quan"
+     "desc": "Hưng Đạo Vương nhìn ra Bạch Đằng"
     }
    ]
   },
   {
    "id": "C07",
-   "title": "Những dấu tích dưới lòng đất",
-   "t0": 447.63,
-   "t1": 525.35,
+   "title": "Hưng Đạo Vương chuẩn bị trận quyết chiến",
+   "t0": 436.91,
+   "t1": 518.42,
    "subs": [
     [
-     448.03,
-     452.14,
-     "Trong ký ức của nhiều người, Bạch Đằng gắn liền với hình ảnh những chiếc cọc gỗ."
+     437.31,
+     437.79,
+     "Bạch Đằng."
     ],
     [
-     453.26,
-     456.81,
-     "Sử sách kể lại việc Hưng Đạo Vương chuẩn bị trận địa trên dòng sông,"
+     438.92,
+     442.04,
+     "Một vùng sông nước rộng lớn, được bao bọc bởi núi non,"
     ],
     [
-     456.81,
-     461.36,
-     "và những phát hiện khảo cổ ngày nay giúp câu chuyện ấy có thêm những chứng cứ vật chất."
+     442.04,
+     444.76,
+     "những bãi bồi và hệ thống sông ngòi chằng chịt."
     ],
     [
-     463.34,
-     466.2,
-     "Tại khu vực Quảng Yên, các bãi cọc Yên Giang,"
+     446.75,
+     449.87,
+     "Nơi đây, dòng nước thay đổi theo từng đợt thủy triều."
     ],
     [
-     466.2,
-     470.13,
-     "Đồng Vạn Muối và Đồng Má Ngựa đã được phát hiện và nghiên cứu."
+     451.8,
+     456.72,
+     "Hưng Đạo Vương đã lựa chọn vùng đất này để tổ chức trận quyết chiến với thủy quân nhà Nguyên."
+    ],
+    [
+     458.68,
+     460.69,
+     "Quân dân Đại Việt ngày đêm chuẩn bị."
+    ],
+    [
+     462.66,
+     465.8,
+     "Trong những cánh rừng, từng thân cây lớn được đốn hạ."
+    ],
+    [
+     467.74,
+     471.25,
+     "Những người lính và dân phu vận chuyển gỗ qua các bãi bùn,"
     ],
     [
      471.25,
-     472.23,
-     "Ở phía Hải Phòng,"
+     474.28,
+     "lội xuống dòng nước lạnh để dựng nên trận địa cọc."
     ],
     [
-     472.23,
-     476.75,
-     "phát hiện tại Cao Quỳ tiếp tục mở rộng phạm vi mà các nhà nghiên cứu quan tâm."
+     476.26,
+     479.05,
+     "Tiếng búa nện vào thân gỗ vang lên giữa núi rừng."
     ],
     [
-     477.91,
-     482.03,
-     "Mỗi địa điểm là một mảnh ghép của bức tranh lớn về vùng cửa sông trong quá khứ."
+     481.01,
+     482.65,
+     "Những chiến thuyền được sửa chữa."
     ],
     [
-     483.99,
-     487.84,
-     "Hãy quan sát bề mặt của một chiếc cọc được dựng lại dưới dạng mô hình số."
+     483.74,
+     484.81,
+     "Binh khí được chuẩn bị."
     ],
     [
-     488.97,
-     490.5,
-     "Những dấu vết của vật liệu,"
+     485.95,
+     487.97,
+     "Quân sĩ tập trung chờ ngày quyết chiến."
     ],
     [
-     490.5,
-     496.96,
-     "phần gỗ còn bảo tồn và những đặc điểm được ghi nhận khi khai quật là cơ sở để các nhà nghiên cứu đưa ra nhận định."
+     489.94,
+     493.47,
+     "Hưng Đạo Vương cùng các tướng lĩnh hoàn tất việc bố trí lực lượng."
     ],
     [
-     498.17,
-     503.22,
-     "Nhưng từ một nhóm di vật đến việc tái hiện toàn bộ chiến trường vẫn là một khoảng cách rất lớn."
+     495.45,
+     500.0,
+     "Vua Trần Nhân Tông và Thượng hoàng Trần Thánh Tông cũng trực tiếp tham gia chỉ huy quân đội."
     ],
     [
-     505.19,
-     511.77,
-     "Không thể coi tất cả các bãi cọc đã phát hiện là một hàng rào liên tục có hình dạng đã được xác định chắc chắn."
+     501.96,
+     503.49,
+     "Sau nhiều tháng chiến đấu,"
     ],
     [
-     512.94,
-     517.36,
-     "Những kết luận về chức năng, niên đại và phạm vi cần tiếp tục được đối chiếu."
+     503.49,
+     507.65,
+     "giờ đây toàn bộ sức mạnh của quân dân Đại Việt đang hướng về Bạch Đằng."
     ],
     [
-     518.5,
-     523.72,
-     "Chính sự phân biệt giữa bằng chứng và giả thuyết làm cho việc học lịch sử trở nên đáng tin cậy hơn."
+     509.6,
+     511.75,
+     "Những ngày chờ đợi cuối cùng trôi qua."
+    ],
+    [
+     513.71,
+     516.85,
+     "Ngoài xa, đoàn chiến thuyền của Ô Mã Nhi đang tiến đến."
     ]
    ],
    "shots": [
     {
      "id": "C07-S01",
-     "t0": 447.63,
-     "t1": 459.29,
-     "size": "đặc tả",
-     "desc": "Mô hình số cọc gỗ khảo cổ"
+     "t0": 436.91,
+     "t1": 451.5,
+     "size": "đại toàn",
+     "desc": "Núi non, sông nước, bãi bồi trong ánh sáng lạnh"
     },
     {
      "id": "C07-S02",
-     "t0": 459.29,
-     "t1": 471.92,
+     "t0": 451.5,
+     "t1": 458.38,
      "size": "trung",
-     "desc": "Hố khai quật mô phỏng"
+     "desc": "Hưng Đạo Vương cùng tướng lĩnh quan sát dòng sông, cảnh biểu tượng."
     },
     {
      "id": "C07-S03",
-     "t0": 471.92,
-     "t1": 484.55,
-     "size": "đại toàn",
-     "desc": "Hiện nhóm di tích Yên Giang"
+     "t0": 458.38,
+     "t1": 475.96,
+     "size": "toàn",
+     "desc": "Quân dân chuẩn bị, vận chuyển gỗ"
     },
     {
      "id": "C07-S04",
-     "t0": 484.55,
-     "t1": 498.15,
-     "size": "đại toàn",
-     "desc": "Hiện Cao Quỳ với chú thích nghiên cứu đang tiếp diễn"
+     "t0": 475.96,
+     "t1": 480.71,
+     "size": "cận",
+     "desc": "Bàn tay lấm bùn, thân gỗ và tiếng búa"
     },
     {
      "id": "C07-S05",
-     "t0": 498.15,
-     "t1": 511.75,
-     "size": "cận",
-     "desc": "Đồ họa lát cắt đất và vị trí di vật mang tính khái niệm"
+     "t0": 480.71,
+     "t1": 501.66,
+     "size": "toàn",
+     "desc": "Sửa thuyền, chuẩn bị binh khí, quân sĩ tập trung"
     },
     {
      "id": "C07-S06",
-     "t0": 511.75,
-     "t1": 525.35,
-     "size": "toàn",
-     "desc": "Tách lớp bằng chứng khảo cổ khỏi vùng giả thuyết phục dựng"
+     "t0": 501.66,
+     "t1": 518.42,
+     "size": "đại toàn",
+     "desc": "Dòng sông trong ánh sáng mờ, cánh buồm quân Nguyên hiện ở xa."
     }
    ]
   },
   {
    "id": "C08",
    "title": "Ngày quyết chiến",
-   "t0": 525.35,
-   "t1": 601.53,
+   "t0": 518.42,
+   "t1": 593.97,
    "subs": [
     [
-     525.75,
-     527.66,
-     "Ngày mùng tám tháng ba năm Mậu Tý,"
+     518.82,
+     520.74,
+     "Ngày mùng tám tháng ba năm Mậu Tý."
     ],
     [
-     527.66,
-     532.05,
-     "thường được quy đổi là ngày chín tháng tư năm một nghìn hai trăm tám mươi tám,"
+     522.71,
+     525.92,
+     "Tức ngày 9 tháng 4 năm 1288."
     ],
     [
-     532.05,
-     534.58,
-     "trận quyết chiến trên sông Bạch Đằng diễn ra."
+     527.88,
+     531.76,
+     "Đoàn chiến thuyền của Ô Mã Nhi và Phàn Tiếp tiến vào vùng sông Bạch Đằng."
     ],
     [
-     535.69,
-     540.11,
-     "Đạo thủy quân nhà Nguyên do Ô Mã Nhi chỉ huy đang trên đường rút khỏi Đại Việt."
+     533.72,
+     536.61,
+     "Những cánh buồm lớn xuất hiện nối tiếp nhau trên mặt nước."
     ],
     [
-     541.24,
-     542.77,
-     "Sau nhiều tháng chiến tranh,"
+     538.6,
+     539.49,
+     "Tiếng mái chèo,"
     ],
     [
-     542.77,
-     547.04,
-     "vùng cửa sông trở thành nơi hai lực lượng đối đầu trong trận chiến quyết định."
+     539.49,
+     544.41,
+     "tiếng hô quân và tiếng trống từ các chiến thuyền phá vỡ sự tĩnh lặng của dòng sông."
     ],
     [
-     549.01,
-     553.96,
-     "Theo sử sách, Hưng Đạo Vương Trần Quốc Tuấn đã cho chuẩn bị trận địa trên sông từ trước."
+     546.38,
+     547.85,
+     "Thủy quân Đại Việt xuất hiện."
     ],
     [
-     555.08,
-     558.2,
-     "Ông nắm được đặc điểm của vùng nước chịu ảnh hưởng thủy triều."
+     549.8,
+     551.14,
+     "Cuộc giao chiến bắt đầu."
     ],
     [
-     559.3,
-     561.99,
-     "Khi nước dâng, cảnh quan khác hẳn khi nước rút."
+     553.12,
+     554.55,
+     "Những loạt tên bay qua mặt nước."
     ],
     [
-     563.13,
-     567.11,
-     "Chính đặc điểm tự nhiên ấy có vai trò quan trọng trong diễn biến trận đánh."
+     555.72,
+     558.17,
+     "Quân sĩ trên các chiến thuyền giương khiên chống đỡ."
     ],
     [
-     569.08,
-     573.03,
-     "Cũng theo ghi chép của sử cũ, quân Trần ra giao chiến rồi giả thua."
+     559.35,
+     561.57,
+     "Tiếng hò reo vang lên giữa hai đạo quân."
     ],
     [
-     574.19,
-     578.45,
-     "Đoàn thuyền quân Nguyên tiếp tục tiến vào vùng nước mà trận địa đã được chuẩn bị."
+     563.59,
+     565.96,
+     "Dưới sự chỉ huy của các tướng lĩnh nhà Trần,"
     ],
     [
-     579.61,
-     584.3,
-     "Đây là lúc câu chuyện về địa thế và thủy triều không còn chỉ nằm trên bản đồ,"
+     565.96,
+     570.55,
+     "quân Đại Việt chiến đấu quyết liệt trước lực lượng thủy quân đông đảo của đối phương."
     ],
     [
-     584.3,
-     587.17,
-     "mà trở thành một phần của cuộc đối đầu thực sự."
+     572.5,
+     575.54,
+     "Những cuộc đụng độ liên tiếp diễn ra trên dòng Bạch Đằng."
     ],
     [
-     589.13,
-     591.53,
-     "Hưng Đạo Vương giữ vai trò chỉ huy quan trọng."
+     577.5,
+     580.18,
+     "Thủy quân nhà Trần vừa giao chiến vừa cơ động,"
     ],
     [
-     592.67,
-     596.8,
-     "Thượng hoàng Trần Thánh Tông và vua Trần Nhân Tông cũng tham gia trận quyết chiến."
+     580.18,
+     583.57,
+     "đưa quân Nguyên vào thế bất lợi đã được chuẩn bị từ trước."
     ],
     [
-     597.94,
-     599.93,
-     "Cuộc kháng chiến đã bước vào thời khắc quyết định."
+     585.54,
+     588.08,
+     "Mặt nước vẫn đang che giấu những chiếc cọc gỗ."
+    ],
+    [
+     590.05,
+     592.41,
+     "Trận quyết chiến thực sự chỉ mới bắt đầu."
     ]
    ],
    "shots": [
     {
      "id": "C08-S01",
-     "t0": 525.35,
-     "t1": 536.52,
-     "size": "toàn",
-     "desc": "Thẻ ngày 9/4/1288 và 8/3 Mậu Tý trên nền sông"
+     "t0": 518.42,
+     "t1": 527.58,
+     "size": "đại toàn",
+     "desc": "Mặt sông và ngày tháng"
     },
     {
      "id": "C08-S02",
-     "t0": 536.52,
-     "t1": 548.71,
-     "size": "trung",
-     "desc": "Chân dung Trần Quốc Tuấn"
+     "t0": 527.58,
+     "t1": 538.3,
+     "size": "toàn",
+     "desc": "Cánh buồm, mạn thuyền và sóng nước"
     },
     {
      "id": "C08-S03",
-     "t0": 548.71,
-     "t1": 561.92,
-     "size": "trung",
-     "desc": "Trần Thánh Tông và Trần Nhân Tông"
+     "t0": 538.3,
+     "t1": 546.08,
+     "size": "cận",
+     "desc": "Mái chèo, trống, tay quân sĩ"
     },
     {
      "id": "C08-S04",
-     "t0": 561.92,
-     "t1": 575.12,
-     "size": "trung",
-     "desc": "Ô Mã Nhi trên thuyền mô phỏng"
+     "t0": 546.08,
+     "t1": 552.82,
+     "size": "đại toàn",
+     "desc": "Thủy quân Đại Việt xuất hiện, hai đạo quân giao chiến."
     },
     {
      "id": "C08-S05",
-     "t0": 575.12,
-     "t1": 588.33,
-     "size": "đại toàn",
-     "desc": "Hai nhóm thuyền ở vùng sông"
+     "t0": 552.82,
+     "t1": 563.29,
+     "size": "trung",
+     "desc": "Binh sĩ giương khiên giữa làn tên, không đặc tả vết thương."
     },
     {
      "id": "C08-S06",
-     "t0": 588.33,
-     "t1": 601.53,
+     "t0": 563.29,
+     "t1": 577.2,
+     "size": "toàn",
+     "desc": "Các thuyền giao chiến giữa tiếng hò quân và sóng, cắt qua nhiều góc."
+    },
+    {
+     "id": "C08-S07",
+     "t0": 577.2,
+     "t1": 593.97,
      "size": "cận",
-     "desc": "Mặt nước chuyển động"
+     "desc": "Mặt nước, bóng gỗ dưới mặt nước minh họa"
     }
    ]
   },
   {
    "id": "C09",
-   "title": "Cao trào trên dòng sông",
-   "t0": 601.53,
-   "t1": 681.49,
+   "title": "Bạch Đằng dậy sóng",
+   "t0": 593.97,
+   "t1": 680.62,
    "subs": [
     [
-     601.93,
-     604.65,
-     "Mặt sông Bạch Đằng dần thay đổi khi nước triều rút."
+     594.37,
+     595.57,
+     "Nước sông bắt đầu rút."
     ],
     [
-     605.75,
-     608.65,
-     "Những vùng nước vốn có thể đi qua trở nên nông hơn."
+     597.58,
+     600.99,
+     "Từng đầu cọc gỗ dần hiện lên giữa dòng nước đang cuộn chảy."
     ],
     [
-     609.76,
-     614.97,
-     "Các ghi chép về trận đánh cho thấy những chiến thuyền nhà Nguyên đã gặp trở ngại nghiêm trọng,"
+     602.93,
+     607.43,
+     "Những chiến thuyền quân Nguyên gặp trở ngại, nhiều chiếc mắc lại giữa trận địa,"
     ],
     [
-     614.97,
-     617.8,
-     "trong đó có việc vướng vào trận địa cọc và mắc cạn."
+     607.43,
+     609.25,
+     "va chạm và mất khả năng cơ động."
     ],
     [
-     619.78,
-     621.87,
-     "Trên dòng sông, tình thế đảo chiều."
+     611.21,
+     613.14,
+     "Đội hình thủy quân dần rối loạn."
     ],
     [
-     623.02,
-     627.06,
-     "Thủy quân Đại Việt tiến công, phối hợp cùng các lực lượng tham chiến của nhà Trần."
+     615.11,
+     616.71,
+     "Quân Trần lập tức tiến công."
     ],
     [
-     628.2,
-     631.34,
-     "Sử sách ghi nhận hai vua Trần đã đưa quân vào cuộc quyết chiến."
+     618.66,
+     620.57,
+     "Tiếng trống trận vang lên dữ dội."
     ],
     [
-     632.52,
-     635.02,
-     "Từ một đạo thủy quân có sức mạnh đáng kể,"
+     622.52,
+     623.69,
+     "Khắp dòng Bạch Đằng,"
     ],
     [
-     635.02,
-     639.52,
-     "lực lượng do Ô Mã Nhi chỉ huy không còn giữ được ưu thế cơ động như trước."
+     623.69,
+     628.09,
+     "những chiến thuyền Đại Việt xuất hiện giữa làn tên và tiếng quân sĩ hò reo."
     ],
     [
-     641.48,
-     644.74,
-     "Hãy nhìn sự tương phản giữa mặt nước khi dâng và khi rút."
+     630.05,
+     631.35,
+     "Những cột buồm rung chuyển."
     ],
     [
-     645.89,
-     650.07,
-     "Những chiếc cọc vốn được nhắc đến trong sử sách chỉ là một phần của bức tranh."
+     632.47,
+     633.58,
+     "Những mái chèo gãy vụn."
     ],
     [
-     651.21,
-     653.43,
-     "Còn có chiến thuyền, những người lính,"
+     634.71,
+     637.22,
+     "Tiếng binh khí va chạm vang lên trên các boong thuyền."
     ],
     [
-     653.43,
-     657.16,
-     "sự phối hợp giữa các lực lượng và cả công tác chuẩn bị từ trước."
+     639.19,
+     641.57,
+     "Các chiến binh nhà Trần lao vào cuộc giao chiến."
     ],
     [
-     658.3,
-     661.47,
-     "Không một yếu tố riêng lẻ nào giải thích được toàn bộ thắng lợi."
+     643.55,
+     645.14,
+     "Quân Nguyên chống trả quyết liệt."
     ],
     [
-     663.54,
-     666.05,
-     "Tiếng trống và tiếng nước hòa vào không khí giao chiến."
+     647.09,
+     649.53,
+     "Những cuộc giáp chiến diễn ra giữa các chiến thuyền."
     ],
     [
-     667.21,
-     670.05,
-     "Trận thủy chiến đi đến thất bại nặng nề của quân Nguyên."
+     650.63,
+     653.03,
+     "Người ngã xuống, người tiếp tục tiến lên."
     ],
     [
-     671.24,
-     674.0,
-     "Những con thuyền trên sa bàn là hình ảnh phục dựng,"
+     654.14,
+     657.05,
+     "Những lá cờ bị xé rách trong tiếng gió và khói lửa."
     ],
     [
-     674.0,
-     676.92,
-     "nhưng kết quả lịch sử của ngày hôm ấy đã được ghi lại:"
+     659.01,
+     663.58,
+     "Từ một dòng sông yên ả, Bạch Đằng giờ đây đã trở thành một chiến trường khốc liệt."
     ],
     [
-     676.92,
-     679.95,
-     "quân dân Đại Việt giành chiến thắng trên sông Bạch Đằng."
+     665.53,
+     668.96,
+     "Quân sĩ Đại Việt chiến đấu không chỉ để đánh bại một đạo quân."
+    ],
+    [
+     670.92,
+     675.52,
+     "Họ đang chiến đấu để bảo vệ quê hương, gia đình và nền độc lập của đất nước."
+    ],
+    [
+     677.5,
+     679.02,
+     "Trận đánh ngày càng dữ dội."
     ]
    ],
    "shots": [
     {
      "id": "C09-S01",
-     "t0": 601.53,
-     "t1": 613.76,
-     "size": "đại toàn",
-     "desc": "Không gian sông và các chiến thuyền trong cuộc giao chiến ở mức khái quát"
+     "t0": 593.97,
+     "t1": 602.63,
+     "size": "cận",
+     "desc": "Mặt nước biến đổi và đầu cọc hiện dần"
     },
     {
      "id": "C09-S02",
-     "t0": 613.76,
-     "t1": 625.99,
-     "size": "cận",
-     "desc": "Sóng vỗ mạn thuyền"
+     "t0": 602.63,
+     "t1": 610.91,
+     "size": "toàn",
+     "desc": "Một số thuyền gặp trở ngại, va chạm, nghiêng"
     },
     {
      "id": "C09-S03",
-     "t0": 625.99,
-     "t1": 640.1,
-     "size": "trung",
-     "desc": "Thủy binh hai phía giao chiến biểu tượng"
+     "t0": 610.91,
+     "t1": 614.81,
+     "size": "đại toàn",
+     "desc": "Toàn cảnh chiến trường rối loạn, chuyển nhịp nhanh."
     },
     {
      "id": "C09-S04",
-     "t0": 640.1,
-     "t1": 653.27,
-     "size": "toàn",
-     "desc": "Thuyền gặp trở ngại khi mực nước thay đổi"
+     "t0": 614.81,
+     "t1": 622.22,
+     "size": "cận",
+     "desc": "Trống trận và người lính hô xung trận"
     },
     {
      "id": "C09-S05",
-     "t0": 653.27,
-     "t1": 667.38,
-     "size": "cận",
-     "desc": "Cọc gỗ và mạn thuyền"
+     "t0": 622.22,
+     "t1": 629.75,
+     "size": "toàn",
+     "desc": "Chiến thuyền Đại Việt tiến trong khói và tiếng hò, sóng vỗ mạn."
     },
     {
      "id": "C09-S06",
-     "t0": 667.38,
-     "t1": 681.49,
+     "t0": 629.75,
+     "t1": 638.89,
+     "size": "cận",
+     "desc": "Mái chèo gãy, gỗ rung, binh khí chạm nhau, không đặc tả thương tích."
+    },
+    {
+     "id": "C09-S07",
+     "t0": 638.89,
+     "t1": 646.79,
+     "size": "trung",
+     "desc": "Giao chiến giáp lá cà trên thuyền, cả hai phía chống trả."
+    },
+    {
+     "id": "C09-S08",
+     "t0": 646.79,
+     "t1": 665.23,
+     "size": "toàn",
+     "desc": "Cờ rách, khói lửa, người lính đỡ đồng đội"
+    },
+    {
+     "id": "C09-S09",
+     "t0": 665.23,
+     "t1": 680.62,
      "size": "đại toàn",
-     "desc": "Không gian giao chiến chuyển sang cảnh lắng xuống"
+     "desc": "Từ ánh mắt quân sĩ mở ra dòng sông giao chiến, kết bằng cao trào nhạc."
     }
    ]
   },
   {
    "id": "C10",
-   "title": "Thất bại của đạo thủy quân nhà Nguyên",
-   "t0": 681.49,
-   "t1": 752.58,
+   "title": "Hào khí Đông A",
+   "t0": 680.62,
+   "t1": 769.65,
    "subs": [
     [
-     681.89,
-     686.43,
-     "Kết thúc trận Bạch Đằng, đạo thủy quân nhà Nguyên chịu thất bại hết sức nặng nề."
+     681.02,
+     684.27,
+     "Trên khắp chiến trường, cuộc giao tranh ngày càng quyết liệt."
     ],
     [
-     687.62,
-     690.41,
-     "Những tướng lĩnh như Ô Mã Nhi và Phàn Tiếp bị bắt."
+     686.27,
+     688.99,
+     "Thủy quân và bộ binh Đại Việt phối hợp tiến công."
     ],
     [
-     691.55,
-     696.14,
-     "Các ghi chép lịch sử cho biết quân Trần thu được nhiều chiến thuyền và chiến lợi phẩm."
+     690.96,
+     694.71,
+     "Những chiến thuyền quân Nguyên bị vây hãm giữa khói lửa và dòng nước."
     ],
     [
-     697.27,
-     701.82,
-     "Số liệu cụ thể về lực lượng và tổn thất có thể khác nhau giữa những tài liệu,"
+     696.68,
+     699.3,
+     "Các tướng lĩnh nhà Nguyên vẫn tổ chức chống cự."
     ],
     [
-     701.82,
-     706.66,
-     "vì vậy bộ phim không biến số lượng mô hình trên sa bàn thành một thống kê lịch sử."
+     701.24,
+     704.46,
+     "Nhưng trước sức tiến công mạnh mẽ của quân dân nhà Trần,"
     ],
     [
-     708.62,
-     709.31,
-     "Trên mặt sông,"
+     704.46,
+     706.58,
+     "thế trận của chúng ngày càng suy sụp."
     ],
     [
-     709.31,
-     713.47,
-     "chúng ta chỉ thấy hình ảnh mang tính biểu tượng của một chiến trường vừa lắng xuống."
+     708.53,
+     712.21,
+     "Đại quân dưới sự chỉ huy của hai vua Trần tiếp tục tham chiến."
     ],
     [
-     714.65,
-     718.49,
-     "Những con thuyền, mái chèo và lá cờ nhắc tới quy mô của cuộc đối đầu,"
+     714.18,
+     716.63,
+     "Những tiếng hô xung trận vang dội hai bờ sông."
     ],
     [
-     718.49,
-     723.16,
-     "nhưng không cần những cảnh thương vong trực diện để nói lên hậu quả của chiến tranh."
+     718.6,
+     720.64,
+     "Quân sĩ Đại Việt không ngừng tiến lên."
     ],
     [
-     725.15,
-     729.05,
-     "Chiến thắng này đã làm tan vỡ một bộ phận quan trọng trong lực lượng xâm lược."
+     722.65,
+     726.46,
+     "Giữa chiến trường, những chiếc thuyền lớn nghiêng mình rồi chìm xuống nước."
     ],
     [
-     730.16,
-     733.71,
-     "Nó không chỉ là kết quả của một cuộc giao chiến trên mặt nước,"
+     727.57,
+     728.63,
+     "Các cánh buồm đổ sập."
     ],
     [
-     733.71,
-     736.12,
-     "mà còn gắn liền với cả quá trình chống đỡ,"
+     729.71,
+     732.12,
+     "Khói đen bốc lên che khuất cả một vùng trời."
     ],
     [
-     736.12,
-     739.21,
-     "bảo toàn lực lượng và phản công trước đó của Đại Việt."
+     734.07,
+     736.28,
+     "Tiếng trống trận vẫn không ngừng vang lên."
     ],
     [
-     741.18,
-     743.85,
-     "Từ Bạch Đằng, câu chuyện tiếp tục trên đất liền,"
+     738.27,
+     741.37,
+     "Ba mươi năm kể từ cuộc xâm lược đầu tiên của quân Mông Cổ."
     ],
     [
-     743.85,
-     747.25,
-     "nơi cánh quân rút lui của Thoát Hoan cũng gặp nhiều khó khăn."
+     743.31,
+     748.03,
+     "Ba mươi năm quân dân nhà Trần chuẩn bị, chiến đấu và hy sinh để giữ gìn xã tắc."
     ],
     [
-     748.39,
-     750.99,
-     "Cuộc xâm lược lần thứ ba đang đi đến hồi kết."
+     750.01,
+     755.82,
+     "Giờ đây, trên dòng Bạch Đằng, những nỗ lực ấy đang hội tụ thành sức mạnh của cả một dân tộc."
+    ],
+    [
+     757.81,
+     764.28,
+     "Đạo thủy quân từng tiến vào Đại Việt với khí thế của một đội quân xâm lược hùng mạnh đang đứng trước sự sụp đổ."
+    ],
+    [
+     766.2,
+     768.08,
+     "Hào khí Đông A vang dội non sông."
     ]
    ],
    "shots": [
     {
      "id": "C10-S01",
-     "t0": 681.49,
-     "t1": 691.65,
-     "size": "toàn",
-     "desc": "Mặt sông sau trận"
+     "t0": 680.62,
+     "t1": 685.97,
+     "size": "đại toàn",
+     "desc": "Chiến trường sông nước, lực lượng hai phía giao tranh mạnh."
     },
     {
      "id": "C10-S02",
-     "t0": 691.65,
-     "t1": 703.83,
-     "size": "cận",
-     "desc": "Mái chèo trôi và dây thuyền trên mặt nước"
+     "t0": 685.97,
+     "t1": 690.66,
+     "size": "toàn",
+     "desc": "Thủy quân và bộ binh nhà Trần tham chiến trong các cảnh biểu tượng."
     },
     {
      "id": "C10-S03",
-     "t0": 703.83,
-     "t1": 716.02,
+     "t0": 690.66,
+     "t1": 700.94,
      "size": "trung",
-     "desc": "Thẻ nhân vật Ô Mã Nhi"
+     "desc": "Thuyền Nguyên giữa khói và sóng"
     },
     {
      "id": "C10-S04",
-     "t0": 716.02,
-     "t1": 728.21,
+     "t0": 700.94,
+     "t1": 708.23,
      "size": "toàn",
-     "desc": "Thuyền và chiến lợi phẩm biểu tượng"
+     "desc": "Đội hình Nguyên rối loạn, cuộc giao chiến tiếp tục."
     },
     {
      "id": "C10-S05",
-     "t0": 728.21,
-     "t1": 739.38,
-     "size": "đại toàn",
-     "desc": "Liên hệ kết quả Bạch Đằng với chiến dịch chung"
+     "t0": 708.23,
+     "t1": 713.88,
+     "size": "trung",
+     "desc": "Hai vua Trần trong cảnh chỉ huy phục dựng, không xác quyết vị trí cụ thể."
     },
     {
      "id": "C10-S06",
-     "t0": 739.38,
-     "t1": 752.58,
+     "t0": 713.88,
+     "t1": 722.35,
+     "size": "cận",
+     "desc": "Hưng Đạo Vương, quân sĩ hô vang, cắt vào bàn tay nắm khiên."
+    },
+    {
+     "id": "C10-S07",
+     "t0": 722.35,
+     "t1": 733.77,
      "size": "toàn",
-     "desc": "Chuyển cảnh từ sông sang vùng biên giới"
+     "desc": "Thuyền nghiêng, buồm đổ, khói bốc"
+    },
+    {
+     "id": "C10-S08",
+     "t0": 733.77,
+     "t1": 749.71,
+     "size": "cận",
+     "desc": "Trống trận, ánh mắt quân sĩ, hình ảnh lao động và chiến đấu gợi ba thập kỷ kháng chiến."
+    },
+    {
+     "id": "C10-S09",
+     "t0": 749.71,
+     "t1": 769.65,
+     "size": "đại toàn",
+     "desc": "Toàn cảnh trận chiến từ thấp nâng cao, nhạc đạt đỉnh ở Hào khí Đông A."
     }
    ]
   },
   {
    "id": "C11",
-   "title": "Cuộc kháng chiến lần thứ ba khép lại",
-   "t0": 752.58,
-   "t1": 824.85,
+   "title": "Đạo thủy quân nhà Nguyên tan vỡ",
+   "t0": 769.65,
+   "t1": 850.89,
    "subs": [
     [
-     752.98,
-     756.1,
-     "Trong khi đạo thủy quân nhà Nguyên thất bại ở Bạch Đằng,"
+     770.05,
+     771.71,
+     "Cuộc chiến đấu kéo dài trong ngày."
     ],
     [
-     756.1,
-     761.66,
-     "lực lượng trên bộ do Thoát Hoan chỉ huy cũng bị quân dân Đại Việt chống trả trong quá trình rút lui."
+     773.64,
+     777.66,
+     "Hàng trăm chiến thuyền quân Nguyên bị đánh đắm hoặc rơi vào tay quân Đại Việt."
     ],
     [
-     762.8,
-     764.67,
-     "Thoát Hoan thoát được về phía bắc,"
+     779.63,
+     784.03,
+     "Những tướng lĩnh từng thống lĩnh đạo thủy quân hùng mạnh của nhà Nguyên lần lượt bị bắt."
     ],
     [
-     764.67,
-     768.79,
-     "nhưng cuộc xâm lược lần thứ ba không đạt được mục đích khuất phục Đại Việt."
+     786.0,
+     786.59,
+     "Ô Mã Nhi."
     ],
     [
-     770.84,
-     772.98,
-     "Nếu nhìn lại toàn bộ ba cuộc kháng chiến,"
+     787.73,
+     788.16,
+     "Phàn Tiếp."
     ],
     [
-     772.98,
-     777.12,
-     "từ năm một nghìn hai trăm năm mươi tám đến năm một nghìn hai trăm tám mươi tám,"
+     789.26,
+     791.35,
+     "Cùng nhiều tướng lĩnh và binh sĩ dưới quyền."
     ],
     [
-     777.12,
-     780.62,
-     "có thể thấy nhà Trần đã trải qua nhiều thời điểm vô cùng nguy hiểm."
+     793.3,
+     795.95,
+     "Đạo thủy quân xâm lược đã thất bại nặng nề."
     ],
     [
-     781.75,
-     782.94,
-     "Thăng Long từng bị chiếm."
+     797.93,
+     800.38,
+     "Trên dòng sông, tiếng binh khí dần thưa đi."
     ],
     [
-     784.11,
-     785.97,
-     "Triều đình từng phải rút khỏi kinh thành."
+     802.34,
+     805.25,
+     "Khói vẫn còn bốc lên từ những chiến thuyền bị phá hủy."
     ],
     [
-     787.09,
-     791.88,
-     "Nhưng đất nước vẫn duy trì được khả năng kháng chiến và cuối cùng bảo vệ được nền độc lập."
+     807.2,
+     810.62,
+     "Những người lính Đại Việt đã trải qua một ngày chiến đấu khốc liệt."
     ],
     [
-     793.93,
-     799.21,
-     "Điều đó cũng cho thấy một chiến thắng lớn không thể được giải thích bằng duy nhất một vũ khí,"
+     811.75,
+     815.98,
+     "Có người trở về, có người đã vĩnh viễn nằm lại trên dòng sông quê hương."
     ],
     [
-     799.21,
-     800.91,
-     "một địa điểm hay một vị tướng."
+     817.95,
+     819.09,
+     "Trên hướng đường bộ,"
     ],
     [
-     802.05,
-     807.03,
-     "Đằng sau thắng lợi là sự đóng góp của triều đình, các tướng lĩnh, binh sĩ và nhân dân;"
+     819.09,
+     823.97,
+     "đạo quân của Thoát Hoan cũng bị quân Trần liên tiếp chặn đánh trong quá trình rút lui."
     ],
     [
-     807.03,
-     812.13,
-     "là kinh nghiệm tổ chức đất nước và khả năng ứng phó với những biến động của chiến tranh."
+     825.94,
+     829.25,
+     "Cuộc xâm lược lần thứ ba của nhà Nguyên hoàn toàn thất bại."
     ],
     [
-     814.15,
-     817.15,
-     "Bạch Đằng đánh dấu sự thất bại của cuộc xâm lược lần thứ ba."
+     831.18,
+     832.67,
+     "Đại Việt đã chiến thắng."
     ],
     [
-     818.27,
-     823.3,
-     "Từ đó, Đại Việt có điều kiện tiếp tục xây dựng và khôi phục cuộc sống trong hòa bình."
+     834.63,
+     837.4,
+     "Không phải bằng sức mạnh của một đế chế rộng lớn."
+    ],
+    [
+     839.38,
+     843.28,
+     "Mà bằng sự đồng lòng của vua tôi, tướng sĩ và nhân dân cả nước."
+    ],
+    [
+     845.22,
+     849.34,
+     "Bằng trí tuệ, lòng quả cảm và ý chí không chịu khuất phục trước ngoại xâm."
     ]
    ],
    "shots": [
     {
      "id": "C11-S01",
-     "t0": 752.58,
-     "t1": 762.9,
+     "t0": 769.65,
+     "t1": 779.33,
      "size": "đại toàn",
-     "desc": "Khái quát kết quả hướng bộ và hướng thủy"
+     "desc": "Khói còn trên sông, thuyền hư hại, giao tranh lắng xuống."
     },
     {
      "id": "C11-S02",
-     "t0": 762.9,
-     "t1": 775.29,
+     "t0": 779.33,
+     "t1": 793.0,
      "size": "trung",
-     "desc": "Đoàn quân rời khung hình"
+     "desc": "Ô Mã Nhi và Phàn Tiếp bị bắt, cảnh phục dựng không gán địa điểm hoặc đối thoại."
     },
     {
      "id": "C11-S03",
-     "t0": 775.29,
-     "t1": 787.68,
-     "size": "đại toàn",
-     "desc": "Ba mốc 1258"
+     "t0": 793.0,
+     "t1": 817.65,
+     "size": "cận",
+     "desc": "Người lính giúp đồng đội, cờ rách, mặt nước"
     },
     {
      "id": "C11-S04",
-     "t0": 787.68,
-     "t1": 800.07,
-     "size": "trung",
-     "desc": "Người dân trở lại sinh hoạt"
+     "t0": 817.65,
+     "t1": 830.88,
+     "size": "toàn",
+     "desc": "Đạo quân Thoát Hoan rút lui trên bộ"
     },
     {
      "id": "C11-S05",
-     "t0": 800.07,
-     "t1": 811.43,
-     "size": "toàn",
-     "desc": "Đồng ruộng và dòng sông bình yên"
-    },
-    {
-     "id": "C11-S06",
-     "t0": 811.43,
-     "t1": 824.85,
-     "size": "trung",
-     "desc": "Chân dung nhóm nhân vật thời Trần"
+     "t0": 830.88,
+     "t1": 850.89,
+     "size": "đại toàn",
+     "desc": "Cờ Đại Việt trong khung hình rộng, chiến trường lắng xuống."
     }
    ]
   },
   {
    "id": "C12",
-   "title": "Bạch Đằng – ký ức của dân tộc",
-   "t0": 824.85,
-   "t1": 912.5,
+   "title": "Non sông vững bền",
+   "t0": 850.89,
+   "t1": 963.9,
    "subs": [
     [
-     825.25,
-     826.98,
+     851.29,
+     853.76,
+     "Mùa xuân năm 1288."
+    ],
+    [
+     855.8,
+     858.18,
+     "Tin chiến thắng Bạch Đằng truyền đi khắp đất nước."
+    ],
+    [
+     860.14,
+     864.05,
+     "Những người dân từng phải rời bỏ quê hương nay có thể trở về làng mạc."
+    ],
+    [
+     866.0,
+     867.46,
+     "Những cánh đồng được khôi phục."
+    ],
+    [
+     869.43,
+     870.83,
+     "Những mái nhà được dựng lại."
+    ],
+    [
+     872.79,
+     876.0,
+     "Kinh thành Thăng Long dần trở về với cuộc sống thanh bình."
+    ],
+    [
+     877.95,
+     881.83,
+     "Sau ba lần chống quân Mông – Nguyên xâm lược, Đại Việt vẫn đứng vững."
+    ],
+    [
+     883.8,
+     887.83,
+     "Một quốc gia không có lãnh thổ rộng lớn như những đế chế đương thời,"
+    ],
+    [
+     887.83,
+     892.4,
+     "nhưng có những con người sẵn sàng hy sinh để bảo vệ từng tấc đất của tổ tiên."
+    ],
+    [
+     894.37,
+     900.5,
+     "Năm 938, Ngô Quyền chiến thắng quân Nam Hán trên sông Bạch Đằng, mở ra thời đại độc lập."
+    ],
+    [
+     902.46,
+     906.87,
+     "Năm 981, Lê Đại Hành đánh bại cuộc xâm lược của nhà Tống."
+    ],
+    [
+     908.87,
+     909.48,
+     "Năm 1288,"
+    ],
+    [
+     909.48,
+     916.97,
+     "Hưng Đạo Vương Trần Quốc Tuấn cùng quân dân nhà Trần tiếp tục viết nên một trang sử vẻ vang trên dòng sông ấy."
+    ],
+    [
+     918.94,
+     920.62,
      "Hơn bảy thế kỷ đã trôi qua."
     ],
     [
-     828.09,
-     831.72,
-     "Dòng Bạch Đằng vẫn chảy, nhưng cảnh quan đã thay đổi rất nhiều."
+     922.59,
+     924.74,
+     "Những chiến thuyền năm xưa không còn nữa."
     ],
     [
-     832.92,
-     833.89,
-     "Những nhánh sông,"
+     926.72,
+     928.3,
+     "Tiếng trống trận đã lắng xuống."
     ],
     [
-     833.89,
-     838.65,
-     "những vùng bãi bồi và các làng ven nước hôm nay không còn nguyên vẹn như thời Trần."
+     930.27,
+     933.65,
+     "Nhưng chiến thắng Bạch Đằng vẫn sống mãi trong lịch sử dân tộc."
     ],
     [
-     839.77,
-     841.71,
-     "Những gì còn lại dưới lòng đất,"
+     935.66,
+     940.38,
+     "Như một lời nhắc nhở rằng, nền độc lập hôm nay đã được đánh đổi bằng trí tuệ,"
     ],
     [
-     841.71,
-     846.67,
-     "trong sử sách và trong ký ức cộng đồng giúp chúng ta từng bước hiểu về quá khứ."
+     940.38,
+     943.01,
+     "mồ hôi và máu của biết bao thế hệ đi trước."
     ],
     [
-     848.68,
-     851.31,
-     "Bạch Đằng không chỉ là một tên gọi trong sách giáo khoa."
+     945.0,
+     947.8,
+     "Non sông này là di sản mà cha ông đã để lại."
     ],
     [
-     852.44,
-     855.26,
-     "Đó còn là một không gian di sản, nơi những di tích,"
-    ],
-    [
-     855.26,
-     859.24,
-     "hiện vật và các công trình nghiên cứu tiếp tục đặt ra những câu hỏi mới."
-    ],
-    [
-     860.42,
-     865.97,
-     "Mỗi phát hiện khảo cổ có thể bổ sung hoặc làm thay đổi cách chúng ta hình dung về chiến trường xưa."
-    ],
-    [
-     867.99,
-     870.94,
-     "Bộ phim sa bàn này cũng chỉ là một cách tiếp cận lịch sử."
-    ],
-    [
-     872.08,
-     877.12,
-     "Người xem có thể trở lại bản đồ, quan sát từng khu vực và tìm hiểu các nhân vật."
-    ],
-    [
-     878.3,
-     882.88,
-     "Nhưng cần luôn phân biệt điều sử liệu ghi nhận với những hình ảnh được phục dựng để giải thích."
-    ],
-    [
-     884.87,
-     890.16,
-     "Chiến thắng Bạch Đằng năm một nghìn hai trăm tám mươi tám nhắc chúng ta về ý chí giữ nước,"
-    ],
-    [
-     890.16,
-     892.34,
-     "trí tuệ và sức mạnh của cả cộng đồng."
-    ],
-    [
-     893.46,
-     896.92,
-     "Học lịch sử không chỉ để nhớ một ngày chiến thắng,"
-    ],
-    [
-     896.92,
-     902.95,
-     "mà còn để hiểu vì sao nền độc lập có được, và vì sao những giá trị ấy cần được gìn giữ."
+     949.76,
+     953.42,
+     "Và gìn giữ non sông ấy là trách nhiệm của những thế hệ mai sau."
     ]
    ],
    "shots": [
     {
      "id": "C12-S01",
-     "t0": 824.85,
-     "t1": 837.37,
-     "size": "đại toàn",
-     "desc": "Từ lớp phục dựng về địa hình hiện nay"
+     "t0": 850.89,
+     "t1": 865.7,
+     "size": "toàn",
+     "desc": "Dân làng đón đoàn quân, người dân trở về quê hương."
     },
     {
      "id": "C12-S02",
-     "t0": 837.37,
-     "t1": 852.4,
-     "size": "cận",
-     "desc": "Mô hình hiện vật cọc gỗ"
+     "t0": 865.7,
+     "t1": 877.65,
+     "size": "trung",
+     "desc": "Khôi phục đồng ruộng, dựng nhà, kinh thành trở lại nhịp sống."
     },
     {
      "id": "C12-S03",
-     "t0": 852.4,
-     "t1": 867.42,
-     "size": "toàn",
-     "desc": "Cảnh di tích ven sông minh họa"
+     "t0": 877.65,
+     "t1": 894.07,
+     "size": "đại toàn",
+     "desc": "Triều đình, tướng sĩ và người dân"
     },
     {
      "id": "C12-S04",
-     "t0": 867.42,
-     "t1": 882.45,
-     "size": "trung",
-     "desc": "Thẻ Tư liệu: phân biệt sử liệu"
+     "t0": 894.07,
+     "t1": 918.64,
+     "size": "toàn",
+     "desc": "Các mốc 938, 981, 1288 xuất hiện ngắn trên dòng sông"
     },
     {
      "id": "C12-S05",
-     "t0": 882.45,
-     "t1": 896.22,
+     "t0": 918.64,
+     "t1": 963.9,
      "size": "đại toàn",
-     "desc": "Sông Bạch Đằng trong ánh chiều"
-    },
-    {
-     "id": "C12-S06",
-     "t0": 896.22,
-     "t1": 912.5,
-     "size": "toàn",
-     "desc": "Logo HỌC LỊCH SỬ"
+     "desc": "Hưng Đạo Vương nhìn dòng Bạch Đằng lúc hoàng hôn, camera nâng cao"
     }
    ]
   }
  ],
  "voice": {
   "file": "audio/voice.mp3",
-  "nguon": "Vbee \"Trường Thắng Documentary\", BachDang1288/voice/voice_full_vbee.mp3; mốc câu đo bằng build/cau.json",
+  "nguon": "Vbee \"Trường Thắng Documentary\", kịch bản V2, BachDang1288/voice/voice_v2_vbee.mp3; mốc câu đo bằng build/cau_v2.json",
   "cau": [
    [
     0.0,
-    2.27
+    3.07
    ],
    [
-    3.42,
-    5.78
+    5.02,
+    9.52
    ],
    [
-    6.88,
-    8.84
+    11.48,
+    13.25
    ],
    [
-    10.02,
-    19.76
+    14.37,
+    19.16
    ],
    [
-    21.78,
-    24.62
+    21.13,
+    28.85
    ],
    [
-    25.78,
-    33.97
+    30.8,
+    33.88
    ],
    [
-    35.18,
-    41.77
+    35.84,
+    38.28
    ],
    [
-    43.71,
-    50.14
+    40.24,
+    41.36
    ],
    [
-    51.3,
-    57.98
+    43.34,
+    50.34
    ],
    [
-    59.1,
-    66.2
+    52.3,
+    59.68
    ],
    [
-    68.24,
-    74.48
+    61.64,
+    70.46
    ],
    [
-    75.61,
-    81.55
+    72.41,
+    75.04
    ],
    [
-    82.79,
-    84.81
+    76.98,
+    84.9
    ],
    [
-    85.95,
-    88.8
+    86.86,
+    95.85
    ],
    [
-    90.76,
-    94.95
+    97.86,
+    99.71
    ],
    [
-    96.09,
-    99.0
+    101.65,
+    108.65
    ],
    [
-    100.2,
-    103.8
+    110.63,
+    113.77
    ],
    [
-    104.92,
-    109.44
+    115.75,
+    118.76
    ],
    [
-    111.42,
-    118.56
+    120.71,
+    126.54
    ],
    [
-    119.69,
-    125.95
+    128.51,
+    131.82
    ],
    [
-    127.06,
-    133.82
+    133.78,
+    139.68
    ],
    [
-    134.97,
-    142.11
+    141.65,
+    146.89
    ],
    [
-    144.09,
-    147.57
+    148.9,
+    155.5
    ],
    [
-    148.7,
-    152.58
+    157.47,
+    161.2
    ],
    [
-    153.73,
-    157.94
+    163.13,
+    166.74
    ],
    [
-    159.1,
-    163.9
+    167.79,
+    169.3
    ],
    [
-    165.87,
-    169.79
+    171.25,
+    174.19
    ],
    [
-    170.94,
-    175.55
+    176.14,
+    184.58
    ],
    [
-    176.77,
-    182.56
+    186.53,
+    193.29
    ],
    [
-    183.72,
-    188.83
+    195.27,
+    200.21
    ],
    [
-    190.84,
-    195.45
+    202.24,
+    204.41
    ],
    [
-    196.57,
-    200.68
+    206.45,
+    212.12
    ],
    [
-    201.89,
-    207.48
+    214.09,
+    217.93
    ],
    [
-    209.43,
-    212.6
+    219.89,
+    221.39
    ],
    [
-    213.74,
-    220.37
+    222.52,
+    223.69
    ],
    [
-    222.41,
-    226.91
+    224.83,
+    227.93
    ],
    [
-    228.03,
-    234.75
+    229.88,
+    235.99
    ],
    [
-    236.72,
-    239.69
+    237.98,
+    239.49
    ],
    [
-    240.81,
-    245.14
+    241.45,
+    247.56
    ],
    [
-    246.34,
-    253.88
+    249.54,
+    254.28
    ],
    [
-    255.01,
-    258.63
+    256.27,
+    261.36
    ],
    [
-    260.67,
-    263.9
+    263.31,
+    268.24
    ],
    [
-    265.02,
-    270.17
+    270.2,
+    273.53
    ],
    [
-    271.3,
-    274.48
+    275.54,
+    281.19
    ],
    [
-    276.48,
-    281.87
+    283.15,
+    287.79
    ],
    [
-    283.04,
-    287.4
+    289.75,
+    292.16
    ],
    [
-    288.51,
-    295.97
+    294.13,
+    297.63
    ],
    [
-    297.94,
-    303.88
+    299.6,
+    306.68
    ],
    [
-    305.0,
-    313.72
+    308.65,
+    309.95
    ],
    [
-    315.69,
-    320.36
+    311.91,
+    316.32
    ],
    [
-    321.48,
-    327.44
+    318.28,
+    319.86
    ],
    [
-    328.56,
-    330.98
+    321.83,
+    324.1
    ],
    [
-    332.98,
-    337.38
+    325.2,
+    327.39
    ],
    [
-    338.49,
-    343.4
+    328.54,
+    330.22
    ],
    [
-    344.53,
-    351.26
+    332.21,
+    337.97
    ],
    [
-    353.22,
-    358.16
+    339.92,
+    341.49
    ],
    [
-    359.35,
-    362.73
+    342.62,
+    344.48
    ],
    [
-    363.85,
-    367.45
+    346.44,
+    350.84
    ],
    [
-    369.44,
-    373.35
+    352.8,
+    357.91
    ],
    [
-    374.51,
-    377.3
+    359.88,
+    362.0
    ],
    [
-    378.48,
-    384.53
+    363.95,
+    368.01
    ],
    [
-    385.66,
-    389.96
+    369.97,
+    371.09
    ],
    [
-    391.98,
-    398.05
+    373.06,
+    376.1
    ],
    [
-    399.17,
-    404.98
+    378.07,
+    384.17
    ],
    [
-    406.08,
-    410.58
+    386.14,
+    389.42
    ],
    [
-    412.55,
-    416.74
+    391.37,
+    395.39
    ],
    [
-    417.87,
-    422.37
+    397.33,
+    399.71
    ],
    [
-    423.53,
-    430.47
+    401.65,
+    404.0
    ],
    [
-    432.46,
-    438.85
+    405.97,
+    409.45
    ],
    [
-    440.02,
-    445.97
+    411.46,
+    416.19
    ],
    [
-    448.03,
-    452.14
+    418.16,
+    421.49
    ],
    [
-    453.26,
-    461.36
+    423.48,
+    431.47
    ],
    [
-    463.34,
-    470.13
+    433.42,
+    436.21
    ],
    [
-    471.25,
-    476.75
+    437.31,
+    437.79
    ],
    [
-    477.91,
-    482.03
+    438.92,
+    444.76
    ],
    [
-    483.99,
-    487.84
+    446.75,
+    449.87
    ],
    [
-    488.97,
-    496.96
+    451.8,
+    456.72
    ],
    [
-    498.17,
-    503.22
+    458.68,
+    460.69
    ],
    [
-    505.19,
-    511.77
+    462.66,
+    465.8
    ],
    [
-    512.94,
-    517.36
+    467.74,
+    474.28
    ],
    [
-    518.5,
-    523.72
+    476.26,
+    479.05
    ],
    [
-    525.75,
-    534.58
+    481.01,
+    482.65
    ],
    [
-    535.69,
-    540.11
+    483.74,
+    484.81
    ],
    [
-    541.24,
-    547.04
+    485.95,
+    487.97
    ],
    [
-    549.01,
-    553.96
+    489.94,
+    493.47
    ],
    [
-    555.08,
-    558.2
+    495.45,
+    500.0
    ],
    [
-    559.3,
-    561.99
+    501.96,
+    507.65
    ],
    [
-    563.13,
-    567.11
+    509.6,
+    511.75
    ],
    [
-    569.08,
-    573.03
+    513.71,
+    516.85
    ],
    [
-    574.19,
-    578.45
+    518.82,
+    520.74
    ],
    [
-    579.61,
-    587.17
+    522.71,
+    525.92
    ],
    [
-    589.13,
-    591.53
+    527.88,
+    531.76
    ],
    [
-    592.67,
-    596.8
+    533.72,
+    536.61
    ],
    [
-    597.94,
-    599.93
+    538.6,
+    544.41
    ],
    [
-    601.93,
-    604.65
+    546.38,
+    547.85
    ],
    [
-    605.75,
-    608.65
+    549.8,
+    551.14
    ],
    [
-    609.76,
-    617.8
+    553.12,
+    554.55
    ],
    [
-    619.78,
-    621.87
+    555.72,
+    558.17
    ],
    [
-    623.02,
-    627.06
+    559.35,
+    561.57
    ],
    [
-    628.2,
-    631.34
+    563.59,
+    570.55
    ],
    [
-    632.52,
-    639.52
+    572.5,
+    575.54
    ],
    [
-    641.48,
-    644.74
+    577.5,
+    583.57
    ],
    [
-    645.89,
-    650.07
+    585.54,
+    588.08
    ],
    [
-    651.21,
-    657.16
+    590.05,
+    592.41
    ],
    [
-    658.3,
-    661.47
+    594.37,
+    595.57
    ],
    [
-    663.54,
-    666.05
+    597.58,
+    600.99
    ],
    [
-    667.21,
-    670.05
+    602.93,
+    609.25
    ],
    [
-    671.24,
-    679.95
+    611.21,
+    613.14
    ],
    [
-    681.89,
-    686.43
+    615.11,
+    616.71
    ],
    [
-    687.62,
-    690.41
+    618.66,
+    620.57
    ],
    [
-    691.55,
-    696.14
+    622.52,
+    628.09
    ],
    [
-    697.27,
-    706.66
+    630.05,
+    631.35
    ],
    [
-    708.62,
-    713.47
+    632.47,
+    633.58
    ],
    [
-    714.65,
-    723.16
+    634.71,
+    637.22
    ],
    [
-    725.15,
-    729.05
+    639.19,
+    641.57
    ],
    [
-    730.16,
-    739.21
+    643.55,
+    645.14
    ],
    [
-    741.18,
-    747.25
+    647.09,
+    649.53
    ],
    [
-    748.39,
-    750.99
+    650.63,
+    653.03
    ],
    [
-    752.98,
-    761.66
+    654.14,
+    657.05
    ],
    [
-    762.8,
-    768.79
+    659.01,
+    663.58
    ],
    [
-    770.84,
-    780.62
+    665.53,
+    668.96
    ],
    [
-    781.75,
-    782.94
+    670.92,
+    675.52
    ],
    [
-    784.11,
-    785.97
+    677.5,
+    679.02
    ],
    [
-    787.09,
-    791.88
+    681.02,
+    684.27
    ],
    [
-    793.93,
-    800.91
+    686.27,
+    688.99
    ],
    [
-    802.05,
-    812.13
+    690.96,
+    694.71
    ],
    [
-    814.15,
-    817.15
+    696.68,
+    699.3
    ],
    [
-    818.27,
-    823.3
+    701.24,
+    706.58
    ],
    [
-    825.25,
-    826.98
+    708.53,
+    712.21
    ],
    [
-    828.09,
-    831.72
+    714.18,
+    716.63
    ],
    [
-    832.92,
-    838.65
+    718.6,
+    720.64
    ],
    [
-    839.77,
-    846.67
+    722.65,
+    726.46
    ],
    [
-    848.68,
-    851.31
+    727.57,
+    728.63
    ],
    [
-    852.44,
-    859.24
+    729.71,
+    732.12
    ],
    [
-    860.42,
-    865.97
+    734.07,
+    736.28
    ],
    [
-    867.99,
-    870.94
+    738.27,
+    741.37
    ],
    [
-    872.08,
-    877.12
+    743.31,
+    748.03
    ],
    [
-    878.3,
-    882.88
+    750.01,
+    755.82
    ],
    [
-    884.87,
-    892.34
+    757.81,
+    764.28
    ],
    [
-    893.46,
-    902.95
+    766.2,
+    768.08
+   ],
+   [
+    770.05,
+    771.71
+   ],
+   [
+    773.64,
+    777.66
+   ],
+   [
+    779.63,
+    784.03
+   ],
+   [
+    786.0,
+    786.59
+   ],
+   [
+    787.73,
+    788.16
+   ],
+   [
+    789.26,
+    791.35
+   ],
+   [
+    793.3,
+    795.95
+   ],
+   [
+    797.93,
+    800.38
+   ],
+   [
+    802.34,
+    805.25
+   ],
+   [
+    807.2,
+    810.62
+   ],
+   [
+    811.75,
+    815.98
+   ],
+   [
+    817.95,
+    823.97
+   ],
+   [
+    825.94,
+    829.25
+   ],
+   [
+    831.18,
+    832.67
+   ],
+   [
+    834.63,
+    837.4
+   ],
+   [
+    839.38,
+    843.28
+   ],
+   [
+    845.22,
+    849.34
+   ],
+   [
+    851.29,
+    853.76
+   ],
+   [
+    855.8,
+    858.18
+   ],
+   [
+    860.14,
+    864.05
+   ],
+   [
+    866.0,
+    867.46
+   ],
+   [
+    869.43,
+    870.83
+   ],
+   [
+    872.79,
+    876.0
+   ],
+   [
+    877.95,
+    881.83
+   ],
+   [
+    883.8,
+    892.4
+   ],
+   [
+    894.37,
+    900.5
+   ],
+   [
+    902.46,
+    906.87
+   ],
+   [
+    908.87,
+    916.97
+   ],
+   [
+    918.94,
+    920.62
+   ],
+   [
+    922.59,
+    924.74
+   ],
+   [
+    926.72,
+    928.3
+   ],
+   [
+    930.27,
+    933.65
+   ],
+   [
+    935.66,
+    943.01
+   ],
+   [
+    945.0,
+    947.8
+   ],
+   [
+    949.76,
+    953.42
    ]
   ]
  }

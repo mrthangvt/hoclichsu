@@ -4,11 +4,11 @@
  "engine": "^2.2",
  "kind": "battle",
  "title": "Bạch Đằng 1288",
- "subtitle": "Ngày 9/4/1288 (8/3 Mậu Tý) · trận thủy chiến trên sông Bạch Đằng",
+ "subtitle": "Trận quyết chiến giữ non sông · 9/4/1288 (8/3 Mậu Tý)",
  "label": "Tái dựng mô phỏng — cần đối chiếu tư liệu",
  "period": "tran",
  "year": 1288,
- "storyLabel": "12 chương · kịch bản 72 góc máy",
+ "storyLabel": "12 chương · kịch bản V2",
  "script": "rieng.js",
  "coords": {
   "system": "blender",
@@ -71,8 +71,8 @@
     "Ghim đỏ: tướng Trần · ghim xanh lam: tướng Nguyên. Cờ đỏ chữ 陳: quân Trần · cờ chàm chữ 元: quân Nguyên"
    ]
   ],
-  "legendNote": "Sa bàn tương tác tái dựng mô phỏng — cần đối chiếu tư liệu. Địa hình là cửa sông Bạch Đằng hiện nay theo OpenStreetMap (© OpenStreetMap contributors, ODbL) và AWS Terrarium, độ cao phóng đại 1,6 lần; cảnh quan thế kỷ XIII khác ngày nay. Bãi cọc, đội hình, số thuyền, quân số, gò chỉ huy là giả định để minh họa; số mô hình không phải số liệu lịch sử. Mực triều là khái niệm, không phải giờ, cao độ triều năm 1288. Trận Vân Đồn diễn ra ở vùng biển Vân Đồn, ngoài sa bàn: phim chỉ minh họa ở cửa sông. Nhãn bãi cọc Quảng Yên, Cao Quỳ đặt ở vị trí gần đúng. Thăng Long, Vạn Kiếp, Vân Đồn chỉ là mốc hướng, không theo tỉ lệ. Chưa có mô hình riêng: hai vua Trần và Trần Khánh Dư dùng tạm mô hình tướng Trần; Thoát Hoan, Ô Mã Nhi, Phàn Tiếp dùng tạm mô hình võ quan Nguyên. Không mô tả thương vong trực tiếp.",
-  "loaderHtml": "\n  <div id=\"ldgo\" hidden><button id=\"bstart\" class=\"go\" aria-label=\"Phát phim\">▶ Xem phim</button><button id=\"bexplore\" class=\"go2\">🧭 Khám phá sa bàn</button><small>Phim dài 15 phút 12 giây · 12 chương · có âm thanh và lời bình</small></div>",
+  "legendNote": "Sa bàn tương tác tái dựng mô phỏng — cần đối chiếu tư liệu. Địa hình là cửa sông Bạch Đằng hiện nay theo OpenStreetMap (© OpenStreetMap contributors, ODbL) và AWS Terrarium, độ cao phóng đại 1,6 lần; cảnh quan thế kỷ XIII khác ngày nay. Bãi cọc, đội hình, số thuyền, quân số, gò chỉ huy là giả định để minh họa; số mô hình không phải số liệu lịch sử. Mực triều là khái niệm, không phải giờ, cao độ triều năm 1288. Trận Vân Đồn diễn ra ở vùng biển Vân Đồn, ngoài sa bàn: phim chỉ minh họa ở cửa sông. Nhãn bãi cọc Quảng Yên, Cao Quỳ đặt ở vị trí gần đúng. Thăng Long, Vạn Kiếp, Vân Đồn chỉ là mốc hướng, không theo tỉ lệ. Chưa có mô hình riêng: hai vua Trần và Trần Khánh Dư dùng tạm mô hình tướng Trần; Thoát Hoan, Ô Mã Nhi, Phàn Tiếp dùng tạm mô hình võ quan Nguyên; chưa có Hốt Tất Liệt, Trương Văn Hổ, cung điện nhà Nguyên. Cảnh chiến đấu, đời sống hậu chiến và vị trí nhân vật là phục dựng. Không mô tả thương vong trực tiếp.",
+  "loaderHtml": "\n  <div id=\"ldgo\" hidden><button id=\"bstart\" class=\"go\" aria-label=\"Phát phim\">▶ Xem phim</button><button id=\"bexplore\" class=\"go2\">🧭 Khám phá sa bàn</button><small>Phim dài 16 phút 4 giây · 12 chương · có âm thanh và lời bình</small></div>",
   "css": "body:not(.ready) #splay { visibility: hidden; }",
   "gauge": false,
   "notePlaceholder": "VD: Dời bãi cọc lên thượng lưu 200 m",
