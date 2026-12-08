@@ -718,7 +718,7 @@ const PHIM = {};
 addEventListener('keydown', (e) => {
   if (e.target.closest && e.target.closest('input,textarea')) return;
   const k = e.key.toLowerCase(); if (['arrowup', 'arrowdown', 'arrowleft', 'arrowright', ' '].includes(k)) e.preventDefault();
-  PHIM[k] = true; if (e.shiftKey) PHIM.shift = true; if (/^(w|a|s|d|arrow)/.test(k)) dungTuDong(); if (k === 'escape') { if (BAY.on) ketThucBay(); else if (THUY.on) ketThucThuy(); else if (LT.on) ketThucLT(); else dongThe(); }
+  PHIM[k] = true; if (e.shiftKey) PHIM.shift = true; if (/^(w|a|s|d|arrow)/.test(k)) dungTuDong(); if (k === 'g' && BAY.on && !e.repeat) doiCang(); if (k === 'escape') { if (BAY.on) ketThucBay(); else if (THUY.on) ketThucThuy(); else if (LT.on) ketThucLT(); else dongThe(); }
 });
 addEventListener('keyup', (e) => { PHIM[e.key.toLowerCase()] = false; if (!e.shiftKey) PHIM.shift = false; });
 addEventListener('blur', () => { for (const k in PHIM) PHIM[k] = false; });
@@ -1746,13 +1746,13 @@ function batXeDich(on) {
 /* ---------------- bay thử: điều khiển máy bay, trực thăng trên không gian bảo tàng, thả bom ---------------- */
 // Thông số trò chơi (không phải số liệu thật): tốc độ m/s nhỏ hơn thực tế cho vừa không gian bảo tàng.
 const BAY_TS = {
-  mig17: { v: [45, 95], bom: 2, sung: 'mui', am: [['phanluc', 1.08, 0.5]] }, mig21: { v: [55, 115], bom: 2, sung: 'mui', am: [['phanluc', 1.15, 0.55]] },
-  f4e: { v: [55, 115], bom: 6, sung: 'mui', am: [['phanluc', 0.92, 0.6]] }, a37b: { v: [40, 80], bom: 4, sung: 'mui', am: [['phanluc', 1.22, 0.45]] },
+  mig17: { cang: true, v: [45, 95], bom: 2, sung: 'mui', am: [['phanluc', 1.08, 0.5]] }, mig21: { cang: true, v: [55, 115], bom: 2, sung: 'mui', am: [['phanluc', 1.15, 0.55]] },
+  f4e: { cang: true, v: [55, 115], bom: 6, sung: 'mui', am: [['phanluc', 0.92, 0.6]] }, a37b: { cang: true, v: [40, 80], bom: 4, sung: 'mui', am: [['phanluc', 1.22, 0.45]] },
   b52d: { v: [45, 80], bom: 30, loat: true, am: [['phanluc', 0.72, 0.6], ['maybay', 0.85, 0.35]] },
   c47: { v: [30, 55], bom: 0, am: [['canhquat', 1, 0.6]] }, c130a: { v: [35, 65], bom: 0, am: [['canhquat', 0.95, 0.5], ['phanluc', 1.45, 0.12]] },
   ac119k: { v: [30, 60], bom: 0, sung: 'man', am: [['canhquat', 0.9, 0.55], ['phanluc', 1.3, 0.14]] },
   uh1h: { truc: true, sung: 'man', am: [['tructhang', 1, 0.75]] }, uh1b: { truc: true, sung: 'man', am: [['tructhang', 1.04, 0.75]] }, uh34d: { truc: true, am: [['tructhang', 1.35, 0.7], ['canhquat', 1.2, 0.25]] },
-  a4c: { v: [45, 95], bom: 4, sung: 'mui', am: [['phanluc', 1.12, 0.5]] }, ch46: { truc: true, am: [['tructhang2', 1.08, 0.7]] }, ch47a: { truc: true, am: [['tructhang2', 0.96, 0.8]] },
+  a4c: { cang: true, v: [45, 95], bom: 4, sung: 'mui', am: [['phanluc', 1.12, 0.5]] }, ch46: { truc: true, am: [['tructhang2', 1.08, 0.7]] }, ch47a: { truc: true, am: [['tructhang2', 0.96, 0.8]] },
 };
 // tiếng máy bay: mỗi lớp [tệp, tốc độ phát gốc, âm lượng]; phản lực/cánh quạt lên giọng theo ga, trực thăng đập mạnh hơn khi kéo cần chung (lên cao, tăng tốc)
 function amMayBay(B, dt) {
@@ -1769,6 +1769,68 @@ const BAY = { on: false, h: null, g: null, q: new THREE.Quaternion(), pos: new V
 const BOM = [], HO_BOM = [];
 const _fw = new V3(), _up = new V3(), _rt = new V3(), _qa = new THREE.Quaternion(), Y_UP = new V3(0, 1, 0);
 const TRUC_QUAY = { X: new V3(1, 0, 0), Y: new V3(0, 0, -1), Z: new V3(0, 1, 0) };   // trục xoay kho (Blender) → GLB
+// ---- càng đáp thu/thả (máy bay cánh cố định): tách thanh càng + nắp khỏi lưới thân theo mảnh liền, gom với bánh vào khớp quay ----
+function tachCang(md) {
+  md.updateMatrixWorld(true); const inv = new THREE.Matrix4().copy(md.matrixWorld).invert();
+  const banh = []; md.traverse((o) => { if (/^banh_/.test(o.name) && !/du_phong/.test(o.name)) banh.push(o); });
+  if (!banh.length) return null;
+  const nhom = {}; const _p = new THREE.Vector3();
+  for (const b of banh) {
+    const k = /mui|truoc/.test(b.name) ? 'mui' : /trai/.test(b.name) ? 'trai' : /phai/.test(b.name) ? 'phai' : null; if (!k) continue;
+    b.getWorldPosition(_p).applyMatrix4(inv); const r = +(b.userData.ban_kinh) || 0.3;
+    (nhom[k] = nhom[k] || { k, banh: [], tam: new THREE.Vector3(), r, n: 0, manh: [] }).banh.push(b); nhom[k].tam.add(_p); nhom[k].n++;
+  }
+  const ds = Object.values(nhom); if (!ds.length) return null; for (const g of ds) g.tam.divideScalar(g.n);
+  const luoi = []; md.traverse((o) => { if (o.isMesh && !banh.some((b) => b === o || b.children.includes(o)) && o.geometry.index) luoi.push(o); });
+  for (const m of luoi) {
+    const geo = m.geometry, pos = geo.attributes.position, idx = geo.index.array, nv = pos.count;
+    const cha = new Int32Array(nv); for (let i = 0; i < nv; i++) cha[i] = i;
+    const goc = (i) => { while (cha[i] !== i) { cha[i] = cha[cha[i]]; i = cha[i]; } return i; };
+    const noi = (a, b) => { a = goc(a); b = goc(b); if (a !== b) cha[a] = b; };
+    const trung = new Map(); for (let i = 0; i < nv; i++) { const key = pos.getX(i).toFixed(4) + ',' + pos.getY(i).toFixed(4) + ',' + pos.getZ(i).toFixed(4); const j = trung.get(key); if (j == null) trung.set(key, i); else noi(i, j); }
+    for (let t = 0; t < idx.length; t += 3) { noi(idx[t], idx[t + 1]); noi(idx[t], idx[t + 2]); }
+    const M = new THREE.Matrix4().multiplyMatrices(inv, m.matrixWorld), bb = new Map();
+    for (let i = 0; i < nv; i++) { const r = goc(i); let b = bb.get(r); if (!b) bb.set(r, (b = new THREE.Box3())); b.expandByPoint(_p.fromBufferAttribute(pos, i).applyMatrix4(M)); }
+    const thuoc = new Map();   // gốc mảnh → nhóm càng
+    for (const [r, b] of bb) {
+      const s = b.getSize(new THREE.Vector3()); if (s.x > 0.6 || s.z > 1.6 || s.y > 2.6) continue;
+      let tot = null, dmin = 1e9;
+      for (const g of ds) {   // thanh càng: mảnh nhỏ, đứng sát bánh, chân xuống tới gần trục bánh
+        const cx = clamp(g.tam.x, b.min.x, b.max.x) - g.tam.x, cz = clamp(g.tam.z, b.min.z, b.max.z) - g.tam.z, d = Math.hypot(cx, cz);
+        if (d < 0.8 && b.min.y < g.tam.y + g.r + 0.35 && d < dmin) { dmin = d; tot = g; }
+      }
+      if (tot) thuoc.set(r, tot);
+    }
+    if (!thuoc.size) continue;
+    const giu = [], rieng = new Map();
+    for (let t = 0; t < idx.length; t += 3) { const g = thuoc.get(goc(idx[t])); if (g) { let a = rieng.get(g); if (!a) rieng.set(g, (a = [])); a.push(idx[t], idx[t + 1], idx[t + 2]); } else giu.push(idx[t], idx[t + 1], idx[t + 2]); }
+    const lam = (arr) => { const g2 = new THREE.BufferGeometry(); for (const k in geo.attributes) g2.setAttribute(k, geo.attributes[k]); g2.setIndex(arr); return g2; };
+    m.geometry = lam(giu);
+    for (const [g, arr] of rieng) { const m2 = new THREE.Mesh(lam(arr), m.material); m2.name = 'cang_' + g.k; m2.castShadow = m.castShadow; m.add(m2); g.manh.push(m2); }
+  }
+  // khớp quay ở đỉnh thanh càng; càng chính gập vào trong (về thân), càng mũi gập về sau (vào bụng)
+  const ra = [];
+  for (const g of ds) {
+    const b = new THREE.Box3(); for (const o of [...g.banh, ...g.manh]) b.expandByObject(o, true); b.applyMatrix4(inv);
+    const kq = new THREE.Group(); kq.name = 'khop_cang_' + g.k; kq.position.set(g.tam.x, b.max.y, g.tam.z); md.add(kq); kq.updateMatrixWorld(true);
+    for (const o of [...g.banh, ...g.manh]) kq.attach(o);
+    const truc = g.k === 'mui' ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), goc = g.k === 'mui' ? Math.PI / 2 : g.k === 'trai' ? -Math.PI / 2 : Math.PI / 2;
+    ra.push({ o: kq, truc, goc });
+  }
+  return { ds: ra, thu: 0 };   // thu: 0 = thả hết, 1 = thu hết
+}
+function datCang(C, t) {
+  C.thu = t;   // gập hết thì ẩn (mẫu kho không có hốc càng)
+  for (const c of C.ds) { c.o.quaternion.setFromAxisAngle(c.truc, c.goc * t); c.o.visible = t < 0.97; }
+}
+// thu/thả càng: lên cao (> 55 m) tự thu, xuống thấp (< 40 m) tự thả; phím G / nút ⚙ Càng đổi tay
+function doiCang() { const B = BAY; if (!B.on || !B.cang) return; B.cangMuon = B.cangMuon ? 0 : 1; thongBao(B.cangMuon ? 'Thu càng' : 'Thả càng'); }
+function capNhatCang(B, dt) {
+  const C = B.cang; if (!C) return;
+  const vung = B.pos.y < 40 ? 'thap' : B.pos.y > 55 ? 'cao' : B.cangVung;
+  if (vung !== B.cangVung) { B.cangVung = vung; const m = vung === 'cao' ? 1 : 0; if (m !== B.cangMuon) { B.cangMuon = m; thongBao(m ? 'Thu càng' : 'Thả càng — bay thấp'); } }
+  if (C.thu !== B.cangMuon) datCang(C, B.cangMuon > C.thu ? Math.min(1, C.thu + dt / 2.4) : Math.max(0, C.thu - dt / 2.4));
+}
 function batBay(h) {
   if (h && !h.md) { thongBao('Đang tải mô hình ' + h.ten + '… bấm lại sau giây lát'); return; }
   if (!h || BAY.on) return;
@@ -1778,15 +1840,16 @@ function batBay(h) {
     nhacTamDung(true);
     const md = h.md.clone(true); md.position.y = h.day; const g = new THREE.Group(); g.add(md); BAY.quat = [];
     md.traverse((o) => { if (o.isMesh) { o.castShadow = !MOBILE; delete o.userData.hv; } const e = o.userData; if (o.name === 'than' && e && e.goc_do_dat != null) o.rotation.x = 0;   /* máy bay càng đuôi (C-47): thân về tư thế bay */ if (e && e.quay_lien_tuc) BAY.quat.push({ o, ax: TRUC_QUAY[e.truc_xoay] || TRUC_QUAY.Z, w: Math.min(+e.vong_phut || 320, 420) * Math.PI / 30 * (/giảm|\(−\)/.test(e.ghi_chu || '') ? -1 : 1) }); });
+    BAY.cang = ts.cang ? tachCang(md) : null; BAY.cangMuon = 1; BAY.cangVung = 'cao';   // vừa cất cánh: càng đang thả, cụp dần vào
     BAY.g = g; BAY.h = h; scene.add(g); BAY.truc = !!ts.truc; BAY.dai = h.hz; BAY.cao = h.cao;
     if (BAY.truc) { BAY.pos.set(0, 30, 20); BAY.v = 0; BAY.vy = 0; } else { BAY.pos.set(0, 150, 160); BAY.v = (ts.v[0] + ts.v[1]) / 2; BAY.ga = 0.55; }
     BAY.q.setFromAxisAngle(Y_UP, Math.PI); BAY.bomCon = ts.bom || 0; BAY.on = true; BAY.roi = false;
     NV.n.g.visible = false; controls.enabled = false; NV.pos.copy(BAY.pos).setY(0);
     camera.position.copy(BAY.pos).add(new V3(0, 8, 30)); camera.lookAt(BAY.pos);
     $('#bayTen').textContent = (BAY.truc ? 'Bay thử trực thăng: ' : 'Bay thử: ') + h.ten;
-    $('#bayBom').hidden = !ts.bom; $('#baySung').hidden = !ts.sung; $('#bayLen').hidden = !BAY.truc; $('#bayXuong').hidden = !BAY.truc; $('#bayGaLen').hidden = BAY.truc || !MOBILE; $('#bayGaXuong').hidden = BAY.truc || !MOBILE;
+    $('#bayCang').hidden = !BAY.cang; $('#bayBom').hidden = !ts.bom; $('#baySung').hidden = !ts.sung; $('#bayLen').hidden = !BAY.truc; $('#bayXuong').hidden = !BAY.truc; $('#bayGaLen').hidden = BAY.truc || !MOBILE; $('#bayGaXuong').hidden = BAY.truc || !MOBILE;
     $('#bayGoiY').textContent = MOBILE ? (BAY.truc ? 'Cần gạt: tiến/lùi, quay · ▲▼ lên xuống' : 'Cần gạt: nghiêng cánh, ngóc/chúc đầu · ＋/− ga') :
-      (BAY.truc ? 'W/S tiến – lùi · A/D quay · R/F hoặc ↑/↓ lên – xuống' : 'W/S tăng – giảm ga · A/D nghiêng cánh · ↑/↓ ngóc – chúc đầu') + (ts.bom ? ' · B: thả bom' : '') + (ts.sung ? ' · giữ E: bắn súng' : '') + ' · V: buồng lái';
+      (BAY.truc ? 'W/S tiến – lùi · A/D quay · R/F hoặc ↑/↓ lên – xuống' : 'W/S tăng – giảm ga · A/D nghiêng cánh · ↑/↓ ngóc – chúc đầu') + (ts.bom ? ' · B: thả bom' : '') + (ts.sung ? ' · giữ E: bắn súng' : '') + (BAY.cang ? ' · G: thu/thả càng' : '') + ' · V: buồng lái';
     $('#bayHud').hidden = false; document.body.classList.add('dang-bay');
     thongBao(BAY.truc ? 'Trực thăng đang bay treo trên quảng trường' : 'Đang bay trên khuôn viên bảo tàng');
   });
@@ -1832,6 +1895,7 @@ function bayCapNhat(dt) {
     const xa = Math.hypot(B.pos.x - 60, B.pos.z + 120); if (xa > 1100) { const muon = Math.atan2(60 - B.pos.x, -120 - B.pos.z), cur = Math.atan2(_fw.x, _fw.z); let d = muon - cur; d = Math.atan2(Math.sin(d), Math.cos(d)); _qa.setFromAxisAngle(Y_UP, clamp(d, -0.6, 0.6) * dt); B.q.premultiply(_qa); if (!B.baoXa) { B.baoXa = true; thongBao('Ra ngoài vùng bay — tự quay về bảo tàng'); } } else B.baoXa = false;
     if (B.pos.y > 1400) B.pos.y = 1400;
     if (B.pos.y < Math.max(2, B.cao * 0.4)) { roiMayBay(); return; }
+    capNhatCang(B, dt);
   }
   for (const qt of B.quat) qt.o.rotateOnAxis(qt.ax, qt.w * dt * (B.truc ? B.tocQuat : 1));
   B.g.position.copy(B.pos); B.g.quaternion.copy(B.q);
@@ -1845,12 +1909,12 @@ function bayCapNhat(dt) {
   const giu = (PHIM.e || B.giuSung) && !!ts.sung; giuSungBay(giu);
   if (giu) { B.smT -= dt; while (B.smT <= 0) { B.smT += 0.07; banSungBay(); } }
   // đồng hồ
-  B.hudT = (B.hudT || 0) - dt; if (B.hudT <= 0) { B.hudT = 0.15; $('#bayTocDo').textContent = Math.round(Math.abs(B.v) * 3.6) + ' km/h'; $('#bayDoCao').textContent = Math.round(B.pos.y) + ' m'; $('#bayGa').textContent = B.truc ? '' : 'Ga ' + Math.round(B.ga * 100) + '%'; $('#bayBomCon').textContent = ts.bom ? '💣 ' + BAY.bomCon : ''; }
+  B.hudT = (B.hudT || 0) - dt; if (B.hudT <= 0) { B.hudT = 0.15; $('#bayTocDo').textContent = Math.round(Math.abs(B.v) * 3.6) + ' km/h'; $('#bayDoCao').textContent = Math.round(B.pos.y) + ' m'; $('#bayGa').textContent = B.truc ? '' : 'Ga ' + Math.round(B.ga * 100) + '%'; $('#bayCangTT').textContent = B.cang ? (B.cang.thu >= 1 ? 'Càng: thu' : B.cang.thu <= 0 ? 'Càng: thả' : B.cangMuon ? 'Đang thu càng…' : 'Đang thả càng…') : ''; $('#bayBomCon').textContent = ts.bom ? '💣 ' + BAY.bomCon : ''; }
   veBuongLai();
 }
 function roiMayBay() {
   const B = BAY; no(B.pos.clone(), 2.6); amNo(B.pos.clone(), 'bomlon', 1.2); amMayBayTat(B); thongBao('💥 Máy bay chạm đất! Bay lại từ trên cao'); B.g.visible = false; B.on = false;
-  setTimeout(() => { if (!B.g) return; B.pos.set(0, 160, 160); B.q.setFromAxisAngle(Y_UP, Math.PI); B.v = (B.ts.v[0] + B.ts.v[1]) / 2; B.g.visible = true; B.on = true; }, 1800);
+  setTimeout(() => { if (!B.g) return; B.pos.set(0, 160, 160); B.q.setFromAxisAngle(Y_UP, Math.PI); B.v = (B.ts.v[0] + B.ts.v[1]) / 2; if (B.cang) { B.cangMuon = 1; B.cangVung = 'cao'; datCang(B.cang, 1); } B.g.visible = true; B.on = true; }, 1800);
 }
 const bomG = new THREE.CapsuleGeometry(0.18, 0.9, 3, 8).rotateX(Math.PI / 2), bomM = new THREE.MeshStandardMaterial({ color: 0x3b3f38, roughness: 0.6, metalness: 0.4 });
 function thaBom() {
@@ -1885,6 +1949,7 @@ function banSungBay() {
 }
 function giuSungBay(on) { if (on && !BAY.smAm) BAY.smAm = amPhat('sungmay', 0.5, 1.15, true); else if (!on && BAY.smAm) { amDung(BAY.smAm, 0.08); BAY.smAm = null; } }
 $('#bayThoat').onclick = ketThucBay;
+$('#bayCang').addEventListener('pointerdown', (e) => { e.preventDefault(); doiCang(); });
 $('#bayBom').addEventListener('pointerdown', (e) => { e.preventDefault(); BAY.bomCho = true; });
 $('#baySung').addEventListener('pointerdown', (e) => { e.preventDefault(); BAY.giuSung = true; });
 for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) $('#baySung').addEventListener(ev, () => (BAY.giuSung = false));
