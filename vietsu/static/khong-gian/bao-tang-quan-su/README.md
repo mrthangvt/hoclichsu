@@ -1,4 +1,9 @@
-# Bảo tàng Quân sự 3D (V2.0, 01/12/2026)
+# Bảo tàng Quân sự 3D (V2.1, 08/12/2026)
+
+## V2.1 (08/12/2026)
+- **Thu/thả càng khi bay thử** máy bay tiêm kích, cường kích (MiG-17, MiG-21, F-4E, A-37B, A-4C; cờ `cang: true` trong `BAY_TS`). Vừa cất cánh càng đang thả rồi cụp dần (~2,4 s); bay thấp dưới 40 m tự thả, lên trên 55 m tự thu; phím **G** hoặc nút **⚙ Càng** đổi tay. HUD hiện "Càng: thu/thả".
+- Mẫu kho gộp thanh càng, nắp càng vào lưới thân, nên `tachCang()` tách lúc chạy: mảnh lưới liền nhỏ (rộng ≤ 0,6 m, dài ≤ 1,6 m, cao ≤ 2,6 m) đứng sát bánh `banh_*` và chạm gần trục bánh được gom cùng bánh vào khớp `khop_cang_<mui|trai|phai>` ở đỉnh thanh càng. Càng chính gập vào phía thân, càng mũi gập về sau; gập hết thì ẩn (mẫu kho chưa có hốc càng). Chỉ áp dụng cho bản sao lúc bay, hiện vật đứng trong bảo tàng giữ nguyên.
+
 
 ## V2.0 (01/12/2026)
 - **10 khí tài trận Vạn Tường 1965** (mẫu Blender mới trong `_KHO-CHUNG/khi-tai`, chiến dịch `van-tuong-1965` → sa bàn Vạn Tường): cường kích **A-4C Skyhawk** (sân máy bay, bay thử, 4 bom), trực thăng vũ trang **UH-1B** (XM16) và trực thăng vận tải **UH-34D Seahorse** (bay thử), xe lội nước **LVTP-5** (bệ bên bờ hồ, mũi ra nước), pháo tự hành **M50A1 Ontos** (cuối hàng khu 1), **cối 82 mm Kiểu 53** và **cối 60 mm Kiểu 31** của Quân giải phóng (cuối hàng khu 2, không lái thử), xuồng đổ bộ **LCVP** (đậu cạnh cầu tàu), tàu khu trục **USS Orleck DD-886** và tàu vận tải tấn công **USS Bayfield APA-33** (neo phía Bắc hồ, ngoài vùng thủy chiến, có chỗ đứng xem trên bờ `dung_xem`). LVTP-5, Ontos lái thử kiểu xích.
