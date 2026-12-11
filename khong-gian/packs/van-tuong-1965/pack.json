@@ -1,0 +1,152 @@
+{
+ "id": "van-tuong-1965",
+ "version": "0.1.0",
+ "engine": "^2.2",
+ "kind": "battle",
+ "title": "Vạn Tường 1965",
+ "subtitle": "17 – 19/8/1965 · Vạn Tường, Bình Sơn, Quảng Ngãi · cuộc hành quân \"Ánh sáng sao\" (Starlite)",
+ "label": "Tái dựng mô phỏng lịch sử – đối chiếu tư liệu",
+ "period": "vndcch",
+ "year": 1965,
+ "storyLabel": "Kịch bản 14 hồi",
+ "script": "rieng.js",
+ "coords": {
+  "system": "blender",
+  "note": "Hai tầng: van-tuong (tâm 15,300 B · 108,852 Đ, R 5,5 km: bãi An Cường, Nam Yên, Lộc Tự, Vạn Tường) và vung (tâm 15,352 B · 108,800 Đ, R 16 km: sân bay Chu Lai, vịnh Dung Quất, Vạn Tường, biển). Dựng bằng tools/sa_ban/vt65/dung_dia_hinh_vt.py. Vị trí các thôn, bãi đổ bộ, bãi đáp là ƯỚC LƯỢNG theo mô tả trong nguồn (chưa có bản đồ lịch sử có lưới toạ độ) — xem sources.json › viTri."
+ },
+ "ui": {
+  "layers": [
+   [
+    "nv",
+    "Người, xe, tàu, máy bay",
+    true
+   ],
+   [
+    "muiten",
+    "Mũi tên (hướng minh hoạ)",
+    true
+   ],
+   [
+    "nhac",
+    "Nhạc nền",
+    true
+   ]
+  ],
+  "legend": [
+   [
+    "w",
+    "Mũi tên trắng: hướng các mũi tiến công của quân Mỹ, hướng quân ta rút ra — quy ước đồ hoạ, MINH HOẠ",
+    "width:22px;height:8px;border-radius:3px;background:#fff"
+   ],
+   [
+    "g",
+    "Mốc vàng: thôn, bãi đổ bộ, bãi đáp (\"ước lượng\" là vị trí chưa chốt theo bản đồ lịch sử)"
+   ],
+   [
+    "p",
+    "Mốc đỏ: ghi chú review của nhóm"
+   ]
+  ],
+  "legendNote": "Sa bàn tương tác tái dựng mô phỏng, chưa phải tư liệu hiện trường chính thống. Vị trí thôn xóm, bãi đổ bộ, bãi đáp, hào, số tàu, xe, trực thăng trên sa bàn là MINH HOẠ theo mô tả trong nguồn; số liệu hai phía ghi rõ nguồn (sources.json). Tàu chiến, tàu đổ bộ, xe lội nước LVTP-5, trực thăng UH-34D, máy bay A-4 hiện là mẫu dựng bằng mã (chờ mẫu kho).",
+  "gauge": false,
+  "notePlaceholder": "VD: Dời bãi đáp Blue sát chân đồi Ngọc Hương",
+  "loaderHtml": "\n  <div id=\"ldgo\" hidden><button id=\"bstart\" class=\"go\" aria-label=\"Phát phim\">▶ Xem phim</button><button id=\"bexplore\" class=\"go2\">🧭 Khám phá sa bàn</button><small>14 hồi · khoảng 15 phút · có lời dẫn và phụ đề · Tái dựng mô phỏng lịch sử – đối chiếu tư liệu</small></div>",
+  "css": "body:not(.ready) #splay { visibility: hidden; } #views .tang { font-weight: 700; }\n/* V1.5 không gian trưng bày khí tài: ghim phía Mỹ / VNCH nền xanh, thẻ thông tin, nút vào đi bộ */\n.lbl.hero.btmy b { border-color: #9db8e8; background: rgba(28, 52, 104, .9); color: #eef3ff; cursor: pointer; }\n.lbl.hero.ly b { cursor: pointer; }\n#btThe { position: fixed; right: 16px; top: 72px; width: min(380px, calc(100vw - 32px)); max-height: calc(100vh - 140px); overflow: auto; z-index: 40; background: rgba(22, 17, 12, .95); color: #f1e8d6; border: 1px solid #c9a24a; border-radius: 12px; padding: 14px 16px; font-size: 13.5px; line-height: 1.45; box-shadow: 0 8px 30px rgba(0,0,0,.5); }\n#btThe h3 { margin: 0 28px 4px 0; font-size: 17px; color: #ffe9a8; }\n#btThe .ben { font-size: 12px; margin-bottom: 8px; padding: 2px 8px; border-radius: 99px; display: inline-block; }\n#btThe .ben.qgp { background: #8e1c14; color: #ffe9a8; } #btThe .ben.my, #btThe .ben.vnch { background: #1c3468; color: #eef3ff; }\n#btThe table { width: 100%; border-collapse: collapse; margin: 6px 0; } #btThe td { padding: 4px 6px; border-bottom: 1px solid rgba(255,255,255,.1); vertical-align: top; } #btThe td:first-child { color: #c9b88f; width: 42%; }\n#btThe .mh { color: #f0c040; font-size: 12.5px; } #btThe .src { color: #a99d86; font-size: 11.5px; margin-top: 8px; }\n#btThe .dong { position: absolute; right: 10px; top: 8px; background: none; border: 0; color: #f1e8d6; font-size: 22px; cursor: pointer; }\n#btVao { position: fixed; left: 50%; bottom: 96px; transform: translateX(-50%); z-index: 35; background: #b8862a; color: #1a130b; border: 0; border-radius: 99px; padding: 12px 22px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.45); }\n#btVao.nho { left: auto; right: 16px; bottom: auto; top: 128px; transform: none; padding: 8px 14px; font-size: 13px; }\n#btVao.cuoi { left: auto; right: 24px; bottom: 104px; transform: none; }\n#btVe { position: fixed; left: 24px; bottom: 104px; z-index: 35; background: rgba(28, 22, 15, .92); color: #f1e2b8; border: 1px solid #c9a24a; border-radius: 99px; padding: 12px 20px; font-size: 15px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 20px rgba(0,0,0,.45); }\n@media (max-width: 640px) { #btVao.cuoi, #btVe { bottom: 120px; padding: 10px 14px; font-size: 13px; } #btVao.cuoi { right: 10px; } #btVe { left: 10px; } }\n/* V1.8: thẻ khí tài ở giữa màn hình; nút quay về trên thẻ tiêu đề */\n#btThe { right: auto; top: 50%; left: 50%; transform: translate(-50%, -50%); width: min(460px, calc(100vw - 28px)); max-height: min(78vh, 640px); z-index: 60; box-shadow: 0 0 0 100vmax rgba(0,0,0,.35), 0 12px 40px rgba(0,0,0,.6); }\n#btLui { display: inline-grid; place-items: center; width: 24px; height: 24px; margin-right: 8px; border-radius: 50%; border: 1px solid #c9a24a; background: rgba(201,162,74,.15); color: #f1e2b8; font: 700 14px system-ui, sans-serif; cursor: pointer; vertical-align: middle; padding: 0; }\n#btLui:hover { background: rgba(201,162,74,.35); }\n\n/* V2.1: thẻ bảng thống kê số liệu (rộng hơn, chia mục) */\n#btThe.tk { width: min(640px, calc(100vw - 24px)); max-height: min(84vh, 760px); }\n#btThe .phu { color: #c9b88f; font-size: 12.5px; margin-bottom: 6px; }\n#btThe h4 { margin: 12px 0 2px; font-size: 14px; color: #f0c040; border-bottom: 1px solid rgba(201,162,74,.45); padding-bottom: 3px; }\n#btThe.tk td:first-child { width: 36%; }\n#btThe .ng { color: #8f8470; font-size: 11px; white-space: nowrap; }\n@media (max-width: 640px) { #btThe.tk { font-size: 12.5px; padding: 12px; } #btThe.tk td { padding: 3px 4px; } }",
+  "theChuong": false,
+  "trangChu": "/"
+ },
+ "views": [],
+ "roles": [],
+ "sides": [
+  {
+   "id": "qgp",
+   "name": "Quân Giải phóng miền Nam (Trung đoàn 1 – Quân khu 5), bộ đội địa phương, dân quân du kích",
+   "flag": "props/co-mtdtgp.png",
+   "note": "Cờ Mặt trận Dân tộc Giải phóng miền Nam (nửa đỏ nửa xanh, sao vàng) — dùng lại của gói HCM 1975. Nếu anh muốn thống nhất cờ đỏ sao vàng như Khe Sanh thì đổi trong rieng.js (CO_TA)."
+  },
+  {
+   "id": "my",
+   "name": "Thủy quân lục chiến Hoa Kỳ (lính thủy đánh bộ), Hải quân, Không quân hải quân",
+   "flag": "props/co-my.png",
+   "note": "Cờ Mỹ 50 sao"
+  }
+ ],
+ "units": {
+  "linh-qgp-a": {
+   "file": "units/linh-qgp-a.nvz",
+   "image": "units/linh-qgp-a.jpg",
+   "side": 0,
+   "note": "tái dùng (mũ tai bèo) — quân phục 1965 MINH HOẠ; lưới thưa units/linh-qgp-a-x.nvz"
+  },
+  "linh-qgp-b": {
+   "file": "units/linh-qgp-b.nvz",
+   "image": "units/linh-qgp-b.jpg",
+   "side": 0,
+   "note": "tái dùng (đầu trần) — dùng cả cho du kích; lưới thưa units/linh-qgp-b-x.nvz"
+  },
+  "linh-kt-a": {
+   "file": "units/linh-kt-a.nvz",
+   "image": "units/linh-kt-a.jpg",
+   "side": 0,
+   "note": "bộ đội không cầm súng (gói ĐBPK 1972) — dùng cho kíp cối, dân công tải đạn, cáng thương (MINH HOẠ)"
+  },
+  "linh-kt-b": {
+   "file": "units/linh-kt-b.nvz",
+   "image": "units/linh-kt-b.jpg",
+   "side": 0,
+   "note": "như trên"
+  },
+  "dan-nam-bo": {
+   "file": "units/dan-nam-bo-1.nvz",
+   "image": "units/dan-nam-bo-1.jpg",
+   "side": 0,
+   "note": "người dân áo bà ba — tạm dùng mẫu dân Nam Bộ (gói HCM 1975), cần mẫu nông dân Quảng Ngãi 1965"
+  },
+  "linh-my": {
+   "file": "units/linh-my.nvz",
+   "image": "units/linh-my.jpg",
+   "side": 1,
+   "note": "TQLC Mỹ — mẫu Khe Sanh 1968 (cầm M16). Năm 1965 TQLC dùng súng trường M14 — cần mẫu M14 (DANH_SACH_THIEU). Lưới thưa units/linh-my-x.nvz"
+  }
+ },
+ "placement": "placement.json",
+ "story": "story.json",
+ "audio": {
+  "dir": "audio/",
+  "voice": "audio/voice.mp3",
+  "music": "audio/nhac/",
+  "credits": "Lời dẫn: bản voice anh Thắng làm (Vbee, 30/11/2026), lời theo KICH_BAN_CLAUDE_CAMERA_14_CANH.md. Nhạc nền, tiếng động dùng lại của gói Khe Sanh 1968, Điện Biên Phủ trên không 1972 (Epidemic Sound, tiengdong.com); tiếng sóng vỗ bờ: tiengdong.com (kho nhạc nền của anh Thắng)."
+ },
+ "budget": {
+  "firstLoadMB": 15
+ },
+ "sources": "sources.json",
+ "taiSau": [
+  "props/xe/*.glb",
+  "props/phao/*.glb",
+  "props/may-bay/*.glb",
+  "units/*.nvz",
+  "units/*.jpg",
+  "terrain/vung/*"
+ ],
+ "terrain": {
+  "data": "terrain/meta.json",
+  "height": "terrain/height.png",
+  "image": "terrain/color.jpg",
+  "tang": {
+   "van-tuong": {
+    "data": "terrain/meta.json",
+    "height": "terrain/height.png",
+    "image": "terrain/color.jpg",
+    "phongDai": 1.4
+   },
+   "vung": {
+    "data": "terrain/vung/meta.json",
+    "height": "terrain/vung/height.png",
+    "image": "terrain/vung/color.jpg",
+    "phongDai": 1.6
+   }
+  },
+  "note": "Lọc 1965 sơ bộ: biển theo DEM, bỏ đường cao tốc, khu công nghiệp, cảng Dung Quất (theo tên); ruộng, làng lũy tre, đồi cát là MINH HOẠ. PHỎNG DỰNG."
+ }
+}

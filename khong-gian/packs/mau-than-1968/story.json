@@ -1,0 +1,2280 @@
+{
+ "note": "KỊCH BẢN V2 · 12 CẢNH, 60 CÚ MÁY THEO VOICE (giây phim). Dựng bằng tools/sa_ban/mau_than/dung_story_v2.py từ can_v2.json (nhận dạng voice ↔ lời dẫn KICH_BAN_V2.md, khớp 98.4 % số từ). Phụ đề: câu chữ lời dẫn, mốc theo voice. moc['Cxx.n']: giây bắt đầu câu n của hồi Cxx. duKB: giây dự kiến của cú máy trong kịch bản (thời lượng thật theo voice).",
+ "duration": 730.88,
+ "scenes": [
+  {
+   "id": "C01",
+   "hoi": "Cảnh 1",
+   "ten": "Mùa xuân trước cơn bão lớn",
+   "title": "Cảnh 1 · Mùa xuân trước cơn bão lớn",
+   "tang": "khe-sanh",
+   "place": "Miền Nam Việt Nam",
+   "date": "Xuân 1968",
+   "t0": 0.0,
+   "nguon": [
+    "S1",
+    "M1"
+   ],
+   "vo": [
+    "Xuân Mậu Thân, năm 1968.",
+    "Trên khắp miền Nam Việt Nam, một mùa xuân đặc biệt đang đến gần.",
+    "Từ những cánh rừng Trường Sơn đến các vùng đồng bằng Nam Bộ, từ núi rừng Trị Thiên đến những con phố Sài Gòn, một cuộc chuyển quân lớn đang âm thầm diễn ra.",
+    "Sau nhiều năm đưa quân trực tiếp tham chiến, nước Mỹ đã huy động hơn nửa triệu binh sĩ vào miền Nam, cùng một lực lượng quân đội Sài Gòn đông đảo và hệ thống vũ khí hiện đại.",
+    "Những căn cứ quân sự, sân bay, kho hậu cần và hệ thống phòng thủ được xây dựng trên khắp chiến trường.",
+    "Bằng sức mạnh quân sự vượt trội, Mỹ hy vọng có thể giành lại quyền chủ động, đẩy lùi lực lượng cách mạng và xoay chuyển cục diện cuộc chiến.",
+    "Nhưng giữa lúc bộ máy quân sự ấy tin rằng mình đang tiến gần thắng lợi, một cuộc tiến công chiến lược đang được chuẩn bị.",
+    "Một cuộc tiến công sẽ đưa tiếng súng vào ngay những nơi được cho là an toàn nhất!"
+   ],
+   "t1": 53.3,
+   "shots": [
+    {
+     "id": "C01-01",
+     "t0": 0.0,
+     "size": "Đại toàn",
+     "desc": "Bản đồ Đông Dương và miền Nam năm 1968, giới tuyến tạm thời và các khu vực chiến lược hiện dần",
+     "may": "Đại toàn",
+     "duKB": 11,
+     "doiChieu": "bản đồ miền Nam 1968; không vẽ biên giới sai.",
+     "t1": 7.54
+    },
+    {
+     "id": "C01-02",
+     "t0": 7.54,
+     "size": "Toàn",
+     "desc": "Đoàn quân hành quân giữa rừng Trường Sơn, chuyển tiếp tới đồng bằng Nam Bộ",
+     "may": "Toàn",
+     "duKB": 11,
+     "doiChieu": "đội hình chủ lực, đường mòn.",
+     "t1": 16.13
+    },
+    {
+     "id": "C01-03",
+     "t0": 16.13,
+     "size": "Trung",
+     "desc": "Binh sĩ Mỹ tại căn cứ, sân bay quân sự, kho tiếp vận",
+     "may": "Trung",
+     "duKB": 11,
+     "doiChieu": "quân phục Mỹ 1968, xe vận tải, trực thăng đúng niên đại.",
+     "t1": 40.26
+    },
+    {
+     "id": "C01-04",
+     "t0": 40.26,
+     "size": "Cận",
+     "desc": "Bàn tay trải bản đồ, đường tiến công được đánh dấu",
+     "may": "Cận",
+     "duKB": 11,
+     "doiChieu": "sở chỉ huy tái dựng.",
+     "t1": 47.49
+    },
+    {
+     "id": "C01-05",
+     "t0": 47.49,
+     "size": "Đại toàn",
+     "desc": "Các đô thị Sài Gòn, Huế, Đà Nẵng nổi bật trên bản đồ",
+     "may": "Đại toàn",
+     "duKB": 11,
+     "doiChieu": "tạo cảm giác báo trước biến cố.",
+     "t1": 53.3
+    }
+   ],
+   "subs": [
+    [
+     0.8,
+     3.49,
+     "Xuân Mậu Thân, năm 1968."
+    ],
+    [
+     3.85,
+     7.39,
+     "Trên khắp miền Nam Việt Nam, một mùa xuân đặc biệt đang đến gần."
+    ],
+    [
+     7.79,
+     11.04,
+     "Từ những cánh rừng Trường Sơn đến các vùng đồng bằng Nam Bộ,"
+    ],
+    [
+     11.04,
+     13.65,
+     "từ núi rừng Trị Thiên đến những con phố Sài Gòn,"
+    ],
+    [
+     13.65,
+     16.14,
+     "một cuộc chuyển quân lớn đang âm thầm diễn ra."
+    ],
+    [
+     16.38,
+     18.81,
+     "Sau nhiều năm đưa quân trực tiếp tham chiến,"
+    ],
+    [
+     18.81,
+     21.84,
+     "nước Mỹ đã huy động hơn nửa triệu binh sĩ vào miền Nam,"
+    ],
+    [
+     21.84,
+     25.86,
+     "cùng một lực lượng quân đội Sài Gòn đông đảo và hệ thống vũ khí hiện đại."
+    ],
+    [
+     26.18,
+     27.94,
+     "Những căn cứ quân sự, sân bay,"
+    ],
+    [
+     27.94,
+     32.12,
+     "kho hậu cần và hệ thống phòng thủ được xây dựng trên khắp chiến trường."
+    ],
+    [
+     32.4,
+     36.57,
+     "Bằng sức mạnh quân sự vượt trội, Mỹ hy vọng có thể giành lại quyền chủ động,"
+    ],
+    [
+     36.57,
+     40.03,
+     "đẩy lùi lực lượng cách mạng và xoay chuyển cục diện cuộc chiến."
+    ],
+    [
+     40.51,
+     44.69,
+     "Nhưng giữa lúc bộ máy quân sự ấy tin rằng mình đang tiến gần thắng lợi,"
+    ],
+    [
+     44.69,
+     47.58,
+     "một cuộc tiến công chiến lược đang được chuẩn bị."
+    ],
+    [
+     47.74,
+     52.24,
+     "Một cuộc tiến công sẽ đưa tiếng súng vào ngay những nơi được cho là an toàn nhất!"
+    ]
+   ]
+  },
+  {
+   "id": "C02",
+   "hoi": "Cảnh 2",
+   "ten": "Quyết tâm chuyển hướng chiến lược",
+   "title": "Cảnh 2 · Quyết tâm chuyển hướng chiến lược",
+   "tang": "vung-sai-gon",
+   "place": "Các căn cứ, chiến trường miền Nam",
+   "date": "Cuối 1967",
+   "t0": 53.3,
+   "nguon": [
+    "S1",
+    "S2",
+    "S6"
+   ],
+   "vo": [
+    "Cuối năm 1967.",
+    "Sau khi đánh bại hai cuộc phản công chiến lược của Mỹ trong các mùa khô trước đó, quân và dân ta đứng trước một thời cơ mới.",
+    "Trung ương Đảng xác định phải tạo ra một bước chuyển lớn trên chiến trường miền Nam.",
+    "Không chỉ tiến công các căn cứ quân sự ở vùng rừng núi hay nông thôn.",
+    "Lần này, những thành phố lớn, những trung tâm đầu não quân sự và chính quyền Sài Gòn sẽ trở thành mục tiêu trực tiếp.",
+    "Từ những căn cứ bí mật, kế hoạch tiến công được triển khai tới các chiến trường.",
+    "Bộ đội chủ lực chuẩn bị lực lượng.",
+    "Đặc công, biệt động nghiên cứu mục tiêu.",
+    "Các cơ sở cách mạng trong đô thị vận chuyển vũ khí, bảo đảm nơi trú quân và tổ chức những tuyến liên lạc bí mật.",
+    "Những đoàn quân từ hậu phương tiến về phía trước.",
+    "Từng trận địa, từng tuyến đường, từng cơ sở được chuẩn bị cho thời khắc quyết định.",
+    "Một quyết tâm lớn đã hình thành: đưa cuộc kháng chiến chống Mỹ – Ngụy và tay sai bước sang một giai đoạn mới!"
+   ],
+   "t1": 111.14,
+   "shots": [
+    {
+     "id": "C02-01",
+     "t0": 53.3,
+     "size": "Toàn",
+     "desc": "Sở chỉ huy và nhóm chỉ huy thảo luận trên bản đồ cuối 1967",
+     "may": "Toàn",
+     "duKB": 12,
+     "doiChieu": "không mô phỏng họp thật nếu thiếu chứng cứ.",
+     "t1": 68.81
+    },
+    {
+     "id": "C02-02",
+     "t0": 68.81,
+     "size": "Cận",
+     "desc": "Tờ bản đồ chiến trường, ký hiệu các trung tâm đô thị",
+     "may": "Cận",
+     "duKB": 12,
+     "doiChieu": "không bịa tọa độ đơn vị.",
+     "t1": 84.39
+    },
+    {
+     "id": "C02-03",
+     "t0": 84.39,
+     "size": "Trung",
+     "desc": "Bộ đội chủ lực, đặc công và biệt động chuẩn bị trang bị",
+     "may": "Trung",
+     "duKB": 12,
+     "doiChieu": "quân phục và súng tương ứng.",
+     "t1": 89.14
+    },
+    {
+     "id": "C02-04",
+     "t0": 89.14,
+     "size": "Cận",
+     "desc": "Vũ khí được cất giấu và liên lạc bí mật trong đô thị",
+     "may": "Cận",
+     "duKB": 12,
+     "doiChieu": "đạo cụ phù hợp thời kỳ.",
+     "t1": 96.01
+    },
+    {
+     "id": "C02-05",
+     "t0": 96.01,
+     "size": "Đại toàn",
+     "desc": "Các tuyến tiếp cận từ vùng ven hướng vào đô thị",
+     "may": "Đại toàn",
+     "duKB": 12,
+     "doiChieu": "đường đi minh họa không khẳng định lộ trình chính xác.",
+     "t1": 111.14
+    }
+   ],
+   "subs": [
+    [
+     53.8,
+     56.05,
+     "Cuối năm 1967."
+    ],
+    [
+     56.41,
+     61.2,
+     "Sau khi đánh bại hai cuộc phản công chiến lược của Mỹ trong các mùa khô trước đó,"
+    ],
+    [
+     61.2,
+     63.68,
+     "quân và dân ta đứng trước một thời cơ mới."
+    ],
+    [
+     63.92,
+     68.74,
+     "Trung ương Đảng xác định phải tạo ra một bước chuyển lớn trên chiến trường miền Nam."
+    ],
+    [
+     69.06,
+     72.83,
+     "Không chỉ tiến công các căn cứ quân sự ở vùng rừng núi hay nông thôn."
+    ],
+    [
+     73.35,
+     75.05,
+     "Lần này, những thành phố lớn,"
+    ],
+    [
+     75.05,
+     80.14,
+     "những trung tâm đầu não quân sự và chính quyền Sài Gòn sẽ trở thành mục tiêu trực tiếp."
+    ],
+    [
+     80.3,
+     84.24,
+     "Từ những căn cứ bí mật, kế hoạch tiến công được triển khai tới các chiến trường."
+    ],
+    [
+     84.64,
+     86.49,
+     "Bộ đội chủ lực chuẩn bị lực lượng."
+    ],
+    [
+     86.81,
+     88.98,
+     "Đặc công, biệt động nghiên cứu mục tiêu."
+    ],
+    [
+     89.39,
+     92.49,
+     "Các cơ sở cách mạng trong đô thị vận chuyển vũ khí,"
+    ],
+    [
+     92.49,
+     96.14,
+     "bảo đảm nơi trú quân và tổ chức những tuyến liên lạc bí mật."
+    ],
+    [
+     96.26,
+     99.07,
+     "Những đoàn quân từ hậu phương tiến về phía trước."
+    ],
+    [
+     99.47,
+     104.17,
+     "Từng trận địa, từng tuyến đường, từng cơ sở được chuẩn bị cho thời khắc quyết định."
+    ],
+    [
+     104.41,
+     110.24,
+     "Một quyết tâm lớn đã hình thành: đưa cuộc kháng chiến chống Mỹ – Ngụy và tay sai bước sang một giai đoạn mới!"
+    ]
+   ]
+  },
+  {
+   "id": "C03",
+   "hoi": "Cảnh 3",
+   "ten": "Khe Sanh – Đòn đánh thu hút quân Mỹ",
+   "title": "Cảnh 3 · Khe Sanh – Đòn đánh thu hút quân Mỹ",
+   "tang": "khe-sanh",
+   "place": "Đường 9 – Khe Sanh, Quảng Trị",
+   "date": "Tháng 1/1968",
+   "t0": 111.14,
+   "nguon": [
+    "S1",
+    "M2"
+   ],
+   "vo": [
+    "Tháng Giêng năm 1968.",
+    "Tại vùng núi rừng phía Tây Quảng Trị, chiến sự Đường 9 – Khe Sanh bùng lên dữ dội.",
+    "Những trận địa pháo của quân Giải phóng liên tiếp đánh vào các cứ điểm của Mỹ.",
+    "Trên những ngọn đồi, các đơn vị bộ binh tổ chức tiến công và vây lấn.",
+    "Quân Mỹ phải tập trung lực lượng, tăng cường không quân, pháo binh và tiếp tế để giữ căn cứ.",
+    "Khe Sanh nhanh chóng trở thành tâm điểm chú ý của giới quân sự và báo chí Mỹ.",
+    "Những chiếc B-52 liên tiếp ném bom xuống núi rừng Quảng Trị.",
+    "Những chuyến máy bay vận tải ngày đêm đưa hàng hóa, đạn dược vào căn cứ.",
+    "Giữa lúc sự chú ý của đối phương đang dồn về chiến trường phía Bắc miền Nam, những lực lượng tiến công khác vẫn âm thầm tiến gần các đô thị.",
+    "Sài Gòn.",
+    "Huế.",
+    "Đà Nẵng.",
+    "Cần Thơ.",
+    "Và nhiều thành phố, thị xã khác.",
+    "Cơn bão lớn của mùa Xuân Mậu Thân đang đến gần!"
+   ],
+   "t1": 165.08,
+   "shots": [
+    {
+     "id": "C03-01",
+     "t0": 111.14,
+     "size": "Đại toàn",
+     "desc": "Địa hình Đường 9 – Khe Sanh, Tà Cơn và các cao điểm",
+     "may": "Đại toàn",
+     "duKB": 11,
+     "doiChieu": "bản đồ địa danh chuẩn.",
+     "t1": 119.39
+    },
+    {
+     "id": "C03-02",
+     "t0": 119.39,
+     "size": "Toàn",
+     "desc": "Pháo binh quân Giải phóng đánh vào cứ điểm từ xa",
+     "may": "Toàn",
+     "duKB": 11,
+     "doiChieu": "không bịa vị trí trận địa.",
+     "t1": 124.01
+    },
+    {
+     "id": "C03-03",
+     "t0": 124.01,
+     "size": "Trung",
+     "desc": "Bộ binh tiến vào chiến hào vây lấn",
+     "may": "Trung",
+     "duKB": 11,
+     "doiChieu": "mô hình chiến hào phù hợp.",
+     "t1": 128.31
+    },
+    {
+     "id": "C03-04",
+     "t0": 128.31,
+     "size": "Toàn",
+     "desc": "B-52 ném bom ở vùng núi, máy bay vận tải tiếp tế Khe Sanh",
+     "may": "Toàn",
+     "duKB": 11,
+     "doiChieu": "phân biệt B-52 và máy bay vận tải.",
+     "t1": 147.29
+    },
+    {
+     "id": "C03-05",
+     "t0": 147.29,
+     "size": "Đại toàn",
+     "desc": "Rời Khe Sanh bay lên bản đồ, nối sang Sài Gòn – Huế – Đà Nẵng – Cần Thơ",
+     "may": "Đại toàn",
+     "duKB": 11,
+     "doiChieu": "chuyển cảnh chiến lược.",
+     "t1": 165.08
+    }
+   ],
+   "subs": [
+    [
+     111.64,
+     114.05,
+     "Tháng Giêng năm 1968."
+    ],
+    [
+     114.41,
+     119.4,
+     "Tại vùng núi rừng phía Tây Quảng Trị, chiến sự Đường 9 – Khe Sanh bùng lên dữ dội."
+    ],
+    [
+     119.64,
+     123.86,
+     "Những trận địa pháo của quân Giải phóng liên tiếp đánh vào các cứ điểm của Mỹ."
+    ],
+    [
+     124.26,
+     128.32,
+     "Trên những ngọn đồi, các đơn vị bộ binh tổ chức tiến công và vây lấn."
+    ],
+    [
+     128.56,
+     131.85,
+     "Quân Mỹ phải tập trung lực lượng, tăng cường không quân,"
+    ],
+    [
+     131.85,
+     133.91,
+     "pháo binh và tiếp tế để giữ căn cứ."
+    ],
+    [
+     134.35,
+     138.7,
+     "Khe Sanh nhanh chóng trở thành tâm điểm chú ý của giới quân sự và báo chí Mỹ."
+    ],
+    [
+     139.02,
+     142.8,
+     "Những chiếc B-52 liên tiếp ném bom xuống núi rừng Quảng Trị."
+    ],
+    [
+     142.96,
+     147.18,
+     "Những chuyến máy bay vận tải ngày đêm đưa hàng hóa, đạn dược vào căn cứ."
+    ],
+    [
+     147.54,
+     151.73,
+     "Giữa lúc sự chú ý của đối phương đang dồn về chiến trường phía Bắc miền Nam,"
+    ],
+    [
+     151.73,
+     155.21,
+     "những lực lượng tiến công khác vẫn âm thầm tiến gần các đô thị."
+    ],
+    [
+     155.81,
+     156.18,
+     "Sài Gòn."
+    ],
+    [
+     156.18,
+     157.3,
+     "Huế."
+    ],
+    [
+     157.3,
+     157.74,
+     "Đà Nẵng."
+    ],
+    [
+     158.35,
+     158.71,
+     "Cần Thơ."
+    ],
+    [
+     159.19,
+     161.16,
+     "Và nhiều thành phố, thị xã khác."
+    ],
+    [
+     161.56,
+     163.9,
+     "Cơn bão lớn của mùa Xuân Mậu Thân đang đến gần!"
+    ]
+   ]
+  },
+  {
+   "id": "C04",
+   "hoi": "Cảnh 4",
+   "ten": "Đêm giao thừa – Tiếng súng đồng loạt vang lên",
+   "title": "Cảnh 4 · Đêm giao thừa – Tiếng súng đồng loạt vang lên",
+   "tang": "sai-gon",
+   "place": "Sài Gòn – Gia Định, Huế, các đô thị",
+   "date": "Đêm 30, rạng sáng 31/1/1968",
+   "t0": 165.08,
+   "nguon": [
+    "S1",
+    "S3",
+    "M1"
+   ],
+   "vo": [
+    "Đêm 30, rạng sáng ngày 31 tháng Giêng năm 1968.",
+    "Thời khắc giao thừa Tết Mậu Thân.",
+    "Khi nhiều gia đình miền Nam đang đón những ngày đầu năm mới, tại các vị trí tập kết, những người lính đã sẵn sàng bước vào trận đánh.",
+    "Trong lòng Sài Gòn, các đội biệt động nhận những mệnh lệnh cuối cùng.",
+    "Ở vùng ven, bộ đội chủ lực bắt đầu chuyển quân.",
+    "Tại Huế, những cánh quân tiến về các cửa ngõ thành phố.",
+    "Và rồi...",
+    "Tiếng súng đồng loạt vang lên!",
+    "Những trận địa pháo khai hỏa.",
+    "Các đơn vị bộ binh tiến vào mục tiêu.",
+    "Những đội biệt động bất ngờ đánh thẳng vào các cơ quan quân sự và chính quyền của đối phương.",
+    "Từ Sài Gòn – Gia Định đến Huế, từ các đô thị miền Trung đến đồng bằng sông Cửu Long, chiến sự bùng lên trên một địa bàn rộng lớn.",
+    "Những nơi từng được quân Mỹ và chính quyền Sài Gòn coi là hậu phương an toàn nay trở thành chiến trường.",
+    "Đây không còn là những cuộc tập kích đơn lẻ.",
+    "Đó là cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968!",
+    "Một mùa xuân đi vào lịch sử bằng những trận đánh chưa từng có trên khắp miền Nam!"
+   ],
+   "t1": 230.66,
+   "shots": [
+    {
+     "id": "C04-01",
+     "t0": 165.08,
+     "size": "Toàn",
+     "desc": "Không khí Tết trong một khu phố Sài Gòn, chuyển vào điểm tập kết biệt động",
+     "may": "Toàn",
+     "duKB": 15,
+     "doiChieu": "đêm 30/1, tránh đồ hiện đại.",
+     "t1": 180.37
+    },
+    {
+     "id": "C04-02",
+     "t0": 180.37,
+     "size": "Cận",
+     "desc": "Đồng hồ, thao tác mở vũ khí và bàn tay trao hiệu lệnh",
+     "may": "Cận",
+     "duKB": 15,
+     "doiChieu": "mệnh lệnh mô phỏng không có thoại bịa.",
+     "t1": 184.27
+    },
+    {
+     "id": "C04-03",
+     "t0": 184.27,
+     "size": "Trung",
+     "desc": "Biệt động xuất phát, lực lượng vùng ven tiến về vị trí",
+     "may": "Trung",
+     "duKB": 15,
+     "doiChieu": "phân biệt hai nhóm.",
+     "t1": 190.86
+    },
+    {
+     "id": "C04-04",
+     "t0": 190.86,
+     "size": "Đại toàn",
+     "desc": "Bản đồ nhiều đô thị đánh dấu các hướng tiến công gần đồng thời",
+     "may": "Đại toàn",
+     "duKB": 15,
+     "doiChieu": "thời điểm nổ súng khác nhau theo địa phương; không áp cùng một giờ.",
+     "t1": 203.11
+    },
+    {
+     "id": "C04-05",
+     "t0": 203.11,
+     "size": "Toàn",
+     "desc": "Các cảnh chiến đấu ngắn tại đô thị, pháo binh và bộ binh khai hỏa",
+     "may": "Toàn",
+     "duKB": 15,
+     "doiChieu": "dựng nhiều địa hình khác nhau.",
+     "t1": 230.66
+    }
+   ],
+   "subs": [
+    [
+     165.58,
+     170.49,
+     "Đêm 30, rạng sáng ngày 31 tháng Giêng năm 1968."
+    ],
+    [
+     170.89,
+     172.62,
+     "Thời khắc giao thừa Tết Mậu Thân."
+    ],
+    [
+     172.86,
+     177.52,
+     "Khi nhiều gia đình miền Nam đang đón những ngày đầu năm mới, tại các vị trí tập kết,"
+    ],
+    [
+     177.52,
+     180.18,
+     "những người lính đã sẵn sàng bước vào trận đánh."
+    ],
+    [
+     180.62,
+     184.12,
+     "Trong lòng Sài Gòn, các đội biệt động nhận những mệnh lệnh cuối cùng."
+    ],
+    [
+     184.52,
+     187.26,
+     "Ở vùng ven, bộ đội chủ lực bắt đầu chuyển quân."
+    ],
+    [
+     187.46,
+     190.75,
+     "Tại Huế, những cánh quân tiến về các cửa ngõ thành phố."
+    ],
+    [
+     191.11,
+     191.48,
+     "Và rồi..."
+    ],
+    [
+     191.96,
+     193.48,
+     "Tiếng súng đồng loạt vang lên!"
+    ],
+    [
+     193.96,
+     196.01,
+     "Những trận địa pháo khai hỏa."
+    ],
+    [
+     195.81,
+     197.94,
+     "Các đơn vị bộ binh tiến vào mục tiêu."
+    ],
+    [
+     198.26,
+     203.16,
+     "Những đội biệt động bất ngờ đánh thẳng vào các cơ quan quân sự và chính quyền của đối phương."
+    ],
+    [
+     203.36,
+     208.37,
+     "Từ Sài Gòn – Gia Định đến Huế, từ các đô thị miền Trung đến đồng bằng sông Cửu Long,"
+    ],
+    [
+     208.37,
+     211.0,
+     "chiến sự bùng lên trên một địa bàn rộng lớn."
+    ],
+    [
+     211.41,
+     217.04,
+     "Những nơi từng được quân Mỹ và chính quyền Sài Gòn coi là hậu phương an toàn nay trở thành chiến trường."
+    ],
+    [
+     217.36,
+     219.69,
+     "Đây không còn là những cuộc tập kích đơn lẻ."
+    ],
+    [
+     220.05,
+     225.11,
+     "Đó là cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân năm 1968!"
+    ],
+    [
+     225.47,
+     229.48,
+     "Một mùa xuân đi vào lịch sử bằng những trận đánh chưa từng có trên khắp miền Nam!"
+    ]
+   ]
+  },
+  {
+   "id": "C05",
+   "hoi": "Cảnh 5",
+   "ten": "Sài Gòn – Những mũi tiến công vào đầu não",
+   "title": "Cảnh 5 · Sài Gòn – Những mũi tiến công vào đầu não",
+   "tang": "sai-gon",
+   "place": "Sài Gòn – Gia Định",
+   "date": "Rạng sáng 31/1/1968",
+   "t0": 230.66,
+   "nguon": [
+    "S1",
+    "M1",
+    "M2"
+   ],
+   "vo": [
+    "Sài Gòn – Gia Định.",
+    "Trung tâm đầu não quân sự và chính quyền của Mỹ – Ngụy tại miền Nam.",
+    "Đêm 30, rạng sáng ngày 31 tháng Giêng, các lực lượng vũ trang cách mạng đồng loạt tiến công nhiều mục tiêu quan trọng.",
+    "Dinh Độc Lập.",
+    "Bộ Tổng tham mưu quân đội Sài Gòn.",
+    "Sân bay Tân Sơn Nhất.",
+    "Tổng nha Cảnh sát.",
+    "Đài phát thanh Sài Gòn.",
+    "Và Tòa Đại sứ Mỹ.",
+    "Ở vùng ven, các đơn vị chủ lực tổ chức đánh vào những khu vực phòng thủ, căn cứ và tuyến giao thông quan trọng.",
+    "Trong nội đô, những đội biệt động với quân số không lớn phải đối mặt với lực lượng bảo vệ đông hơn nhiều lần.",
+    "Tiếng súng vang lên giữa những con phố.",
+    "Những trận đánh diễn ra sát các trụ sở quân sự và chính quyền.",
+    "Quân Mỹ và quân đội Sài Gòn nhanh chóng tổ chức phản kích, đưa xe thiết giáp và lực lượng ứng cứu vào các mục tiêu.",
+    "Những cuộc giao tranh ác liệt tiếp diễn trong từng khu phố.",
+    "Nhưng chỉ riêng việc các mục tiêu được bảo vệ nghiêm ngặt nhất bị tiến công đã tạo nên một chấn động lớn.",
+    "Sài Gòn không còn là hậu phương bất khả xâm phạm!"
+   ],
+   "t1": 294.12,
+   "shots": [
+    {
+     "id": "C05-01",
+     "t0": 230.66,
+     "size": "Đại toàn",
+     "desc": "Bản đồ Sài Gòn – Gia Định 1968, định vị các mục tiêu",
+     "may": "Đại toàn",
+     "duKB": 14,
+     "doiChieu": "tách từng khu vực.",
+     "t1": 253.16
+    },
+    {
+     "id": "C05-02",
+     "t0": 253.16,
+     "size": "Toàn",
+     "desc": "Dinh Độc Lập và trục đường vào mục tiêu năm 1968",
+     "may": "Toàn",
+     "duKB": 14,
+     "doiChieu": "không dùng cảnh quan hiện đại.",
+     "t1": 260.38
+    },
+    {
+     "id": "C05-03",
+     "t0": 260.38,
+     "size": "Trung",
+     "desc": "Nhóm biệt động trong giao tranh đường phố, bảo vệ trụ sở",
+     "may": "Trung",
+     "duKB": 14,
+     "doiChieu": "không phóng đại quân số.",
+     "t1": 266.81
+    },
+    {
+     "id": "C05-04",
+     "t0": 266.81,
+     "size": "Toàn",
+     "desc": "Sân bay Tân Sơn Nhất và Bộ Tổng tham mưu, các hoạt động tiến công và phản kích ở khu vực riêng",
+     "may": "Toàn",
+     "duKB": 14,
+     "doiChieu": "không gộp thành một vị trí.",
+     "t1": 273.23
+    },
+    {
+     "id": "C05-05",
+     "t0": 273.23,
+     "size": "Cận",
+     "desc": "Xe thiết giáp đối phương tiến vào khu phố, chiến sĩ ẩn sau vật che",
+     "may": "Cận",
+     "duKB": 14,
+     "doiChieu": "kiểm tra kiểu xe.",
+     "t1": 294.12
+    }
+   ],
+   "subs": [
+    [
+     231.16,
+     232.17,
+     "Sài Gòn – Gia Định."
+    ],
+    [
+     232.57,
+     236.42,
+     "Trung tâm đầu não quân sự và chính quyền của Mỹ – Ngụy tại miền Nam."
+    ],
+    [
+     236.62,
+     238.93,
+     "Đêm 30, rạng sáng ngày 31 tháng Giêng,"
+    ],
+    [
+     238.93,
+     243.73,
+     "các lực lượng vũ trang cách mạng đồng loạt tiến công nhiều mục tiêu quan trọng."
+    ],
+    [
+     244.17,
+     244.73,
+     "Dinh Độc Lập."
+    ],
+    [
+     245.09,
+     246.82,
+     "Bộ Tổng tham mưu quân đội Sài Gòn."
+    ],
+    [
+     247.3,
+     248.43,
+     "Sân bay Tân Sơn Nhất."
+    ],
+    [
+     248.83,
+     249.75,
+     "Tổng nha Cảnh sát."
+    ],
+    [
+     250.11,
+     251.36,
+     "Đài phát thanh Sài Gòn."
+    ],
+    [
+     251.64,
+     253.01,
+     "Và Tòa Đại sứ Mỹ."
+    ],
+    [
+     253.41,
+     257.85,
+     "Ở vùng ven, các đơn vị chủ lực tổ chức đánh vào những khu vực phòng thủ,"
+    ],
+    [
+     257.85,
+     260.19,
+     "căn cứ và tuyến giao thông quan trọng."
+    ],
+    [
+     260.63,
+     261.38,
+     "Trong nội đô,"
+    ],
+    [
+     261.38,
+     266.82,
+     "những đội biệt động với quân số không lớn phải đối mặt với lực lượng bảo vệ đông hơn nhiều lần."
+    ],
+    [
+     267.06,
+     269.23,
+     "Tiếng súng vang lên giữa những con phố."
+    ],
+    [
+     269.55,
+     273.15,
+     "Những trận đánh diễn ra sát các trụ sở quân sự và chính quyền."
+    ],
+    [
+     273.48,
+     277.03,
+     "Quân Mỹ và quân đội Sài Gòn nhanh chóng tổ chức phản kích,"
+    ],
+    [
+     277.03,
+     280.45,
+     "đưa xe thiết giáp và lực lượng ứng cứu vào các mục tiêu."
+    ],
+    [
+     280.81,
+     283.86,
+     "Những cuộc giao tranh ác liệt tiếp diễn trong từng khu phố."
+    ],
+    [
+     284.1,
+     289.8,
+     "Nhưng chỉ riêng việc các mục tiêu được bảo vệ nghiêm ngặt nhất bị tiến công đã tạo nên một chấn động lớn."
+    ],
+    [
+     290.37,
+     293.06,
+     "Sài Gòn không còn là hậu phương bất khả xâm phạm!"
+    ]
+   ]
+  },
+  {
+   "id": "C06",
+   "hoi": "Cảnh 6",
+   "ten": "Biệt động Sài Gòn – Trận đánh gây chấn động",
+   "title": "Cảnh 6 · Biệt động Sài Gòn – Trận đánh gây chấn động",
+   "tang": "sai-gon",
+   "place": "Toà Đại sứ Mỹ, Đài phát thanh Sài Gòn",
+   "date": "Rạng sáng 31/1/1968",
+   "t0": 294.12,
+   "nguon": [
+    "M4",
+    "M7",
+    "M10"
+   ],
+   "vo": [
+    "Giữa những trận đánh tại Sài Gòn, một cuộc tiến công đã khiến dư luận nước Mỹ kinh ngạc.",
+    "Trận đánh vào Tòa Đại sứ Mỹ!",
+    "Rạng sáng ngày 31 tháng Giêng, một đội biệt động tiến đến mục tiêu được bảo vệ nghiêm ngặt ngay giữa trung tâm thành phố.",
+    "Họ phá một khoảng tường rào, đột nhập khuôn viên và giao chiến với lực lượng bảo vệ.",
+    "Tiếng súng vang lên giữa một cơ quan được coi là biểu tượng cho sự hiện diện của nước Mỹ tại miền Nam.",
+    "Lực lượng bảo vệ và quân tiếp viện Mỹ nhanh chóng phản kích.",
+    "Những chiến sĩ biệt động chiến đấu trong thế bất lợi, không chiếm được tòa nhà chính và chịu tổn thất nặng nề.",
+    "Nhưng tin tức về cuộc tiến công đã lập tức lan khắp thế giới.",
+    "Cùng thời điểm ấy, ở Đài phát thanh Sài Gòn, một đội biệt động khác tiến công nhằm kiểm soát cơ sở truyền thông quan trọng của chính quyền Sài Gòn.",
+    "Cuộc chiến diễn ra vô cùng quyết liệt.",
+    "Những chiến sĩ tham gia trận đánh đã phải chiến đấu trong điều kiện bị bao vây, khi lực lượng tiếp ứng không thể thực hiện đầy đủ như kế hoạch.",
+    "Giữa lòng đô thị, những đội biệt động nhỏ bé đã tạo ra một tiếng vang vượt xa quy mô quân số của mình!"
+   ],
+   "t1": 358.36,
+   "shots": [
+    {
+     "id": "C06-01",
+     "t0": 294.12,
+     "size": "Đại toàn",
+     "desc": "Tòa Đại sứ Mỹ Sài Gòn 1968, hàng rào và khuôn viên từ trên cao",
+     "may": "Đại toàn",
+     "duKB": 14,
+     "doiChieu": "phục dựng kiến trúc đúng năm 1968.",
+     "t1": 301.48
+    },
+    {
+     "id": "C06-02",
+     "t0": 301.48,
+     "size": "Trung",
+     "desc": "Đội biệt động tiếp cận và phá tường rào khuôn viên",
+     "may": "Trung",
+     "duKB": 14,
+     "doiChieu": "không dựng chiếm tòa nhà chính.",
+     "t1": 313.27
+    },
+    {
+     "id": "C06-03",
+     "t0": 313.27,
+     "size": "Cận",
+     "desc": "Giao tranh gần tường rào, góc sau vật che",
+     "may": "Cận",
+     "duKB": 14,
+     "doiChieu": "không dựng vũ khí sai.",
+     "t1": 319.3
+    },
+    {
+     "id": "C06-04",
+     "t0": 319.3,
+     "size": "Toàn",
+     "desc": "Lực lượng Mỹ tăng viện, giữ tòa nhà chính và phản kích trong khuôn viên",
+     "may": "Toàn",
+     "duKB": 14,
+     "doiChieu": "thể hiện vị trí tòa chính rõ.",
+     "t1": 332.77
+    },
+    {
+     "id": "C06-05",
+     "t0": 332.77,
+     "size": "Đại toàn",
+     "desc": "Đài phát thanh Sài Gòn và khu vực giao tranh riêng, chuyển sang tin tức quốc tế",
+     "may": "Đại toàn",
+     "duKB": 14,
+     "doiChieu": "không trộn hai trận tại một điểm.",
+     "t1": 358.36
+    }
+   ],
+   "subs": [
+    [
+     294.62,
+     299.44,
+     "Giữa những trận đánh tại Sài Gòn, một cuộc tiến công đã khiến dư luận nước Mỹ kinh ngạc."
+    ],
+    [
+     299.52,
+     301.37,
+     "Trận đánh vào Tòa Đại sứ Mỹ!"
+    ],
+    [
+     301.73,
+     303.38,
+     "Rạng sáng ngày 31 tháng Giêng,"
+    ],
+    [
+     303.38,
+     308.33,
+     "một đội biệt động tiến đến mục tiêu được bảo vệ nghiêm ngặt ngay giữa trung tâm thành phố."
+    ],
+    [
+     308.77,
+     313.28,
+     "Họ phá một khoảng tường rào, đột nhập khuôn viên và giao chiến với lực lượng bảo vệ."
+    ],
+    [
+     313.52,
+     319.11,
+     "Tiếng súng vang lên giữa một cơ quan được coi là biểu tượng cho sự hiện diện của nước Mỹ tại miền Nam."
+    ],
+    [
+     319.55,
+     322.81,
+     "Lực lượng bảo vệ và quân tiếp viện Mỹ nhanh chóng phản kích."
+    ],
+    [
+     323.13,
+     325.96,
+     "Những chiến sĩ biệt động chiến đấu trong thế bất lợi,"
+    ],
+    [
+     325.96,
+     328.96,
+     "không chiếm được tòa nhà chính và chịu tổn thất nặng nề."
+    ],
+    [
+     329.16,
+     332.73,
+     "Nhưng tin tức về cuộc tiến công đã lập tức lan khắp thế giới."
+    ],
+    [
+     333.02,
+     335.45,
+     "Cùng thời điểm ấy, ở Đài phát thanh Sài Gòn,"
+    ],
+    [
+     335.45,
+     341.09,
+     "một đội biệt động khác tiến công nhằm kiểm soát cơ sở truyền thông quan trọng của chính quyền Sài Gòn."
+    ],
+    [
+     341.65,
+     343.5,
+     "Cuộc chiến diễn ra vô cùng quyết liệt."
+    ],
+    [
+     343.66,
+     347.8,
+     "Những chiến sĩ tham gia trận đánh đã phải chiến đấu trong điều kiện bị bao vây,"
+    ],
+    [
+     347.8,
+     351.1,
+     "khi lực lượng tiếp ứng không thể thực hiện đầy đủ như kế hoạch."
+    ],
+    [
+     351.55,
+     352.55,
+     "Giữa lòng đô thị,"
+    ],
+    [
+     352.55,
+     357.5,
+     "những đội biệt động nhỏ bé đã tạo ra một tiếng vang vượt xa quy mô quân số của mình!"
+    ]
+   ]
+  },
+  {
+   "id": "C07",
+   "hoi": "Cảnh 7",
+   "ten": "Huế – Những ngày đêm quyết liệt",
+   "title": "Cảnh 7 · Huế – Những ngày đêm quyết liệt",
+   "tang": "hue",
+   "place": "Huế",
+   "date": "31/1 – 24/2/1968",
+   "t0": 358.36,
+   "nguon": [
+    "S4",
+    "S5",
+    "M2",
+    "M6"
+   ],
+   "vo": [
+    "Trong khi tiếng súng vang lên tại Sài Gòn, ở miền Trung, cố đô Huế bước vào một cuộc chiến đấu kéo dài và ác liệt.",
+    "Rạng sáng ngày 31 tháng Giêng, các lực lượng quân Giải phóng tiến công vào thành phố.",
+    "Nhiều vị trí quan trọng bị đánh chiếm.",
+    "Trên Kỳ đài Huế, lá cờ của Mặt trận Dân tộc Giải phóng miền Nam Việt Nam được kéo lên.",
+    "Tại khu vực Kinh thành và những tuyến phố bên bờ sông Hương, các đơn vị tổ chức chốt giữ và đánh trả những đợt phản công.",
+    "Quân Mỹ và quân đội Sài Gòn liên tiếp tăng viện, sử dụng bộ binh, xe thiết giáp, pháo binh và không quân để giành lại các vị trí đã mất.",
+    "Cuộc chiến diễn ra qua từng con đường, từng khu nhà, từng đoạn tường thành.",
+    "Những công trình của cố đô chịu thiệt hại nặng nề.",
+    "Người dân Huế phải trải qua những ngày tháng đầy đau thương, giữa giao tranh, bom đạn và các vụ sát hại dân thường.",
+    "Sau gần một tháng chiến đấu, các lực lượng quân Giải phóng rút khỏi những vị trí còn giữ trong thành phố.",
+    "Huế trở thành một trong những chiến trường kéo dài và đẫm máu nhất của mùa Xuân Mậu Thân.",
+    "Một thành phố đã mang trên mình những vết thương sâu sắc của lịch sử."
+   ],
+   "t1": 425.36,
+   "shots": [
+    {
+     "id": "C07-01",
+     "t0": 358.36,
+     "size": "Đại toàn",
+     "desc": "Kinh thành Huế và sông Hương, các cửa ngõ tiếp cận năm 1968",
+     "may": "Đại toàn",
+     "duKB": 14,
+     "doiChieu": "địa hình lịch sử.",
+     "t1": 365.72
+    },
+    {
+     "id": "C07-02",
+     "t0": 365.72,
+     "size": "Toàn",
+     "desc": "Các đơn vị tiến vào và chốt giữ khu vực thành phố",
+     "may": "Toàn",
+     "duKB": 14,
+     "doiChieu": "tách hai bờ sông.",
+     "t1": 373.07
+    },
+    {
+     "id": "C07-03",
+     "t0": 373.07,
+     "size": "Trung",
+     "desc": "Kỳ đài Huế với lá cờ Mặt trận Dân tộc Giải phóng",
+     "may": "Trung",
+     "duKB": 14,
+     "doiChieu": "cờ đúng thời điểm.",
+     "t1": 385.96
+    },
+    {
+     "id": "C07-04",
+     "t0": 385.96,
+     "size": "Toàn",
+     "desc": "Phản kích của quân Mỹ và quân đội Sài Gòn với xe thiết giáp, chiến sự đường phố",
+     "may": "Toàn",
+     "duKB": 14,
+     "doiChieu": "không tô hồng thiệt hại.",
+     "t1": 398.65
+    },
+    {
+     "id": "C07-05",
+     "t0": 398.65,
+     "size": "Cận",
+     "desc": "Công trình hư hỏng, người dân sơ tán, khoảng lặng bi tráng",
+     "may": "Cận",
+     "duKB": 14,
+     "doiChieu": "không mô tả bạo lực giật gân.",
+     "t1": 425.36
+    }
+   ],
+   "subs": [
+    [
+     358.86,
+     362.21,
+     "Trong khi tiếng súng vang lên tại Sài Gòn, ở miền Trung,"
+    ],
+    [
+     362.21,
+     365.61,
+     "cố đô Huế bước vào một cuộc chiến đấu kéo dài và ác liệt."
+    ],
+    [
+     365.97,
+     370.79,
+     "Rạng sáng ngày 31 tháng Giêng, các lực lượng quân Giải phóng tiến công vào thành phố."
+    ],
+    [
+     371.07,
+     373.08,
+     "Nhiều vị trí quan trọng bị đánh chiếm."
+    ],
+    [
+     373.32,
+     378.46,
+     "Trên Kỳ đài Huế, lá cờ của Mặt trận Dân tộc Giải phóng miền Nam Việt Nam được kéo lên."
+    ],
+    [
+     378.86,
+     382.3,
+     "Tại khu vực Kinh thành và những tuyến phố bên bờ sông Hương,"
+    ],
+    [
+     382.3,
+     385.73,
+     "các đơn vị tổ chức chốt giữ và đánh trả những đợt phản công."
+    ],
+    [
+     386.21,
+     390.99,
+     "Quân Mỹ và quân đội Sài Gòn liên tiếp tăng viện, sử dụng bộ binh, xe thiết giáp,"
+    ],
+    [
+     390.99,
+     394.28,
+     "pháo binh và không quân để giành lại các vị trí đã mất."
+    ],
+    [
+     394.4,
+     398.58,
+     "Cuộc chiến diễn ra qua từng con đường, từng khu nhà, từng đoạn tường thành."
+    ],
+    [
+     398.9,
+     401.64,
+     "Những công trình của cố đô chịu thiệt hại nặng nề."
+    ],
+    [
+     402.16,
+     406.64,
+     "Người dân Huế phải trải qua những ngày tháng đầy đau thương, giữa giao tranh,"
+    ],
+    [
+     406.64,
+     408.8,
+     "bom đạn và các vụ sát hại dân thường."
+    ],
+    [
+     409.08,
+     410.71,
+     "Sau gần một tháng chiến đấu,"
+    ],
+    [
+     410.71,
+     415.14,
+     "các lực lượng quân Giải phóng rút khỏi những vị trí còn giữ trong thành phố."
+    ],
+    [
+     415.5,
+     420.44,
+     "Huế trở thành một trong những chiến trường kéo dài và đẫm máu nhất của mùa Xuân Mậu Thân."
+    ],
+    [
+     420.81,
+     424.5,
+     "Một thành phố đã mang trên mình những vết thương sâu sắc của lịch sử."
+    ]
+   ]
+  },
+  {
+   "id": "C08",
+   "hoi": "Cảnh 8",
+   "ten": "Cả miền Nam vùng lên",
+   "title": "Cảnh 8 · Cả miền Nam vùng lên",
+   "tang": "mien-nam",
+   "place": "Toàn miền Nam",
+   "date": "Ba đợt năm 1968",
+   "t0": 425.36,
+   "nguon": [
+    "S7",
+    "S8",
+    "D4"
+   ],
+   "vo": [
+    "Không chỉ Sài Gòn hay Huế.",
+    "Từ Quảng Trị, Đà Nẵng đến các đô thị miền Trung.",
+    "Từ Tây Ninh, Biên Hòa, Mỹ Tho đến Cần Thơ và những tỉnh đồng bằng sông Cửu Long.",
+    "Các đơn vị quân Giải phóng đồng loạt tiến công vào nhiều mục tiêu quân sự và chính quyền.",
+    "Ở những vùng nông thôn, lực lượng vũ trang phối hợp với cơ sở cách mạng địa phương tổ chức các hoạt động nổi dậy, phá thế kiểm soát của đối phương tại một số địa bàn.",
+    "Theo tổng kết của phía Việt Nam, trong ba đợt tiến công năm 1968, quân và dân ta đã đánh vào bốn trong sáu thành phố lớn, ba mươi bảy trong bốn mươi bốn thị xã cùng hàng trăm quận lỵ, thị trấn.",
+    "Những con số ấy cho thấy quy mô rộng lớn của cuộc Tổng tiến công.",
+    "Từ thành thị đến nông thôn.",
+    "Từ miền núi đến đồng bằng.",
+    "Mùa Xuân Mậu Thân đã tạo nên một cuộc chuyển động quân sự và chính trị trên khắp chiến trường miền Nam!"
+   ],
+   "t1": 477.08,
+   "shots": [
+    {
+     "id": "C08-01",
+     "t0": 425.36,
+     "size": "Đại toàn",
+     "desc": "Bản đồ miền Nam đánh dấu đô thị và thị xã có chiến sự",
+     "may": "Đại toàn",
+     "duKB": 11,
+     "doiChieu": "thống kê toàn ba đợt không gán riêng đợt đầu.",
+     "t1": 430.39
+    },
+    {
+     "id": "C08-02",
+     "t0": 430.39,
+     "size": "Toàn",
+     "desc": "Cảnh giao tranh ở một đô thị miền Trung",
+     "may": "Toàn",
+     "duKB": 11,
+     "doiChieu": "mẫu địa hình riêng.",
+     "t1": 435.41
+    },
+    {
+     "id": "C08-03",
+     "t0": 435.41,
+     "size": "Trung",
+     "desc": "Lực lượng vũ trang phối hợp cơ sở cách mạng tại vùng nông thôn",
+     "may": "Trung",
+     "duKB": 11,
+     "doiChieu": "không giả định mọi nơi đều nổi dậy.",
+     "t1": 440.55
+    },
+    {
+     "id": "C08-04",
+     "t0": 440.55,
+     "size": "Toàn",
+     "desc": "Cảnh tại đồng bằng sông Cửu Long, sông rạch và đường phố nhỏ",
+     "may": "Toàn",
+     "duKB": 11,
+     "doiChieu": "địa hình đồng bằng.",
+     "t1": 449.78
+    },
+    {
+     "id": "C08-05",
+     "t0": 449.78,
+     "size": "Đại toàn",
+     "desc": "Máy quay trở lên bản đồ hiện số liệu 4/6, 37/44 theo nguồn Việt Nam",
+     "may": "Đại toàn",
+     "duKB": 11,
+     "doiChieu": "dán nhãn phạm vi ba đợt.",
+     "t1": 477.08
+    }
+   ],
+   "subs": [
+    [
+     425.86,
+     427.35,
+     "Không chỉ Sài Gòn hay Huế."
+    ],
+    [
+     427.71,
+     430.32,
+     "Từ Quảng Trị, Đà Nẵng đến các đô thị miền Trung."
+    ],
+    [
+     430.64,
+     435.3,
+     "Từ Tây Ninh, Biên Hòa, Mỹ Tho đến Cần Thơ và những tỉnh đồng bằng sông Cửu Long."
+    ],
+    [
+     435.66,
+     440.48,
+     "Các đơn vị quân Giải phóng đồng loạt tiến công vào nhiều mục tiêu quân sự và chính quyền."
+    ],
+    [
+     440.8,
+     442.05,
+     "Ở những vùng nông thôn,"
+    ],
+    [
+     442.05,
+     446.88,
+     "lực lượng vũ trang phối hợp với cơ sở cách mạng địa phương tổ chức các hoạt động nổi dậy,"
+    ],
+    [
+     446.88,
+     449.71,
+     "phá thế kiểm soát của đối phương tại một số địa bàn."
+    ],
+    [
+     450.03,
+     454.2,
+     "Theo tổng kết của phía Việt Nam, trong ba đợt tiến công năm 1968,"
+    ],
+    [
+     454.2,
+     457.73,
+     "quân và dân ta đã đánh vào bốn trong sáu thành phố lớn,"
+    ],
+    [
+     457.73,
+     462.28,
+     "ba mươi bảy trong bốn mươi bốn thị xã cùng hàng trăm quận lỵ, thị trấn."
+    ],
+    [
+     462.52,
+     465.98,
+     "Những con số ấy cho thấy quy mô rộng lớn của cuộc Tổng tiến công."
+    ],
+    [
+     466.3,
+     467.78,
+     "Từ thành thị đến nông thôn."
+    ],
+    [
+     468.15,
+     469.63,
+     "Từ miền núi đến đồng bằng."
+    ],
+    [
+     470.16,
+     476.02,
+     "Mùa Xuân Mậu Thân đã tạo nên một cuộc chuyển động quân sự và chính trị trên khắp chiến trường miền Nam!"
+    ]
+   ]
+  },
+  {
+   "id": "C09",
+   "hoi": "Cảnh 9",
+   "ten": "Cuộc chiến đấu tiếp diễn",
+   "title": "Cảnh 9 · Cuộc chiến đấu tiếp diễn",
+   "tang": "sai-gon",
+   "place": "Các đô thị miền Nam",
+   "date": "Tháng 2/1968",
+   "t0": 477.08,
+   "nguon": [
+    "S1",
+    "M2"
+   ],
+   "vo": [
+    "Những ngày đầu tháng Hai năm 1968.",
+    "Sau đòn tiến công bất ngờ, Mỹ và quân đội Sài Gòn huy động lực lượng phản kích trên nhiều chiến trường.",
+    "Máy bay, pháo binh và xe thiết giáp được đưa vào các cuộc giao tranh tại đô thị.",
+    "Các đơn vị quân Giải phóng phải chiến đấu trong điều kiện vô cùng khắc nghiệt.",
+    "Những trận đánh ở khu vực nội thành Sài Gòn, Huế và nhiều địa phương khác gây tổn thất lớn.",
+    "Nhiều chiến sĩ đã hy sinh ngay tại những mục tiêu mà họ được giao tiến công.",
+    "Những lực lượng còn lại tổ chức chiến đấu, tìm cách giữ vị trí hoặc rút về khu vực tập kết.",
+    "Trên các đường phố, nhà cửa đổ nát.",
+    "Hàng vạn người phải rời bỏ nơi sinh sống.",
+    "Những mất mát của quân và dân ta cũng vô cùng nặng nề.",
+    "Cuộc Tổng tiến công đã không đạt được toàn bộ mục tiêu quân sự và chính trị như dự kiến ban đầu.",
+    "Nhưng những trận đánh ấy đã làm thay đổi sâu sắc cách nước Mỹ nhìn nhận cuộc chiến tại miền Nam Việt Nam."
+   ],
+   "t1": 533.2,
+   "shots": [
+    {
+     "id": "C09-01",
+     "t0": 477.08,
+     "size": "Đại toàn",
+     "desc": "Bản đồ các vị trí phản công đầu tháng 2",
+     "may": "Đại toàn",
+     "duKB": 12,
+     "doiChieu": "mốc thời gian.",
+     "t1": 486.98
+    },
+    {
+     "id": "C09-02",
+     "t0": 486.98,
+     "size": "Toàn",
+     "desc": "Xe thiết giáp và lực lượng Mỹ – quân đội Sài Gòn phản kích trong đô thị",
+     "may": "Toàn",
+     "duKB": 12,
+     "doiChieu": "không dùng kiểu xe thế hệ sau.",
+     "t1": 491.65
+    },
+    {
+     "id": "C09-03",
+     "t0": 491.65,
+     "size": "Trung",
+     "desc": "Đơn vị quân Giải phóng bảo vệ vị trí và tìm đường rút về tập kết",
+     "may": "Trung",
+     "duKB": 12,
+     "doiChieu": "chỉ thể hiện tổng hợp có nhãn mô phỏng.",
+     "t1": 501.61
+    },
+    {
+     "id": "C09-04",
+     "t0": 501.61,
+     "size": "Cận",
+     "desc": "Bộ đội đưa thương binh rời công sự, nét mặt mệt mỏi",
+     "may": "Cận",
+     "duKB": 12,
+     "doiChieu": "không sa vào cảnh máu me.",
+     "t1": 511.29
+    },
+    {
+     "id": "C09-05",
+     "t0": 511.29,
+     "size": "Toàn",
+     "desc": "Nhà cửa đổ nát, người dân sơ tán, khói dần lắng",
+     "may": "Toàn",
+     "duKB": 12,
+     "doiChieu": "không gắn cảnh hư cấu với sự kiện cụ thể.",
+     "t1": 533.2
+    }
+   ],
+   "subs": [
+    [
+     477.58,
+     480.76,
+     "Những ngày đầu tháng Hai năm 1968."
+    ],
+    [
+     480.96,
+     482.42,
+     "Sau đòn tiến công bất ngờ,"
+    ],
+    [
+     482.42,
+     486.67,
+     "Mỹ và quân đội Sài Gòn huy động lực lượng phản kích trên nhiều chiến trường."
+    ],
+    [
+     487.23,
+     491.62,
+     "Máy bay, pháo binh và xe thiết giáp được đưa vào các cuộc giao tranh tại đô thị."
+    ],
+    [
+     491.9,
+     496.08,
+     "Các đơn vị quân Giải phóng phải chiến đấu trong điều kiện vô cùng khắc nghiệt."
+    ],
+    [
+     496.16,
+     498.79,
+     "Những trận đánh ở khu vực nội thành Sài Gòn,"
+    ],
+    [
+     498.79,
+     501.54,
+     "Huế và nhiều địa phương khác gây tổn thất lớn."
+    ],
+    [
+     501.86,
+     505.68,
+     "Nhiều chiến sĩ đã hy sinh ngay tại những mục tiêu mà họ được giao tiến công."
+    ],
+    [
+     506.0,
+     508.51,
+     "Những lực lượng còn lại tổ chức chiến đấu,"
+    ],
+    [
+     508.51,
+     511.38,
+     "tìm cách giữ vị trí hoặc rút về khu vực tập kết."
+    ],
+    [
+     511.54,
+     513.99,
+     "Trên các đường phố, nhà cửa đổ nát."
+    ],
+    [
+     514.27,
+     516.52,
+     "Hàng vạn người phải rời bỏ nơi sinh sống."
+    ],
+    [
+     516.84,
+     519.81,
+     "Những mất mát của quân và dân ta cũng vô cùng nặng nề."
+    ],
+    [
+     520.3,
+     526.08,
+     "Cuộc Tổng tiến công đã không đạt được toàn bộ mục tiêu quân sự và chính trị như dự kiến ban đầu."
+    ],
+    [
+     526.32,
+     532.1,
+     "Nhưng những trận đánh ấy đã làm thay đổi sâu sắc cách nước Mỹ nhìn nhận cuộc chiến tại miền Nam Việt Nam."
+    ]
+   ]
+  },
+  {
+   "id": "C10",
+   "hoi": "Cảnh 10",
+   "ten": "Những đợt tiến công tháng Năm và tháng Tám",
+   "title": "Cảnh 10 · Những đợt tiến công tháng Năm và tháng Tám",
+   "tang": "vung-sai-gon",
+   "place": "Sài Gòn – Gia Định, miền Nam",
+   "date": "Tháng 5 – tháng 9/1968",
+   "t0": 533.2,
+   "nguon": [
+    "S9",
+    "M2"
+   ],
+   "vo": [
+    "Mùa Xuân Mậu Thân không khép lại sau những trận đánh đầu tiên.",
+    "Bước sang tháng Năm năm 1968, quân Giải phóng tiếp tục mở đợt tiến công mới trên nhiều địa bàn miền Nam.",
+    "Sài Gòn – Gia Định một lần nữa trở thành chiến trường trọng điểm.",
+    "Các đơn vị bộ binh, đặc công, pháo binh đánh vào những vị trí quân sự và các khu vực phòng thủ của đối phương.",
+    "Ở những chiến trường khác, giao tranh tiếp tục diễn ra, kéo dài sang tháng Sáu.",
+    "Đến tháng Tám và tháng Chín, một đợt tiến công nữa được tổ chức.",
+    "Những đoàn quân lại hành quân về phía trước.",
+    "Những trận địa hỏa lực tiếp tục khai hỏa.",
+    "Mỹ và quân đội Sài Gòn phải duy trì lực lượng lớn để chống đỡ trên nhiều địa bàn.",
+    "Ba đợt tiến công đã trải dài qua nhiều tháng của năm 1968.",
+    "Từ đòn bất ngờ đầu Xuân đến những trận chiến giữa mùa Hè, Mậu Thân trở thành một cuộc đối đầu chiến lược đầy quyết liệt."
+   ],
+   "t1": 586.72,
+   "shots": [
+    {
+     "id": "C10-01",
+     "t0": 533.2,
+     "size": "Đại toàn",
+     "desc": "Bản đồ miền Nam chuyển mốc từ tháng Giêng sang tháng Năm",
+     "may": "Đại toàn",
+     "duKB": 13,
+     "doiChieu": "phân kỳ rõ.",
+     "t1": 544.29
+    },
+    {
+     "id": "C10-02",
+     "t0": 544.29,
+     "size": "Toàn",
+     "desc": "Các đơn vị tiến công những vị trí ở vùng ven Sài Gòn – Gia Định",
+     "may": "Toàn",
+     "duKB": 13,
+     "doiChieu": "không tái sử dụng nguyên cảnh C04.",
+     "t1": 548.19
+    },
+    {
+     "id": "C10-03",
+     "t0": 548.19,
+     "size": "Trung",
+     "desc": "Bộ binh, đặc công, pháo binh tác chiến phù hợp địa bàn",
+     "may": "Trung",
+     "duKB": 13,
+     "doiChieu": "phối hợp nhiều vũ khí.",
+     "t1": 559.33
+    },
+    {
+     "id": "C10-04",
+     "t0": 559.33,
+     "size": "Đại toàn",
+     "desc": "Bản đồ chuyển sang tháng Tám – tháng Chín, thể hiện phạm vi đợt ba",
+     "may": "Đại toàn",
+     "duKB": 13,
+     "doiChieu": "nhãn riêng cho từng đợt.",
+     "t1": 563.43
+    },
+    {
+     "id": "C10-05",
+     "t0": 563.43,
+     "size": "Toàn",
+     "desc": "Cảnh đánh trả và tái bố trí lực lượng tại nhiều địa bàn",
+     "may": "Toàn",
+     "duKB": 13,
+     "doiChieu": "nhấn kéo dài.",
+     "t1": 586.72
+    }
+   ],
+   "subs": [
+    [
+     533.7,
+     536.91,
+     "Mùa Xuân Mậu Thân không khép lại sau những trận đánh đầu tiên."
+    ],
+    [
+     537.39,
+     539.35,
+     "Bước sang tháng Năm năm 1968,"
+    ],
+    [
+     539.35,
+     544.34,
+     "quân Giải phóng tiếp tục mở đợt tiến công mới trên nhiều địa bàn miền Nam."
+    ],
+    [
+     544.54,
+     548.12,
+     "Sài Gòn – Gia Định một lần nữa trở thành chiến trường trọng điểm."
+    ],
+    [
+     548.44,
+     550.08,
+     "Các đơn vị bộ binh, đặc công,"
+    ],
+    [
+     550.08,
+     554.59,
+     "pháo binh đánh vào những vị trí quân sự và các khu vực phòng thủ của đối phương."
+    ],
+    [
+     554.92,
+     559.34,
+     "Ở những chiến trường khác, giao tranh tiếp tục diễn ra, kéo dài sang tháng Sáu."
+    ],
+    [
+     559.58,
+     563.32,
+     "Đến tháng Tám và tháng Chín, một đợt tiến công nữa được tổ chức."
+    ],
+    [
+     563.68,
+     565.98,
+     "Những đoàn quân lại hành quân về phía trước."
+    ],
+    [
+     566.26,
+     568.31,
+     "Những trận địa hỏa lực tiếp tục khai hỏa."
+    ],
+    [
+     568.83,
+     573.42,
+     "Mỹ và quân đội Sài Gòn phải duy trì lực lượng lớn để chống đỡ trên nhiều địa bàn."
+    ],
+    [
+     573.58,
+     578.35,
+     "Ba đợt tiến công đã trải dài qua nhiều tháng của năm 1968."
+    ],
+    [
+     578.8,
+     582.02,
+     "Từ đòn bất ngờ đầu Xuân đến những trận chiến giữa mùa Hè,"
+    ],
+    [
+     582.02,
+     585.53,
+     "Mậu Thân trở thành một cuộc đối đầu chiến lược đầy quyết liệt."
+    ]
+   ]
+  },
+  {
+   "id": "C11",
+   "hoi": "Cảnh 11",
+   "ten": "Chấn động nước Mỹ",
+   "title": "Cảnh 11 · Chấn động nước Mỹ",
+   "tang": "sai-gon",
+   "place": "Hoa Kỳ",
+   "date": "Tháng 2 – 31/3/1968",
+   "t0": 586.72,
+   "nguon": [
+    "M1",
+    "M3"
+   ],
+   "vo": [
+    "Cách xa chiến trường hàng nghìn cây số, tại nước Mỹ, những hình ảnh từ Sài Gòn, Huế và các đô thị miền Nam liên tiếp xuất hiện trên truyền hình.",
+    "Tòa Đại sứ Mỹ bị tiến công.",
+    "Chiến sự bùng nổ giữa trung tâm Sài Gòn.",
+    "Các trận đánh kéo dài trong cố đô Huế.",
+    "Những bản tin ấy khiến hàng triệu người Mỹ kinh ngạc.",
+    "Trong nhiều tháng trước đó, giới lãnh đạo quân sự Mỹ đã liên tục nói về những bước tiến trên chiến trường.",
+    "Nhưng giờ đây, cuộc Tổng tiến công Mậu Thân đặt ra một câu hỏi lớn.",
+    "Nếu chiến thắng đang đến gần, tại sao những thành phố và căn cứ quan trọng nhất vẫn bị tiến công đồng loạt?",
+    "Sự hoài nghi ngày càng lan rộng.",
+    "Phong trào phản đối cuộc chiến do Mỹ tiến hành tại Việt Nam tiếp tục gia tăng.",
+    "Ngày 31 tháng Ba năm 1968.",
+    "Tổng thống Lyndon B. Johnson tuyên bố hạn chế ném bom miền Bắc, xúc tiến thương lượng và không ra tranh cử nhiệm kỳ tổng thống tiếp theo.",
+    "Đó là một bước ngoặt quan trọng.",
+    "Từ chiến trường miền Nam, sức chấn động của Mậu Thân đã lan tới tận Nhà Trắng!"
+   ],
+   "t1": 647.26,
+   "shots": [
+    {
+     "id": "C11-01",
+     "t0": 586.72,
+     "size": "Toàn",
+     "desc": "Máy truyền hình và báo chí Mỹ đưa tin từ Sài Gòn – Huế",
+     "may": "Toàn",
+     "duKB": 14,
+     "doiChieu": "không giả văn bản báo thật.",
+     "t1": 602.55
+    },
+    {
+     "id": "C11-02",
+     "t0": 602.55,
+     "size": "Cận",
+     "desc": "Các mẩu tin có niên đại và nguồn được xác minh",
+     "may": "Cận",
+     "duKB": 14,
+     "doiChieu": "không tạo tiêu đề báo hư cấu giống thật.",
+     "t1": 621.79
+    },
+    {
+     "id": "C11-03",
+     "t0": 621.79,
+     "size": "Trung",
+     "desc": "Người dân Mỹ xem TV, biểu tình phản chiến bên ngoài",
+     "may": "Trung",
+     "duKB": 14,
+     "doiChieu": "cảnh minh họa có nhãn.",
+     "t1": 627.93
+    },
+    {
+     "id": "C11-04",
+     "t0": 627.93,
+     "size": "Toàn",
+     "desc": "Lyndon B. Johnson phát biểu tối 31/3/1968",
+     "may": "Toàn",
+     "duKB": 14,
+     "doiChieu": "ưu tiên ảnh tư liệu được cấp phép.",
+     "t1": 639.61
+    },
+    {
+     "id": "C11-05",
+     "t0": 639.61,
+     "size": "Đại toàn",
+     "desc": "Chuyển từ Nhà Trắng lên bản đồ và tuyến ngoại giao",
+     "may": "Đại toàn",
+     "duKB": 14,
+     "doiChieu": "phục vụ cao trào chính trị.",
+     "t1": 647.26
+    }
+   ],
+   "subs": [
+    [
+     587.22,
+     591.56,
+     "Cách xa chiến trường hàng nghìn cây số, tại nước Mỹ, những hình ảnh từ Sài Gòn,"
+    ],
+    [
+     591.56,
+     595.08,
+     "Huế và các đô thị miền Nam liên tiếp xuất hiện trên truyền hình."
+    ],
+    [
+     595.32,
+     597.21,
+     "Tòa Đại sứ Mỹ bị tiến công."
+    ],
+    [
+     597.57,
+     599.78,
+     "Chiến sự bùng nổ giữa trung tâm Sài Gòn."
+    ],
+    [
+     600.14,
+     602.39,
+     "Các trận đánh kéo dài trong cố đô Huế."
+    ],
+    [
+     602.8,
+     605.81,
+     "Những bản tin ấy khiến hàng triệu người Mỹ kinh ngạc."
+    ],
+    [
+     606.09,
+     607.49,
+     "Trong nhiều tháng trước đó,"
+    ],
+    [
+     607.49,
+     611.52,
+     "giới lãnh đạo quân sự Mỹ đã liên tục nói về những bước tiến trên chiến trường."
+    ],
+    [
+     611.76,
+     615.41,
+     "Nhưng giờ đây, cuộc Tổng tiến công Mậu Thân đặt ra một câu hỏi lớn."
+    ],
+    [
+     615.77,
+     617.38,
+     "Nếu chiến thắng đang đến gần,"
+    ],
+    [
+     617.38,
+     621.64,
+     "tại sao những thành phố và căn cứ quan trọng nhất vẫn bị tiến công đồng loạt?"
+    ],
+    [
+     622.04,
+     623.6,
+     "Sự hoài nghi ngày càng lan rộng."
+    ],
+    [
+     623.92,
+     627.98,
+     "Phong trào phản đối cuộc chiến do Mỹ tiến hành tại Việt Nam tiếp tục gia tăng."
+    ],
+    [
+     628.18,
+     631.43,
+     "Ngày 31 tháng Ba năm 1968."
+    ],
+    [
+     631.79,
+     635.34,
+     "Tổng thống Lyndon B. Johnson tuyên bố hạn chế ném bom miền Bắc,"
+    ],
+    [
+     635.34,
+     639.46,
+     "xúc tiến thương lượng và không ra tranh cử nhiệm kỳ tổng thống tiếp theo."
+    ],
+    [
+     639.86,
+     641.42,
+     "Đó là một bước ngoặt quan trọng."
+    ],
+    [
+     641.74,
+     646.28,
+     "Từ chiến trường miền Nam, sức chấn động của Mậu Thân đã lan tới tận Nhà Trắng!"
+    ]
+   ]
+  },
+  {
+   "id": "C12",
+   "hoi": "Cảnh 12",
+   "ten": "Mậu Thân 1968 – Bước ngoặt lịch sử",
+   "title": "Cảnh 12 · Mậu Thân 1968 – Bước ngoặt lịch sử",
+   "tang": "sai-gon",
+   "place": "Paris, Việt Nam",
+   "date": "1968 → 1975",
+   "t0": 647.26,
+   "nguon": [
+    "S10",
+    "M11",
+    "M12"
+   ],
+   "vo": [
+    "Năm 1968.",
+    "Một năm khắc sâu vào lịch sử cuộc kháng chiến chống Mỹ – Ngụy và tay sai.",
+    "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân đã không đạt được tất cả những mục tiêu đề ra.",
+    "Những tổn thất trên chiến trường là vô cùng lớn.",
+    "Nhưng về mặt chiến lược, sự kiện đã làm lung lay niềm tin của nước Mỹ vào khả năng giành thắng lợi quân sự tại miền Nam.",
+    "Từ những trận đánh giữa lòng Sài Gòn.",
+    "Từ những ngày đêm quyết liệt tại Huế.",
+    "Từ hàng trăm đô thị, thị xã và những vùng nông thôn trên khắp chiến trường.",
+    "Mùa Xuân Mậu Thân đã tạo ra một bước chuyển quan trọng trong cục diện cuộc kháng chiến.",
+    "Ngày 13 tháng Năm năm 1968, cuộc đàm phán giữa Việt Nam Dân chủ Cộng hòa và Hoa Kỳ chính thức bắt đầu tại Paris.",
+    "Con đường đấu tranh ngoại giao bước sang một giai đoạn mới, song hành cùng cuộc chiến đấu trên chiến trường.",
+    "Những năm tháng tiếp theo vẫn còn đầy gian khổ.",
+    "Cuộc kháng chiến sẽ còn tiếp diễn thêm bảy năm nữa, trước khi đất nước đi tới Đại thắng mùa Xuân năm 1975.",
+    "Nhưng Mậu Thân 1968 đã trở thành một dấu mốc không thể quên.",
+    "Một mùa Xuân được viết nên bằng ý chí chiến đấu, bằng những hy sinh lớn lao và bằng khát vọng độc lập, thống nhất non sông!",
+    "MẬU THÂN 1968!",
+    "MÙA XUÂN LÀM RUNG CHUYỂN NƯỚC MỸ!"
+   ],
+   "t1": 730.88,
+   "shots": [
+    {
+     "id": "C12-01",
+     "t0": 647.26,
+     "size": "Đại toàn",
+     "desc": "Bản đồ miền Nam nhấn Sài Gòn – Huế – các đô thị có chiến sự",
+     "may": "Đại toàn",
+     "duKB": 15,
+     "doiChieu": "hồi cố.",
+     "t1": 659.88
+    },
+    {
+     "id": "C12-02",
+     "t0": 659.88,
+     "size": "Trung",
+     "desc": "Chiến sĩ và người dân giữa những công trình đã hư hại",
+     "may": "Trung",
+     "duKB": 15,
+     "doiChieu": "không xóa bỏ tổn thất.",
+     "t1": 684.29
+    },
+    {
+     "id": "C12-03",
+     "t0": 684.29,
+     "size": "Toàn",
+     "desc": "Paris, cuộc đàm phán Việt Nam Dân chủ Cộng hòa – Hoa Kỳ ngày 13/5/1968",
+     "may": "Toàn",
+     "duKB": 15,
+     "doiChieu": "đối chiếu tài liệu.",
+     "t1": 698.49
+    },
+    {
+     "id": "C12-04",
+     "t0": 698.49,
+     "size": "Đại toàn",
+     "desc": "Bản đồ thời gian 1968 → 1975, liên kết với mùa Xuân 1975",
+     "may": "Đại toàn",
+     "duKB": 15,
+     "doiChieu": "không ngầm nói Mậu Thân trực tiếp quyết định kết quả 1975.",
+     "t1": 709.51
+    },
+    {
+     "id": "C12-05",
+     "t0": 709.51,
+     "size": "Đại toàn",
+     "desc": "Bản đồ Việt Nam, fade-in dòng MẬU THÂN 1968 – MÙA XUÂN LÀM RUNG CHUYỂN NƯỚC MỸ",
+     "may": "Đại toàn",
+     "duKB": 15,
+     "doiChieu": "kết phim.",
+     "t1": 730.88
+    }
+   ],
+   "subs": [
+    [
+     647.76,
+     649.89,
+     "Năm 1968."
+    ],
+    [
+     650.25,
+     654.35,
+     "Một năm khắc sâu vào lịch sử cuộc kháng chiến chống Mỹ – Ngụy và tay sai."
+    ],
+    [
+     654.91,
+     659.77,
+     "Cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân đã không đạt được tất cả những mục tiêu đề ra."
+    ],
+    [
+     660.13,
+     662.86,
+     "Những tổn thất trên chiến trường là vô cùng lớn."
+    ],
+    [
+     663.1,
+     664.57,
+     "Nhưng về mặt chiến lược,"
+    ],
+    [
+     664.57,
+     670.41,
+     "sự kiện đã làm lung lay niềm tin của nước Mỹ vào khả năng giành thắng lợi quân sự tại miền Nam."
+    ],
+    [
+     670.81,
+     672.61,
+     "Từ những trận đánh giữa lòng Sài Gòn."
+    ],
+    [
+     672.98,
+     674.78,
+     "Từ những ngày đêm quyết liệt tại Huế."
+    ],
+    [
+     675.14,
+     679.52,
+     "Từ hàng trăm đô thị, thị xã và những vùng nông thôn trên khắp chiến trường."
+    ],
+    [
+     679.76,
+     684.13,
+     "Mùa Xuân Mậu Thân đã tạo ra một bước chuyển quan trọng trong cục diện cuộc kháng chiến."
+    ],
+    [
+     684.54,
+     686.56,
+     "Ngày 13 tháng Năm năm 1968,"
+    ],
+    [
+     686.56,
+     692.84,
+     "cuộc đàm phán giữa Việt Nam Dân chủ Cộng hòa và Hoa Kỳ chính thức bắt đầu tại Paris."
+    ],
+    [
+     693.32,
+     696.18,
+     "Con đường đấu tranh ngoại giao bước sang một giai đoạn mới,"
+    ],
+    [
+     696.18,
+     698.5,
+     "song hành cùng cuộc chiến đấu trên chiến trường."
+    ],
+    [
+     698.74,
+     701.39,
+     "Những năm tháng tiếp theo vẫn còn đầy gian khổ."
+    ],
+    [
+     701.84,
+     705.49,
+     "Cuộc kháng chiến sẽ còn tiếp diễn thêm bảy năm nữa,"
+    ],
+    [
+     705.49,
+     709.35,
+     "trước khi đất nước đi tới Đại thắng mùa Xuân năm 1975."
+    ],
+    [
+     709.76,
+     714.42,
+     "Nhưng Mậu Thân 1968 đã trở thành một dấu mốc không thể quên."
+    ],
+    [
+     714.54,
+     717.23,
+     "Một mùa Xuân được viết nên bằng ý chí chiến đấu,"
+    ],
+    [
+     717.23,
+     721.38,
+     "bằng những hy sinh lớn lao và bằng khát vọng độc lập, thống nhất non sông!"
+    ],
+    [
+     721.78,
+     723.75,
+     "MẬU THÂN 1968!"
+    ],
+    [
+     724.19,
+     725.88,
+     "MÙA XUÂN LÀM RUNG CHUYỂN NƯỚC MỸ!"
+    ]
+   ]
+  }
+ ],
+ "arrows": {},
+ "states": {
+  "none": []
+ },
+ "legend": {},
+ "refs": [],
+ "danY": [],
+ "moc": {
+  "C01.0": 0.8,
+  "C01.1": 3.85,
+  "C01.2": 7.79,
+  "C01.3": 16.38,
+  "C01.4": 26.18,
+  "C01.5": 32.4,
+  "C01.6": 40.51,
+  "C01.7": 47.74,
+  "C02.0": 53.8,
+  "C02.1": 56.41,
+  "C02.2": 63.92,
+  "C02.3": 69.06,
+  "C02.4": 73.35,
+  "C02.5": 80.3,
+  "C02.6": 84.64,
+  "C02.7": 86.81,
+  "C02.8": 89.39,
+  "C02.9": 96.26,
+  "C02.10": 99.47,
+  "C02.11": 104.41,
+  "C03.0": 111.64,
+  "C03.1": 114.41,
+  "C03.2": 119.64,
+  "C03.3": 124.26,
+  "C03.4": 128.56,
+  "C03.5": 134.35,
+  "C03.6": 139.02,
+  "C03.7": 142.96,
+  "C03.8": 147.54,
+  "C03.9": 155.81,
+  "C03.10": 156.18,
+  "C03.11": 157.3,
+  "C03.12": 158.35,
+  "C03.13": 159.19,
+  "C03.14": 161.56,
+  "C04.0": 165.58,
+  "C04.1": 170.89,
+  "C04.2": 172.86,
+  "C04.3": 180.62,
+  "C04.4": 184.52,
+  "C04.5": 187.46,
+  "C04.6": 191.11,
+  "C04.7": 191.96,
+  "C04.8": 193.96,
+  "C04.9": 195.81,
+  "C04.10": 198.26,
+  "C04.11": 203.36,
+  "C04.12": 211.41,
+  "C04.13": 217.36,
+  "C04.14": 220.05,
+  "C04.15": 225.47,
+  "C05.0": 231.16,
+  "C05.1": 232.57,
+  "C05.2": 236.62,
+  "C05.3": 244.17,
+  "C05.4": 245.09,
+  "C05.5": 247.3,
+  "C05.6": 248.83,
+  "C05.7": 250.11,
+  "C05.8": 251.64,
+  "C05.9": 253.41,
+  "C05.10": 260.63,
+  "C05.11": 267.06,
+  "C05.12": 269.55,
+  "C05.13": 273.48,
+  "C05.14": 280.81,
+  "C05.15": 284.1,
+  "C05.16": 290.37,
+  "C06.0": 294.62,
+  "C06.1": 299.52,
+  "C06.2": 301.73,
+  "C06.3": 308.77,
+  "C06.4": 313.52,
+  "C06.5": 319.55,
+  "C06.6": 323.13,
+  "C06.7": 329.16,
+  "C06.8": 333.02,
+  "C06.9": 341.65,
+  "C06.10": 343.66,
+  "C06.11": 351.55,
+  "C07.0": 358.86,
+  "C07.1": 365.97,
+  "C07.2": 371.07,
+  "C07.3": 373.32,
+  "C07.4": 378.86,
+  "C07.5": 386.21,
+  "C07.6": 394.4,
+  "C07.7": 398.9,
+  "C07.8": 402.16,
+  "C07.9": 409.08,
+  "C07.10": 415.5,
+  "C07.11": 420.81,
+  "C08.0": 425.86,
+  "C08.1": 427.71,
+  "C08.2": 430.64,
+  "C08.3": 435.66,
+  "C08.4": 440.8,
+  "C08.5": 450.03,
+  "C08.6": 462.52,
+  "C08.7": 466.3,
+  "C08.8": 468.15,
+  "C08.9": 470.16,
+  "C09.0": 477.58,
+  "C09.1": 480.96,
+  "C09.2": 487.23,
+  "C09.3": 491.9,
+  "C09.4": 496.16,
+  "C09.5": 501.86,
+  "C09.6": 506.0,
+  "C09.7": 511.54,
+  "C09.8": 514.27,
+  "C09.9": 516.84,
+  "C09.10": 520.3,
+  "C09.11": 526.32,
+  "C10.0": 533.7,
+  "C10.1": 537.39,
+  "C10.2": 544.54,
+  "C10.3": 548.44,
+  "C10.4": 554.92,
+  "C10.5": 559.58,
+  "C10.6": 563.68,
+  "C10.7": 566.26,
+  "C10.8": 568.83,
+  "C10.9": 573.58,
+  "C10.10": 578.8,
+  "C11.0": 587.22,
+  "C11.1": 595.32,
+  "C11.2": 597.57,
+  "C11.3": 600.14,
+  "C11.4": 602.8,
+  "C11.5": 606.09,
+  "C11.6": 611.76,
+  "C11.7": 615.77,
+  "C11.8": 622.04,
+  "C11.9": 623.92,
+  "C11.10": 628.18,
+  "C11.11": 631.79,
+  "C11.12": 639.86,
+  "C11.13": 641.74,
+  "C12.0": 647.76,
+  "C12.1": 650.25,
+  "C12.2": 654.91,
+  "C12.3": 660.13,
+  "C12.4": 663.1,
+  "C12.5": 670.81,
+  "C12.6": 672.98,
+  "C12.7": 675.14,
+  "C12.8": 679.76,
+  "C12.9": 684.54,
+  "C12.10": 693.32,
+  "C12.11": 698.74,
+  "C12.12": 701.84,
+  "C12.13": 709.76,
+  "C12.14": 714.54,
+  "C12.15": 721.78,
+  "C12.16": 724.19
+ },
+ "voice": {
+  "file": "audio/voice.mp3",
+  "nguon": "Voice V2 của anh Thắng (mauthan-1968-voice2.mp3, 712 s, không cắt; chèn 1.2 s lặng trước mỗi hồi 2–12, 0.8 s đầu phim); mốc từng từ nhận dạng bằng tools/sa_ban/voice/asr_onnx.py, khớp 98.4 % số từ lời dẫn"
+ },
+ "the": [
+  [
+   0.3,
+   5.0,
+   "CẢNH 1",
+   "MÙA XUÂN TRƯỚC CƠN BÃO LỚN"
+  ],
+  [
+   53.6,
+   58.3,
+   "CẢNH 2",
+   "QUYẾT TÂM CHUYỂN HƯỚNG CHIẾN LƯỢC"
+  ],
+  [
+   111.44,
+   116.14,
+   "CẢNH 3",
+   "KHE SANH – ĐÒN ĐÁNH THU HÚT QUÂN MỸ"
+  ],
+  [
+   165.38,
+   170.08,
+   "CẢNH 4",
+   "ĐÊM GIAO THỪA – TIẾNG SÚNG ĐỒNG LOẠT VANG LÊN"
+  ],
+  [
+   230.96,
+   235.66,
+   "CẢNH 5",
+   "SÀI GÒN – NHỮNG MŨI TIẾN CÔNG VÀO ĐẦU NÃO"
+  ],
+  [
+   294.42,
+   299.12,
+   "CẢNH 6",
+   "BIỆT ĐỘNG SÀI GÒN – TRẬN ĐÁNH GÂY CHẤN ĐỘNG"
+  ],
+  [
+   358.66,
+   363.36,
+   "CẢNH 7",
+   "HUẾ – NHỮNG NGÀY ĐÊM QUYẾT LIỆT"
+  ],
+  [
+   425.66,
+   430.36,
+   "CẢNH 8",
+   "CẢ MIỀN NAM VÙNG LÊN"
+  ],
+  [
+   477.38,
+   482.08,
+   "CẢNH 9",
+   "CUỘC CHIẾN ĐẤU TIẾP DIỄN"
+  ],
+  [
+   533.5,
+   538.2,
+   "CẢNH 10",
+   "NHỮNG ĐỢT TIẾN CÔNG THÁNG NĂM VÀ THÁNG TÁM"
+  ],
+  [
+   587.02,
+   591.72,
+   "CẢNH 11",
+   "CHẤN ĐỘNG NƯỚC MỸ"
+  ],
+  [
+   647.56,
+   652.26,
+   "CẢNH 12",
+   "MẬU THÂN 1968 – BƯỚC NGOẶT LỊCH SỬ"
+  ]
+ ]
+}

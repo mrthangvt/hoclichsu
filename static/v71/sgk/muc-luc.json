@@ -1,0 +1,956 @@
+{
+ "phien_ban": "7.1",
+ "ghi_chu": "Sinh tự động bởi vietsu/tools/build_sgk_bai.py — không sửa tay.",
+ "bai": {
+  "g6-sgk-1": {
+   "tep": "lop6/bai-01.html",
+   "lop": 6,
+   "so": 1,
+   "ten": "Lịch sử và cuộc sống",
+   "v": "2054c64795",
+   "so_chu": 2586,
+   "so_ghi_chu": 15,
+   "so_muc": 5
+  },
+  "g6-sgk-2": {
+   "tep": "lop6/bai-02.html",
+   "lop": 6,
+   "so": 2,
+   "ten": "Dựa vào đâu để biết và phục dựng lại lịch sử?",
+   "v": "b311d9e1d1",
+   "so_chu": 2665,
+   "so_ghi_chu": 18,
+   "so_muc": 8
+  },
+  "g6-sgk-3": {
+   "tep": "lop6/bai-03.html",
+   "lop": 6,
+   "so": 3,
+   "ten": "Thời gian trong lịch sử",
+   "v": "ae2faf8ff9",
+   "so_chu": 2573,
+   "so_ghi_chu": 13,
+   "so_muc": 7
+  },
+  "g6-sgk-4": {
+   "tep": "lop6/bai-04.html",
+   "lop": 6,
+   "so": 4,
+   "ten": "Nguồn gốc loài người",
+   "v": "a402ca308f",
+   "so_chu": 2534,
+   "so_ghi_chu": 16,
+   "so_muc": 7
+  },
+  "g6-sgk-5": {
+   "tep": "lop6/bai-05.html",
+   "lop": 6,
+   "so": 5,
+   "ten": "Xã hội nguyên thuỷ",
+   "v": "f3cbdc1656",
+   "so_chu": 2522,
+   "so_ghi_chu": 21,
+   "so_muc": 7
+  },
+  "g6-sgk-6": {
+   "tep": "lop6/bai-06.html",
+   "lop": 6,
+   "so": 6,
+   "ten": "Sự chuyển biến và phân hoá của xã hội nguyên thuỷ",
+   "v": "2d4947cba6",
+   "so_chu": 2542,
+   "so_ghi_chu": 16,
+   "so_muc": 7
+  },
+  "g6-sgk-7": {
+   "tep": "lop6/bai-07.html",
+   "lop": 6,
+   "so": 7,
+   "ten": "Ai Cập và Lưỡng Hà cổ đại",
+   "v": "25a3658448",
+   "so_chu": 2688,
+   "so_ghi_chu": 19,
+   "so_muc": 6
+  },
+  "g6-sgk-8": {
+   "tep": "lop6/bai-08.html",
+   "lop": 6,
+   "so": 8,
+   "ten": "Ấn Độ cổ đại",
+   "v": "cd27fc0ca9",
+   "so_chu": 2537,
+   "so_ghi_chu": 16,
+   "so_muc": 6
+  },
+  "g6-sgk-9": {
+   "tep": "lop6/bai-09.html",
+   "lop": 6,
+   "so": 9,
+   "ten": "Trung Quốc cổ đại",
+   "v": "e63bf7660c",
+   "so_chu": 2697,
+   "so_ghi_chu": 19,
+   "so_muc": 6
+  },
+  "g6-sgk-10": {
+   "tep": "lop6/bai-10.html",
+   "lop": 6,
+   "so": 10,
+   "ten": "Hy Lạp và La Mã cổ đại",
+   "v": "5c120388d8",
+   "so_chu": 2619,
+   "so_ghi_chu": 19,
+   "so_muc": 7
+  },
+  "g6-sgk-11": {
+   "tep": "lop6/bai-11.html",
+   "lop": 6,
+   "so": 11,
+   "ten": "Các quốc gia sơ kì ở Đông Nam Á",
+   "v": "2d3f59cb0e",
+   "so_chu": 2516,
+   "so_ghi_chu": 14,
+   "so_muc": 7
+  },
+  "g6-sgk-12": {
+   "tep": "lop6/bai-12.html",
+   "lop": 6,
+   "so": 12,
+   "ten": "Sự hình thành và bước đầu phát triển của các vương quốc phong kiến ở Đông Nam Á (từ thế kỉ VII đến thế kỉ X)",
+   "v": "b775cd185d",
+   "so_chu": 2520,
+   "so_ghi_chu": 14,
+   "so_muc": 7
+  },
+  "g6-sgk-13": {
+   "tep": "lop6/bai-13.html",
+   "lop": 6,
+   "so": 13,
+   "ten": "Giao lưu văn hoá ở Đông Nam Á từ đầu Công nguyên đến thế kỉ X",
+   "v": "8a460dbab0",
+   "so_chu": 2515,
+   "so_ghi_chu": 15,
+   "so_muc": 7
+  },
+  "g6-sgk-14": {
+   "tep": "lop6/bai-14.html",
+   "lop": 6,
+   "so": 14,
+   "ten": "Nhà nước Văn Lang, Âu Lạc",
+   "v": "be1a738435",
+   "so_chu": 2519,
+   "so_ghi_chu": 19,
+   "so_muc": 5
+  },
+  "g6-sgk-15": {
+   "tep": "lop6/bai-15.html",
+   "lop": 6,
+   "so": 15,
+   "ten": "Chính sách cai trị của các triều đại phong kiến phương Bắc và sự chuyển biến của xã hội Âu Lạc",
+   "v": "05c7a80a61",
+   "so_chu": 2577,
+   "so_ghi_chu": 16,
+   "so_muc": 6
+  },
+  "g6-sgk-16": {
+   "tep": "lop6/bai-16.html",
+   "lop": 6,
+   "so": 16,
+   "ten": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X",
+   "v": "b453c8c248",
+   "so_chu": 2631,
+   "so_ghi_chu": 18,
+   "so_muc": 7
+  },
+  "g6-sgk-17": {
+   "tep": "lop6/bai-17.html",
+   "lop": 6,
+   "so": 17,
+   "ten": "Cuộc đấu tranh bảo tồn và phát triển văn hoá dân tộc của người Việt",
+   "v": "11e378bd94",
+   "so_chu": 2504,
+   "so_ghi_chu": 17,
+   "so_muc": 8
+  },
+  "g6-sgk-18": {
+   "tep": "lop6/bai-18.html",
+   "lop": 6,
+   "so": 18,
+   "ten": "Bước ngoặt lịch sử đầu thế kỉ X",
+   "v": "aa9e5d0b13",
+   "so_chu": 2529,
+   "so_ghi_chu": 18,
+   "so_muc": 6
+  },
+  "g6-sgk-19": {
+   "tep": "lop6/bai-19.html",
+   "lop": 6,
+   "so": 19,
+   "ten": "Vương quốc Chăm-pa từ thế kỉ II đến thế kỉ X",
+   "v": "5e2f5988c0",
+   "so_chu": 2501,
+   "so_ghi_chu": 15,
+   "so_muc": 6
+  },
+  "g6-sgk-20": {
+   "tep": "lop6/bai-20.html",
+   "lop": 6,
+   "so": 20,
+   "ten": "Vương quốc Phù Nam",
+   "v": "38e6b7ba66",
+   "so_chu": 2519,
+   "so_ghi_chu": 16,
+   "so_muc": 6
+  },
+  "g8-sgk-1": {
+   "tep": "lop8/bai-01.html",
+   "lop": 8,
+   "so": 1,
+   "ten": "Cách mạng tư sản Anh và Chiến tranh giành độc lập của 13 thuộc địa Anh ở Bắc Mỹ",
+   "v": "a979e1f2a4",
+   "so_chu": 2811,
+   "so_ghi_chu": 15,
+   "so_muc": 5
+  },
+  "g8-sgk-2": {
+   "tep": "lop8/bai-02.html",
+   "lop": 8,
+   "so": 2,
+   "ten": "Cách mạng tư sản Pháp cuối thế kỉ XVIII",
+   "v": "beb586e11e",
+   "so_chu": 2564,
+   "so_ghi_chu": 12,
+   "so_muc": 5
+  },
+  "g8-sgk-3": {
+   "tep": "lop8/bai-03.html",
+   "lop": 8,
+   "so": 3,
+   "ten": "Cách mạng công nghiệp (nửa sau thế kỉ XVIII – giữa thế kỉ XIX)",
+   "v": "80fb90a065",
+   "so_chu": 2754,
+   "so_ghi_chu": 11,
+   "so_muc": 6
+  },
+  "g8-sgk-4": {
+   "tep": "lop8/bai-04.html",
+   "lop": 8,
+   "so": 4,
+   "ten": "Đông Nam Á từ nửa sau thế kỉ XVI đến giữa thế kỉ XIX",
+   "v": "a97d49084a",
+   "so_chu": 2621,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g8-sgk-5": {
+   "tep": "lop8/bai-05.html",
+   "lop": 8,
+   "so": 5,
+   "ten": "Cuộc xung đột Nam – Bắc triều và Trịnh – Nguyễn",
+   "v": "7cc683918d",
+   "so_chu": 2539,
+   "so_ghi_chu": 14,
+   "so_muc": 5
+  },
+  "g8-sgk-6": {
+   "tep": "lop8/bai-06.html",
+   "lop": 8,
+   "so": 6,
+   "ten": "Công cuộc khai phá vùng đất phía Nam từ thế kỉ XVI đến thế kỉ XVIII",
+   "v": "c657bedb9c",
+   "so_chu": 2632,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g8-sgk-7": {
+   "tep": "lop8/bai-07.html",
+   "lop": 8,
+   "so": 7,
+   "ten": "Khởi nghĩa nông dân ở Đàng Ngoài thế kỉ XVIII",
+   "v": "556729f4cc",
+   "so_chu": 2591,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g8-sgk-8": {
+   "tep": "lop8/bai-08.html",
+   "lop": 8,
+   "so": 8,
+   "ten": "Phong trào Tây Sơn",
+   "v": "864da9b373",
+   "so_chu": 2588,
+   "so_ghi_chu": 14,
+   "so_muc": 6
+  },
+  "g8-sgk-9": {
+   "tep": "lop8/bai-09.html",
+   "lop": 8,
+   "so": 9,
+   "ten": "Tình hình kinh tế, văn hoá, tôn giáo trong các thế kỉ XVI – XVIII",
+   "v": "1e18dddee7",
+   "so_chu": 2576,
+   "so_ghi_chu": 10,
+   "so_muc": 5
+  },
+  "g8-sgk-10": {
+   "tep": "lop8/bai-10.html",
+   "lop": 8,
+   "so": 10,
+   "ten": "Sự hình thành chủ nghĩa đế quốc ở các nước Âu – Mỹ (cuối thế kỉ XIX – đầu thế kỉ XX)",
+   "v": "2f3dc9b357",
+   "so_chu": 2546,
+   "so_ghi_chu": 10,
+   "so_muc": 5
+  },
+  "g8-sgk-11": {
+   "tep": "lop8/bai-11.html",
+   "lop": 8,
+   "so": 11,
+   "ten": "Phong trào công nhân từ cuối thế kỉ XVIII đến đầu thế kỉ XX và sự ra đời của chủ nghĩa xã hội khoa học",
+   "v": "7c731dc7b1",
+   "so_chu": 2522,
+   "so_ghi_chu": 14,
+   "so_muc": 5
+  },
+  "g8-sgk-12": {
+   "tep": "lop8/bai-12.html",
+   "lop": 8,
+   "so": 12,
+   "ten": "Chiến tranh thế giới thứ nhất (1914 – 1918) và Cách mạng tháng Mười Nga năm 1917",
+   "v": "5bcbb8e411",
+   "so_chu": 2570,
+   "so_ghi_chu": 12,
+   "so_muc": 4
+  },
+  "g8-sgk-13": {
+   "tep": "lop8/bai-13.html",
+   "lop": 8,
+   "so": 13,
+   "ten": "Sự phát triển của khoa học, kĩ thuật, văn học, nghệ thuật trong các thế kỉ XVIII – XIX",
+   "v": "46cb556c47",
+   "so_chu": 2583,
+   "so_ghi_chu": 10,
+   "so_muc": 6
+  },
+  "g8-sgk-14": {
+   "tep": "lop8/bai-14.html",
+   "lop": 8,
+   "so": 14,
+   "ten": "Trung Quốc và Nhật Bản từ nửa sau thế kỉ XIX đến đầu thế kỉ XX",
+   "v": "3ad3171a9c",
+   "so_chu": 2759,
+   "so_ghi_chu": 11,
+   "so_muc": 5
+  },
+  "g8-sgk-15": {
+   "tep": "lop8/bai-15.html",
+   "lop": 8,
+   "so": 15,
+   "ten": "Ấn Độ và Đông Nam Á từ nửa sau thế kỉ XIX đến đầu thế kỉ XX",
+   "v": "79f1a63286",
+   "so_chu": 2578,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g8-sgk-16": {
+   "tep": "lop8/bai-16.html",
+   "lop": 8,
+   "so": 16,
+   "ten": "Việt Nam dưới thời Nguyễn (nửa đầu thế kỉ XIX)",
+   "v": "5c2f608b1e",
+   "so_chu": 2568,
+   "so_ghi_chu": 10,
+   "so_muc": 7
+  },
+  "g8-sgk-17": {
+   "tep": "lop8/bai-17.html",
+   "lop": 8,
+   "so": 17,
+   "ten": "Cuộc kháng chiến chống thực dân Pháp xâm lược từ năm 1858 đến năm 1884",
+   "v": "61278b3fd5",
+   "so_chu": 2940,
+   "so_ghi_chu": 10,
+   "so_muc": 6
+  },
+  "g8-sgk-18": {
+   "tep": "lop8/bai-18.html",
+   "lop": 8,
+   "so": 18,
+   "ten": "Phong trào chống Pháp trong những năm 1885 – 1896",
+   "v": "e90aa6fd3c",
+   "so_chu": 2669,
+   "so_ghi_chu": 9,
+   "so_muc": 7
+  },
+  "g8-sgk-19": {
+   "tep": "lop8/bai-19.html",
+   "lop": 8,
+   "so": 19,
+   "ten": "Phong trào yêu nước chống Pháp ở Việt Nam từ đầu thế kỉ XX đến năm 1917",
+   "v": "3041817608",
+   "so_chu": 2656,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g8-sgk-cd1": {
+   "tep": "lop8/bai-cd1.html",
+   "lop": 8,
+   "so": "CĐ1",
+   "ten": "Văn minh châu thổ sông Hồng và sông Cửu Long",
+   "v": "f9a2ea990b",
+   "so_chu": 2591,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g8-sgk-cd2": {
+   "tep": "lop8/bai-cd2.html",
+   "lop": 8,
+   "so": "CĐ2",
+   "ten": "Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông",
+   "v": "03eee6df56",
+   "so_chu": 2650,
+   "so_ghi_chu": 8,
+   "so_muc": 5
+  },
+  "g9-sgk-1": {
+   "tep": "lop9/bai-01.html",
+   "lop": 9,
+   "so": 1,
+   "ten": "Nước Nga và Liên Xô từ năm 1918 đến năm 1945",
+   "v": "32500d6c00",
+   "so_chu": 2508,
+   "so_ghi_chu": 10,
+   "so_muc": 5
+  },
+  "g9-sgk-2": {
+   "tep": "lop9/bai-02.html",
+   "lop": 9,
+   "so": 2,
+   "ten": "Châu Âu và nước Mỹ từ năm 1918 đến năm 1945",
+   "v": "720e3442aa",
+   "so_chu": 2630,
+   "so_ghi_chu": 11,
+   "so_muc": 5
+  },
+  "g9-sgk-3": {
+   "tep": "lop9/bai-03.html",
+   "lop": 9,
+   "so": 3,
+   "ten": "Châu Á từ năm 1918 đến năm 1945",
+   "v": "f9bf7dea2c",
+   "so_chu": 2593,
+   "so_ghi_chu": 8,
+   "so_muc": 6
+  },
+  "g9-sgk-4": {
+   "tep": "lop9/bai-04.html",
+   "lop": 9,
+   "so": 4,
+   "ten": "Chiến tranh thế giới thứ hai (1939 – 1945)",
+   "v": "1b32ef71d8",
+   "so_chu": 2554,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g9-sgk-5": {
+   "tep": "lop9/bai-05.html",
+   "lop": 9,
+   "so": 5,
+   "ten": "Phong trào dân tộc dân chủ trong những năm 1918 – 1930",
+   "v": "972820a965",
+   "so_chu": 2606,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g9-sgk-6": {
+   "tep": "lop9/bai-06.html",
+   "lop": 9,
+   "so": 6,
+   "ten": "Hoạt động của Nguyễn Ái Quốc và sự thành lập Đảng Cộng sản Việt Nam",
+   "v": "eaa2862f8d",
+   "so_chu": 2578,
+   "so_ghi_chu": 8,
+   "so_muc": 5
+  },
+  "g9-sgk-7": {
+   "tep": "lop9/bai-07.html",
+   "lop": 9,
+   "so": 7,
+   "ten": "Phong trào cách mạng Việt Nam thời kì 1930 – 1939",
+   "v": "d4af5150ea",
+   "so_chu": 2539,
+   "so_ghi_chu": 10,
+   "so_muc": 5
+  },
+  "g9-sgk-8": {
+   "tep": "lop9/bai-08.html",
+   "lop": 9,
+   "so": 8,
+   "ten": "Cách mạng tháng Tám năm 1945",
+   "v": "87737bfab6",
+   "so_chu": 2520,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g9-sgk-9": {
+   "tep": "lop9/bai-09.html",
+   "lop": 9,
+   "so": 9,
+   "ten": "Chiến tranh lạnh (1947 – 1989)",
+   "v": "5b72663516",
+   "so_chu": 2604,
+   "so_ghi_chu": 8,
+   "so_muc": 5
+  },
+  "g9-sgk-10": {
+   "tep": "lop9/bai-10.html",
+   "lop": 9,
+   "so": 10,
+   "ten": "Liên Xô và Đông Âu từ năm 1945 đến năm 1991",
+   "v": "7cdf44998a",
+   "so_chu": 2572,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g9-sgk-11": {
+   "tep": "lop9/bai-11.html",
+   "lop": 9,
+   "so": 11,
+   "ten": "Nước Mỹ và Tây Âu từ năm 1945 đến năm 1991",
+   "v": "a61b25e6ef",
+   "so_chu": 2537,
+   "so_ghi_chu": 10,
+   "so_muc": 5
+  },
+  "g9-sgk-12": {
+   "tep": "lop9/bai-12.html",
+   "lop": 9,
+   "so": 12,
+   "ten": "Khu vực Mỹ La-tinh và châu Á từ năm 1945 đến năm 1991",
+   "v": "b65cc440ed",
+   "so_chu": 2511,
+   "so_ghi_chu": 8,
+   "so_muc": 5
+  },
+  "g9-sgk-13": {
+   "tep": "lop9/bai-13.html",
+   "lop": 9,
+   "so": 13,
+   "ten": "Việt Nam trong năm đầu sau Cách mạng tháng Tám năm 1945",
+   "v": "2c1534dbcb",
+   "so_chu": 2519,
+   "so_ghi_chu": 8,
+   "so_muc": 6
+  },
+  "g9-sgk-14": {
+   "tep": "lop9/bai-14.html",
+   "lop": 9,
+   "so": 14,
+   "ten": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1946 – 1950",
+   "v": "b274fc900c",
+   "so_chu": 2524,
+   "so_ghi_chu": 9,
+   "so_muc": 6
+  },
+  "g9-sgk-15": {
+   "tep": "lop9/bai-15.html",
+   "lop": 9,
+   "so": 15,
+   "ten": "Việt Nam kháng chiến chống thực dân Pháp xâm lược giai đoạn 1951 – 1954",
+   "v": "078d676293",
+   "so_chu": 2576,
+   "so_ghi_chu": 8,
+   "so_muc": 5
+  },
+  "g9-sgk-16": {
+   "tep": "lop9/bai-16.html",
+   "lop": 9,
+   "so": 16,
+   "ten": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1954 – 1965",
+   "v": "257c42e1e7",
+   "so_chu": 2515,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g9-sgk-17": {
+   "tep": "lop9/bai-17.html",
+   "lop": 9,
+   "so": 17,
+   "ten": "Việt Nam kháng chiến chống Mỹ, cứu nước, thống nhất đất nước giai đoạn 1965 – 1975",
+   "v": "3e6e0ba809",
+   "so_chu": 2895,
+   "so_ghi_chu": 10,
+   "so_muc": 6
+  },
+  "g9-sgk-18": {
+   "tep": "lop9/bai-18.html",
+   "lop": 9,
+   "so": 18,
+   "ten": "Trật tự thế giới mới từ năm 1991 đến nay. Liên bang Nga và nước Mỹ từ năm 1991 đến nay",
+   "v": "46d9d9c702",
+   "so_chu": 2538,
+   "so_ghi_chu": 8,
+   "so_muc": 6
+  },
+  "g9-sgk-19": {
+   "tep": "lop9/bai-19.html",
+   "lop": 9,
+   "so": 19,
+   "ten": "Châu Á từ năm 1991 đến nay",
+   "v": "2e6f799be3",
+   "so_chu": 2526,
+   "so_ghi_chu": 9,
+   "so_muc": 4
+  },
+  "g9-sgk-20": {
+   "tep": "lop9/bai-20.html",
+   "lop": 9,
+   "so": 20,
+   "ten": "Việt Nam từ năm 1976 đến nay",
+   "v": "3ba3a5ff9b",
+   "so_chu": 2643,
+   "so_ghi_chu": 8,
+   "so_muc": 5
+  },
+  "g9-sgk-21": {
+   "tep": "lop9/bai-21.html",
+   "lop": 9,
+   "so": 21,
+   "ten": "Cách mạng khoa học – kĩ thuật và xu thế toàn cầu hoá",
+   "v": "926d1d5a22",
+   "so_chu": 2870,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g9-sgk-cd1": {
+   "tep": "lop9/bai-cd1.html",
+   "lop": 9,
+   "so": "CĐ1",
+   "ten": "Đô thị: lịch sử và hiện tại (phần 2)",
+   "v": "f68279136b",
+   "so_chu": 2582,
+   "so_ghi_chu": 8,
+   "so_muc": 6
+  },
+  "g9-sgk-cd2": {
+   "tep": "lop9/bai-cd2.html",
+   "lop": 9,
+   "so": "CĐ2",
+   "ten": "Văn minh châu thổ sông Hồng và sông Cửu Long (phần 2)",
+   "v": "134e8fcbe3",
+   "so_chu": 2554,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g9-sgk-cd3": {
+   "tep": "lop9/bai-cd3.html",
+   "lop": 9,
+   "so": "CĐ3",
+   "ten": "Bảo vệ chủ quyền, các quyền và lợi ích hợp pháp của Việt Nam ở Biển Đông (phần 2)",
+   "v": "85dba44bba",
+   "so_chu": 2668,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g11-sgk-1": {
+   "tep": "lop11/bai-01.html",
+   "lop": 11,
+   "so": 1,
+   "ten": "Một số vấn đề chung về cách mạng tư sản",
+   "v": "b822e5828e",
+   "so_chu": 2654,
+   "so_ghi_chu": 9,
+   "so_muc": 5
+  },
+  "g11-sgk-2": {
+   "tep": "lop11/bai-02.html",
+   "lop": 11,
+   "so": 2,
+   "ten": "Sự xác lập và phát triển của chủ nghĩa tư bản",
+   "v": "0caff30302",
+   "so_chu": 2510,
+   "so_ghi_chu": 8,
+   "so_muc": 5
+  },
+  "g11-sgk-3": {
+   "tep": "lop11/bai-03.html",
+   "lop": 11,
+   "so": 3,
+   "ten": "Sự hình thành Liên bang Cộng hoà xã hội chủ nghĩa Xô viết",
+   "v": "8a97a8c112",
+   "so_chu": 2524,
+   "so_ghi_chu": 8,
+   "so_muc": 5
+  },
+  "g11-sgk-4": {
+   "tep": "lop11/bai-04.html",
+   "lop": 11,
+   "so": 4,
+   "ten": "Sự phát triển của chủ nghĩa xã hội từ sau Chiến tranh thế giới thứ hai đến nay",
+   "v": "e8debd9a5a",
+   "so_chu": 1544,
+   "so_ghi_chu": 7,
+   "so_muc": 5
+  },
+  "g11-sgk-5": {
+   "tep": "lop11/bai-05.html",
+   "lop": 11,
+   "so": 5,
+   "ten": "Quá trình xâm lược và cai trị của chủ nghĩa thực dân ở Đông Nam Á",
+   "v": "ba1831bf67",
+   "so_chu": 1646,
+   "so_ghi_chu": 7,
+   "so_muc": 4
+  },
+  "g11-sgk-6": {
+   "tep": "lop11/bai-06.html",
+   "lop": 11,
+   "so": 6,
+   "ten": "Hành trình đi đến độc lập dân tộc ở Đông Nam Á",
+   "v": "8344ee5b04",
+   "so_chu": 1561,
+   "so_ghi_chu": 6,
+   "so_muc": 4
+  },
+  "g11-sgk-7": {
+   "tep": "lop11/bai-07.html",
+   "lop": 11,
+   "so": 7,
+   "ten": "Khái quát về chiến tranh bảo vệ Tổ quốc trong lịch sử Việt Nam",
+   "v": "af726e38f5",
+   "so_chu": 1563,
+   "so_ghi_chu": 7,
+   "so_muc": 6
+  },
+  "g11-sgk-8": {
+   "tep": "lop11/bai-08.html",
+   "lop": 11,
+   "so": 8,
+   "ten": "Một số cuộc khởi nghĩa và chiến tranh giải phóng trong lịch sử Việt Nam (từ thế kỉ III trước Công nguyên đến cuối thế kỉ XIX)",
+   "v": "70ad7e4ff1",
+   "so_chu": 1602,
+   "so_ghi_chu": 6,
+   "so_muc": 6
+  },
+  "g11-sgk-9": {
+   "tep": "lop11/bai-09.html",
+   "lop": 11,
+   "so": 9,
+   "ten": "Cuộc cải cách của Hồ Quý Ly và triều Hồ",
+   "v": "8d0d3942d7",
+   "so_chu": 1513,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g11-sgk-10": {
+   "tep": "lop11/bai-10.html",
+   "lop": 11,
+   "so": 10,
+   "ten": "Cuộc cải cách của Lê Thánh Tông (thế kỉ XV)",
+   "v": "c2779d4ac8",
+   "so_chu": 1502,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g11-sgk-11": {
+   "tep": "lop11/bai-11.html",
+   "lop": 11,
+   "so": 11,
+   "ten": "Cuộc cải cách của Minh Mạng (nửa đầu thế kỉ XIX)",
+   "v": "0fb9feb353",
+   "so_chu": 1545,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g11-sgk-12": {
+   "tep": "lop11/bai-12.html",
+   "lop": 11,
+   "so": 12,
+   "ten": "Vị trí và tầm quan trọng của Biển Đông",
+   "v": "0cca31afd6",
+   "so_chu": 1540,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g11-sgk-13": {
+   "tep": "lop11/bai-13.html",
+   "lop": 11,
+   "so": 13,
+   "ten": "Việt Nam và Biển Đông",
+   "v": "1ade461660",
+   "so_chu": 1622,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-1": {
+   "tep": "lop12/bai-01.html",
+   "lop": 12,
+   "so": 1,
+   "ten": "Liên hợp quốc",
+   "v": "f223383c82",
+   "so_chu": 1618,
+   "so_ghi_chu": 6,
+   "so_muc": 6
+  },
+  "g12-sgk-2": {
+   "tep": "lop12/bai-02.html",
+   "lop": 12,
+   "so": 2,
+   "ten": "Trật tự thế giới trong Chiến tranh lạnh",
+   "v": "6c62a8a4e2",
+   "so_chu": 1520,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-3": {
+   "tep": "lop12/bai-03.html",
+   "lop": 12,
+   "so": 3,
+   "ten": "Trật tự thế giới sau Chiến tranh lạnh",
+   "v": "febd6c3cfc",
+   "so_chu": 1510,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-4": {
+   "tep": "lop12/bai-04.html",
+   "lop": 12,
+   "so": 4,
+   "ten": "Sự ra đời và phát triển của Hiệp hội các quốc gia Đông Nam Á (ASEAN)",
+   "v": "f9a41a9308",
+   "so_chu": 1516,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-5": {
+   "tep": "lop12/bai-05.html",
+   "lop": 12,
+   "so": 5,
+   "ten": "Cộng đồng ASEAN: Từ ý tưởng đến hiện thực",
+   "v": "9d1753819f",
+   "so_chu": 1538,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-6": {
+   "tep": "lop12/bai-06.html",
+   "lop": 12,
+   "so": 6,
+   "ten": "Cách mạng tháng Tám năm 1945",
+   "v": "7e14c4e536",
+   "so_chu": 1564,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-7": {
+   "tep": "lop12/bai-07.html",
+   "lop": 12,
+   "so": 7,
+   "ten": "Cuộc kháng chiến chống thực dân Pháp (1945 – 1954)",
+   "v": "c3a17af176",
+   "so_chu": 1543,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-8": {
+   "tep": "lop12/bai-08.html",
+   "lop": 12,
+   "so": 8,
+   "ten": "Cuộc kháng chiến chống Mỹ, cứu nước (1954 – 1975)",
+   "v": "02e1280b03",
+   "so_chu": 1539,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-9": {
+   "tep": "lop12/bai-09.html",
+   "lop": 12,
+   "so": 9,
+   "ten": "Cuộc đấu tranh bảo vệ Tổ quốc từ sau tháng 4 – 1975 đến nay. Một số bài học lịch sử của các cuộc kháng chiến bảo vệ Tổ quốc từ năm 1945 đến nay",
+   "v": "125413d9ad",
+   "so_chu": 1526,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-10": {
+   "tep": "lop12/bai-10.html",
+   "lop": 12,
+   "so": 10,
+   "ten": "Khái quát về công cuộc Đổi mới từ năm 1986 đến nay",
+   "v": "f1ab7ba6ae",
+   "so_chu": 1521,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-11": {
+   "tep": "lop12/bai-11.html",
+   "lop": 12,
+   "so": 11,
+   "ten": "Thành tựu cơ bản và bài học của công cuộc Đổi mới ở Việt Nam từ năm 1986 đến nay",
+   "v": "2ad89bdd30",
+   "so_chu": 1508,
+   "so_ghi_chu": 6,
+   "so_muc": 4
+  },
+  "g12-sgk-12": {
+   "tep": "lop12/bai-12.html",
+   "lop": 12,
+   "so": 12,
+   "ten": "Hoạt động đối ngoại của Việt Nam trong đấu tranh giành độc lập dân tộc (từ đầu thế kỉ XX đến trước Cách mạng tháng Tám năm 1945)",
+   "v": "0be8e5df80",
+   "so_chu": 1513,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-13": {
+   "tep": "lop12/bai-13.html",
+   "lop": 12,
+   "so": 13,
+   "ten": "Hoạt động đối ngoại của Việt Nam trong kháng chiến chống Pháp (1945 – 1954) và kháng chiến chống Mỹ (1954 – 1975)",
+   "v": "955360e332",
+   "so_chu": 1553,
+   "so_ghi_chu": 6,
+   "so_muc": 5
+  },
+  "g12-sgk-14": {
+   "tep": "lop12/bai-14.html",
+   "lop": 12,
+   "so": 14,
+   "ten": "Hoạt động đối ngoại của Việt Nam từ năm 1975 đến nay",
+   "v": "db70e0785e",
+   "so_chu": 1521,
+   "so_ghi_chu": 6,
+   "so_muc": 4
+  },
+  "g12-sgk-15": {
+   "tep": "lop12/bai-15.html",
+   "lop": 12,
+   "so": 15,
+   "ten": "Khái quát cuộc đời và sự nghiệp của Hồ Chí Minh",
+   "v": "8bf92b2fe5",
+   "so_chu": 1504,
+   "so_ghi_chu": 7,
+   "so_muc": 5
+  },
+  "g12-sgk-16": {
+   "tep": "lop12/bai-16.html",
+   "lop": 12,
+   "so": 16,
+   "ten": "Hồ Chí Minh – Anh hùng giải phóng dân tộc",
+   "v": "3484982475",
+   "so_chu": 1596,
+   "so_ghi_chu": 9,
+   "so_muc": 4
+  },
+  "g12-sgk-17": {
+   "tep": "lop12/bai-17.html",
+   "lop": 12,
+   "so": 17,
+   "ten": "Dấu ấn Hồ Chí Minh trong lòng nhân dân thế giới và Việt Nam",
+   "v": "98b92e6515",
+   "so_chu": 1506,
+   "so_ghi_chu": 9,
+   "so_muc": 4
+  }
+ }
+}

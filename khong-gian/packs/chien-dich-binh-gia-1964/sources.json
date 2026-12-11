@@ -1,0 +1,75 @@
+{
+ "reconstruction": "Tái dựng mô phỏng; mốc ngày giờ theo nguồn, vị trí, đội hình, số lượng là MINH HOẠ trừ khi ghi nguồn. Số liệu kết quả (1.700 quân, 293 bị bắt, 45 xe, 56 máy bay rơi/cháy/hỏng, hơn 1.000 súng) là tổng kết của phía Việt Nam cho cả chiến dịch.",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Báo Quân đội nhân dân — Chiến dịch Bình Giã, chiến dịch đầu tiên của bộ đội chủ lực trên chiến trường miền Nam",
+   "url": "https://www.qdnd.vn/vung-buoc-duoi-quan-ky-quyet-thang/lich-su-quan-doi-nhan-dan-viet-nam/chien-dich-binh-gia-chien-dich-dau-tien-cua-bo-doi-chu-luc-tren-chien-truong-mien-nam-802122",
+   "used_for": "diễn biến, đơn vị, mốc ngày"
+  },
+  {
+   "id": "S2",
+   "title": "Báo Nhân Dân — Chiến dịch Bình Giã, chiến dịch đầu tiên của bộ đội chủ lực trên chiến trường miền Nam",
+   "url": "https://special.nhandan.vn/chiendichbinhgia_bodoichuluc_chientruongmiennam/index.html",
+   "used_for": "chọn ấp Bình Giã làm điểm khơi ngòi; đường số 2"
+  },
+  {
+   "id": "S3",
+   "title": "Tạp chí Quốc phòng toàn dân — Chiến thắng Bình Giã, bước phát triển của chiến tranh cách mạng miền Nam",
+   "url": "https://tapchiqptd.vn/vi/lich-su-quan-su-viet-nam/chien-thang-binh-gia-buoc-phat-trien-cua-chien-tranh-cach-mang-mien-nam/8204.html",
+   "used_for": "ý nghĩa, nghệ thuật đánh điểm diệt viện"
+  },
+  {
+   "id": "S4",
+   "title": "Cục Văn thư và Lưu trữ Nhà nước — Đề cương tuyên truyền 60 năm chiến thắng Bình Giã",
+   "url": "https://luutru.moha.gov.vn/tin-tong-hop/tuyen-truyen-ky-niem-60-nam-chien-thang-binh-gia-2-12-1964-2-12-2024.htm",
+   "used_for": "số liệu tổng kết phía Việt Nam"
+  },
+  {
+   "id": "S5",
+   "title": "QĐND (tiếng Anh) — Unique fighting method born in Binh Gia campaign",
+   "url": "https://en.qdnd.vn/70-years-of-the-vietnam-people-s-army/unique-fighting-method-born-in-binh-gia-campaign-455017",
+   "used_for": "hai đợt 2–17/12 và 27/12–3/1; cuộc hành quân Bình Tuy 33, Chi đoàn thiết giáp 3 trên đường số 2 sáng 9/12"
+  },
+  {
+   "id": "S6",
+   "title": "Bộ Tổng tham mưu Liên quân Mỹ — JCS and the War in Vietnam 1960–1968",
+   "url": "https://www.jcs.mil/Portals/36/Documents/History/Vietnam/Vietnam_1960-1968_P002.pdf",
+   "used_for": "phía Mỹ (đối chiếu; số liệu khác phía Việt Nam)"
+  },
+  {
+   "id": "S7",
+   "title": "Wikipedia — Battle of Bình Giã",
+   "url": "https://en.wikipedia.org/wiki/Battle_of_Binh_Gia",
+   "used_for": "toạ độ Bình Giã ≈ 10,650 B · 107,283 Đ; trận đoàn M113 ở đồn điền cao su ~12 km bắc tỉnh lỵ Phước Tuy"
+  },
+  {
+   "id": "S8",
+   "title": "Trần Ngọc Toàn — The 4th Marine Battalion and the battle of Binh Gia (txdung39.blogspot.com, 2014)",
+   "url": "https://txdung39.blogspot.com/2014/07/the-4th-marine-battalion-and-battle-of.html",
+   "used_for": "ấp Bình Giã hai bên đường liên tỉnh; Ngãi Giao phía tây, rừng cao su Quảng Giao phía đông, sông Ray (hồi ức phía VNCH, chỉ dùng cho địa hình)"
+  },
+  {
+   "id": "M1",
+   "title": "OpenStreetMap",
+   "url": "https://www.openstreetmap.org",
+   "used_for": "sông, đường, điểm dân cư hôm nay (lọc theo 1964) — © OpenStreetMap contributors (ODbL)"
+  },
+  {
+   "id": "M2",
+   "title": "AWS Terrain Tiles (Terrarium)",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used_for": "độ cao"
+  }
+ ],
+ "viTri": {
+  "Ấp chiến lược Bình Giã": "ƯỚC LƯỢNG: khung 1 300 × 700 m dọc đường tỉnh 991 hôm nay, tâm 10,6460 B · 107,2856 Đ, trên đường tỉnh 991 (khu dân cư Bình Giã trên OSM; S7, S8). Bố trí nhà, đồn bảo an, chòi canh, cổng là MINH HOẠ.",
+  "Chi khu Đức Thạnh": "Ngãi Giao hôm nay (10,647 B · 107,246 Đ); đồn chi khu đặt ở rìa đông bắc thị trấn — MINH HOẠ.",
+  "Đoạn Đường số 2 phục kích 9/12": "ƯỚC LƯỢNG 10,603 – 10,622 B trên QL56 hôm nay (đồn điền cao su Bình Ba; S7: ~12 km bắc tỉnh lỵ). Cần sơ đồ trận đánh để chốt.",
+  "Trảng Trống": "ƯỚC LƯỢNG 10,665 B · 107,262 Đ (trảng trống giữa Đức Thạnh và Bình Giã) — chưa tìm được toạ độ.",
+  "Đồng trũng đông nam ấp (bãi đổ Tiểu đoàn 33)": "ƯỚC LƯỢNG 10,640 B · 107,293 Đ.",
+  "La Vân, bãi đáp TQLC": "ƯỚC LƯỢNG xóm La Vân 10,640 B · 107,305 Đ; bãi đáp 10,632 B · 107,313 Đ.",
+  "Quảng Giới": "ƯỚC LƯỢNG 10,652 B · 107,318 Đ, trong đồn điền cao su Quảng Giao (S8) — chưa chốt.",
+  "Căn cứ rừng, kho dã chiến, bãi tập": "MINH HOẠ (rừng phía đông bắc Bình Giã), không theo toạ độ thật."
+ }
+}

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bảo tàng Quân sự 3D · Học Lịch Sử</title><script src="../chung/ra-mat.js"></script><!-- khoá Không gian 3D tới ngày ra mắt 22/12/2026 (Quản trị xem trước) -->
+<meta name="description" content="Đi bộ tham quan bảo tàng khí tài quân sự 3D: xe tăng, pháo, xe vận tải, máy bay, trực thăng và các chiến dịch đã sử dụng chúng.">
+<link rel="stylesheet" href="../../static/fonts/be-vietnam-pro.css" onerror="this.remove()">
+<link rel="stylesheet" href="css/style.css?v=2.1">
+<script type="importmap">{"imports":{"three":"../thanh-co-quang-tri/vendor/three/three.module.min.js","three/addons/":"../thanh-co-quang-tri/vendor/three/addons/"}}</script>
+</head><body>
+<canvas id="c" tabindex="0" aria-label="Không gian 3D Bảo tàng Quân sự"></canvas>
+<div id="nhan"></div>
+<div id="man" hidden></div>
+
+<!-- màn chờ: chọn nhân vật rồi vào tham quan -->
+<div id="cho"><div class="hop">
+  <div class="mat">Không gian lịch sử · Học Lịch Sử</div>
+  <h1>Bảo tàng Quân sự</h1>
+  <p class="gt">Đi bộ tham quan khí tài quân sự các thời kỳ: xe tăng, pháo binh, xe vận tải, máy bay và trực thăng. Mỗi hiện vật có thẻ giới thiệu và các chiến dịch đã sử dụng.</p>
+  <div class="chon" id="chonNv" role="radiogroup" aria-label="Chọn nhân vật tham quan"></div>
+  <div class="vach"><div class="day" id="day"></div></div><small id="taiChu">Đang dựng khuôn viên bảo tàng…</small>
+  <button id="vao" disabled>Đang tải…</button>
+  <small class="goiy">Có nhạc nền · nên bật loa</small>
+</div></div>
+
+<header class="dau">
+  <div class="the tieude"><div class="mat">Không gian lịch sử · Học Lịch Sử</div><h1>Bảo tàng Quân sự</h1><p id="khuHien">Khí giới quân dụng · tái dựng mô phỏng</p></div>
+  <div class="nut-hang">
+    <a class="nut" id="veTrangChu" href="../../" target="_top" hidden>⌂ Trang chủ</a>
+    <button class="nut" id="nutDanhMuc" aria-expanded="false">☰ Danh mục</button>
+    <button class="nut" id="nutXe" aria-pressed="false">🚙 Đi xe Jeep</button>
+    <button class="nut" id="nutNv" aria-label="Đổi nhân vật tham quan">👤 Nhân vật</button>
+    <button class="nut" id="nutGocNhin" aria-pressed="false" title="Phím V">👁 Góc nhìn thứ nhất</button>
+    <button class="nut" id="nutTour">▶ Tự tham quan</button>
+    <button class="nut" id="nutNhanh" title="Đổi tốc độ: đi chậm → đi nhanh → chạy">🚶 Đi nhanh</button>
+    <button class="nut" id="nutGhiChu" title="Ghi chú về mô hình" aria-label="Ghi chú về mô hình">ⓘ</button>
+    <button class="nut" id="nutAm" aria-expanded="false" aria-controls="amLuong" title="Âm lượng" aria-label="Âm lượng">🔊</button>
+    <button class="nut thoat" id="nutThoat" title="Thoát khỏi bảo tàng">⏻ Thoát</button>
+  </div>
+</header>
+<canvas id="banDo" width="300" height="172" aria-label="Sơ đồ bảo tàng"></canvas>
+
+<div id="amLuong" class="hop-noi am" hidden><b>Âm lượng</b>
+  <label>Âm thanh (máy, súng, nổ) <span id="amHuSo"></span><input type="range" id="amHu" min="0" max="100" step="5"></label>
+  <label>Lời giới thiệu <span id="amDocSo"></span><input type="range" id="amDoc" min="0" max="100" step="5"></label>
+  <label class="tat"><input type="checkbox" id="amTat"> Tắt toàn bộ âm thanh</label></div>
+<div id="daThoat" hidden role="dialog" aria-modal="true" aria-labelledby="daThoatTieuDe"><div class="kq"><h3 id="daThoatTieuDe">Đã rời Bảo tàng Quân sự</h3><p>Âm thanh và hình 3D đã dừng. Cảm ơn bạn đã tham quan.</p>
+  <div class="kq-nut"><button class="nut chinh" id="vaoLai">↩ Vào lại bảo tàng</button><a class="nut" id="veTrang" target="_top">⌂ Về trang chủ Học Lịch Sử</a></div></div></div>
+<div id="chonNvTrong" class="hop-noi" hidden><b>Chọn nhân vật tham quan</b>
+  <div class="chon" id="chonNv2" role="radiogroup" aria-label="Đổi nhân vật"></div></div>
+<div id="ghiChu" hidden><div class="hop-ghi" role="dialog" aria-modal="true" aria-labelledby="ghiChuTieuDe">
+  <button class="x" id="dongGhiChu" aria-label="Đóng">✕</button>
+  <div class="mat">Ghi chú</div><h2 id="ghiChuTieuDe">Về các mô hình khí tài</h2>
+  <p>Các khí tài quân sự trong bảo tàng được phục dựng 3D dựa trên những bản vẽ thiết kế và tư liệu hình ảnh được chia sẻ công khai. Trong quá trình dựng mô hình, khó tránh khỏi những thiếu sót về chi tiết.</p>
+  <p>Rất mong nhận được ý kiến đóng góp của các bạn yêu lịch sử để <b>hoclichsu.com</b> ngày càng hoàn thiện hơn.</p>
+</div></div>
+<div id="ngamChip" hidden><span id="ngamTen"></span><button id="ngamThongTin">ⓘ Thông tin</button><button id="ngamThoi" aria-label="Thôi ngắm">✕</button></div>
+<aside id="danhMuc" hidden><div class="dm-dau"><b>Danh mục hiện vật</b><button class="x" id="dongDm" aria-label="Đóng">✕</button></div><div id="dmNoi"></div></aside>
+
+<section id="theHv" hidden aria-live="polite">
+  <button class="x" id="dongThe" aria-label="Đóng">✕</button>
+  <div class="mat" id="hvKhu"></div>
+  <h2 id="hvTen"></h2>
+  <div class="phe" id="hvPhe"></div>
+  <dl class="tt"><dt>Loại</dt><dd id="hvLoai"></dd><dt>Nguồn gốc</dt><dd id="hvGoc"></dd><dt>Kích thước</dt><dd id="hvKt"></dd></dl>
+  <p id="hvMoTa"></p>
+  <div class="cd-dau">Được sử dụng trong</div>
+  <div id="hvCd" class="cd"></div>
+  <div class="the-nut"><button class="nut doc" id="hvDoc" aria-pressed="false">🔊 Nghe giới thiệu</button><button class="nut" id="hvDen">🚶 Đến xem</button><button class="nut" id="hvNgam">⟳ Ngắm quanh</button><button class="nut lt" id="hvLaiThu" hidden>🎮 Lái thử</button><button class="nut lt" id="hvBay" hidden>✈ Bay thử</button></div>
+  <small class="luu-y">Mô hình tái dựng mô phỏng, đang hoàn thiện — cần đối chiếu tư liệu.</small>
+</section>
+
+<div id="ganDay" hidden><span id="ganTen"></span><button id="ganDoc">Đọc thông tin</button></div>
+<div id="goiY" class="goi-y">W A S D / mũi tên để đi · kéo chuột để nhìn quanh · bấm vào hiện vật hoặc mặt đất để đi tới</div>
+<div id="dangBay" hidden></div>
+<div id="joy" hidden><span></span></div>
+<div id="thongBao" hidden></div>
+<canvas id="buongLai" hidden></canvas>
+<button id="nutCoi" hidden title="Bấm còi (phím H)">📯 Còi</button>
+<div id="tayAnh" hidden aria-hidden="true"><img id="tayTrai" src="img/tay-trai.webp" alt=""><img id="tayPhai" src="img/tay-phai.webp" alt=""></div>
+<div id="bayHud" hidden><div class="lt-dau"><b id="bayTen"></b><span id="bayTocDo"></span><span id="bayDoCao"></span><span id="bayGa"></span><span id="bayBomCon"></span><span id="bayCangTT"></span><button class="nut" id="bayThoat">✕ Hạ cánh</button></div><small id="bayGoiY"></small>
+  <div id="bayNut"><button id="bayGaLen">＋ Ga</button><button id="bayGaXuong">− Ga</button><button id="bayLen">▲ Lên</button><button id="bayXuong">▼ Xuống</button><button id="baySung">⋯ Súng</button><button id="bayCang" hidden>⚙ Càng</button><button id="bayBom">💣 Thả bom</button></div></div>
+<div id="ltHud" hidden><div class="lt-dau"><b id="ltTen"></b><span id="ltDiem">Trúng: 0</span><span id="ltMau" hidden title="Giáp xe"><i></i></span><button class="nut" id="ltThoat">✕ Kết thúc</button></div><small id="ltGoiY"></small></div>
+<div id="ltDo" aria-hidden="true"></div>
+<div id="ltDoKho" hidden role="dialog"><div class="kq"><h3>⚔ Chọn độ khó</h3><p id="ltDoKhoMoTa"></p><div class="kq-nut"><button class="nut" data-do="de">🟢 Dễ</button><button class="nut" data-do="tb">🟡 Trung bình</button><button class="nut" data-do="kho">🔴 Khó</button></div><small>Dễ: xe địch bắn chậm, hay trượt, sát thương thấp · Khó: bắn nhanh, chính xác</small></div></div>
+<div id="ltKq" hidden role="dialog" aria-live="polite"><div class="kq"><h3 id="ltKqTieuDe"></h3><p id="ltKqNoiDung"></p><div class="kq-nut"><button class="nut chinh" id="ltChoiLai">↻ Chơi lại</button><button class="nut" id="ltRa">✕ Về bảo tàng</button></div></div></div>
+<div id="ltNut" hidden><button id="ltSm" aria-label="Súng máy (giữ để bắn)">⋯ Súng máy</button><button id="ltBan" aria-label="Bắn pháo">🔥 Bắn</button></div>
+<script type="module" src="js/app.js?v=2.1"></script>
+<script src="../chung/thoat.js" data-nut="#nutThoat" defer></script><!-- hộp Thoát dùng chung (01/12/2026) -->
+</body></html>

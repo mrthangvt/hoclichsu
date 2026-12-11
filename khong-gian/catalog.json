@@ -1,0 +1,172 @@
+{
+  "note": "Danh sách gói sa bàn theo khung (docs/KHUNG_SA_BAN.md). Mỗi gói ghi đường dẫn tới đúng bộ máy nó chạy. Website, app đọc tệp này ở Giai đoạn 4; hiện chưa nối vào website.",
+  "version": 1,
+  "engine": "1.1.0",
+  "packs": [
+    {
+      "id": "ngoc-hoi-dong-da",
+      "version": "1.0.0",
+      "kind": "battle",
+      "title": "Ngọc Hồi – Đống Đa 1789",
+      "period": "tay-son",
+      "year": 1789,
+      "url": "engine/1.0.0/sa-ban.html?goi=ngoc-hoi-dong-da",
+      "status": "thu-nghiem",
+      "replaces": "ngoc-hoi-dong-da/"
+    },
+    {
+      "id": "rach-gam-xoai-mut",
+      "version": "1.0.0",
+      "kind": "battle",
+      "title": "Rạch Gầm – Xoài Mút 1785",
+      "period": "tay-son",
+      "year": 1785,
+      "url": "engine/1.1.0/sa-ban.html?goi=rach-gam-xoai-mut",
+      "status": "thu-nghiem",
+      "replaces": "rach-gam-xoai-mut/"
+    },
+    {
+      "id": "bach-dang-938",
+      "version": "1.3.0",
+      "kind": "battle",
+      "title": "Bạch Đằng 938",
+      "period": "ngo",
+      "year": 938,
+      "url": "engine/2.1.1/sa-ban.html?goi=bach-dang-938",
+      "status": "thu-nghiem",
+      "replaces": "artifact 440c9fcf-5cee-4e56-8fa1-2cd73fe5c1a1"
+    },
+    {
+      "id": "nhu-nguyet-1077",
+      "version": "1.0.0",
+      "kind": "battle",
+      "title": "Phòng tuyến Như Nguyệt 1077",
+      "period": "ly",
+      "year": 1077,
+      "url": "engine/2.1.0/sa-ban.html?goi=nhu-nguyet-1077",
+      "status": "thu-nghiem",
+      "replaces": "artifact 3b92f7b7-e318-4ede-a7c0-8f0ff3c3ab7f"
+    },
+    {
+      "id": "ho-chi-minh-1975",
+      "version": "1.1.0",
+      "kind": "battle",
+      "title": "Chiến dịch Hồ Chí Minh 1975",
+      "period": "vndcch",
+      "year": 1975,
+      "url": "engine/2.2.0/sa-ban.html?goi=ho-chi-minh-1975",
+      "status": "thu-nghiem",
+      "replaces": "artifact 3f0937ee-310c-4b6d-b6ca-02cd9b831993"
+    },
+    {
+      "id": "khe-sanh-1968",
+      "version": "0.11.0",
+      "kind": "battle",
+      "title": "Chiến dịch Đường 9 – Khe Sanh 1968",
+      "period": "vndcch",
+      "year": 1968,
+      "url": "engine/2.2.0/sa-ban.html?goi=khe-sanh-1968",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "dien-bien-phu-tren-khong-1972",
+      "version": "0.2.0",
+      "kind": "battle",
+      "title": "Hà Nội – Điện Biên Phủ trên không 1972",
+      "period": "vndcch",
+      "year": 1972,
+      "url": "engine/2.2.0/sa-ban.html?goi=dien-bien-phu-tren-khong-1972",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "mau-than-1968",
+      "version": "1.1.0",
+      "kind": "battle",
+      "title": "Mậu Thân 1968 – Mùa xuân làm rung chuyển nước Mỹ",
+      "period": "vndcch",
+      "year": 1968,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=mau-than-1968",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "van-tuong-1965",
+      "version": "0.1.0",
+      "kind": "battle",
+      "title": "Vạn Tường 1965",
+      "period": "vndcch",
+      "year": 1965,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=van-tuong-1965",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "ban-pha-mien-bac-1965",
+      "version": "0.1.0",
+      "kind": "battle",
+      "title": "Miền Bắc 1965–1968 – Bầu trời rực lửa",
+      "period": "vndcch",
+      "year": 1965,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=ban-pha-mien-bac-1965",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "chien-dich-tay-nguyen-1975",
+      "version": "1.1.0",
+      "kind": "battle",
+      "title": "Chiến dịch Tây Nguyên 1975",
+      "period": "vndcch",
+      "year": 1975,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-tay-nguyen-1975",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "tran-ap-bac-1963",
+      "version": "0.1.2",
+      "kind": "battle",
+      "title": "Trận Ấp Bắc 1963",
+      "period": "vndcch",
+      "year": 1963,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=tran-ap-bac-1963",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "chien-dich-bien-gioi-1950",
+      "version": "0.2.0",
+      "kind": "battle",
+      "title": "Chiến dịch Biên Giới 1950",
+      "period": "vndcch",
+      "year": 1950,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-bien-gioi-1950",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "chien-dich-binh-gia-1964",
+      "version": "0.3.0",
+      "kind": "battle",
+      "title": "Chiến dịch Bình Giã 1964–1965",
+      "period": "vndcch",
+      "year": 1964,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-binh-gia-1964",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "chien-dich-viet-bac-1947",
+      "version": "0.2.0",
+      "kind": "battle",
+      "title": "Chiến dịch Việt Bắc 1947",
+      "period": "vndcch",
+      "year": 1947,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-viet-bac-1947",
+      "status": "thu-nghiem"
+    },
+    {
+      "id": "ham-tu-chuong-duong-1285",
+      "version": "1.0.0",
+      "kind": "battle",
+      "title": "Hàm Tử – Chương Dương 1285",
+      "period": "tran",
+      "year": 1285,
+      "url": "khong-gian/engine/2.2.0/sa-ban.html?goi=ham-tu-chuong-duong-1285",
+      "status": "thu-nghiem"
+    }
+  ]
+}

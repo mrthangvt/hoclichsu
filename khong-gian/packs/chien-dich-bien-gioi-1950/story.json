@@ -1,0 +1,4179 @@
+{
+ "note": "KỊCH BẢN 12 HỒI THEO VOICE (giây voice). Dựng bằng tools/sa_ban/bg50/dung_story_bg50.py từ can_bg50.json (nhận dạng voice ↔ lời dẫn KICH_BAN_BIEN_GIOI_1950_V2.md, khớp 97.5 % số từ). moc['Cxx.n']: giây bắt đầu câu n của hồi Cxx.",
+ "duration": 1034.36,
+ "scenes": [
+  {
+   "id": "C01",
+   "hoi": "Hồi 1",
+   "ten": "Một con đường giữa núi rừng",
+   "title": "Hồi 1 · Một con đường giữa núi rừng",
+   "place": "Đường số 4: Cao Bằng – Đông Khê – Thất Khê",
+   "date": "tháng 9/1950",
+   "t0": 0.0,
+   "nguon": [
+    "S01",
+    "S02"
+   ],
+   "vo": [
+    "Tháng Chín năm 1950.",
+    "Giữa những dãy núi trùng điệp vùng Đông Bắc, một con đường uốn lượn qua những thung lũng sâu, những sườn đá dựng đứng rồi biến mất trong màn sương.",
+    "Đó là Đường số 4, con đường nối Cao Bằng với Lạng Sơn, một mạch giao thông quan trọng trong hệ thống phòng thủ của quân Pháp.",
+    "Trên bản đồ, Cao Bằng nằm ở phía bắc.",
+    "Thất Khê ở phía nam.",
+    "Giữa hai vị trí ấy là Đông Khê, một cứ điểm tưởng chừng chỉ là chấm nhỏ giữa núi rừng.",
+    "Nhưng nếu Đông Khê bị đánh chiếm, tuyến đường sẽ bị chia cắt.",
+    "Cao Bằng có nguy cơ bị cô lập.",
+    "Và những đơn vị ứng cứu có thể phải tiến qua vùng địa hình mà quân ta đã lựa chọn.",
+    "Một con đường.",
+    "Một cứ điểm.",
+    "Hai binh đoàn cơ động.",
+    "Cuộc đối đầu sắp diễn ra không chỉ quyết định số phận của một đồn binh, mà còn tác động đến cả phòng tuyến biên giới Đông Bắc.",
+    "Để hiểu vì sao Đường số 4 trở thành nơi quyết chiến, hãy trở lại mùa hè năm 1950, khi quân và dân ta chuẩn bị một chiến dịch lớn chưa từng có trong cuộc kháng chiến chống thực dân Pháp."
+   ],
+   "t1": 77.73,
+   "shots": [
+    {
+     "id": "C01-01",
+     "t0": 0.0,
+     "size": "Đại toàn",
+     "desc": "Đường số 4 xuyên núi, góc máy thấp bay men sườn đá",
+     "kt": "",
+     "t1": 3.5
+    },
+    {
+     "id": "C01-01.2",
+     "t0": 3.5,
+     "t1": 6.88,
+     "size": "Trung",
+     "desc": "Đường số 4 xuyên núi, góc máy thấp bay men sườn đá",
+     "kt": "",
+     "goc": "C01-01"
+    },
+    {
+     "id": "C01-01.3",
+     "t0": 6.88,
+     "t1": 10.26,
+     "size": "Cận",
+     "desc": "Đường số 4 xuyên núi, góc máy thấp bay men sườn đá",
+     "kt": "",
+     "goc": "C01-01"
+    },
+    {
+     "id": "C01-01.4",
+     "t0": 10.26,
+     "t1": 13.64,
+     "size": "Trung",
+     "desc": "Đường số 4 xuyên núi, góc máy thấp bay men sườn đá",
+     "kt": "",
+     "goc": "C01-01"
+    },
+    {
+     "id": "C01-02",
+     "t0": 13.64,
+     "size": "Cận",
+     "desc": "Cận mặt đường đất đá, bánh xe vận tải Pháp",
+     "kt": "",
+     "t1": 18.14
+    },
+    {
+     "id": "C01-02.2",
+     "t0": 18.14,
+     "t1": 22.89,
+     "size": "Trung",
+     "desc": "Cận mặt đường đất đá, bánh xe vận tải Pháp",
+     "kt": "",
+     "goc": "C01-02"
+    },
+    {
+     "id": "C01-03",
+     "t0": 22.89,
+     "size": "Toàn",
+     "desc": "Cao Bằng–Đông Khê–Thất Khê hiện trên sa bàn",
+     "kt": "",
+     "t1": 26.39
+    },
+    {
+     "id": "C01-03.2",
+     "t0": 26.39,
+     "t1": 28.28,
+     "size": "Trung",
+     "desc": "Cao Bằng–Đông Khê–Thất Khê hiện trên sa bàn",
+     "kt": "",
+     "goc": "C01-03"
+    },
+    {
+     "id": "C01-07",
+     "t0": 28.28,
+     "size": "Toàn",
+     "desc": "Cứ điểm Đông Khê giữa thung lũng, Đường số 4 chạy qua",
+     "kt": "Đồn Đông Khê",
+     "t1": 31.78
+    },
+    {
+     "id": "C01-07.2",
+     "t0": 31.78,
+     "t1": 35.47,
+     "size": "Trung",
+     "desc": "Cứ điểm Đông Khê giữa thung lũng, Đường số 4 chạy qua",
+     "kt": "Đồn Đông Khê",
+     "goc": "C01-07"
+    },
+    {
+     "id": "C01-04",
+     "t0": 35.47,
+     "size": "Trung",
+     "desc": "Lính gác Pháp trên chốt đường",
+     "kt": "",
+     "t1": 39.97
+    },
+    {
+     "id": "C01-04.2",
+     "t0": 39.97,
+     "t1": 42.57,
+     "size": "Trung",
+     "desc": "Lính gác Pháp trên chốt đường",
+     "kt": "",
+     "goc": "C01-04"
+    },
+    {
+     "id": "C01-05",
+     "t0": 42.57,
+     "size": "Cận",
+     "desc": "Bản đồ giấy, tay đánh dấu Đông Khê",
+     "kt": "",
+     "t1": 47.55
+    },
+    {
+     "id": "C01-08",
+     "t0": 47.55,
+     "size": "Cận",
+     "desc": "Một con đường — mặt đường cấp phối, cột cây số",
+     "kt": "Đường số 4",
+     "t1": 50.16
+    },
+    {
+     "id": "C01-09",
+     "t0": 50.16,
+     "size": "Trung",
+     "desc": "Một cứ điểm — lô cốt, cờ Pháp trên đồn Đông Khê",
+     "kt": "Đồn Đông Khê",
+     "t1": 52.7
+    },
+    {
+     "id": "C01-10",
+     "t0": 52.7,
+     "size": "Đại toàn",
+     "desc": "Hai binh đoàn — hai mũi tên từ Thất Khê và Cao Bằng (MINH HOẠ)",
+     "kt": "Mũi tên",
+     "t1": 55.71
+    },
+    {
+     "id": "C01-06",
+     "t0": 55.71,
+     "size": "Đại toàn",
+     "desc": "Tách đôi trục đường tại Đông Khê, dẫn về 1950",
+     "kt": "",
+     "t1": 59.21
+    },
+    {
+     "id": "C01-06.2",
+     "t0": 59.21,
+     "t1": 63.39,
+     "size": "Trung",
+     "desc": "Tách đôi trục đường tại Đông Khê, dẫn về 1950",
+     "kt": "",
+     "goc": "C01-06"
+    },
+    {
+     "id": "C01-11",
+     "t0": 63.39,
+     "size": "Đại toàn",
+     "desc": "Bay lùi lên cao, sa bàn trở về mùa hè 1950",
+     "kt": "Địa hình",
+     "t1": 66.89
+    },
+    {
+     "id": "C01-11.2",
+     "t0": 66.89,
+     "t1": 70.5,
+     "size": "Trung",
+     "desc": "Bay lùi lên cao, sa bàn trở về mùa hè 1950",
+     "kt": "Địa hình",
+     "goc": "C01-11"
+    },
+    {
+     "id": "C01-11.3",
+     "t0": 70.5,
+     "t1": 74.12,
+     "size": "Cận",
+     "desc": "Bay lùi lên cao, sa bàn trở về mùa hè 1950",
+     "kt": "Địa hình",
+     "goc": "C01-11"
+    },
+    {
+     "id": "C01-11.4",
+     "t0": 74.12,
+     "t1": 77.73,
+     "size": "Trung",
+     "desc": "Bay lùi lên cao, sa bàn trở về mùa hè 1950",
+     "kt": "Địa hình",
+     "goc": "C01-11"
+    }
+   ],
+   "subs": [
+    [
+     0.8,
+     2.93,
+     "Tháng Chín năm 1950."
+    ],
+    [
+     4.74,
+     7.18,
+     "Giữa những dãy núi trùng điệp vùng Đông Bắc,"
+    ],
+    [
+     7.18,
+     9.83,
+     "một con đường uốn lượn qua những thung lũng sâu,"
+    ],
+    [
+     9.83,
+     12.77,
+     "những sườn đá dựng đứng rồi biến mất trong màn sương."
+    ],
+    [
+     13.89,
+     17.1,
+     "Đó là Đường số 4, con đường nối Cao Bằng với Lạng Sơn,"
+    ],
+    [
+     17.1,
+     21.25,
+     "một mạch giao thông quan trọng trong hệ thống phòng thủ của quân Pháp."
+    ],
+    [
+     23.14,
+     25.43,
+     "Trên bản đồ, Cao Bằng nằm ở phía bắc."
+    ],
+    [
+     26.52,
+     27.48,
+     "Thất Khê ở phía nam."
+    ],
+    [
+     28.53,
+     33.87,
+     "Giữa hai vị trí ấy là Đông Khê, một cứ điểm tưởng chừng chỉ là chấm nhỏ giữa núi rừng."
+    ],
+    [
+     35.72,
+     39.17,
+     "Nhưng nếu Đông Khê bị đánh chiếm, tuyến đường sẽ bị chia cắt."
+    ],
+    [
+     40.21,
+     41.9,
+     "Cao Bằng có nguy cơ bị cô lập."
+    ],
+    [
+     42.82,
+     47.56,
+     "Và những đơn vị ứng cứu có thể phải tiến qua vùng địa hình mà quân ta đã lựa chọn."
+    ],
+    [
+     47.8,
+     49.97,
+     "Một con đường."
+    ],
+    [
+     50.41,
+     51.82,
+     "Một cứ điểm."
+    ],
+    [
+     52.95,
+     54.19,
+     "Hai binh đoàn cơ động."
+    ],
+    [
+     55.96,
+     60.23,
+     "Cuộc đối đầu sắp diễn ra không chỉ quyết định số phận của một đồn binh,"
+    ],
+    [
+     60.23,
+     63.48,
+     "mà còn tác động đến cả phòng tuyến biên giới Đông Bắc."
+    ],
+    [
+     63.64,
+     69.72,
+     "Để hiểu vì sao Đường số 4 trở thành nơi quyết chiến, hãy trở lại mùa hè năm 1950,"
+    ],
+    [
+     69.72,
+     77.44,
+     "khi quân và dân ta chuẩn bị một chiến dịch lớn chưa từng có trong cuộc kháng chiến chống thực dân Pháp."
+    ]
+   ]
+  },
+  {
+   "id": "C02",
+   "hoi": "Hồi 2",
+   "ten": "Phá thế bao vây Việt Bắc",
+   "title": "Hồi 2 · Phá thế bao vây Việt Bắc",
+   "place": "Căn cứ địa Việt Bắc; tuyến biên giới Đông Bắc",
+   "date": "năm 1950",
+   "t0": 77.73,
+   "nguon": [
+    "S01",
+    "S02"
+   ],
+   "vo": [
+    "Năm 1950, cuộc kháng chiến chống thực dân Pháp bước vào năm thứ năm.",
+    "Sau chiến thắng Việt Bắc Thu – Đông 1947, lực lượng vũ trang cách mạng từng bước trưởng thành, nhưng căn cứ địa Việt Bắc vẫn chịu sức ép bao vây của hệ thống đồn bốt và các tuyến giao thông do quân Pháp kiểm soát.",
+    "Trên vùng biên giới, các cứ điểm Cao Bằng, Đông Khê, Thất Khê và những vị trí phía nam liên kết với nhau theo Đường số 4.",
+    "Những đoàn xe, đơn vị bộ binh và các lực lượng bảo vệ tuyến đường duy trì sự hiện diện của quân Pháp giữa địa hình hiểm trở.",
+    "Phía ta cần mở thông tuyến biên giới, mở rộng căn cứ địa, đồng thời tiêu diệt một bộ phận quan trọng sinh lực đối phương.",
+    "Tháng Bảy năm 1950, Bộ Tổng Tư lệnh quyết định mở Chiến dịch Biên giới, còn mang mật danh Lê Hồng Phong II.",
+    "Đây là một quyết định mang ý nghĩa bước ngoặt: từ thế chủ yếu chống các cuộc càn quét, quân ta chuẩn bị chủ động mở một chiến dịch tiến công quy mô lớn, lựa chọn nơi và thời điểm để buộc đối phương phải giao chiến.",
+    "Mục tiêu được xác định.",
+    "Nhưng để biến quyết tâm thành thắng lợi, hàng vạn con người phải đưa vũ khí, lương thực và đạn dược vượt qua núi rừng đến chiến trường."
+   ],
+   "t1": 164.68,
+   "shots": [
+    {
+     "id": "C02-01",
+     "t0": 77.73,
+     "size": "Đại toàn",
+     "desc": "Bản đồ tuyến phòng ngự biên giới và Việt Bắc",
+     "kt": "",
+     "t1": 81.23
+    },
+    {
+     "id": "C02-01.2",
+     "t0": 81.23,
+     "t1": 85.41,
+     "size": "Trung",
+     "desc": "Bản đồ tuyến phòng ngự biên giới và Việt Bắc",
+     "kt": "",
+     "goc": "C02-01"
+    },
+    {
+     "id": "C02-01.3",
+     "t0": 85.41,
+     "t1": 89.59,
+     "size": "Cận",
+     "desc": "Bản đồ tuyến phòng ngự biên giới và Việt Bắc",
+     "kt": "",
+     "goc": "C02-01"
+    },
+    {
+     "id": "C02-01.4",
+     "t0": 89.59,
+     "t1": 93.78,
+     "size": "Trung",
+     "desc": "Bản đồ tuyến phòng ngự biên giới và Việt Bắc",
+     "kt": "",
+     "goc": "C02-01"
+    },
+    {
+     "id": "C02-01.5",
+     "t0": 93.78,
+     "t1": 97.96,
+     "size": "Cận",
+     "desc": "Bản đồ tuyến phòng ngự biên giới và Việt Bắc",
+     "kt": "",
+     "goc": "C02-01"
+    },
+    {
+     "id": "C02-01.6",
+     "t0": 97.96,
+     "t1": 102.14,
+     "size": "Trung",
+     "desc": "Bản đồ tuyến phòng ngự biên giới và Việt Bắc",
+     "kt": "",
+     "goc": "C02-01"
+    },
+    {
+     "id": "C02-02",
+     "t0": 102.14,
+     "size": "Cận",
+     "desc": "Bản đồ Đường số 4, đồn bốt và đường tiếp tế",
+     "kt": "",
+     "t1": 106.64
+    },
+    {
+     "id": "C02-02.2",
+     "t0": 106.64,
+     "t1": 111.06,
+     "size": "Trung",
+     "desc": "Bản đồ Đường số 4, đồn bốt và đường tiếp tế",
+     "kt": "",
+     "goc": "C02-02"
+    },
+    {
+     "id": "C02-03",
+     "t0": 111.06,
+     "size": "Trung",
+     "desc": "Đội tuần tra Pháp và xe vận tải thời kỳ 1950",
+     "kt": "",
+     "t1": 115.56
+    },
+    {
+     "id": "C02-03.2",
+     "t0": 115.56,
+     "t1": 120.39,
+     "size": "Trung",
+     "desc": "Đội tuần tra Pháp và xe vận tải thời kỳ 1950",
+     "kt": "",
+     "goc": "C02-03"
+    },
+    {
+     "id": "C02-07",
+     "t0": 120.39,
+     "size": "Toàn",
+     "desc": "Căn cứ địa Việt Bắc: bộ đội hành quân trên đường mòn trong rừng",
+     "kt": "Bộ đội",
+     "t1": 123.89
+    },
+    {
+     "id": "C02-07.2",
+     "t0": 123.89,
+     "t1": 126.71,
+     "size": "Trung",
+     "desc": "Căn cứ địa Việt Bắc: bộ đội hành quân trên đường mòn trong rừng",
+     "kt": "Bộ đội",
+     "goc": "C02-07"
+    },
+    {
+     "id": "C02-07.3",
+     "t0": 126.71,
+     "t1": 129.52,
+     "size": "Cận",
+     "desc": "Căn cứ địa Việt Bắc: bộ đội hành quân trên đường mòn trong rừng",
+     "kt": "Bộ đội",
+     "goc": "C02-07"
+    },
+    {
+     "id": "C02-04",
+     "t0": 129.52,
+     "size": "Toàn",
+     "desc": "Bộ chỉ huy ta thảo luận bản đồ chiến dịch",
+     "kt": "",
+     "t1": 133.02
+    },
+    {
+     "id": "C02-04.2",
+     "t0": 133.02,
+     "t1": 138.17,
+     "size": "Trung",
+     "desc": "Bộ chỉ huy ta thảo luận bản đồ chiến dịch",
+     "kt": "",
+     "goc": "C02-04"
+    },
+    {
+     "id": "C02-05",
+     "t0": 138.17,
+     "size": "Cận",
+     "desc": "Bút chì chỉ Cao Bằng–Thất Khê",
+     "kt": "",
+     "t1": 142.67
+    },
+    {
+     "id": "C02-05.2",
+     "t0": 142.67,
+     "t1": 146.67,
+     "size": "Trung",
+     "desc": "Bút chì chỉ Cao Bằng–Thất Khê",
+     "kt": "",
+     "goc": "C02-05"
+    },
+    {
+     "id": "C02-05.3",
+     "t0": 146.67,
+     "t1": 150.66,
+     "size": "Cận",
+     "desc": "Bút chì chỉ Cao Bằng–Thất Khê",
+     "kt": "",
+     "goc": "C02-05"
+    },
+    {
+     "id": "C02-05.4",
+     "t0": 150.66,
+     "t1": 154.66,
+     "size": "Trung",
+     "desc": "Bút chì chỉ Cao Bằng–Thất Khê",
+     "kt": "",
+     "goc": "C02-05"
+    },
+    {
+     "id": "C02-06",
+     "t0": 154.66,
+     "size": "Đại toàn",
+     "desc": "Mũi tiến công chiến dịch hiện trên địa hình",
+     "kt": "",
+     "t1": 158.16
+    },
+    {
+     "id": "C02-06.2",
+     "t0": 158.16,
+     "t1": 161.42,
+     "size": "Trung",
+     "desc": "Mũi tiến công chiến dịch hiện trên địa hình",
+     "kt": "",
+     "goc": "C02-06"
+    },
+    {
+     "id": "C02-06.3",
+     "t0": 161.42,
+     "t1": 164.68,
+     "size": "Cận",
+     "desc": "Mũi tiến công chiến dịch hiện trên địa hình",
+     "kt": "",
+     "goc": "C02-06"
+    }
+   ],
+   "subs": [
+    [
+     78.88,
+     85.44,
+     "Năm 1950, cuộc kháng chiến chống thực dân Pháp bước vào năm thứ năm."
+    ],
+    [
+     86.48,
+     89.22,
+     "Sau chiến thắng Việt Bắc Thu – Đông 1947,"
+    ],
+    [
+     89.22,
+     92.7,
+     "lực lượng vũ trang cách mạng từng bước trưởng thành,"
+    ],
+    [
+     92.7,
+     100.59,
+     "nhưng căn cứ địa Việt Bắc vẫn chịu sức ép bao vây của hệ thống đồn bốt và các tuyến giao thông do quân Pháp kiểm soát."
+    ],
+    [
+     102.39,
+     105.77,
+     "Trên vùng biên giới, các cứ điểm Cao Bằng, Đông Khê,"
+    ],
+    [
+     105.77,
+     110.18,
+     "Thất Khê và những vị trí phía nam liên kết với nhau theo Đường số 4."
+    ],
+    [
+     111.31,
+     112.15,
+     "Những đoàn xe,"
+    ],
+    [
+     112.15,
+     118.71,
+     "đơn vị bộ binh và các lực lượng bảo vệ tuyến đường duy trì sự hiện diện của quân Pháp giữa địa hình hiểm trở."
+    ],
+    [
+     120.64,
+     124.08,
+     "Phía ta cần mở thông tuyến biên giới, mở rộng căn cứ địa,"
+    ],
+    [
+     124.08,
+     127.88,
+     "đồng thời tiêu diệt một bộ phận quan trọng sinh lực đối phương."
+    ],
+    [
+     129.77,
+     134.78,
+     "Tháng Bảy năm 1950, Bộ Tổng Tư lệnh quyết định mở Chiến dịch Biên giới,"
+    ],
+    [
+     134.78,
+     137.25,
+     "còn mang mật danh Lê Hồng Phong II."
+    ],
+    [
+     138.42,
+     143.56,
+     "Đây là một quyết định mang ý nghĩa bước ngoặt: từ thế chủ yếu chống các cuộc càn quét,"
+    ],
+    [
+     143.56,
+     147.44,
+     "quân ta chuẩn bị chủ động mở một chiến dịch tiến công quy mô lớn,"
+    ],
+    [
+     147.44,
+     151.09,
+     "lựa chọn nơi và thời điểm để buộc đối phương phải giao chiến."
+    ],
+    [
+     152.46,
+     153.99,
+     "Mục tiêu được xác định."
+    ],
+    [
+     154.91,
+     159.42,
+     "Nhưng để biến quyết tâm thành thắng lợi, hàng vạn con người phải đưa vũ khí,"
+    ],
+    [
+     159.42,
+     162.86,
+     "lương thực và đạn dược vượt qua núi rừng đến chiến trường."
+    ]
+   ]
+  },
+  {
+   "id": "C03",
+   "hoi": "Hồi 3",
+   "ten": "Những đoàn dân công trên đường ra trận",
+   "title": "Hồi 3 · Những đoàn dân công trên đường ra trận",
+   "place": "Đường tiếp tế lên mặt trận Đông Khê (tuyến, kho MINH HOẠ)",
+   "date": "tháng 7 – 9/1950",
+   "t0": 164.68,
+   "nguon": [
+    "S03"
+   ],
+   "vo": [
+    "Trên những con đường quanh co dẫn tới Cao Bằng, từng đoàn dân công nối nhau gùi gạo, tải đạn, khiêng cáng và chuyển vật liệu làm đường.",
+    "Hàng nghìn người rời bản làng, nương rẫy để phục vụ chiến dịch.",
+    "Bộ đội công binh sửa đường, mở lối, làm cầu.",
+    "Các kho và trạm tiếp tế được bố trí dọc tuyến hành quân.",
+    "Địa hình rừng núi khiến mỗi khẩu pháo, mỗi hòm đạn phải vượt qua những con dốc trơn trượt.",
+    "Có những đoạn, sức người trở thành phương tiện vận tải quan trọng nhất.",
+    "Trần Đăng Ninh cùng cơ quan cung cấp chiến dịch tổ chức mạng lưới bảo đảm phía sau những đội hình chủ lực.",
+    "Các đơn vị quân y chuẩn bị nơi cứu chữa thương binh; những kho gạo được đưa đến gần mặt trận.",
+    "Phía trước, bộ đội luyện tập công đồn và hành quân chiến đấu.",
+    "Phía sau, dân công tiếp tục bám đường.",
+    "Chiến dịch chưa nổ súng, nhưng một cuộc vận động lớn đã diễn ra trên khắp núi rừng Việt Bắc.",
+    "Từng gùi gạo, từng quả đạn, từng con đường được mở thêm đã tạo nên sức mạnh cho trận đánh sắp tới.",
+    "Một chiến dịch lớn không chỉ bắt đầu từ tiếng pháo.",
+    "Nó bắt đầu bằng bước chân của những con người không quản ngày đêm hướng về mặt trận."
+   ],
+   "t1": 250.2,
+   "shots": [
+    {
+     "id": "C03-01",
+     "t0": 164.68,
+     "size": "Toàn",
+     "desc": "Đoàn dân công vượt dốc, gùi tải",
+     "kt": "",
+     "t1": 168.18
+    },
+    {
+     "id": "C03-01.2",
+     "t0": 168.18,
+     "t1": 172.23,
+     "size": "Trung",
+     "desc": "Đoàn dân công vượt dốc, gùi tải",
+     "kt": "",
+     "goc": "C03-01"
+    },
+    {
+     "id": "C03-01.3",
+     "t0": 172.23,
+     "t1": 176.28,
+     "size": "Cận",
+     "desc": "Đoàn dân công vượt dốc, gùi tải",
+     "kt": "",
+     "goc": "C03-01"
+    },
+    {
+     "id": "C03-02",
+     "t0": 176.28,
+     "size": "Cận",
+     "desc": "Đôi chân bùn đất, quai gùi và hòm đạn",
+     "kt": "",
+     "t1": 180.78
+    },
+    {
+     "id": "C03-03",
+     "t0": 180.78,
+     "size": "Trung",
+     "desc": "Bộ đội công binh sửa đường, mở đường",
+     "kt": "",
+     "t1": 184.96
+    },
+    {
+     "id": "C03-05",
+     "t0": 184.96,
+     "size": "Toàn",
+     "desc": "Kho, trạm quân y và dân công tiếp tế",
+     "kt": "",
+     "t1": 188.46
+    },
+    {
+     "id": "C03-05.2",
+     "t0": 188.46,
+     "t1": 189.78,
+     "size": "Trung",
+     "desc": "Kho, trạm quân y và dân công tiếp tế",
+     "kt": "",
+     "goc": "C03-05"
+    },
+    {
+     "id": "C03-04",
+     "t0": 189.78,
+     "size": "Cận",
+     "desc": "Bánh xe pháo và dây kéo trên đoạn dốc",
+     "kt": "",
+     "t1": 194.28
+    },
+    {
+     "id": "C03-04.2",
+     "t0": 194.28,
+     "t1": 196.25,
+     "size": "Trung",
+     "desc": "Bánh xe pháo và dây kéo trên đoạn dốc",
+     "kt": "",
+     "goc": "C03-04"
+    },
+    {
+     "id": "C03-07",
+     "t0": 196.25,
+     "size": "Trung",
+     "desc": "Bộ đội kéo sơn pháo lên dốc bằng dây (MINH HOẠ)",
+     "kt": "Sơn pháo 75 mm, bộ đội",
+     "t1": 201.6
+    },
+    {
+     "id": "C03-08",
+     "t0": 201.6,
+     "size": "Trung",
+     "desc": "Trạm cung cấp: cán bộ hậu cần bên bàn sổ sách, dân công nhận hàng",
+     "kt": "Dân công",
+     "t1": 206.1
+    },
+    {
+     "id": "C03-08.2",
+     "t0": 206.1,
+     "t1": 208.55,
+     "size": "Trung",
+     "desc": "Trạm cung cấp: cán bộ hậu cần bên bàn sổ sách, dân công nhận hàng",
+     "kt": "Dân công",
+     "goc": "C03-08"
+    },
+    {
+     "id": "C03-09",
+     "t0": 208.55,
+     "size": "Trung",
+     "desc": "Trạm quân y dã chiến dưới tán rừng",
+     "kt": "Lán quân y",
+     "t1": 213.05
+    },
+    {
+     "id": "C03-09.2",
+     "t0": 213.05,
+     "t1": 215.95,
+     "size": "Trung",
+     "desc": "Trạm quân y dã chiến dưới tán rừng",
+     "kt": "Lán quân y",
+     "goc": "C03-09"
+    },
+    {
+     "id": "C03-10",
+     "t0": 215.95,
+     "size": "Trung",
+     "desc": "Bộ đội luyện tập công đồn ở bãi tập",
+     "kt": "Bộ đội",
+     "t1": 220.7
+    },
+    {
+     "id": "C03-11",
+     "t0": 220.7,
+     "size": "Toàn",
+     "desc": "Dân công bám đường, nối nhau ra mặt trận",
+     "kt": "Dân công",
+     "t1": 225.0
+    },
+    {
+     "id": "C03-06",
+     "t0": 225.0,
+     "size": "Đại toàn",
+     "desc": "Tuyến hậu cần dài lên mặt trận Đông Khê",
+     "kt": "",
+     "t1": 228.5
+    },
+    {
+     "id": "C03-06.2",
+     "t0": 228.5,
+     "t1": 232.3,
+     "size": "Trung",
+     "desc": "Tuyến hậu cần dài lên mặt trận Đông Khê",
+     "kt": "",
+     "goc": "C03-06"
+    },
+    {
+     "id": "C03-06.3",
+     "t0": 232.3,
+     "t1": 236.1,
+     "size": "Cận",
+     "desc": "Tuyến hậu cần dài lên mặt trận Đông Khê",
+     "kt": "",
+     "goc": "C03-06"
+    },
+    {
+     "id": "C03-06.4",
+     "t0": 236.1,
+     "t1": 239.9,
+     "size": "Trung",
+     "desc": "Tuyến hậu cần dài lên mặt trận Đông Khê",
+     "kt": "",
+     "goc": "C03-06"
+    },
+    {
+     "id": "C03-12",
+     "t0": 239.9,
+     "size": "Cận",
+     "desc": "Bước chân dân công trên đường đất",
+     "kt": "Dân công",
+     "t1": 244.4
+    },
+    {
+     "id": "C03-12.2",
+     "t0": 244.4,
+     "t1": 247.3,
+     "size": "Trung",
+     "desc": "Bước chân dân công trên đường đất",
+     "kt": "Dân công",
+     "goc": "C03-12"
+    },
+    {
+     "id": "C03-12.3",
+     "t0": 247.3,
+     "t1": 250.2,
+     "size": "Cận",
+     "desc": "Bước chân dân công trên đường đất",
+     "kt": "Dân công",
+     "goc": "C03-12"
+    }
+   ],
+   "subs": [
+    [
+     165.83,
+     171.27,
+     "Trên những con đường quanh co dẫn tới Cao Bằng, từng đoàn dân công nối nhau gùi gạo,"
+    ],
+    [
+     171.27,
+     174.51,
+     "tải đạn, khiêng cáng và chuyển vật liệu làm đường."
+    ],
+    [
+     176.53,
+     180.15,
+     "Hàng nghìn người rời bản làng, nương rẫy để phục vụ chiến dịch."
+    ],
+    [
+     181.03,
+     184.05,
+     "Bộ đội công binh sửa đường, mở lối, làm cầu."
+    ],
+    [
+     185.21,
+     188.02,
+     "Các kho và trạm tiếp tế được bố trí dọc tuyến hành quân."
+    ],
+    [
+     190.03,
+     192.38,
+     "Địa hình rừng núi khiến mỗi khẩu pháo,"
+    ],
+    [
+     192.38,
+     195.53,
+     "mỗi hòm đạn phải vượt qua những con dốc trơn trượt."
+    ],
+    [
+     196.5,
+     199.95,
+     "Có những đoạn, sức người trở thành phương tiện vận tải quan trọng nhất."
+    ],
+    [
+     201.85,
+     207.76,
+     "Trần Đăng Ninh cùng cơ quan cung cấp chiến dịch tổ chức mạng lưới bảo đảm phía sau những đội hình chủ lực."
+    ],
+    [
+     208.8,
+     211.87,
+     "Các đơn vị quân y chuẩn bị nơi cứu chữa thương binh;"
+    ],
+    [
+     211.87,
+     214.23,
+     "những kho gạo được đưa đến gần mặt trận."
+    ],
+    [
+     216.2,
+     219.7,
+     "Phía trước, bộ đội luyện tập công đồn và hành quân chiến đấu."
+    ],
+    [
+     220.95,
+     223.24,
+     "Phía sau, dân công tiếp tục bám đường."
+    ],
+    [
+     225.25,
+     226.57,
+     "Chiến dịch chưa nổ súng,"
+    ],
+    [
+     226.57,
+     230.27,
+     "nhưng một cuộc vận động lớn đã diễn ra trên khắp núi rừng Việt Bắc."
+    ],
+    [
+     232.2,
+     233.9,
+     "Từng gùi gạo, từng quả đạn,"
+    ],
+    [
+     233.9,
+     238.3,
+     "từng con đường được mở thêm đã tạo nên sức mạnh cho trận đánh sắp tới."
+    ],
+    [
+     240.15,
+     242.88,
+     "Một chiến dịch lớn không chỉ bắt đầu từ tiếng pháo."
+    ],
+    [
+     243.2,
+     248.39,
+     "Nó bắt đầu bằng bước chân của những con người không quản ngày đêm hướng về mặt trận."
+    ]
+   ]
+  },
+  {
+   "id": "C04",
+   "hoi": "Hồi 4",
+   "ten": "Quyết định chọn Đông Khê",
+   "title": "Hồi 4 · Quyết định chọn Đông Khê",
+   "place": "Sở chỉ huy chiến dịch (MINH HOẠ); đài quan sát Nà Lạn, xã Đức Long (ƯỚC LƯỢNG)",
+   "date": "tháng 9/1950",
+   "t0": 250.2,
+   "nguon": [
+    "S01",
+    "S04"
+   ],
+   "vo": [
+    "Ban đầu, Bộ Chỉ huy cân nhắc mục tiêu lớn tại khu vực Cao Bằng.",
+    "Nhưng qua nghiên cứu địa hình, lực lượng phòng ngự và khả năng ứng cứu của quân Pháp, một phương án khác được lựa chọn.",
+    "Đánh Đông Khê trước.",
+    "Đây là mắt xích nằm giữa Cao Bằng và Thất Khê.",
+    "Khi Đông Khê bị cắt đứt, quân Pháp ở Cao Bằng sẽ khó giữ liên lạc với những lực lượng phía nam.",
+    "Đối phương có thể buộc phải đưa quân lên tái chiếm, hoặc rút quân từ Cao Bằng xuống.",
+    "Cả hai tình huống đều mở ra cơ hội để quân ta đánh địch ngoài công sự, trên những vùng núi đã được nghiên cứu kỹ lưỡng.",
+    "Đại tướng Võ Nguyên Giáp chỉ huy chiến dịch.",
+    "Các đơn vị chủ lực, trong đó có Đại đoàn 308 và những trung đoàn tham gia đánh Đông Khê, lần lượt vào vị trí.",
+    "Chủ tịch Hồ Chí Minh cũng ra mặt trận, trực tiếp theo dõi và động viên bộ đội.",
+    "Tại đài quan sát Nà Lạn, Người nhìn xuống khu vực Đông Khê, nơi những trận địa đã sẵn sàng.",
+    "Đêm trước trận đánh, tiếng bước chân, tiếng chuyển đạn và những mệnh lệnh ngắn vang lên bên các sườn núi.",
+    "Trước mặt quân ta là một cứ điểm được phòng thủ kiên cố.",
+    "Phía sau cứ điểm ấy là cả tuyến Đường số 4."
+   ],
+   "t1": 333.13,
+   "shots": [
+    {
+     "id": "C04-01",
+     "t0": 250.2,
+     "size": "Toàn",
+     "desc": "Sở chỉ huy Võ Nguyên Giáp nhìn địa hình",
+     "kt": "",
+     "t1": 253.7
+    },
+    {
+     "id": "C04-01.2",
+     "t0": 253.7,
+     "t1": 255.65,
+     "size": "Trung",
+     "desc": "Sở chỉ huy Võ Nguyên Giáp nhìn địa hình",
+     "kt": "",
+     "goc": "C04-01"
+    },
+    {
+     "id": "C04-02",
+     "t0": 255.65,
+     "size": "Cận",
+     "desc": "Bản đồ, tay chỉ Đông Khê",
+     "kt": "",
+     "t1": 260.15
+    },
+    {
+     "id": "C04-02.2",
+     "t0": 260.15,
+     "t1": 263.46,
+     "size": "Trung",
+     "desc": "Bản đồ, tay chỉ Đông Khê",
+     "kt": "",
+     "goc": "C04-02"
+    },
+    {
+     "id": "C04-02.3",
+     "t0": 263.46,
+     "t1": 266.77,
+     "size": "Cận",
+     "desc": "Bản đồ, tay chỉ Đông Khê",
+     "kt": "",
+     "goc": "C04-02"
+    },
+    {
+     "id": "C04-03",
+     "t0": 266.77,
+     "size": "Đại toàn",
+     "desc": "Thế chia cắt Cao Bằng–Thất Khê khi Đông Khê mất",
+     "kt": "",
+     "t1": 270.27
+    },
+    {
+     "id": "C04-03.2",
+     "t0": 270.27,
+     "t1": 273.16,
+     "size": "Trung",
+     "desc": "Thế chia cắt Cao Bằng–Thất Khê khi Đông Khê mất",
+     "kt": "",
+     "goc": "C04-03"
+    },
+    {
+     "id": "C04-03.3",
+     "t0": 273.16,
+     "t1": 276.05,
+     "size": "Cận",
+     "desc": "Thế chia cắt Cao Bằng–Thất Khê khi Đông Khê mất",
+     "kt": "",
+     "goc": "C04-03"
+    },
+    {
+     "id": "C04-07",
+     "t0": 276.05,
+     "size": "Đại toàn",
+     "desc": "Hai khả năng: địch lên tái chiếm, hoặc rút từ Cao Bằng (mũi tên MINH HOẠ)",
+     "kt": "Mũi tên",
+     "t1": 279.55
+    },
+    {
+     "id": "C04-07.2",
+     "t0": 279.55,
+     "t1": 283.32,
+     "size": "Trung",
+     "desc": "Hai khả năng: địch lên tái chiếm, hoặc rút từ Cao Bằng (mũi tên MINH HOẠ)",
+     "kt": "Mũi tên",
+     "goc": "C04-07"
+    },
+    {
+     "id": "C04-07.3",
+     "t0": 283.32,
+     "t1": 287.1,
+     "size": "Cận",
+     "desc": "Hai khả năng: địch lên tái chiếm, hoặc rút từ Cao Bằng (mũi tên MINH HOẠ)",
+     "kt": "Mũi tên",
+     "goc": "C04-07"
+    },
+    {
+     "id": "C04-07.4",
+     "t0": 287.1,
+     "t1": 290.87,
+     "size": "Trung",
+     "desc": "Hai khả năng: địch lên tái chiếm, hoặc rút từ Cao Bằng (mũi tên MINH HOẠ)",
+     "kt": "Mũi tên",
+     "goc": "C04-07"
+    },
+    {
+     "id": "C04-08",
+     "t0": 290.87,
+     "size": "Trung",
+     "desc": "Đại tướng Võ Nguyên Giáp bên bàn bản đồ (MINH HOẠ hình dáng)",
+     "kt": "Đại tướng",
+     "t1": 295.62
+    },
+    {
+     "id": "C04-06",
+     "t0": 295.62,
+     "size": "Toàn",
+     "desc": "Bộ đội vào trận địa qua sườn núi",
+     "kt": "",
+     "t1": 299.12
+    },
+    {
+     "id": "C04-06.2",
+     "t0": 299.12,
+     "t1": 301.98,
+     "size": "Trung",
+     "desc": "Bộ đội vào trận địa qua sườn núi",
+     "kt": "",
+     "goc": "C04-06"
+    },
+    {
+     "id": "C04-06.3",
+     "t0": 301.98,
+     "t1": 304.83,
+     "size": "Cận",
+     "desc": "Bộ đội vào trận địa qua sườn núi",
+     "kt": "",
+     "goc": "C04-06"
+    },
+    {
+     "id": "C04-04",
+     "t0": 304.83,
+     "size": "Trung",
+     "desc": "Chủ tịch Hồ Chí Minh lên thăm, bộ đội tập hợp thành hàng giữa núi đá",
+     "kt": "",
+     "t1": 307.6
+    },
+    {
+     "id": "C04-04.2",
+     "t0": 307.6,
+     "t1": 310.14,
+     "size": "Trung",
+     "desc": "Bác đứng trước hàng quân nói chuyện, động viên bộ đội",
+     "kt": "",
+     "goc": "C04-04"
+    },
+    {
+     "id": "C04-05",
+     "t0": 310.14,
+     "size": "Cận",
+     "desc": "Ống nhòm và mặt núi Đông Khê từ xa",
+     "kt": "",
+     "t1": 314.64
+    },
+    {
+     "id": "C04-05.2",
+     "t0": 314.64,
+     "t1": 317.62,
+     "size": "Trung",
+     "desc": "Ống nhòm và mặt núi Đông Khê từ xa",
+     "kt": "",
+     "goc": "C04-05"
+    },
+    {
+     "id": "C04-09",
+     "t0": 317.62,
+     "size": "Trung",
+     "desc": "Đêm trước trận đánh: bộ đội chuyển đạn, vào vị trí",
+     "kt": "Bộ đội",
+     "t1": 322.12
+    },
+    {
+     "id": "C04-09.2",
+     "t0": 322.12,
+     "t1": 325.51,
+     "size": "Trung",
+     "desc": "Đêm trước trận đánh: bộ đội chuyển đạn, vào vị trí",
+     "kt": "Bộ đội",
+     "goc": "C04-09"
+    },
+    {
+     "id": "C04-10",
+     "t0": 325.51,
+     "size": "Toàn",
+     "desc": "Cứ điểm Đông Khê trong đêm",
+     "kt": "Đồn Đông Khê",
+     "t1": 329.01
+    },
+    {
+     "id": "C04-10.2",
+     "t0": 329.01,
+     "t1": 333.13,
+     "size": "Trung",
+     "desc": "Cứ điểm Đông Khê trong đêm",
+     "kt": "Đồn Đông Khê",
+     "goc": "C04-10"
+    }
+   ],
+   "subs": [
+    [
+     251.35,
+     254.89,
+     "Ban đầu, Bộ Chỉ huy cân nhắc mục tiêu lớn tại khu vực Cao Bằng."
+    ],
+    [
+     255.9,
+     260.5,
+     "Nhưng qua nghiên cứu địa hình, lực lượng phòng ngự và khả năng ứng cứu của quân Pháp,"
+    ],
+    [
+     260.5,
+     262.29,
+     "một phương án khác được lựa chọn."
+    ],
+    [
+     264.25,
+     265.26,
+     "Đánh Đông Khê trước."
+    ],
+    [
+     267.02,
+     269.88,
+     "Đây là mắt xích nằm giữa Cao Bằng và Thất Khê."
+    ],
+    [
+     270.84,
+     272.17,
+     "Khi Đông Khê bị cắt đứt,"
+    ],
+    [
+     272.17,
+     276.06,
+     "quân Pháp ở Cao Bằng sẽ khó giữ liên lạc với những lực lượng phía nam."
+    ],
+    [
+     276.3,
+     282.04,
+     "Đối phương có thể buộc phải đưa quân lên tái chiếm, hoặc rút quân từ Cao Bằng xuống."
+    ],
+    [
+     283.89,
+     288.04,
+     "Cả hai tình huống đều mở ra cơ hội để quân ta đánh địch ngoài công sự,"
+    ],
+    [
+     288.04,
+     290.88,
+     "trên những vùng núi đã được nghiên cứu kỹ lưỡng."
+    ],
+    [
+     291.12,
+     294.94,
+     "Đại tướng Võ Nguyên Giáp chỉ huy chiến dịch."
+    ],
+    [
+     295.87,
+     301.93,
+     "Các đơn vị chủ lực, trong đó có Đại đoàn 308 và những trung đoàn tham gia đánh Đông Khê,"
+    ],
+    [
+     301.93,
+     303.31,
+     "lần lượt vào vị trí."
+    ],
+    [
+     305.08,
+     309.51,
+     "Chủ tịch Hồ Chí Minh cũng ra mặt trận, trực tiếp theo dõi và động viên bộ đội."
+    ],
+    [
+     310.39,
+     313.98,
+     "Tại đài quan sát Nà Lạn, Người nhìn xuống khu vực Đông Khê,"
+    ],
+    [
+     313.98,
+     315.86,
+     "nơi những trận địa đã sẵn sàng."
+    ],
+    [
+     317.87,
+     320.02,
+     "Đêm trước trận đánh, tiếng bước chân,"
+    ],
+    [
+     320.02,
+     323.91,
+     "tiếng chuyển đạn và những mệnh lệnh ngắn vang lên bên các sườn núi."
+    ],
+    [
+     325.76,
+     328.82,
+     "Trước mặt quân ta là một cứ điểm được phòng thủ kiên cố."
+    ],
+    [
+     329.78,
+     332.68,
+     "Phía sau cứ điểm ấy là cả tuyến Đường số 4."
+    ]
+   ]
+  },
+  {
+   "id": "C05",
+   "hoi": "Hồi 5",
+   "ten": "Rạng sáng 16 tháng Chín",
+   "title": "Hồi 5 · Rạng sáng 16 tháng Chín",
+   "place": "Cứ điểm Đông Khê",
+   "date": "rạng sáng 16/9/1950",
+   "t0": 333.13,
+   "nguon": [
+    "S04",
+    "S05"
+   ],
+   "vo": [
+    "Rạng sáng ngày 16 tháng Chín năm 1950.",
+    "Trên các trận địa đã được chuẩn bị, pháo binh quân ta đồng loạt khai hỏa vào Đông Khê.",
+    "Những phát đạn đầu tiên xé toạc màn sương.",
+    "Khói lửa bốc lên từ các vị trí phòng thủ của quân Pháp.",
+    "Bộ binh tiến lên qua những lối mở giữa hàng rào và vật cản.",
+    "Cuộc tiến công không dễ dàng.",
+    "Hệ thống lô cốt, giao thông hào, hỏa điểm súng máy và những vị trí khống chế buộc quân ta phải đánh giành từng khu vực.",
+    "Các đơn vị xung kích sử dụng bộc phá phá vật cản, áp sát công sự; hỏa lực chi viện tìm cách chế áp những ổ đề kháng.",
+    "Có nơi quân ta tiến được vào bên trong.",
+    "Có nơi hỏa lực đối phương chặn đứng đội hình, buộc lực lượng tiến công phải tổ chức lại.",
+    "Trên các sườn đồi, những khẩu pháo tiếp tục bắn chi viện.",
+    "Đạn được chuyển lên từng đợt.",
+    "Thương binh được đưa về phía sau.",
+    "Ngày và đêm trôi qua giữa những trận giành giật quyết liệt.",
+    "Đông Khê không chỉ là một cứ điểm quân sự.",
+    "Nó đã trở thành chìa khóa của toàn chiến dịch.",
+    "Và quân ta quyết tâm giành cho được chiếc chìa khóa ấy, dù trước mắt là những công sự kiên cố cùng hỏa lực dày đặc."
+   ],
+   "t1": 421.39,
+   "shots": [
+    {
+     "id": "C05-01",
+     "t0": 333.13,
+     "size": "Đại toàn",
+     "desc": "Pháo binh khai hỏa rạng sáng 16/9",
+     "kt": "",
+     "t1": 336.63
+    },
+    {
+     "id": "C05-01.2",
+     "t0": 336.63,
+     "t1": 340.78,
+     "size": "Trung",
+     "desc": "Pháo binh khai hỏa rạng sáng 16/9",
+     "kt": "",
+     "goc": "C05-01"
+    },
+    {
+     "id": "C05-02",
+     "t0": 340.78,
+     "size": "Cận",
+     "desc": "Nòng sơn pháo, khóa nòng, kíp nạp đạn",
+     "kt": "",
+     "t1": 345.28
+    },
+    {
+     "id": "C05-02.2",
+     "t0": 345.28,
+     "t1": 347.7,
+     "size": "Trung",
+     "desc": "Nòng sơn pháo, khóa nòng, kíp nạp đạn",
+     "kt": "",
+     "goc": "C05-02"
+    },
+    {
+     "id": "C05-07",
+     "t0": 347.7,
+     "size": "Toàn",
+     "desc": "Đạn pháo nổ trên các vị trí phòng thủ trong sương sớm",
+     "kt": "Đồn Đông Khê",
+     "t1": 350.39
+    },
+    {
+     "id": "C05-08",
+     "t0": 350.39,
+     "size": "Trung",
+     "desc": "Khói lửa bốc lên từ lô cốt",
+     "kt": "Lô cốt",
+     "t1": 354.89
+    },
+    {
+     "id": "C05-03",
+     "t0": 354.89,
+     "size": "Trung",
+     "desc": "Tổ bộc phá tiếp cận hàng rào vật cản",
+     "kt": "",
+     "t1": 359.39
+    },
+    {
+     "id": "C05-03.2",
+     "t0": 359.39,
+     "t1": 362.9,
+     "size": "Trung",
+     "desc": "Tổ bộc phá tiếp cận hàng rào vật cản",
+     "kt": "",
+     "goc": "C05-03"
+    },
+    {
+     "id": "C05-04",
+     "t0": 362.9,
+     "size": "Cận",
+     "desc": "Lô cốt, cửa châu mai và súng máy Pháp",
+     "kt": "",
+     "t1": 367.4
+    },
+    {
+     "id": "C05-04.2",
+     "t0": 367.4,
+     "t1": 371.39,
+     "size": "Trung",
+     "desc": "Lô cốt, cửa châu mai và súng máy Pháp",
+     "kt": "",
+     "goc": "C05-04"
+    },
+    {
+     "id": "C05-09",
+     "t0": 371.39,
+     "size": "Trung",
+     "desc": "Tổ xung kích áp sát, phá vật cản",
+     "kt": "Bộ đội",
+     "t1": 375.89
+    },
+    {
+     "id": "C05-09.2",
+     "t0": 375.89,
+     "t1": 379.43,
+     "size": "Trung",
+     "desc": "Tổ xung kích áp sát, phá vật cản",
+     "kt": "Bộ đội",
+     "goc": "C05-09"
+    },
+    {
+     "id": "C05-05",
+     "t0": 379.43,
+     "size": "Toàn",
+     "desc": "Bộ binh đánh các cụm công sự",
+     "kt": "",
+     "t1": 382.93
+    },
+    {
+     "id": "C05-05.2",
+     "t0": 382.93,
+     "t1": 384.01,
+     "size": "Trung",
+     "desc": "Bộ binh đánh các cụm công sự",
+     "kt": "",
+     "goc": "C05-05"
+    },
+    {
+     "id": "C05-10",
+     "t0": 384.01,
+     "size": "Trung",
+     "desc": "Từ trong đồn: lính Pháp bắn chặn qua lỗ châu mai",
+     "kt": "Lính Pháp",
+     "t1": 388.51
+    },
+    {
+     "id": "C05-10.2",
+     "t0": 388.51,
+     "t1": 391.24,
+     "size": "Trung",
+     "desc": "Từ trong đồn: lính Pháp bắn chặn qua lỗ châu mai",
+     "kt": "Lính Pháp",
+     "goc": "C05-10"
+    },
+    {
+     "id": "C05-11",
+     "t0": 391.24,
+     "size": "Toàn",
+     "desc": "Pháo trên sườn đồi tiếp tục bắn chi viện",
+     "kt": "Sơn pháo 75 mm",
+     "t1": 394.73
+    },
+    {
+     "id": "C05-06",
+     "t0": 394.73,
+     "size": "Cận",
+     "desc": "Chiến sĩ chuyền đạn và đưa thương binh",
+     "kt": "",
+     "t1": 399.23
+    },
+    {
+     "id": "C05-06.2",
+     "t0": 399.23,
+     "t1": 401.61,
+     "size": "Trung",
+     "desc": "Chiến sĩ chuyền đạn và đưa thương binh",
+     "kt": "",
+     "goc": "C05-06"
+    },
+    {
+     "id": "C05-12",
+     "t0": 401.61,
+     "size": "Toàn",
+     "desc": "Đêm: đạn vạch, ánh lửa trên các đồi quanh Đông Khê",
+     "kt": "Đồn Đông Khê",
+     "t1": 405.11
+    },
+    {
+     "id": "C05-12.2",
+     "t0": 405.11,
+     "t1": 406.76,
+     "size": "Trung",
+     "desc": "Đêm: đạn vạch, ánh lửa trên các đồi quanh Đông Khê",
+     "kt": "Đồn Đông Khê",
+     "goc": "C05-12"
+    },
+    {
+     "id": "C05-13",
+     "t0": 406.76,
+     "size": "Đại toàn",
+     "desc": "Đông Khê — chìa khoá của chiến dịch",
+     "kt": "Địa hình",
+     "t1": 410.26
+    },
+    {
+     "id": "C05-13.2",
+     "t0": 410.26,
+     "t1": 413.97,
+     "size": "Trung",
+     "desc": "Đông Khê — chìa khoá của chiến dịch",
+     "kt": "Địa hình",
+     "goc": "C05-13"
+    },
+    {
+     "id": "C05-13.3",
+     "t0": 413.97,
+     "t1": 417.68,
+     "size": "Cận",
+     "desc": "Đông Khê — chìa khoá của chiến dịch",
+     "kt": "Địa hình",
+     "goc": "C05-13"
+    },
+    {
+     "id": "C05-13.4",
+     "t0": 417.68,
+     "t1": 421.39,
+     "size": "Trung",
+     "desc": "Đông Khê — chìa khoá của chiến dịch",
+     "kt": "Địa hình",
+     "goc": "C05-13"
+    }
+   ],
+   "subs": [
+    [
+     334.28,
+     339.18,
+     "Rạng sáng ngày 16 tháng Chín năm 1950."
+    ],
+    [
+     341.03,
+     346.1,
+     "Trên các trận địa đã được chuẩn bị, pháo binh quân ta đồng loạt khai hỏa vào Đông Khê."
+    ],
+    [
+     347.95,
+     350.32,
+     "Những phát đạn đầu tiên xé toạc màn sương."
+    ],
+    [
+     350.64,
+     354.1,
+     "Khói lửa bốc lên từ các vị trí phòng thủ của quân Pháp."
+    ],
+    [
+     355.14,
+     360.66,
+     "Bộ binh tiến lên qua những lối mở giữa hàng rào và vật cản."
+    ],
+    [
+     360.66,
+     362.02,
+     "Cuộc tiến công không dễ dàng."
+    ],
+    [
+     363.15,
+     365.04,
+     "Hệ thống lô cốt, giao thông hào,"
+    ],
+    [
+     365.04,
+     370.11,
+     "hỏa điểm súng máy và những vị trí khống chế buộc quân ta phải đánh giành từng khu vực."
+    ],
+    [
+     371.64,
+     376.0,
+     "Các đơn vị xung kích sử dụng bộc phá phá vật cản, áp sát công sự;"
+    ],
+    [
+     376.0,
+     379.36,
+     "hỏa lực chi viện tìm cách chế áp những ổ đề kháng."
+    ],
+    [
+     379.68,
+     383.29,
+     "Có nơi quân ta tiến được vào bên trong."
+    ],
+    [
+     384.26,
+     389.44,
+     "Có nơi hỏa lực đối phương chặn đứng đội hình, buộc lực lượng tiến công phải tổ chức lại."
+    ],
+    [
+     391.49,
+     394.74,
+     "Trên các sườn đồi, những khẩu pháo tiếp tục bắn chi viện."
+    ],
+    [
+     394.98,
+     397.11,
+     "Đạn được chuyển lên từng đợt."
+    ],
+    [
+     398.2,
+     399.81,
+     "Thương binh được đưa về phía sau."
+    ],
+    [
+     401.86,
+     405.08,
+     "Ngày và đêm trôi qua giữa những trận giành giật quyết liệt."
+    ],
+    [
+     407.01,
+     409.38,
+     "Đông Khê không chỉ là một cứ điểm quân sự."
+    ],
+    [
+     409.58,
+     412.63,
+     "Nó đã trở thành chìa khóa của toàn chiến dịch."
+    ],
+    [
+     414.44,
+     418.35,
+     "Và quân ta quyết tâm giành cho được chiếc chìa khóa ấy,"
+    ],
+    [
+     418.35,
+     422.54,
+     "dù trước mắt là những công sự kiên cố cùng hỏa lực dày đặc."
+    ]
+   ]
+  },
+  {
+   "id": "C06",
+   "hoi": "Hồi 6",
+   "ten": "Đông Khê thất thủ",
+   "title": "Hồi 6 · Đông Khê thất thủ",
+   "place": "Đông Khê; Đường số 4",
+   "date": "18/9/1950",
+   "t0": 421.39,
+   "nguon": [
+    "S04",
+    "S05"
+   ],
+   "vo": [
+    "Ngày 18 tháng Chín năm 1950.",
+    "Sau hai ngày đêm chiến đấu, quân ta làm chủ Đông Khê.",
+    "Những tiếng súng cuối cùng lắng xuống tại các vị trí phòng thủ.",
+    "Bộ đội tiến vào những công sự vừa được đánh chiếm, kiểm tra trận địa và thu vũ khí của đối phương.",
+    "Từ trên cao nhìn xuống, tuyến Đường số 4 giờ đã bị cắt tại một mắt xích quan trọng.",
+    "Phía bắc, Cao Bằng trở nên cô lập.",
+    "Phía nam, lực lượng quân Pháp tại Thất Khê đứng trước nhiệm vụ khẩn cấp: tìm đường khôi phục liên lạc và đón quân từ Cao Bằng.",
+    "Nhưng chính đây mới là thời điểm thế trận của quân ta bắt đầu phát huy sức mạnh.",
+    "Thay vì dừng lại trong những công sự vừa chiếm được, các đơn vị cơ động nhanh chóng chuẩn bị đánh quân ứng cứu.",
+    "Trên bản đồ chiến dịch, những mũi tên bắt đầu di chuyển.",
+    "Một cánh quân Pháp từ phía nam tiến lên.",
+    "Một cánh quân khác từ Cao Bằng chuẩn bị rút xuống.",
+    "Vùng núi giữa Đông Khê và Thất Khê sắp biến thành chiến trường của cuộc vận động tiến công quy mô lớn.",
+    "Sau chiến thắng Đông Khê, quân ta đã đặt đối phương trước những lựa chọn ngày càng bất lợi."
+   ],
+   "t1": 505.6,
+   "shots": [
+    {
+     "id": "C06-01",
+     "t0": 421.39,
+     "size": "Toàn",
+     "desc": "Cứ điểm Đông Khê sau chiến đấu",
+     "kt": "",
+     "t1": 424.89
+    },
+    {
+     "id": "C06-01.2",
+     "t0": 424.89,
+     "t1": 427.27,
+     "size": "Trung",
+     "desc": "Cứ điểm Đông Khê sau chiến đấu",
+     "kt": "",
+     "goc": "C06-01"
+    },
+    {
+     "id": "C06-07",
+     "t0": 427.27,
+     "size": "Trung",
+     "desc": "Cờ đỏ sao vàng trên cứ điểm Đông Khê",
+     "kt": "Cờ, bộ đội",
+     "t1": 431.77
+    },
+    {
+     "id": "C06-07.2",
+     "t0": 431.77,
+     "t1": 435.03,
+     "size": "Trung",
+     "desc": "Cờ đỏ sao vàng trên cứ điểm Đông Khê",
+     "kt": "Cờ, bộ đội",
+     "goc": "C06-07"
+    },
+    {
+     "id": "C06-07.3",
+     "t0": 435.03,
+     "t1": 438.29,
+     "size": "Cận",
+     "desc": "Cờ đỏ sao vàng trên cứ điểm Đông Khê",
+     "kt": "Cờ, bộ đội",
+     "goc": "C06-07"
+    },
+    {
+     "id": "C06-02",
+     "t0": 438.29,
+     "size": "Cận",
+     "desc": "Công sự, súng máy và vũ khí thu giữ",
+     "kt": "",
+     "t1": 442.79
+    },
+    {
+     "id": "C06-02.2",
+     "t0": 442.79,
+     "t1": 446.02,
+     "size": "Trung",
+     "desc": "Công sự, súng máy và vũ khí thu giữ",
+     "kt": "",
+     "goc": "C06-02"
+    },
+    {
+     "id": "C06-03",
+     "t0": 446.02,
+     "size": "Đại toàn",
+     "desc": "Đường số 4 bị cắt tại Đông Khê",
+     "kt": "",
+     "t1": 449.52
+    },
+    {
+     "id": "C06-03.2",
+     "t0": 449.52,
+     "t1": 452.94,
+     "size": "Trung",
+     "desc": "Đường số 4 bị cắt tại Đông Khê",
+     "kt": "",
+     "goc": "C06-03"
+    },
+    {
+     "id": "C06-08",
+     "t0": 452.94,
+     "size": "Đại toàn",
+     "desc": "Phía bắc: Cao Bằng bị cô lập",
+     "kt": "Thị xã Cao Bằng",
+     "t1": 455.95
+    },
+    {
+     "id": "C06-09",
+     "t0": 455.95,
+     "size": "Đại toàn",
+     "desc": "Phía nam: Thất Khê",
+     "kt": "Thất Khê",
+     "t1": 459.45
+    },
+    {
+     "id": "C06-09.2",
+     "t0": 459.45,
+     "t1": 462.74,
+     "size": "Trung",
+     "desc": "Phía nam: Thất Khê",
+     "kt": "Thất Khê",
+     "goc": "C06-09"
+    },
+    {
+     "id": "C06-09.3",
+     "t0": 462.74,
+     "t1": 466.02,
+     "size": "Cận",
+     "desc": "Phía nam: Thất Khê",
+     "kt": "Thất Khê",
+     "goc": "C06-09"
+    },
+    {
+     "id": "C06-09.4",
+     "t0": 466.02,
+     "t1": 469.31,
+     "size": "Trung",
+     "desc": "Phía nam: Thất Khê",
+     "kt": "Thất Khê",
+     "goc": "C06-09"
+    },
+    {
+     "id": "C06-04",
+     "t0": 469.31,
+     "size": "Trung",
+     "desc": "Đội hình quân ta cơ động rời cứ điểm",
+     "kt": "",
+     "t1": 473.81
+    },
+    {
+     "id": "C06-04.2",
+     "t0": 473.81,
+     "t1": 476.57,
+     "size": "Trung",
+     "desc": "Đội hình quân ta cơ động rời cứ điểm",
+     "kt": "",
+     "goc": "C06-04"
+    },
+    {
+     "id": "C06-04.3",
+     "t0": 476.57,
+     "t1": 479.33,
+     "size": "Cận",
+     "desc": "Đội hình quân ta cơ động rời cứ điểm",
+     "kt": "",
+     "goc": "C06-04"
+    },
+    {
+     "id": "C06-05",
+     "t0": 479.33,
+     "size": "Cận",
+     "desc": "Bản đồ Pháp, tuyến ứng cứu",
+     "kt": "",
+     "t1": 483.27
+    },
+    {
+     "id": "C06-06",
+     "t0": 483.27,
+     "size": "Đại toàn",
+     "desc": "Hai đoàn quân Pháp ở hai đầu con đường",
+     "kt": "",
+     "t1": 486.77
+    },
+    {
+     "id": "C06-06.2",
+     "t0": 486.77,
+     "t1": 491.32,
+     "size": "Trung",
+     "desc": "Hai đoàn quân Pháp ở hai đầu con đường",
+     "kt": "",
+     "goc": "C06-06"
+    },
+    {
+     "id": "C06-10",
+     "t0": 491.32,
+     "size": "Đại toàn",
+     "desc": "Vùng núi giữa Đông Khê và Thất Khê",
+     "kt": "Địa hình",
+     "t1": 494.82
+    },
+    {
+     "id": "C06-10.2",
+     "t0": 494.82,
+     "t1": 498.41,
+     "size": "Trung",
+     "desc": "Vùng núi giữa Đông Khê và Thất Khê",
+     "kt": "Địa hình",
+     "goc": "C06-10"
+    },
+    {
+     "id": "C06-10.3",
+     "t0": 498.41,
+     "t1": 502.01,
+     "size": "Cận",
+     "desc": "Vùng núi giữa Đông Khê và Thất Khê",
+     "kt": "Địa hình",
+     "goc": "C06-10"
+    },
+    {
+     "id": "C06-10.4",
+     "t0": 502.01,
+     "t1": 505.6,
+     "size": "Trung",
+     "desc": "Vùng núi giữa Đông Khê và Thất Khê",
+     "kt": "Địa hình",
+     "goc": "C06-10"
+    }
+   ],
+   "subs": [
+    [
+     422.54,
+     427.36,
+     "Ngày 18 tháng Chín năm 1950."
+    ],
+    [
+     427.52,
+     432.55,
+     "Sau hai ngày đêm chiến đấu, quân ta làm chủ Đông Khê."
+    ],
+    [
+     434.36,
+     437.5,
+     "Những tiếng súng cuối cùng lắng xuống tại các vị trí phòng thủ."
+    ],
+    [
+     438.54,
+     441.59,
+     "Bộ đội tiến vào những công sự vừa được đánh chiếm,"
+    ],
+    [
+     441.59,
+     444.46,
+     "kiểm tra trận địa và thu vũ khí của đối phương."
+    ],
+    [
+     446.27,
+     451.22,
+     "Từ trên cao nhìn xuống, tuyến Đường số 4 giờ đã bị cắt tại một mắt xích quan trọng."
+    ],
+    [
+     453.19,
+     455.28,
+     "Phía bắc, Cao Bằng trở nên cô lập."
+    ],
+    [
+     456.2,
+     460.12,
+     "Phía nam, lực lượng quân Pháp tại Thất Khê đứng trước nhiệm vụ khẩn cấp:"
+    ],
+    [
+     460.12,
+     463.0,
+     "tìm đường khôi phục liên lạc và đón quân từ Cao Bằng."
+    ],
+    [
+     464.97,
+     469.36,
+     "Nhưng chính đây mới là thời điểm thế trận của quân ta bắt đầu phát huy sức mạnh."
+    ],
+    [
+     469.56,
+     474.3,
+     "Thay vì dừng lại trong những công sự vừa chiếm được,"
+    ],
+    [
+     474.3,
+     479.58,
+     "các đơn vị cơ động nhanh chóng chuẩn bị đánh quân ứng cứu."
+    ],
+    [
+     479.58,
+     482.76,
+     "Trên bản đồ chiến dịch, những mũi tên bắt đầu di chuyển."
+    ],
+    [
+     483.52,
+     485.85,
+     "Một cánh quân Pháp từ phía nam tiến lên."
+    ],
+    [
+     486.94,
+     489.63,
+     "Một cánh quân khác từ Cao Bằng chuẩn bị rút xuống."
+    ],
+    [
+     491.57,
+     497.36,
+     "Vùng núi giữa Đông Khê và Thất Khê sắp biến thành chiến trường của cuộc vận động tiến công quy mô lớn."
+    ],
+    [
+     497.52,
+     499.39,
+     "Sau chiến thắng Đông Khê,"
+    ],
+    [
+     499.39,
+     504.27,
+     "quân ta đã đặt đối phương trước những lựa chọn ngày càng bất lợi."
+    ]
+   ]
+  },
+  {
+   "id": "C07",
+   "hoi": "Hồi 7",
+   "ten": "Hai binh đoàn tìm đường gặp nhau",
+   "title": "Hồi 7 · Hai binh đoàn tìm đường gặp nhau",
+   "place": "Đường số 4: Thất Khê – Đông Khê, Cao Bằng – Nậm Nàng; đường mòn Quang Liệt (ƯỚC LƯỢNG)",
+   "date": "30/9 – 5/10/1950",
+   "t0": 505.6,
+   "nguon": [
+    "S06",
+    "S07"
+   ],
+   "vo": [
+    "Trước nguy cơ phòng tuyến biên giới bị chia cắt, bộ chỉ huy quân Pháp quyết định tổ chức cuộc hành quân giải tỏa và rút quân.",
+    "Từ Thất Khê, binh đoàn do trung tá Le Page chỉ huy tiến lên phía Đông Khê, tìm cách mở đường đón lực lượng ở Cao Bằng.",
+    "Trong khi đó, binh đoàn của trung tá Charton được lệnh rời Cao Bằng, men theo những tuyến đường và đường mòn để xuống phía nam.",
+    "Trên giấy, hai lực lượng sẽ tìm cách liên kết, rồi rút về khu vực an toàn.",
+    "Nhưng giữa núi rừng, mỗi con dốc, khe suối và điểm cao đều có thể trở thành chướng ngại.",
+    "Quân ta nắm tình hình, tổ chức lực lượng chia cắt, chặn đường, đồng thời chuẩn bị tập trung đánh từng binh đoàn.",
+    "Những đơn vị bộ binh cơ động xuyên rừng, vượt dốc, đưa súng máy và đạn dược lên các vị trí khống chế.",
+    "Trên bản đồ, khoảng cách giữa hai cánh quân Pháp dường như không xa.",
+    "Nhưng trên thực địa, giữa họ là những ngọn núi hiểm trở và các đội hình quân ta đã chờ sẵn.",
+    "Cuộc giải tỏa Đông Khê dần biến thành một cuộc hành quân sinh tử.",
+    "Hai binh đoàn tìm nhau giữa núi rừng.",
+    "Còn quân ta tìm cách khiến họ không bao giờ có thể hợp lực."
+   ],
+   "t1": 590.29,
+   "shots": [
+    {
+     "id": "C07-01",
+     "t0": 505.6,
+     "size": "Đại toàn",
+     "desc": "Tuyến Cao Bằng–Thất Khê, vị trí hai binh đoàn",
+     "kt": "",
+     "t1": 509.1
+    },
+    {
+     "id": "C07-01.2",
+     "t0": 509.1,
+     "t1": 512.52,
+     "size": "Trung",
+     "desc": "Tuyến Cao Bằng–Thất Khê, vị trí hai binh đoàn",
+     "kt": "",
+     "goc": "C07-01"
+    },
+    {
+     "id": "C07-01.3",
+     "t0": 512.52,
+     "t1": 515.94,
+     "size": "Cận",
+     "desc": "Tuyến Cao Bằng–Thất Khê, vị trí hai binh đoàn",
+     "kt": "",
+     "goc": "C07-01"
+    },
+    {
+     "id": "C07-02",
+     "t0": 515.94,
+     "size": "Trung",
+     "desc": "Le Page chỉ huy đơn vị hành quân",
+     "kt": "",
+     "t1": 520.44
+    },
+    {
+     "id": "C07-02.2",
+     "t0": 520.44,
+     "t1": 525.49,
+     "size": "Trung",
+     "desc": "Le Page chỉ huy đơn vị hành quân",
+     "kt": "",
+     "goc": "C07-02"
+    },
+    {
+     "id": "C07-04",
+     "t0": 525.49,
+     "size": "Toàn",
+     "desc": "Charton dẫn cánh quân từ Cao Bằng",
+     "kt": "",
+     "t1": 528.99
+    },
+    {
+     "id": "C07-04.2",
+     "t0": 528.99,
+     "t1": 532.05,
+     "size": "Trung",
+     "desc": "Charton dẫn cánh quân từ Cao Bằng",
+     "kt": "",
+     "goc": "C07-04"
+    },
+    {
+     "id": "C07-04.3",
+     "t0": 532.05,
+     "t1": 535.1,
+     "size": "Cận",
+     "desc": "Charton dẫn cánh quân từ Cao Bằng",
+     "kt": "",
+     "goc": "C07-04"
+    },
+    {
+     "id": "C07-03",
+     "t0": 535.1,
+     "size": "Cận",
+     "desc": "Giày đinh, ba lô, súng trường Pháp",
+     "kt": "",
+     "t1": 539.6
+    },
+    {
+     "id": "C07-03.2",
+     "t0": 539.6,
+     "t1": 540.68,
+     "size": "Trung",
+     "desc": "Giày đinh, ba lô, súng trường Pháp",
+     "kt": "",
+     "goc": "C07-03"
+    },
+    {
+     "id": "C07-07",
+     "t0": 540.68,
+     "size": "Đại toàn",
+     "desc": "Núi rừng, khe suối, điểm cao giữa hai cánh quân",
+     "kt": "Địa hình",
+     "t1": 544.18
+    },
+    {
+     "id": "C07-07.2",
+     "t0": 544.18,
+     "t1": 546.43,
+     "size": "Trung",
+     "desc": "Núi rừng, khe suối, điểm cao giữa hai cánh quân",
+     "kt": "Địa hình",
+     "goc": "C07-07"
+    },
+    {
+     "id": "C07-08",
+     "t0": 546.43,
+     "size": "Trung",
+     "desc": "Quân ta cơ động chặn đường",
+     "kt": "Bộ đội",
+     "t1": 550.93
+    },
+    {
+     "id": "C07-08.2",
+     "t0": 550.93,
+     "t1": 554.01,
+     "size": "Trung",
+     "desc": "Quân ta cơ động chặn đường",
+     "kt": "Bộ đội",
+     "goc": "C07-08"
+    },
+    {
+     "id": "C07-08.3",
+     "t0": 554.01,
+     "t1": 557.09,
+     "size": "Cận",
+     "desc": "Quân ta cơ động chặn đường",
+     "kt": "Bộ đội",
+     "goc": "C07-08"
+    },
+    {
+     "id": "C07-09",
+     "t0": 557.09,
+     "size": "Trung",
+     "desc": "Bộ đội đưa súng máy, đạn dược lên vị trí khống chế",
+     "kt": "Bộ đội",
+     "t1": 561.59
+    },
+    {
+     "id": "C07-09.2",
+     "t0": 561.59,
+     "t1": 565.3,
+     "size": "Trung",
+     "desc": "Bộ đội đưa súng máy, đạn dược lên vị trí khống chế",
+     "kt": "Bộ đội",
+     "goc": "C07-09"
+    },
+    {
+     "id": "C07-05",
+     "t0": 565.3,
+     "size": "Cận",
+     "desc": "Điện đài dã chiến, bản đồ và la bàn",
+     "kt": "",
+     "t1": 570.2
+    },
+    {
+     "id": "C07-06",
+     "t0": 570.2,
+     "size": "Đại toàn",
+     "desc": "Camera cho thấy địa hình hiểm trở chia cắt hai cánh",
+     "kt": "",
+     "t1": 573.7
+    },
+    {
+     "id": "C07-06.2",
+     "t0": 573.7,
+     "t1": 575.75,
+     "size": "Trung",
+     "desc": "Camera cho thấy địa hình hiểm trở chia cắt hai cánh",
+     "kt": "",
+     "goc": "C07-06"
+    },
+    {
+     "id": "C07-10",
+     "t0": 575.75,
+     "size": "Trung",
+     "desc": "Đội hình Pháp rời đường lớn, vào đường mòn",
+     "kt": "Lính Pháp",
+     "t1": 580.25
+    },
+    {
+     "id": "C07-10.2",
+     "t0": 580.25,
+     "t1": 583.03,
+     "size": "Trung",
+     "desc": "Đội hình Pháp rời đường lớn, vào đường mòn",
+     "kt": "Lính Pháp",
+     "goc": "C07-10"
+    },
+    {
+     "id": "C07-11",
+     "t0": 583.03,
+     "size": "Đại toàn",
+     "desc": "Hai binh đoàn tìm nhau giữa núi rừng",
+     "kt": "Mũi tên",
+     "t1": 586.53
+    },
+    {
+     "id": "C07-11.2",
+     "t0": 586.53,
+     "t1": 590.29,
+     "size": "Trung",
+     "desc": "Hai binh đoàn tìm nhau giữa núi rừng",
+     "kt": "Mũi tên",
+     "goc": "C07-11"
+    }
+   ],
+   "subs": [
+    [
+     506.75,
+     509.66,
+     "Trước nguy cơ phòng tuyến biên giới bị chia cắt,"
+    ],
+    [
+     509.66,
+     514.26,
+     "bộ chỉ huy quân Pháp quyết định tổ chức cuộc hành quân giải tỏa và rút quân."
+    ],
+    [
+     516.19,
+     521.07,
+     "Từ Thất Khê, binh đoàn do trung tá Le Page chỉ huy tiến lên phía Đông Khê,"
+    ],
+    [
+     521.07,
+     523.9,
+     "tìm cách mở đường đón lực lượng ở Cao Bằng."
+    ],
+    [
+     525.74,
+     529.86,
+     "Trong khi đó, binh đoàn của trung tá Charton được lệnh rời Cao Bằng,"
+    ],
+    [
+     529.86,
+     533.38,
+     "men theo những tuyến đường và đường mòn để xuống phía nam."
+    ],
+    [
+     535.35,
+     539.89,
+     "Trên giấy, hai lực lượng sẽ tìm cách liên kết, rồi rút về khu vực an toàn."
+    ],
+    [
+     540.93,
+     546.44,
+     "Nhưng giữa núi rừng, mỗi con dốc, khe suối và điểm cao đều có thể trở thành chướng ngại."
+    ],
+    [
+     546.68,
+     551.53,
+     "Quân ta nắm tình hình, tổ chức lực lượng chia cắt, chặn đường,"
+    ],
+    [
+     551.53,
+     555.37,
+     "đồng thời chuẩn bị tập trung đánh từng binh đoàn."
+    ],
+    [
+     557.34,
+     560.56,
+     "Những đơn vị bộ binh cơ động xuyên rừng, vượt dốc,"
+    ],
+    [
+     560.56,
+     563.78,
+     "đưa súng máy và đạn dược lên các vị trí khống chế."
+    ],
+    [
+     565.55,
+     569.49,
+     "Trên bản đồ, khoảng cách giữa hai cánh quân Pháp dường như không xa."
+    ],
+    [
+     570.45,
+     571.68,
+     "Nhưng trên thực địa,"
+    ],
+    [
+     571.68,
+     576.0,
+     "giữa họ là những ngọn núi hiểm trở và các đội hình quân ta đã chờ sẵn."
+    ],
+    [
+     576.0,
+     581.27,
+     "Cuộc giải tỏa Đông Khê dần biến thành một cuộc hành quân sinh tử."
+    ],
+    [
+     583.28,
+     585.53,
+     "Hai binh đoàn tìm nhau giữa núi rừng."
+    ],
+    [
+     586.66,
+     590.08,
+     "Còn quân ta tìm cách khiến họ không bao giờ có thể hợp lực."
+    ]
+   ]
+  },
+  {
+   "id": "C08",
+   "hoi": "Hồi 8",
+   "ten": "Cốc Xá – Trận quyết định thứ nhất",
+   "title": "Hồi 8 · Cốc Xá – Trận quyết định thứ nhất",
+   "place": "Thung lũng Cốc Xá (ƯỚC LƯỢNG)",
+   "date": "3 – 7/10/1950",
+   "t0": 590.29,
+   "nguon": [
+    "S06",
+    "S08"
+   ],
+   "vo": [
+    "Đầu tháng Mười năm 1950.",
+    "Tại khu vực Cốc Xá, binh đoàn Le Page lâm vào thế bất lợi.",
+    "Những cánh quân bị địa hình chia cắt, đường cơ động bị khống chế, khả năng liên lạc và tổ chức tiếp viện ngày càng khó khăn.",
+    "Bộ đội ta áp sát từ nhiều hướng.",
+    "Các đơn vị vận động trong rừng, chiếm những điểm cao, chia nhỏ đội hình địch và lần lượt đánh vào từng bộ phận.",
+    "Tiếng súng máy vang lên giữa những khe núi.",
+    "Những đợt xung phong ngắn và dồn dập diễn ra ở cự ly gần.",
+    "Hỏa lực đối phương vẫn chống trả quyết liệt, nhưng quân Pháp không thể dễ dàng triển khai ưu thế cơ động trên địa hình hiểm trở.",
+    "Binh đoàn Le Page cố tìm lối thoát.",
+    "Các đơn vị quân ta tiếp tục đón lõng và siết chặt vòng vây.",
+    "Từ ngày 3 đến ngày 7 tháng Mười, những trận đánh liên tiếp đã làm tan rã lực lượng này.",
+    "Sau mỗi vị trí được làm chủ, các đơn vị lại cơ động về hướng mới.",
+    "Bộ đội phải vừa chiến đấu, vừa chuyển đạn, đưa thương binh ra khỏi khu vực hỏa lực.",
+    "Cốc Xá trở thành một trong những trận then chốt quyết định của chiến dịch.",
+    "Nhưng ở phía bắc, binh đoàn Charton vẫn đang tìm đường về.",
+    "Và một trận đánh khác đã chờ sẵn tại khu vực điểm cao 477."
+   ],
+   "t1": 684.25,
+   "shots": [
+    {
+     "id": "C08-01",
+     "t0": 590.29,
+     "size": "Đại toàn",
+     "desc": "Địa hình Cốc Xá, đường mòn và điểm cao",
+     "kt": "",
+     "t1": 593.79
+    },
+    {
+     "id": "C08-01.2",
+     "t0": 593.79,
+     "t1": 597.3,
+     "size": "Trung",
+     "desc": "Địa hình Cốc Xá, đường mòn và điểm cao",
+     "kt": "",
+     "goc": "C08-01"
+    },
+    {
+     "id": "C08-07",
+     "t0": 597.3,
+     "size": "Trung",
+     "desc": "Lính Pháp dồn trong thung lũng Cốc Xá",
+     "kt": "Lính Pháp",
+     "t1": 601.8
+    },
+    {
+     "id": "C08-07.2",
+     "t0": 601.8,
+     "t1": 606.11,
+     "size": "Trung",
+     "desc": "Lính Pháp dồn trong thung lũng Cốc Xá",
+     "kt": "Lính Pháp",
+     "goc": "C08-07"
+    },
+    {
+     "id": "C08-07.3",
+     "t0": 606.11,
+     "t1": 610.42,
+     "size": "Cận",
+     "desc": "Lính Pháp dồn trong thung lũng Cốc Xá",
+     "kt": "Lính Pháp",
+     "goc": "C08-07"
+    },
+    {
+     "id": "C08-02",
+     "t0": 610.42,
+     "size": "Cận",
+     "desc": "Súng máy quân ta ở điểm cao, nạp đạn",
+     "kt": "",
+     "t1": 613.31
+    },
+    {
+     "id": "C08-03",
+     "t0": 613.31,
+     "size": "Trung",
+     "desc": "Bộ đội vận động qua rừng, chiếm vị trí",
+     "kt": "",
+     "t1": 617.81
+    },
+    {
+     "id": "C08-03.2",
+     "t0": 617.81,
+     "t1": 620.35,
+     "size": "Trung",
+     "desc": "Bộ đội vận động qua rừng, chiếm vị trí",
+     "kt": "",
+     "goc": "C08-03"
+    },
+    {
+     "id": "C08-04",
+     "t0": 620.35,
+     "size": "Toàn",
+     "desc": "Giao chiến giữa các khe núi",
+     "kt": "",
+     "t1": 623.85
+    },
+    {
+     "id": "C08-04.2",
+     "t0": 623.85,
+     "t1": 625.29,
+     "size": "Trung",
+     "desc": "Giao chiến giữa các khe núi",
+     "kt": "",
+     "goc": "C08-04"
+    },
+    {
+     "id": "C08-08",
+     "t0": 625.29,
+     "size": "Trung",
+     "desc": "Xung phong cự ly gần",
+     "kt": "Bộ đội",
+     "t1": 630.72
+    },
+    {
+     "id": "C08-09",
+     "t0": 630.72,
+     "size": "Trung",
+     "desc": "Lính Pháp chống trả từ sau đá",
+     "kt": "Lính Pháp",
+     "t1": 635.22
+    },
+    {
+     "id": "C08-09.2",
+     "t0": 635.22,
+     "t1": 638.15,
+     "size": "Trung",
+     "desc": "Lính Pháp chống trả từ sau đá",
+     "kt": "Lính Pháp",
+     "goc": "C08-09"
+    },
+    {
+     "id": "C08-10",
+     "t0": 638.15,
+     "size": "Trung",
+     "desc": "Lính Pháp tìm đường thoát lên khe núi",
+     "kt": "Lính Pháp",
+     "t1": 643.01
+    },
+    {
+     "id": "C08-06",
+     "t0": 643.01,
+     "size": "Đại toàn",
+     "desc": "Vòng vây quanh binh đoàn Le Page",
+     "kt": "",
+     "t1": 646.51
+    },
+    {
+     "id": "C08-06.2",
+     "t0": 646.51,
+     "t1": 650.1,
+     "size": "Trung",
+     "desc": "Vòng vây quanh binh đoàn Le Page",
+     "kt": "",
+     "goc": "C08-06"
+    },
+    {
+     "id": "C08-06.3",
+     "t0": 650.1,
+     "t1": 653.69,
+     "size": "Cận",
+     "desc": "Vòng vây quanh binh đoàn Le Page",
+     "kt": "",
+     "goc": "C08-06"
+    },
+    {
+     "id": "C08-05",
+     "t0": 653.69,
+     "size": "Cận",
+     "desc": "Súng bộ binh, lựu đạn, hòm đạn",
+     "kt": "",
+     "t1": 658.19
+    },
+    {
+     "id": "C08-05.2",
+     "t0": 658.19,
+     "t1": 660.24,
+     "size": "Trung",
+     "desc": "Súng bộ binh, lựu đạn, hòm đạn",
+     "kt": "",
+     "goc": "C08-05"
+    },
+    {
+     "id": "C08-11",
+     "t0": 660.24,
+     "size": "Trung",
+     "desc": "Chuyển đạn, đưa thương binh ra khỏi khu vực hỏa lực",
+     "kt": "Bộ đội",
+     "t1": 664.74
+    },
+    {
+     "id": "C08-11.2",
+     "t0": 664.74,
+     "t1": 668.78,
+     "size": "Trung",
+     "desc": "Chuyển đạn, đưa thương binh ra khỏi khu vực hỏa lực",
+     "kt": "Bộ đội",
+     "goc": "C08-11"
+    },
+    {
+     "id": "C08-11.3",
+     "t0": 668.78,
+     "t1": 672.82,
+     "size": "Cận",
+     "desc": "Chuyển đạn, đưa thương binh ra khỏi khu vực hỏa lực",
+     "kt": "Bộ đội",
+     "goc": "C08-11"
+    },
+    {
+     "id": "C08-12",
+     "t0": 672.82,
+     "size": "Đại toàn",
+     "desc": "Hướng bắc: điểm cao 477",
+     "kt": "Địa hình",
+     "t1": 676.32
+    },
+    {
+     "id": "C08-12.2",
+     "t0": 676.32,
+     "t1": 680.29,
+     "size": "Trung",
+     "desc": "Hướng bắc: điểm cao 477",
+     "kt": "Địa hình",
+     "goc": "C08-12"
+    },
+    {
+     "id": "C08-12.3",
+     "t0": 680.29,
+     "t1": 684.25,
+     "size": "Cận",
+     "desc": "Hướng bắc: điểm cao 477",
+     "kt": "Địa hình",
+     "goc": "C08-12"
+    }
+   ],
+   "subs": [
+    [
+     591.44,
+     595.62,
+     "Đầu tháng Mười năm 1950."
+    ],
+    [
+     597.55,
+     601.25,
+     "Tại khu vực Cốc Xá, binh đoàn Le Page lâm vào thế bất lợi."
+    ],
+    [
+     602.14,
+     605.69,
+     "Những cánh quân bị địa hình chia cắt, đường cơ động bị khống chế,"
+    ],
+    [
+     605.69,
+     608.86,
+     "khả năng liên lạc và tổ chức tiếp viện ngày càng khó khăn."
+    ],
+    [
+     610.67,
+     612.64,
+     "Bộ đội ta áp sát từ nhiều hướng."
+    ],
+    [
+     613.56,
+     616.87,
+     "Các đơn vị vận động trong rừng, chiếm những điểm cao,"
+    ],
+    [
+     616.87,
+     620.44,
+     "chia nhỏ đội hình địch và lần lượt đánh vào từng bộ phận."
+    ],
+    [
+     620.6,
+     624.54,
+     "Tiếng súng máy vang lên giữa những khe núi."
+    ],
+    [
+     625.54,
+     629.04,
+     "Những đợt xung phong ngắn và dồn dập diễn ra ở cự ly gần."
+    ],
+    [
+     630.97,
+     633.45,
+     "Hỏa lực đối phương vẫn chống trả quyết liệt,"
+    ],
+    [
+     633.45,
+     638.12,
+     "nhưng quân Pháp không thể dễ dàng triển khai ưu thế cơ động trên địa hình hiểm trở."
+    ],
+    [
+     638.4,
+     642.3,
+     "Binh đoàn Le Page cố tìm lối thoát."
+    ],
+    [
+     643.26,
+     646.71,
+     "Các đơn vị quân ta tiếp tục đón lõng và siết chặt vòng vây."
+    ],
+    [
+     648.64,
+     653.74,
+     "Từ ngày 3 đến ngày 7 tháng Mười, những trận đánh liên tiếp đã làm tan rã lực lượng này."
+    ],
+    [
+     653.94,
+     659.45,
+     "Sau mỗi vị trí được làm chủ, các đơn vị lại cơ động về hướng mới."
+    ],
+    [
+     660.49,
+     665.51,
+     "Bộ đội phải vừa chiến đấu, vừa chuyển đạn, đưa thương binh ra khỏi khu vực hỏa lực."
+    ],
+    [
+     667.4,
+     671.3,
+     "Cốc Xá trở thành một trong những trận then chốt quyết định của chiến dịch."
+    ],
+    [
+     673.07,
+     676.44,
+     "Nhưng ở phía bắc, binh đoàn Charton vẫn đang tìm đường về."
+    ],
+    [
+     677.61,
+     682.15,
+     "Và một trận đánh khác đã chờ sẵn tại khu vực điểm cao 477."
+    ]
+   ]
+  },
+  {
+   "id": "C09",
+   "hoi": "Hồi 9",
+   "ten": "Điểm cao 477 – Khép chặt vòng vây",
+   "title": "Hồi 9 · Điểm cao 477 – Khép chặt vòng vây",
+   "place": "Khu vực điểm cao 477 (ƯỚC LƯỢNG)",
+   "date": "7 – 8/10/1950",
+   "t0": 684.25,
+   "nguon": [
+    "S06",
+    "S08"
+   ],
+   "vo": [
+    "Trên những sườn núi gồ ghề của khu vực điểm cao 477, cuộc chiến bước vào giờ phút quyết liệt.",
+    "Binh đoàn Charton sau khi rời Cao Bằng cố vượt qua địa hình hiểm trở để liên kết với lực lượng từ phía nam.",
+    "Nhưng các hướng cơ động đã bị quân ta theo dõi và ngăn chặn.",
+    "Những đơn vị bộ đội chủ lực nhanh chóng thay đổi hướng tiến công.",
+    "Các tuyến đường mòn, yên ngựa và điểm cao lần lượt trở thành nơi diễn ra những cuộc giao tranh dữ dội.",
+    "Trong lớp cây rừng, từng tổ súng máy chiếm vị trí.",
+    "Bộ binh tìm đường áp sát.",
+    "Những khẩu súng trường, tiểu liên và lựu đạn được sử dụng trong các cuộc chiến đấu ở cự ly gần.",
+    "Quân Pháp cố mở đường giữa các hướng bị chặn.",
+    "Nhưng những cuộc phản kích liên tiếp không đưa họ thoát khỏi thế bao vây.",
+    "Ngày 7 và ngày 8 tháng Mười, những đòn tiến công của quân ta đánh tan các bộ phận chủ yếu còn lại của hai binh đoàn.",
+    "Các chỉ huy Le Page và Charton bị bắt.",
+    "Trên toàn tuyến Đường số 4, thế phòng thủ của quân Pháp rung chuyển mạnh.",
+    "Một hệ thống cứ điểm từng dựa vào đường giao thông để tồn tại giờ đây bị chính việc mất đường giao thông làm cho suy yếu.",
+    "Từ một cứ điểm Đông Khê, cả phòng tuyến đang đi đến chỗ tan vỡ."
+   ],
+   "t1": 773.46,
+   "shots": [
+    {
+     "id": "C09-01",
+     "t0": 684.25,
+     "size": "Đại toàn",
+     "desc": "Địa hình điểm cao 477 và đường Quang Liệt",
+     "kt": "",
+     "t1": 687.75
+    },
+    {
+     "id": "C09-01.2",
+     "t0": 687.75,
+     "t1": 690.45,
+     "size": "Trung",
+     "desc": "Địa hình điểm cao 477 và đường Quang Liệt",
+     "kt": "",
+     "goc": "C09-01"
+    },
+    {
+     "id": "C09-01.3",
+     "t0": 690.45,
+     "t1": 693.15,
+     "size": "Cận",
+     "desc": "Địa hình điểm cao 477 và đường Quang Liệt",
+     "kt": "",
+     "goc": "C09-01"
+    },
+    {
+     "id": "C09-02",
+     "t0": 693.15,
+     "size": "Trung",
+     "desc": "Đội hình Charton vượt dốc",
+     "kt": "",
+     "t1": 697.65
+    },
+    {
+     "id": "C09-02.2",
+     "t0": 697.65,
+     "t1": 700.54,
+     "size": "Trung",
+     "desc": "Đội hình Charton vượt dốc",
+     "kt": "",
+     "goc": "C09-02"
+    },
+    {
+     "id": "C09-04",
+     "t0": 700.54,
+     "size": "Toàn",
+     "desc": "Bộ đội ta chặn các lối rút, bám điểm cao",
+     "kt": "",
+     "t1": 704.07
+    },
+    {
+     "id": "C09-07",
+     "t0": 704.07,
+     "size": "Trung",
+     "desc": "Bộ đội đổi hướng tiến công",
+     "kt": "Bộ đội",
+     "t1": 708.57
+    },
+    {
+     "id": "C09-07.2",
+     "t0": 708.57,
+     "t1": 710.01,
+     "size": "Trung",
+     "desc": "Bộ đội đổi hướng tiến công",
+     "kt": "Bộ đội",
+     "goc": "C09-07"
+    },
+    {
+     "id": "C09-08",
+     "t0": 710.01,
+     "size": "Toàn",
+     "desc": "Giao tranh trên yên ngựa, điểm cao",
+     "kt": "Bộ đội, lính Pháp",
+     "t1": 713.51
+    },
+    {
+     "id": "C09-08.2",
+     "t0": 713.51,
+     "t1": 717.73,
+     "size": "Trung",
+     "desc": "Giao tranh trên yên ngựa, điểm cao",
+     "kt": "Bộ đội, lính Pháp",
+     "goc": "C09-08"
+    },
+    {
+     "id": "C09-05",
+     "t0": 717.73,
+     "size": "Cận",
+     "desc": "Súng máy, tiểu liên, tay giữ dây đạn",
+     "kt": "",
+     "t1": 721.9
+    },
+    {
+     "id": "C09-09",
+     "t0": 721.9,
+     "size": "Trung",
+     "desc": "Bộ binh áp sát",
+     "kt": "Bộ đội",
+     "t1": 724.23
+    },
+    {
+     "id": "C09-10",
+     "t0": 724.23,
+     "size": "Cận",
+     "desc": "Súng trường, tiểu liên, lựu đạn — cự ly gần",
+     "kt": "Bộ đội",
+     "t1": 728.73
+    },
+    {
+     "id": "C09-10.2",
+     "t0": 728.73,
+     "t1": 731.38,
+     "size": "Trung",
+     "desc": "Súng trường, tiểu liên, lựu đạn — cự ly gần",
+     "kt": "Bộ đội",
+     "goc": "C09-10"
+    },
+    {
+     "id": "C09-03",
+     "t0": 731.38,
+     "size": "Cận",
+     "desc": "Bản đồ và la bàn quân Pháp",
+     "kt": "",
+     "t1": 735.88
+    },
+    {
+     "id": "C09-03.2",
+     "t0": 735.88,
+     "t1": 740.51,
+     "size": "Trung",
+     "desc": "Bản đồ và la bàn quân Pháp",
+     "kt": "",
+     "goc": "C09-03"
+    },
+    {
+     "id": "C09-11",
+     "t0": 740.51,
+     "size": "Toàn",
+     "desc": "Quân Pháp hạ súng, tan rã",
+     "kt": "Lính Pháp",
+     "t1": 744.01
+    },
+    {
+     "id": "C09-11.2",
+     "t0": 744.01,
+     "t1": 747.99,
+     "size": "Trung",
+     "desc": "Quân Pháp hạ súng, tan rã",
+     "kt": "Lính Pháp",
+     "goc": "C09-11"
+    },
+    {
+     "id": "C09-12",
+     "t0": 747.99,
+     "size": "Trung",
+     "desc": "Tù binh được dẫn đi (MINH HOẠ)",
+     "kt": "Bộ đội, tù binh",
+     "t1": 753.45
+    },
+    {
+     "id": "C09-06",
+     "t0": 753.45,
+     "size": "Đại toàn",
+     "desc": "Hai binh đoàn tan rã, lớp bản đồ cập nhật",
+     "kt": "",
+     "t1": 756.95
+    },
+    {
+     "id": "C09-06.2",
+     "t0": 756.95,
+     "t1": 761.08,
+     "size": "Trung",
+     "desc": "Hai binh đoàn tan rã, lớp bản đồ cập nhật",
+     "kt": "",
+     "goc": "C09-06"
+    },
+    {
+     "id": "C09-06.3",
+     "t0": 761.08,
+     "t1": 765.21,
+     "size": "Cận",
+     "desc": "Hai binh đoàn tan rã, lớp bản đồ cập nhật",
+     "kt": "",
+     "goc": "C09-06"
+    },
+    {
+     "id": "C09-06.4",
+     "t0": 765.21,
+     "t1": 769.33,
+     "size": "Trung",
+     "desc": "Hai binh đoàn tan rã, lớp bản đồ cập nhật",
+     "kt": "",
+     "goc": "C09-06"
+    },
+    {
+     "id": "C09-06.5",
+     "t0": 769.33,
+     "t1": 773.46,
+     "size": "Cận",
+     "desc": "Hai binh đoàn tan rã, lớp bản đồ cập nhật",
+     "kt": "",
+     "goc": "C09-06"
+    }
+   ],
+   "subs": [
+    [
+     685.4,
+     688.97,
+     "Trên những sườn núi gồ ghề của khu vực điểm cao 477,"
+    ],
+    [
+     688.97,
+     691.71,
+     "cuộc chiến bước vào giờ phút quyết liệt."
+    ],
+    [
+     693.4,
+     699.78,
+     "Binh đoàn Charton sau khi rời Cao Bằng cố vượt qua địa hình hiểm trở để liên kết với lực lượng từ phía nam."
+    ],
+    [
+     700.79,
+     704.16,
+     "Nhưng các hướng cơ động đã bị quân ta theo dõi và ngăn chặn."
+    ],
+    [
+     704.32,
+     709.26,
+     "Những đơn vị bộ đội chủ lực nhanh chóng thay đổi hướng tiến công."
+    ],
+    [
+     710.26,
+     711.44,
+     "Các tuyến đường mòn,"
+    ],
+    [
+     711.44,
+     716.21,
+     "yên ngựa và điểm cao lần lượt trở thành nơi diễn ra những cuộc giao tranh dữ dội."
+    ],
+    [
+     717.98,
+     721.03,
+     "Trong lớp cây rừng, từng tổ súng máy chiếm vị trí."
+    ],
+    [
+     722.15,
+     723.52,
+     "Bộ binh tìm đường áp sát."
+    ],
+    [
+     724.48,
+     725.75,
+     "Những khẩu súng trường,"
+    ],
+    [
+     725.75,
+     729.66,
+     "tiểu liên và lựu đạn được sử dụng trong các cuộc chiến đấu ở cự ly gần."
+    ],
+    [
+     731.63,
+     734.08,
+     "Quân Pháp cố mở đường giữa các hướng bị chặn."
+    ],
+    [
+     734.28,
+     738.79,
+     "Nhưng những cuộc phản kích liên tiếp không đưa họ thoát khỏi thế bao vây."
+    ],
+    [
+     740.76,
+     742.45,
+     "Ngày 7 và ngày 8 tháng Mười,"
+    ],
+    [
+     742.45,
+     747.72,
+     "những đòn tiến công của quân ta đánh tan các bộ phận chủ yếu còn lại của hai binh đoàn."
+    ],
+    [
+     748.24,
+     752.13,
+     "Các chỉ huy Le Page và Charton bị bắt."
+    ],
+    [
+     753.7,
+     757.95,
+     "Trên toàn tuyến Đường số 4, thế phòng thủ của quân Pháp rung chuyển mạnh."
+    ],
+    [
+     758.96,
+     765.9,
+     "Một hệ thống cứ điểm từng dựa vào đường giao thông để tồn tại giờ đây bị chính việc mất đường giao thông làm cho suy yếu."
+    ],
+    [
+     767.75,
+     771.64,
+     "Từ một cứ điểm Đông Khê, cả phòng tuyến đang đi đến chỗ tan vỡ."
+    ]
+   ]
+  },
+  {
+   "id": "C10",
+   "hoi": "Hồi 10",
+   "ten": "Đường số 4 chuyển chủ",
+   "title": "Hồi 10 · Đường số 4 chuyển chủ",
+   "place": "Đường số 4: Thất Khê – Na Sầm – Đồng Đăng – Lạng Sơn",
+   "date": "10 – 14/10/1950",
+   "t0": 773.46,
+   "nguon": [
+    "S09"
+   ],
+   "vo": [
+    "Sau thất bại của hai binh đoàn cơ động, quân Pháp không còn đủ điều kiện duy trì nhiều cứ điểm trên tuyến biên giới Đông Bắc.",
+    "Từng vị trí lần lượt được rút bỏ.",
+    "Những cánh quân cố chuyển về phía nam giữa sức ép của lực lượng truy kích.",
+    "Tại Thất Khê, Na Sầm, Đồng Đăng, Lạng Sơn và các địa bàn khác, cục diện nhanh chóng thay đổi.",
+    "Bộ đội ta tiếp tục phát triển chiến quả, phối hợp với lực lượng địa phương kiểm soát các khu vực quan trọng và mở rộng vùng giải phóng.",
+    "Trên bản đồ, những điểm đóng quân của đối phương lần lượt biến mất.",
+    "Con đường từng chia cắt vùng biên giờ nối lại những vùng đất rộng lớn.",
+    "Những chuyến vận tải có thể tiến xa hơn.",
+    "Những bản làng sau nhiều năm sống giữa đồn bốt và giao tranh bước vào một thời kỳ mới.",
+    "Ngày 14 tháng Mười năm 1950, Bộ Chỉ huy ra lệnh kết thúc chiến dịch.",
+    "Đường số 4 đã chứng kiến một sự thay đổi lớn.",
+    "Nhưng chiến thắng ấy không chỉ được đo bằng những cứ điểm bị đánh chiếm.",
+    "Nó còn được tạo nên từ sự phối hợp giữa chỉ huy, bộ đội, dân công, quân y và nhân dân các dân tộc Việt Bắc."
+   ],
+   "t1": 856.02,
+   "shots": [
+    {
+     "id": "C10-01",
+     "t0": 773.46,
+     "size": "Đại toàn",
+     "desc": "Đường số 4 với các cứ điểm rút bỏ",
+     "kt": "",
+     "t1": 776.96
+    },
+    {
+     "id": "C10-01.2",
+     "t0": 776.96,
+     "t1": 781.95,
+     "size": "Trung",
+     "desc": "Đường số 4 với các cứ điểm rút bỏ",
+     "kt": "",
+     "goc": "C10-01"
+    },
+    {
+     "id": "C10-02",
+     "t0": 781.95,
+     "size": "Trung",
+     "desc": "Lính Pháp rời vị trí, xe tải di chuyển",
+     "kt": "",
+     "t1": 786.41
+    },
+    {
+     "id": "C10-03",
+     "t0": 786.41,
+     "size": "Cận",
+     "desc": "Cửa đồn, công sự bỏ lại",
+     "kt": "",
+     "t1": 790.91
+    },
+    {
+     "id": "C10-03.2",
+     "t0": 790.91,
+     "t1": 792.56,
+     "size": "Trung",
+     "desc": "Cửa đồn, công sự bỏ lại",
+     "kt": "",
+     "goc": "C10-03"
+    },
+    {
+     "id": "C10-07",
+     "t0": 792.56,
+     "size": "Đại toàn",
+     "desc": "Bản đồ: Thất Khê, Na Sầm, Đồng Đăng, Lạng Sơn (nhãn MINH HOẠ hướng)",
+     "kt": "Mũi tên",
+     "t1": 796.06
+    },
+    {
+     "id": "C10-07.2",
+     "t0": 796.06,
+     "t1": 800.97,
+     "size": "Trung",
+     "desc": "Bản đồ: Thất Khê, Na Sầm, Đồng Đăng, Lạng Sơn (nhãn MINH HOẠ hướng)",
+     "kt": "Mũi tên",
+     "goc": "C10-07"
+    },
+    {
+     "id": "C10-04",
+     "t0": 800.97,
+     "size": "Toàn",
+     "desc": "Bộ đội và địa phương kiểm soát tuyến đường",
+     "kt": "",
+     "t1": 804.47
+    },
+    {
+     "id": "C10-04.2",
+     "t0": 804.47,
+     "t1": 807.59,
+     "size": "Trung",
+     "desc": "Bộ đội và địa phương kiểm soát tuyến đường",
+     "kt": "",
+     "goc": "C10-04"
+    },
+    {
+     "id": "C10-04.3",
+     "t0": 807.59,
+     "t1": 810.7,
+     "size": "Cận",
+     "desc": "Bộ đội và địa phương kiểm soát tuyến đường",
+     "kt": "",
+     "goc": "C10-04"
+    },
+    {
+     "id": "C10-05",
+     "t0": 810.7,
+     "size": "Cận",
+     "desc": "Bản đồ đổi màu vùng giải phóng",
+     "kt": "",
+     "t1": 815.29
+    },
+    {
+     "id": "C10-06",
+     "t0": 815.29,
+     "size": "Đại toàn",
+     "desc": "Tuyến biên giới được nối thông",
+     "kt": "",
+     "t1": 818.79
+    },
+    {
+     "id": "C10-06.2",
+     "t0": 818.79,
+     "t1": 821.07,
+     "size": "Trung",
+     "desc": "Tuyến biên giới được nối thông",
+     "kt": "",
+     "goc": "C10-06"
+    },
+    {
+     "id": "C10-08",
+     "t0": 821.07,
+     "size": "Trung",
+     "desc": "Dân công, bộ đội đi trên Đường số 4",
+     "kt": "Dân công",
+     "t1": 824.33
+    },
+    {
+     "id": "C10-09",
+     "t0": 824.33,
+     "size": "Toàn",
+     "desc": "Bản làng ven đường, ruộng lúa chín",
+     "kt": "Bản làng",
+     "t1": 827.83
+    },
+    {
+     "id": "C10-09.2",
+     "t0": 827.83,
+     "t1": 829.43,
+     "size": "Trung",
+     "desc": "Bản làng ven đường, ruộng lúa chín",
+     "kt": "Bản làng",
+     "goc": "C10-09"
+    },
+    {
+     "id": "C10-10",
+     "t0": 829.43,
+     "size": "Đại toàn",
+     "desc": "14/10/1950: kết thúc chiến dịch",
+     "kt": "Địa hình",
+     "t1": 832.93
+    },
+    {
+     "id": "C10-10.2",
+     "t0": 832.93,
+     "t1": 837.28,
+     "size": "Trung",
+     "desc": "14/10/1950: kết thúc chiến dịch",
+     "kt": "Địa hình",
+     "goc": "C10-10"
+    },
+    {
+     "id": "C10-10.3",
+     "t0": 837.28,
+     "t1": 841.62,
+     "size": "Cận",
+     "desc": "14/10/1950: kết thúc chiến dịch",
+     "kt": "Địa hình",
+     "goc": "C10-10"
+    },
+    {
+     "id": "C10-10.4",
+     "t0": 841.62,
+     "t1": 845.97,
+     "size": "Trung",
+     "desc": "14/10/1950: kết thúc chiến dịch",
+     "kt": "Địa hình",
+     "goc": "C10-10"
+    },
+    {
+     "id": "C10-11",
+     "t0": 845.97,
+     "size": "Trung",
+     "desc": "Chỉ huy, bộ đội, dân công, quân y",
+     "kt": "Bộ đội, dân công",
+     "t1": 850.47
+    },
+    {
+     "id": "C10-11.2",
+     "t0": 850.47,
+     "t1": 853.25,
+     "size": "Trung",
+     "desc": "Chỉ huy, bộ đội, dân công, quân y",
+     "kt": "Bộ đội, dân công",
+     "goc": "C10-11"
+    },
+    {
+     "id": "C10-11.3",
+     "t0": 853.25,
+     "t1": 856.02,
+     "size": "Cận",
+     "desc": "Chỉ huy, bộ đội, dân công, quân y",
+     "kt": "Bộ đội, dân công",
+     "goc": "C10-11"
+    }
+   ],
+   "subs": [
+    [
+     774.61,
+     776.93,
+     "Sau thất bại của hai binh đoàn cơ động,"
+    ],
+    [
+     776.93,
+     782.0,
+     "quân Pháp không còn đủ điều kiện duy trì nhiều cứ điểm trên tuyến biên giới Đông Bắc."
+    ],
+    [
+     782.2,
+     785.7,
+     "Từng vị trí lần lượt được rút bỏ."
+    ],
+    [
+     786.66,
+     790.84,
+     "Những cánh quân cố chuyển về phía nam giữa sức ép của lực lượng truy kích."
+    ],
+    [
+     792.81,
+     797.2,
+     "Tại Thất Khê, Na Sầm, Đồng Đăng, Lạng Sơn và các địa bàn khác,"
+    ],
+    [
+     797.2,
+     799.33,
+     "cục diện nhanh chóng thay đổi."
+    ],
+    [
+     801.22,
+     803.55,
+     "Bộ đội ta tiếp tục phát triển chiến quả,"
+    ],
+    [
+     803.55,
+     809.02,
+     "phối hợp với lực lượng địa phương kiểm soát các khu vực quan trọng và mở rộng vùng giải phóng."
+    ],
+    [
+     810.95,
+     814.57,
+     "Trên bản đồ, những điểm đóng quân của đối phương lần lượt biến mất."
+    ],
+    [
+     815.54,
+     819.47,
+     "Con đường từng chia cắt vùng biên giờ nối lại những vùng đất rộng lớn."
+    ],
+    [
+     821.32,
+     823.57,
+     "Những chuyến vận tải có thể tiến xa hơn."
+    ],
+    [
+     824.58,
+     829.48,
+     "Những bản làng sau nhiều năm sống giữa đồn bốt và giao tranh bước vào một thời kỳ mới."
+    ],
+    [
+     829.68,
+     836.67,
+     "Ngày 14 tháng Mười năm 1950, Bộ Chỉ huy ra lệnh kết thúc chiến dịch."
+    ],
+    [
+     838.59,
+     841.12,
+     "Đường số 4 đã chứng kiến một sự thay đổi lớn."
+    ],
+    [
+     842.13,
+     845.98,
+     "Nhưng chiến thắng ấy không chỉ được đo bằng những cứ điểm bị đánh chiếm."
+    ],
+    [
+     846.22,
+     851.27,
+     "Nó còn được tạo nên từ sự phối hợp giữa chỉ huy, bộ đội, dân công,"
+    ],
+    [
+     851.27,
+     854.33,
+     "quân y và nhân dân các dân tộc Việt Bắc."
+    ]
+   ]
+  },
+  {
+   "id": "C11",
+   "hoi": "Hồi 11",
+   "ten": "Những con số phía sau chiến thắng",
+   "title": "Hồi 11 · Những con số phía sau chiến thắng",
+   "place": "Chiến trường Biên giới",
+   "date": "16/9 – 14/10/1950",
+   "t0": 856.02,
+   "nguon": [
+    "S02",
+    "S03"
+   ],
+   "vo": [
+    "Theo tổng kết của các cơ quan lịch sử quân sự Việt Nam, Chiến dịch Biên giới đã loại khỏi vòng chiến đấu hơn tám nghìn quân đối phương, trong đó có hàng nghìn người bị bắt, đồng thời thu một khối lượng lớn vũ khí, đạn dược và vật chất quân sự.",
+    "Một vùng biên giới rộng lớn từ Cao Bằng xuống phía Lạng Sơn được giải phóng, tạo điều kiện khai thông đường liên lạc quốc tế và củng cố căn cứ địa Việt Bắc.",
+    "Nhưng phía sau những kết quả ấy là những ngày đêm chiến đấu đầy gian khổ.",
+    "Có những đơn vị phải đi bộ nhiều giờ qua rừng núi để tới vị trí tiến công.",
+    "Có những chuyến vận tải phải vượt suối, leo dốc, chỉ để đưa kịp vài hòm đạn lên trận địa.",
+    "Những người lính hy sinh trước các lô cốt Đông Khê.",
+    "Những thương binh được đồng đội đưa qua khe núi.",
+    "Những đoàn dân công tiếp tục chuyển gạo khi chiến sự chưa kết thúc.",
+    "Không có chiến thắng nào chỉ được tạo nên bằng những mũi tên trên bản đồ.",
+    "Sau mỗi bước tiến của bộ đội là công sức, sự dũng cảm và hy sinh của biết bao con người.",
+    "Và chính sức mạnh ấy đã mở ra một thế trận mới cho cuộc kháng chiến."
+   ],
+   "t1": 934.12,
+   "shots": [
+    {
+     "id": "C11-04",
+     "t0": 856.02,
+     "size": "Đại toàn",
+     "desc": "Bản đồ kết quả chiến dịch, có nguồn",
+     "kt": "",
+     "t1": 859.52
+    },
+    {
+     "id": "C11-04.2",
+     "t0": 859.52,
+     "t1": 863.82,
+     "size": "Trung",
+     "desc": "Bản đồ kết quả chiến dịch, có nguồn",
+     "kt": "",
+     "goc": "C11-04"
+    },
+    {
+     "id": "C11-01",
+     "t0": 863.82,
+     "size": "Cận",
+     "desc": "Hòm đạn, vũ khí và chiến lợi phẩm được kiểm kê",
+     "kt": "",
+     "t1": 868.32
+    },
+    {
+     "id": "C11-01.2",
+     "t0": 868.32,
+     "t1": 871.13,
+     "size": "Trung",
+     "desc": "Hòm đạn, vũ khí và chiến lợi phẩm được kiểm kê",
+     "kt": "",
+     "goc": "C11-01"
+    },
+    {
+     "id": "C11-01.3",
+     "t0": 871.13,
+     "t1": 873.94,
+     "size": "Cận",
+     "desc": "Hòm đạn, vũ khí và chiến lợi phẩm được kiểm kê",
+     "kt": "",
+     "goc": "C11-01"
+    },
+    {
+     "id": "C11-07",
+     "t0": 873.94,
+     "size": "Đại toàn",
+     "desc": "Vùng giải phóng từ Cao Bằng xuống Lạng Sơn",
+     "kt": "Địa hình",
+     "t1": 877.44
+    },
+    {
+     "id": "C11-07.2",
+     "t0": 877.44,
+     "t1": 881.82,
+     "size": "Trung",
+     "desc": "Vùng giải phóng từ Cao Bằng xuống Lạng Sơn",
+     "kt": "Địa hình",
+     "goc": "C11-07"
+    },
+    {
+     "id": "C11-07.3",
+     "t0": 881.82,
+     "t1": 886.19,
+     "size": "Cận",
+     "desc": "Vùng giải phóng từ Cao Bằng xuống Lạng Sơn",
+     "kt": "Địa hình",
+     "goc": "C11-07"
+    },
+    {
+     "id": "C11-07.4",
+     "t0": 886.19,
+     "t1": 890.57,
+     "size": "Trung",
+     "desc": "Vùng giải phóng từ Cao Bằng xuống Lạng Sơn",
+     "kt": "Địa hình",
+     "goc": "C11-07"
+    },
+    {
+     "id": "C11-05",
+     "t0": 890.57,
+     "size": "Trung",
+     "desc": "Bộ đội trở về tuyến hậu cần",
+     "kt": "",
+     "t1": 895.6
+    },
+    {
+     "id": "C11-02",
+     "t0": 895.6,
+     "size": "Toàn",
+     "desc": "Dân công vận tải gạo và thương binh",
+     "kt": "",
+     "t1": 899.1
+    },
+    {
+     "id": "C11-02.2",
+     "t0": 899.1,
+     "t1": 902.91,
+     "size": "Trung",
+     "desc": "Dân công vận tải gạo và thương binh",
+     "kt": "",
+     "goc": "C11-02"
+    },
+    {
+     "id": "C11-06",
+     "t0": 902.91,
+     "size": "Cận",
+     "desc": "Dấu tích trận địa và vật dụng người lính",
+     "kt": "",
+     "t1": 906.52
+    },
+    {
+     "id": "C11-03",
+     "t0": 906.52,
+     "size": "Cận",
+     "desc": "Cáng cứu thương và bàn tay đồng đội",
+     "kt": "",
+     "t1": 910.14
+    },
+    {
+     "id": "C11-08",
+     "t0": 910.14,
+     "size": "Toàn",
+     "desc": "Dân công chuyển gạo",
+     "kt": "Dân công",
+     "t1": 913.83
+    },
+    {
+     "id": "C11-09",
+     "t0": 913.83,
+     "size": "Đại toàn",
+     "desc": "Những mũi tên trên bản đồ",
+     "kt": "Mũi tên",
+     "t1": 917.33
+    },
+    {
+     "id": "C11-09.2",
+     "t0": 917.33,
+     "t1": 921.11,
+     "size": "Trung",
+     "desc": "Những mũi tên trên bản đồ",
+     "kt": "Mũi tên",
+     "goc": "C11-09"
+    },
+    {
+     "id": "C11-10",
+     "t0": 921.11,
+     "size": "Trung",
+     "desc": "Bộ đội hành quân",
+     "kt": "Bộ đội",
+     "t1": 925.61
+    },
+    {
+     "id": "C11-10.2",
+     "t0": 925.61,
+     "t1": 929.87,
+     "size": "Trung",
+     "desc": "Bộ đội hành quân",
+     "kt": "Bộ đội",
+     "goc": "C11-10"
+    },
+    {
+     "id": "C11-10.3",
+     "t0": 929.87,
+     "t1": 934.12,
+     "size": "Cận",
+     "desc": "Bộ đội hành quân",
+     "kt": "Bộ đội",
+     "goc": "C11-10"
+    }
+   ],
+   "subs": [
+    [
+     857.17,
+     860.68,
+     "Theo tổng kết của các cơ quan lịch sử quân sự Việt Nam,"
+    ],
+    [
+     860.68,
+     865.73,
+     "Chiến dịch Biên giới đã loại khỏi vòng chiến đấu hơn tám nghìn quân đối phương,"
+    ],
+    [
+     865.73,
+     870.65,
+     "trong đó có hàng nghìn người bị bắt, đồng thời thu một khối lượng lớn vũ khí,"
+    ],
+    [
+     870.65,
+     872.5,
+     "đạn dược và vật chất quân sự."
+    ],
+    [
+     874.19,
+     878.5,
+     "Một vùng biên giới rộng lớn từ Cao Bằng xuống phía Lạng Sơn được giải phóng,"
+    ],
+    [
+     878.5,
+     882.98,
+     "tạo điều kiện khai thông đường liên lạc quốc tế và củng cố căn cứ địa Việt Bắc."
+    ],
+    [
+     882.98,
+     889.05,
+     "Nhưng phía sau những kết quả ấy là những ngày đêm chiến đấu đầy gian khổ."
+    ],
+    [
+     890.82,
+     894.88,
+     "Có những đơn vị phải đi bộ nhiều giờ qua rừng núi để tới vị trí tiến công."
+    ],
+    [
+     895.85,
+     898.87,
+     "Có những chuyến vận tải phải vượt suối, leo dốc,"
+    ],
+    [
+     898.87,
+     901.39,
+     "chỉ để đưa kịp vài hòm đạn lên trận địa."
+    ],
+    [
+     903.16,
+     905.69,
+     "Những người lính hy sinh trước các lô cốt Đông Khê."
+    ],
+    [
+     906.77,
+     909.34,
+     "Những thương binh được đồng đội đưa qua khe núi."
+    ],
+    [
+     910.39,
+     913.92,
+     "Những đoàn dân công tiếp tục chuyển gạo khi chiến sự chưa kết thúc."
+    ],
+    [
+     914.08,
+     919.67,
+     "Không có chiến thắng nào chỉ được tạo nên bằng những mũi tên trên bản đồ."
+    ],
+    [
+     921.36,
+     926.67,
+     "Sau mỗi bước tiến của bộ đội là công sức, sự dũng cảm và hy sinh của biết bao con người."
+    ],
+    [
+     928.04,
+     932.26,
+     "Và chính sức mạnh ấy đã mở ra một thế trận mới cho cuộc kháng chiến."
+    ]
+   ]
+  },
+  {
+   "id": "C12",
+   "hoi": "Hồi 12",
+   "ten": "Từ Đông Khê đến bước ngoặt chiến lược",
+   "title": "Hồi 12 · Từ Đông Khê đến bước ngoặt chiến lược",
+   "place": "Đường số 4 hôm nay (tái dựng tượng trưng)",
+   "date": "ngày nay",
+   "t0": 934.12,
+   "nguon": [
+    "S01",
+    "S02"
+   ],
+   "vo": [
+    "Mùa Thu năm 1950 đã đi vào lịch sử như một bước trưởng thành lớn của Quân đội nhân dân Việt Nam.",
+    "Từ những trận đánh du kích, phục kích và công đồn trong những năm đầu kháng chiến, quân ta đã tổ chức thành công một chiến dịch tiến công quy mô lớn, hiệp đồng nhiều lực lượng, chủ động lựa chọn mục tiêu và đánh bại các binh đoàn cơ động của quân Pháp.",
+    "Nghệ thuật đánh điểm, diệt viện được thể hiện rõ từ Đông Khê đến Cốc Xá và điểm cao 477.",
+    "Cửa ngõ biên giới được mở rộng.",
+    "Căn cứ địa Việt Bắc được củng cố.",
+    "Thế chủ động trên chiến trường dần chuyển biến theo hướng có lợi cho quân và dân ta.",
+    "Những năm tiếp theo, cuộc kháng chiến chống thực dân Pháp vẫn còn nhiều thử thách.",
+    "Nhưng từ chiến dịch này, bộ đội chủ lực đã có thêm kinh nghiệm quý giá để bước vào những chiến dịch lớn hơn.",
+    "Trở lại với Đường số 4, giữa những dãy núi trùng điệp của Cao Bằng và Lạng Sơn, con đường vẫn lặng lẽ uốn quanh sườn đá.",
+    "Nơi từng chứng kiến những cuộc hành quân sinh tử giờ trở thành dấu tích của một bước ngoặt lịch sử.",
+    "Chiến dịch Biên giới Thu – Đông 1950.",
+    "Từ Đông Khê đến Cốc Xá, từ điểm cao 477 đến toàn tuyến Đường số 4.",
+    "Một thắng lợi mở đường cho những chặng đường tiếp theo của cuộc kháng chiến giành độc lập."
+   ],
+   "t1": 1034.36,
+   "shots": [
+    {
+     "id": "C12-01",
+     "t0": 934.12,
+     "size": "Đại toàn",
+     "desc": "Flythrough Đường số 4 qua vùng núi",
+     "kt": "",
+     "t1": 937.62
+    },
+    {
+     "id": "C12-01.2",
+     "t0": 937.62,
+     "t1": 940.31,
+     "size": "Trung",
+     "desc": "Flythrough Đường số 4 qua vùng núi",
+     "kt": "",
+     "goc": "C12-01"
+    },
+    {
+     "id": "C12-01.3",
+     "t0": 940.31,
+     "t1": 942.99,
+     "size": "Cận",
+     "desc": "Flythrough Đường số 4 qua vùng núi",
+     "kt": "",
+     "goc": "C12-01"
+    },
+    {
+     "id": "C12-02",
+     "t0": 942.99,
+     "size": "Trung",
+     "desc": "Chân dung mô phỏng đội hình các đơn vị chủ lực",
+     "kt": "",
+     "t1": 947.49
+    },
+    {
+     "id": "C12-02.2",
+     "t0": 947.49,
+     "t1": 951.19,
+     "size": "Trung",
+     "desc": "Chân dung mô phỏng đội hình các đơn vị chủ lực",
+     "kt": "",
+     "goc": "C12-02"
+    },
+    {
+     "id": "C12-02.3",
+     "t0": 951.19,
+     "t1": 954.89,
+     "size": "Cận",
+     "desc": "Chân dung mô phỏng đội hình các đơn vị chủ lực",
+     "kt": "",
+     "goc": "C12-02"
+    },
+    {
+     "id": "C12-02.4",
+     "t0": 954.89,
+     "t1": 958.59,
+     "size": "Trung",
+     "desc": "Chân dung mô phỏng đội hình các đơn vị chủ lực",
+     "kt": "",
+     "goc": "C12-02"
+    },
+    {
+     "id": "C12-07",
+     "t0": 958.59,
+     "size": "Đại toàn",
+     "desc": "Đông Khê – Cốc Xá – điểm cao 477: đánh điểm, diệt viện",
+     "kt": "Mũi tên",
+     "t1": 962.09
+    },
+    {
+     "id": "C12-07.2",
+     "t0": 962.09,
+     "t1": 965.26,
+     "size": "Trung",
+     "desc": "Đông Khê – Cốc Xá – điểm cao 477: đánh điểm, diệt viện",
+     "kt": "Mũi tên",
+     "goc": "C12-07"
+    },
+    {
+     "id": "C12-07.3",
+     "t0": 965.26,
+     "t1": 968.43,
+     "size": "Cận",
+     "desc": "Đông Khê – Cốc Xá – điểm cao 477: đánh điểm, diệt viện",
+     "kt": "Mũi tên",
+     "goc": "C12-07"
+    },
+    {
+     "id": "C12-04",
+     "t0": 968.43,
+     "size": "Toàn",
+     "desc": "Bản đồ kết nối Việt Bắc với biên giới",
+     "kt": "",
+     "t1": 971.93
+    },
+    {
+     "id": "C12-04.2",
+     "t0": 971.93,
+     "t1": 976.21,
+     "size": "Trung",
+     "desc": "Bản đồ kết nối Việt Bắc với biên giới",
+     "kt": "",
+     "goc": "C12-04"
+    },
+    {
+     "id": "C12-04.3",
+     "t0": 976.21,
+     "t1": 980.49,
+     "size": "Cận",
+     "desc": "Bản đồ kết nối Việt Bắc với biên giới",
+     "kt": "",
+     "goc": "C12-04"
+    },
+    {
+     "id": "C12-03",
+     "t0": 980.49,
+     "size": "Cận",
+     "desc": "Đại bác và quân trang được bảo tàng hóa",
+     "kt": "",
+     "t1": 985.96
+    },
+    {
+     "id": "C12-05",
+     "t0": 985.96,
+     "size": "Đại toàn",
+     "desc": "Từ chiến dịch 1950 chuyển sang chân trời 1954, không giả làm cùng trận",
+     "kt": "",
+     "t1": 989.46
+    },
+    {
+     "id": "C12-05.2",
+     "t0": 989.46,
+     "t1": 993.85,
+     "size": "Trung",
+     "desc": "Từ chiến dịch 1950 chuyển sang chân trời 1954, không giả làm cùng trận",
+     "kt": "",
+     "goc": "C12-05"
+    },
+    {
+     "id": "C12-08",
+     "t0": 993.85,
+     "size": "Đại toàn",
+     "desc": "Đường số 4 uốn quanh sườn đá",
+     "kt": "Đường số 4",
+     "t1": 997.35
+    },
+    {
+     "id": "C12-08.2",
+     "t0": 997.35,
+     "t1": 1001.45,
+     "size": "Trung",
+     "desc": "Đường số 4 uốn quanh sườn đá",
+     "kt": "Đường số 4",
+     "goc": "C12-08"
+    },
+    {
+     "id": "C12-09",
+     "t0": 1001.45,
+     "size": "Toàn",
+     "desc": "Dấu tích: cứ điểm Đông Khê",
+     "kt": "Đồn Đông Khê",
+     "t1": 1004.95
+    },
+    {
+     "id": "C12-09.2",
+     "t0": 1004.95,
+     "t1": 1007.57,
+     "size": "Trung",
+     "desc": "Dấu tích: cứ điểm Đông Khê",
+     "kt": "Đồn Đông Khê",
+     "goc": "C12-09"
+    },
+    {
+     "id": "C12-09.3",
+     "t0": 1007.57,
+     "t1": 1010.18,
+     "size": "Cận",
+     "desc": "Dấu tích: cứ điểm Đông Khê",
+     "kt": "Đồn Đông Khê",
+     "goc": "C12-09"
+    },
+    {
+     "id": "C12-06",
+     "t0": 1010.18,
+     "size": "Đại toàn",
+     "desc": "Địa hình Đông Khê lắng xuống, tên phim",
+     "kt": "",
+     "t1": 1013.68
+    },
+    {
+     "id": "C12-06.2",
+     "t0": 1013.68,
+     "t1": 1017.82,
+     "size": "Trung",
+     "desc": "Địa hình Đông Khê lắng xuống, tên phim",
+     "kt": "",
+     "goc": "C12-06"
+    },
+    {
+     "id": "C12-06.3",
+     "t0": 1017.82,
+     "t1": 1021.95,
+     "size": "Cận",
+     "desc": "Địa hình Đông Khê lắng xuống, tên phim",
+     "kt": "",
+     "goc": "C12-06"
+    },
+    {
+     "id": "C12-06.4",
+     "t0": 1021.95,
+     "t1": 1026.09,
+     "size": "Trung",
+     "desc": "Địa hình Đông Khê lắng xuống, tên phim",
+     "kt": "",
+     "goc": "C12-06"
+    },
+    {
+     "id": "C12-06.5",
+     "t0": 1026.09,
+     "t1": 1030.22,
+     "size": "Cận",
+     "desc": "Địa hình Đông Khê lắng xuống, tên phim",
+     "kt": "",
+     "goc": "C12-06"
+    },
+    {
+     "id": "C12-06.6",
+     "t0": 1030.22,
+     "t1": 1034.36,
+     "size": "Trung",
+     "desc": "Địa hình Đông Khê lắng xuống, tên phim",
+     "kt": "",
+     "goc": "C12-06"
+    }
+   ],
+   "subs": [
+    [
+     935.27,
+     942.15,
+     "Mùa Thu năm 1950 đã đi vào lịch sử như một bước trưởng thành lớn của Quân đội nhân dân Việt Nam."
+    ],
+    [
+     943.24,
+     948.31,
+     "Từ những trận đánh du kích, phục kích và công đồn trong những năm đầu kháng chiến,"
+    ],
+    [
+     948.31,
+     952.39,
+     "quân ta đã tổ chức thành công một chiến dịch tiến công quy mô lớn,"
+    ],
+    [
+     952.39,
+     954.0,
+     "hiệp đồng nhiều lực lượng,"
+    ],
+    [
+     954.0,
+     958.64,
+     "chủ động lựa chọn mục tiêu và đánh bại các binh đoàn cơ động của quân Pháp."
+    ],
+    [
+     958.84,
+     966.91,
+     "Nghệ thuật đánh điểm, diệt viện được thể hiện rõ từ Đông Khê đến Cốc Xá và điểm cao 477."
+    ],
+    [
+     968.68,
+     970.41,
+     "Cửa ngõ biên giới được mở rộng."
+    ],
+    [
+     971.45,
+     973.3,
+     "Căn cứ địa Việt Bắc được củng cố."
+    ],
+    [
+     973.5,
+     979.13,
+     "Thế chủ động trên chiến trường dần chuyển biến theo hướng có lợi cho quân và dân ta."
+    ],
+    [
+     980.74,
+     985.21,
+     "Những năm tiếp theo, cuộc kháng chiến chống thực dân Pháp vẫn còn nhiều thử thách."
+    ],
+    [
+     986.21,
+     987.54,
+     "Nhưng từ chiến dịch này,"
+    ],
+    [
+     987.54,
+     992.13,
+     "bộ đội chủ lực đã có thêm kinh nghiệm quý giá để bước vào những chiến dịch lớn hơn."
+    ],
+    [
+     994.1,
+     998.99,
+     "Trở lại với Đường số 4, giữa những dãy núi trùng điệp của Cao Bằng và Lạng Sơn,"
+    ],
+    [
+     998.99,
+     1001.46,
+     "con đường vẫn lặng lẽ uốn quanh sườn đá."
+    ],
+    [
+     1001.7,
+     1008.5,
+     "Nơi từng chứng kiến những cuộc hành quân sinh tử giờ trở thành dấu tích của một bước ngoặt lịch sử."
+    ],
+    [
+     1010.43,
+     1013.64,
+     "Chiến dịch Biên giới Thu – Đông 1950."
+    ],
+    [
+     1015.53,
+     1020.6,
+     "Từ Đông Khê đến Cốc Xá, từ điểm cao 477 đến toàn tuyến Đường số 4."
+    ],
+    [
+     1022.45,
+     1027.36,
+     "Một thắng lợi mở đường cho những chặng đường tiếp theo của cuộc kháng chiến giành độc lập."
+    ]
+   ]
+  }
+ ],
+ "arrows": {},
+ "states": {
+  "none": []
+ },
+ "legend": {},
+ "refs": [],
+ "danY": [],
+ "moc": {
+  "C01.0": 0.8,
+  "C01.1": 4.74,
+  "C01.2": 13.89,
+  "C01.3": 23.14,
+  "C01.4": 26.52,
+  "C01.5": 28.53,
+  "C01.6": 35.72,
+  "C01.7": 40.21,
+  "C01.8": 42.82,
+  "C01.9": 47.8,
+  "C01.10": 50.41,
+  "C01.11": 52.95,
+  "C01.12": 55.96,
+  "C01.13": 63.64,
+  "C02.0": 78.88,
+  "C02.1": 86.48,
+  "C02.2": 102.39,
+  "C02.3": 111.31,
+  "C02.4": 120.64,
+  "C02.5": 129.77,
+  "C02.6": 138.42,
+  "C02.7": 152.46,
+  "C02.8": 154.91,
+  "C03.0": 165.83,
+  "C03.1": 176.53,
+  "C03.2": 181.03,
+  "C03.3": 185.21,
+  "C03.4": 190.03,
+  "C03.5": 196.5,
+  "C03.6": 201.85,
+  "C03.7": 208.8,
+  "C03.8": 216.2,
+  "C03.9": 220.95,
+  "C03.10": 225.25,
+  "C03.11": 232.2,
+  "C03.12": 240.15,
+  "C03.13": 243.2,
+  "C04.0": 251.35,
+  "C04.1": 255.9,
+  "C04.2": 264.25,
+  "C04.3": 267.02,
+  "C04.4": 270.84,
+  "C04.5": 276.3,
+  "C04.6": 283.89,
+  "C04.7": 291.12,
+  "C04.8": 295.87,
+  "C04.9": 305.08,
+  "C04.10": 310.39,
+  "C04.11": 317.87,
+  "C04.12": 325.76,
+  "C04.13": 329.78,
+  "C05.0": 334.28,
+  "C05.1": 341.03,
+  "C05.2": 347.95,
+  "C05.3": 350.64,
+  "C05.4": 355.14,
+  "C05.5": 360.66,
+  "C05.6": 363.15,
+  "C05.7": 371.64,
+  "C05.8": 379.68,
+  "C05.9": 384.26,
+  "C05.10": 391.49,
+  "C05.11": 394.98,
+  "C05.12": 398.2,
+  "C05.13": 401.86,
+  "C05.14": 407.01,
+  "C05.15": 409.58,
+  "C05.16": 414.44,
+  "C06.0": 422.54,
+  "C06.1": 427.52,
+  "C06.2": 434.36,
+  "C06.3": 438.54,
+  "C06.4": 446.27,
+  "C06.5": 453.19,
+  "C06.6": 456.2,
+  "C06.7": 464.97,
+  "C06.8": 469.56,
+  "C06.9": 479.58,
+  "C06.10": 483.52,
+  "C06.11": 486.94,
+  "C06.12": 491.57,
+  "C06.13": 497.52,
+  "C07.0": 506.75,
+  "C07.1": 516.19,
+  "C07.2": 525.74,
+  "C07.3": 535.35,
+  "C07.4": 540.93,
+  "C07.5": 546.68,
+  "C07.6": 557.34,
+  "C07.7": 565.55,
+  "C07.8": 570.45,
+  "C07.9": 576.0,
+  "C07.10": 583.28,
+  "C07.11": 586.66,
+  "C08.0": 591.44,
+  "C08.1": 597.55,
+  "C08.2": 602.14,
+  "C08.3": 610.67,
+  "C08.4": 613.56,
+  "C08.5": 620.6,
+  "C08.6": 625.54,
+  "C08.7": 630.97,
+  "C08.8": 638.4,
+  "C08.9": 643.26,
+  "C08.10": 648.64,
+  "C08.11": 653.94,
+  "C08.12": 660.49,
+  "C08.13": 667.4,
+  "C08.14": 673.07,
+  "C08.15": 677.61,
+  "C09.0": 685.4,
+  "C09.1": 693.4,
+  "C09.2": 700.79,
+  "C09.3": 704.32,
+  "C09.4": 710.26,
+  "C09.5": 717.98,
+  "C09.6": 722.15,
+  "C09.7": 724.48,
+  "C09.8": 731.63,
+  "C09.9": 734.28,
+  "C09.10": 740.76,
+  "C09.11": 748.24,
+  "C09.12": 753.7,
+  "C09.13": 758.96,
+  "C09.14": 767.75,
+  "C10.0": 774.61,
+  "C10.1": 782.2,
+  "C10.2": 786.66,
+  "C10.3": 792.81,
+  "C10.4": 801.22,
+  "C10.5": 810.95,
+  "C10.6": 815.54,
+  "C10.7": 821.32,
+  "C10.8": 824.58,
+  "C10.9": 829.68,
+  "C10.10": 838.59,
+  "C10.11": 842.13,
+  "C10.12": 846.22,
+  "C11.0": 857.17,
+  "C11.1": 874.19,
+  "C11.2": 882.98,
+  "C11.3": 890.82,
+  "C11.4": 895.85,
+  "C11.5": 903.16,
+  "C11.6": 906.77,
+  "C11.7": 910.39,
+  "C11.8": 914.08,
+  "C11.9": 921.36,
+  "C11.10": 928.04,
+  "C12.0": 935.27,
+  "C12.1": 943.24,
+  "C12.2": 958.84,
+  "C12.3": 968.68,
+  "C12.4": 971.45,
+  "C12.5": 973.5,
+  "C12.6": 980.74,
+  "C12.7": 986.21,
+  "C12.8": 994.1,
+  "C12.9": 1001.7,
+  "C12.10": 1010.43,
+  "C12.11": 1015.53,
+  "C12.12": 1022.45
+ },
+ "voice": {
+  "file": "audio/voice.mp3",
+  "nguon": "Voice Vbee giọng Trường Thắng Documentary (bien-gioi-1950-voice, 04/12/2026, 1014 s, đọc trọn 12 hồi; tên Pháp đọc phiên âm Lơ Pa-giơ, Sác-tông); chèn 0.8 s đầu phim, 1.2 s trước mỗi hồi 2–12; mốc từng từ nhận dạng bằng tools/sa_ban/voice/asr_onnx.py, khớp 97.5 % số từ lời dẫn"
+ },
+ "the": [
+  [
+   0.1,
+   4.6,
+   "HỒI 1",
+   "MỘT CON ĐƯỜNG GIỮA NÚI RỪNG"
+  ],
+  [
+   77.83,
+   82.33,
+   "HỒI 2",
+   "PHÁ THẾ BAO VÂY VIỆT BẮC"
+  ],
+  [
+   164.78,
+   169.28,
+   "HỒI 3",
+   "NHỮNG ĐOÀN DÂN CÔNG TRÊN ĐƯỜNG RA TRẬN"
+  ],
+  [
+   250.3,
+   254.8,
+   "HỒI 4",
+   "QUYẾT ĐỊNH CHỌN ĐÔNG KHÊ"
+  ],
+  [
+   333.23,
+   337.73,
+   "HỒI 5",
+   "RẠNG SÁNG 16 THÁNG CHÍN"
+  ],
+  [
+   421.49,
+   425.99,
+   "HỒI 6",
+   "ĐÔNG KHÊ THẤT THỦ"
+  ],
+  [
+   505.7,
+   510.2,
+   "HỒI 7",
+   "HAI BINH ĐOÀN TÌM ĐƯỜNG GẶP NHAU"
+  ],
+  [
+   590.39,
+   594.89,
+   "HỒI 8",
+   "CỐC XÁ – TRẬN QUYẾT ĐỊNH THỨ NHẤT"
+  ],
+  [
+   684.35,
+   688.85,
+   "HỒI 9",
+   "ĐIỂM CAO 477 – KHÉP CHẶT VÒNG VÂY"
+  ],
+  [
+   773.56,
+   778.06,
+   "HỒI 10",
+   "ĐƯỜNG SỐ 4 CHUYỂN CHỦ"
+  ],
+  [
+   856.12,
+   860.62,
+   "HỒI 11",
+   "NHỮNG CON SỐ PHÍA SAU CHIẾN THẮNG"
+  ],
+  [
+   934.22,
+   938.72,
+   "HỒI 12",
+   "TỪ ĐÔNG KHÊ ĐẾN BƯỚC NGOẶT CHIẾN LƯỢC"
+  ]
+ ]
+}

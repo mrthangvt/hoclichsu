@@ -1,0 +1,231 @@
+{
+ "pack": "mau-than-1968",
+ "reconstruction": "Tái dựng mô phỏng — cần đối chiếu tư liệu. Lời dẫn theo kịch bản của anh Thắng (KICH_BAN_CLAUDE_12_CANH_60_SHOT.md). Nhân vật, khí tài dùng lại các gói Thành cổ Quảng Trị, Khe Sanh 1968, HCM 1975, ĐBP trên không 1972; Toà Đại sứ Mỹ, Đài phát thanh, Bộ Tổng tham mưu, Kỳ đài, Ngọ Môn, tường thành, cầu Trường Tiền dựng bằng hình khối (MINH HOẠ). Không đưa số thương vong không kiểm chứng vào lời dẫn, thẻ chữ.",
+ "sources": [
+  {
+   "id": "S1",
+   "title": "Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968 (Bộ Quốc phòng)",
+   "type": "cổng thông tin chính thống",
+   "url": "https://www.mod.gov.vn/home/detail?current=true&urile=wcm%3Apath%3A%2Fmod%2Fsa-mod-site%2Fsa-ttsk%2Fsa-tt-qpan%2F21afb6eb-8c86-4ffa-bf1f-f2ee25df635c",
+   "license": "trích dẫn",
+   "used_for": "diễn biến chung (theo kịch bản)"
+  },
+  {
+   "id": "S2",
+   "title": "Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968 đánh thắng chiến lược \"Chiến tranh cục bộ\" (Cổng TTĐT Chính phủ)",
+   "type": "cổng thông tin chính thống",
+   "url": "https://vanban.chinhphu.vn/giai-doan-1955-1975-xay-dung-cnxh-va-dau-tranh-thong-nhat-dat-nuoc/3-cuoc-tong-tien-cong-va-noi-day-tet-mau-than-1968-danh-thang-chien-luoc-chien-tranh-cuc-bo-cua--10001024",
+   "license": "trích dẫn",
+   "used_for": "diễn biến chung"
+  },
+  {
+   "id": "S3",
+   "title": "40 năm cuộc Tổng tiến công và nổi dậy Xuân Mậu Thân (Nhân Dân)",
+   "type": "báo chí",
+   "url": "https://nhandan.vn/thua-thien-hue-phat-huy-truyen-thong-tien-cong-noi-day-anh-dung-kien-cuong-trongsu-nghiep-xay-dung-que-huong-giau-dep-post484075.html",
+   "license": "trích dẫn",
+   "used_for": "Huế: 26 ngày đêm (31/1 – 24/2/1968)"
+  },
+  {
+   "id": "S4",
+   "title": "Cột cờ xứ Huế (Đại Đoàn Kết)",
+   "type": "báo chí",
+   "url": "https://daidoanket.vn/cot-co-xu-hue-10040496.html",
+   "license": "trích dẫn",
+   "used_for": "8 giờ sáng 31/1/1968 cờ MTDTGP kéo lên Kỳ đài; 24/2/1968 quân đội Sài Gòn chiếm lại Kỳ đài"
+  },
+  {
+   "id": "S5",
+   "title": "Bóng cờ (vietnam.vn)",
+   "type": "báo chí",
+   "url": "https://www.vietnam.vn/bong-co",
+   "license": "trích dẫn",
+   "used_for": "Trung đoàn 6 treo cờ trên Kỳ đài sáng 31/1/1968"
+  },
+  {
+   "id": "S6",
+   "title": "Công tác hậu cần trong Tổng tiến công và nổi dậy Tết Mậu Thân 1968 (Tạp chí Quốc phòng toàn dân)",
+   "type": "tạp chí",
+   "url": "https://tapchiqptd.vn/vi/an-pham-tap-chi-in/cong-tac-hau-can-trong-tong-tien-cong-va-noi-day-tet-mau-than-1968/2026.html",
+   "license": "trích dẫn",
+   "used_for": "vận chuyển vũ khí, lương thực qua sông rạch (Hồi 2)"
+  },
+  {
+   "id": "M1",
+   "title": "The Tet Offensive, 1968 (Office of the Historian, U.S. Department of State)",
+   "type": "sử liệu chính thống Mỹ",
+   "url": "https://history.state.gov/milestones/1961-1968/tet",
+   "license": "public domain",
+   "used_for": "diễn biến chung; phát biểu 31/3/1968"
+  },
+  {
+   "id": "M2",
+   "title": "Combat Operations: Staying the Course, October 1967 to September 1968 (U.S. Army CMH)",
+   "type": "quân sử Mỹ",
+   "url": "https://history.army.mil/Portals/143/Images/Publications/Publication%20By%20Title%20Images/C%20Pdf/combat-staying-the-course.pdf",
+   "license": "public domain",
+   "used_for": "Sài Gòn, Huế, phản công"
+  },
+  {
+   "id": "M3",
+   "title": "Episode 7: Tet Offensive (National Archives)",
+   "type": "lưu trữ",
+   "url": "https://visit.archives.gov/whats-on/explore-exhibits/episode-7-tet-offensive",
+   "license": "public domain",
+   "used_for": "truyền thông, dư luận Mỹ; trực thăng đổ quân lên nóc toà đại sứ"
+  },
+  {
+   "id": "M4",
+   "title": "Tet Offensive attack on the United States embassy (Wikipedia)",
+   "type": "bách khoa",
+   "url": "https://en.wikipedia.org/wiki/Tet_Offensive_attack_on_the_United_States_embassy",
+   "license": "CC BY-SA",
+   "used_for": "toạ độ 10,7833 B · 106,7004 Đ; toán 19 người; toà chính sáu tầng"
+  },
+  {
+   "id": "M5",
+   "title": "The Tide Turns in Vietnam: The Tet Offensive (History Today, 2018)",
+   "type": "chuyên khảo",
+   "url": "https://www.historytoday.com/miscellanies/tide-turns-vietnam-tet-offensive",
+   "license": "trích dẫn",
+   "used_for": "Đà Nẵng, Nha Trang, Pleiku, Buôn Ma Thuột, Hội An, Quy Nhơn, Kon Tum bị tiến công trước một ngày"
+  },
+  {
+   "id": "M6",
+   "title": "Tet Offensive halted (HISTORY.com, 24/2)",
+   "type": "báo chí",
+   "url": "https://www.history.com/this-day-in-history/february-24/tet-offensive-halted",
+   "license": "trích dẫn",
+   "used_for": "24/2/1968 cờ VNCH được kéo lại ở Huế"
+  },
+  {
+   "id": "M7",
+   "title": "Tet Offensive — American Embassy (Texas Tech Vietnam Center exhibit)",
+   "type": "lưu trữ",
+   "url": "https://www.vietnam.ttu.edu/exhibits/Tet68/saigon4.php",
+   "license": "trích dẫn",
+   "used_for": "giao tranh khoảng sáu giờ; kết thúc trong một căn nhà trong khuôn viên"
+  },
+  {
+   "id": "M8",
+   "title": "Tet in I and II Corps (VHPA, theo Rand)",
+   "type": "cựu chiến binh",
+   "url": "https://www.vhpa.org/KIA/panel/battle/68013000.HTM",
+   "license": "trích dẫn",
+   "used_for": "các tỉnh lỵ bị tiến công đợt đầu 30/1"
+  },
+  {
+   "id": "M9",
+   "title": "Map of Saigon Defense of the U.S. Embassy (DocsTeach, National Archives)",
+   "type": "lưu trữ",
+   "url": "https://docsteach.org/documents/document/map-of-saigon-defense",
+   "license": "public domain",
+   "used_for": "phá một lỗ trên tường bao khuôn viên"
+  },
+  {
+   "id": "M10",
+   "title": "The Attack on the American Embassy during Tet, 1968 (O'Brien, CGSC thesis, DTIC ADA502004)",
+   "type": "luận văn quân sự",
+   "url": "https://apps.dtic.mil/sti/html/tr/ADA502004/index.html",
+   "license": "public domain",
+   "used_for": "quân cảnh, TQLC bảo vệ, không để mất toà chính"
+  },
+  {
+   "id": "D1",
+   "title": "AWS Terrain Tiles (Terrarium) — độ cao Huế, miền Nam",
+   "type": "DEM",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "license": "theo nguồn (SRTM, GMTED…)",
+   "used_for": "tầng hue, mien-nam, thẻ bản đồ miền Nam"
+  },
+  {
+   "id": "D2",
+   "title": "OpenStreetMap — Huế (đường, sông, tường thành, cổng), biên giới, đô thị",
+   "type": "OSM",
+   "url": "https://www.openstreetmap.org",
+   "license": "© OpenStreetMap contributors (ODbL)",
+   "used_for": "tầng hue, mien-nam; tải 26/11/2026"
+  },
+  {
+   "id": "D3",
+   "title": "Địa hình, OSM nội đô và vùng ven Sài Gòn (gói Chiến dịch Hồ Chí Minh 1975)",
+   "type": "OSM + DEM",
+   "url": "packs/ho-chi-minh-1975/sources.json",
+   "license": "© OpenStreetMap contributors (ODbL)",
+   "used_for": "tầng sai-gon, vung-sai-gon; đường Lê Duẩn (Thống Nhất), Nguyễn Đình Chiểu (Phan Đình Phùng), Hoàng Văn Thụ, Lý Thường Kiệt"
+  },
+  {
+   "id": "D4",
+   "title": "Bản đồ \"Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân 1968\" (ảnh anh Thắng gửi 27/11/2026)",
+   "type": "bản đồ tham khảo",
+   "url": "",
+   "license": "chưa rõ xuất xứ — cần đối chiếu trước khi công bố",
+   "used_for": "thẻ bản đồ miền Nam: chấm nhỏ các tỉnh lỵ, thị xã có mũi tiến công (C03-04, C10-01, C12)"
+  },
+  {
+   "id": "D5",
+   "title": "Ảnh tham khảo Kinh thành Huế: Kỳ Đài, Ngọ Môn, Đại Nội nhìn từ trên cao, cầu Trường Tiền (ảnh anh Thắng gửi 27/11/2026)",
+   "type": "ảnh tham khảo hình khối",
+   "url": "",
+   "license": "chỉ dùng tham khảo, không đưa ảnh vào gói",
+   "used_for": "tầng hue: hình khối Kỳ Đài (ba tầng đá, lan can, vọng canh, cột cờ có dây néo), Ngọ Môn (nền chữ U, lầu Ngũ Phụng mái vàng – xanh), cầu Trường Tiền (sáu nhịp vòm thép)"
+  },
+  {
+   "id": "S7",
+   "title": "Tết Mậu Thân 1968 qua những số liệu (Nhân Dân)",
+   "type": "báo",
+   "url": "https://nhandan.vn/chinhtri/item/7976502-.html",
+   "used_for": "C08: 4/6 thành phố lớn, 37/44 thị xã, hàng trăm thị trấn, quận lỵ — nguồn ghi 'trong gần hai tháng' (đợt đầu)"
+  },
+  {
+   "id": "S8",
+   "title": "Bản hùng ca bất tử Xuân Mậu Thân 1968 (VOH)",
+   "type": "báo",
+   "url": "https://voh.com.vn/xay-dung-dang/ban-hung-ca-bat-tu-xuan-mau-than-1968-260850.html",
+   "used_for": "C08: 4/6 thành phố, 37/44 thị xã trong thời gian 31/1 – 25/2/1968"
+  },
+  {
+   "id": "S9",
+   "title": "Đòn đánh vào ý chí xâm lược của Mỹ (Báo Đầu tư)",
+   "type": "báo",
+   "url": "https://baodautu.vn/don-danh-vao-y-chi-xam-luoc-cua-my-d16388.html",
+   "used_for": "C10: hai đợt tiến công tháng 5 và tháng 8/1968"
+  },
+  {
+   "id": "S10",
+   "title": "Đảng lãnh đạo đấu tranh tại Hội nghị Paris (Nhân Dân)",
+   "type": "báo",
+   "url": "https://nhandan.vn/post-736201.html",
+   "used_for": "C12: đàm phán khai mạc 13/5/1968 tại Paris"
+  },
+  {
+   "id": "M11",
+   "title": "FRUS 1964–68, Vol. VI, doc. 230 — Editorial Note (Office of the Historian)",
+   "type": "tư liệu Mỹ",
+   "url": "https://history.state.gov/historicaldocuments/frus1964-68v06/d230",
+   "used_for": "C12: phiên họp đầu tiên DRV – Hoa Kỳ ngày 13/5/1968, Paris"
+  },
+  {
+   "id": "M12",
+   "title": "Diễn biến của Hội nghị Paris về Việt Nam (VUFO)",
+   "type": "tư liệu",
+   "url": "https://vufo.org.vn/Dien-bien-cua-Hoi-nghi-Paris-ve-Viet-Nam-17-97839.html",
+   "used_for": "C12-04: 13/5/1968 bắt đầu; Hiệp định Paris ký 27/1/1973"
+  },
+  {
+   "id": "D6",
+   "title": "Địa hình, mốc căn cứ Tà Cơn – Khe Sanh (gói Khe Sanh 1968: DEM Terrarium, OSM; sơ đồ căn cứ M32 của gói đó)",
+   "type": "DEM + OSM",
+   "url": "packs/khe-sanh-1968/sources.json",
+   "license": "© OpenStreetMap contributors (ODbL)",
+   "used_for": "tầng khe-sanh (C01, C03): địa hình, đường băng, hàng rào căn cứ, điểm cao 881, 861, 558, 950"
+  },
+  {
+   "id": "D7",
+   "title": "Kịch bản V2 + scene_timeline_v2.json (anh Thắng gửi 27/11/2026)",
+   "type": "kịch bản",
+   "url": "",
+   "used_for": "toàn phim: 12 cảnh, 60 cú máy, lời dẫn"
+  }
+ ]
+}

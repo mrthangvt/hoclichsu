@@ -1,0 +1,3381 @@
+{
+ "note": "KỊCH BẢN 12 HỒI THEO VOICE (giây voice). Dựng bằng tools/sa_ban/vb47/dung_story_vb47.py từ can_vb47.json (nhận dạng voice ↔ lời dẫn KICH_BAN_VIET_BAC_1947_V1.md, khớp 98.6 % số từ). moc['Cxx.n']: giây bắt đầu câu n của hồi Cxx.",
+ "duration": 793.7,
+ "scenes": [
+  {
+   "id": "C01",
+   "hoi": "Hồi 1",
+   "ten": "Giữa mây núi Việt Bắc",
+   "title": "Hồi 1 · Giữa mây núi Việt Bắc",
+   "place": "Căn cứ địa Việt Bắc: Bắc Kạn – Chợ Đồn – Tuyên Quang",
+   "date": "đầu tháng 10/1947",
+   "t0": 0.0,
+   "nguon": [
+    "S01",
+    "S03"
+   ],
+   "vo": [
+    "Có những chiến thắng được nhớ bằng tiếng pháo mở màn.",
+    "Nhưng có những chiến thắng bắt đầu từ một điều tưởng như rất lặng lẽ: một con đường mòn xuyên rừng, một khúc sông khuất sau vách núi, và những bản làng đang chuẩn bị bước vào mùa đông.",
+    "Đó là Việt Bắc, mùa thu năm 1947.",
+    "Trên mặt đất, người dân gùi lương thực qua suối, những đơn vị bộ đội cơ động trong rừng, những kho tàng được chuyển sâu vào căn cứ.",
+    "Trên cao, những dãy núi trùng điệp che chở một vùng đất giữ vai trò đặc biệt: nơi đặt các cơ quan lãnh đạo cuộc kháng chiến.",
+    "Phía bên kia chiến tuyến, quân Pháp đang chuẩn bị một cuộc tiến công lớn.",
+    "Họ muốn tiến vào Việt Bắc, tiêu diệt lực lượng chủ lực và đánh thẳng vào trung tâm chỉ đạo kháng chiến.",
+    "Nhưng miền núi này không chỉ có những con đường trên bản đồ.",
+    "Nơi đây còn có sức dân, những đội du kích, và một cách đánh sẽ khiến đội quân tiến công phải trả giá cho từng bước đi."
+   ],
+   "t1": 61.68,
+   "shots": [
+    {
+     "id": "C01-01",
+     "t0": 0.0,
+     "size": "Đại toàn",
+     "desc": "flyover rừng núi, thung lũng sương",
+     "kt": "",
+     "t1": 3.93
+    },
+    {
+     "id": "C01-07",
+     "t0": 3.93,
+     "size": "Toàn",
+     "desc": "Con đường mòn xuyên rừng, khúc sông khuất sau vách núi",
+     "kt": "Địa hình",
+     "t1": 7.43
+    },
+    {
+     "id": "C01-07.2",
+     "t0": 7.43,
+     "t1": 8.96,
+     "size": "Trung",
+     "desc": "Con đường mòn xuyên rừng, khúc sông khuất sau vách núi",
+     "kt": "Địa hình",
+     "goc": "C01-07"
+    },
+    {
+     "id": "C01-02",
+     "t0": 8.96,
+     "size": "Toàn",
+     "desc": "dọc sông nhìn tuyến tiếp tế (sông Lô)",
+     "kt": "",
+     "t1": 12.46
+    },
+    {
+     "id": "C01-02.2",
+     "t0": 12.46,
+     "t1": 14.59,
+     "size": "Trung",
+     "desc": "dọc sông nhìn tuyến tiếp tế (sông Lô)",
+     "kt": "",
+     "goc": "C01-02"
+    },
+    {
+     "id": "C01-08",
+     "t0": 14.59,
+     "size": "Đại toàn",
+     "desc": "Việt Bắc mùa thu 1947: thung lũng Bắc Kạn trong sương",
+     "kt": "Địa hình",
+     "t1": 18.09
+    },
+    {
+     "id": "C01-08.2",
+     "t0": 18.09,
+     "t1": 19.57,
+     "size": "Trung",
+     "desc": "Việt Bắc mùa thu 1947: thung lũng Bắc Kạn trong sương",
+     "kt": "Địa hình",
+     "goc": "C01-08"
+    },
+    {
+     "id": "C01-03",
+     "t0": 19.57,
+     "size": "Cận",
+     "desc": "gùi gạo, tay buộc dây, thùng thuốc (dân công)",
+     "kt": "",
+     "t1": 23.34
+    },
+    {
+     "id": "C01-04",
+     "t0": 23.34,
+     "size": "Trung",
+     "desc": "bộ đội đi đường mòn, không AK",
+     "kt": "",
+     "t1": 28.45
+    },
+    {
+     "id": "C01-09",
+     "t0": 28.45,
+     "size": "Đại toàn",
+     "desc": "Núi trùng điệp che chở căn cứ (ATK)",
+     "kt": "Địa hình",
+     "t1": 31.95
+    },
+    {
+     "id": "C01-09.2",
+     "t0": 31.95,
+     "t1": 35.4,
+     "size": "Trung",
+     "desc": "Núi trùng điệp che chở căn cứ (ATK)",
+     "kt": "Địa hình",
+     "goc": "C01-09"
+    },
+    {
+     "id": "C01-10",
+     "t0": 35.4,
+     "size": "Trung",
+     "desc": "Bên kia chiến tuyến: đồn Pháp ở Cao Bằng, lính gác",
+     "kt": "Lính Pháp",
+     "t1": 39.9
+    },
+    {
+     "id": "C01-10.2",
+     "t0": 39.9,
+     "t1": 41.34,
+     "size": "Trung",
+     "desc": "Bên kia chiến tuyến: đồn Pháp ở Cao Bằng, lính gác",
+     "kt": "Lính Pháp",
+     "goc": "C01-10"
+    },
+    {
+     "id": "C01-11",
+     "t0": 41.34,
+     "size": "Đại toàn",
+     "desc": "Mũi tên tiến công của Pháp hướng vào Việt Bắc (MINH HOẠ)",
+     "kt": "Mũi tên",
+     "t1": 44.84
+    },
+    {
+     "id": "C01-11.2",
+     "t0": 44.84,
+     "t1": 47.13,
+     "size": "Trung",
+     "desc": "Mũi tên tiến công của Pháp hướng vào Việt Bắc (MINH HOẠ)",
+     "kt": "Mũi tên",
+     "goc": "C01-11"
+    },
+    {
+     "id": "C01-05",
+     "t0": 47.13,
+     "size": "Cận",
+     "desc": "mũi bút chỉ bản đồ giấy",
+     "kt": "",
+     "t1": 52.31
+    },
+    {
+     "id": "C01-12",
+     "t0": 52.31,
+     "size": "Trung",
+     "desc": "Du kích trong rừng",
+     "kt": "Du kích",
+     "t1": 55.88
+    },
+    {
+     "id": "C01-06",
+     "t0": 55.88,
+     "size": "Đại toàn",
+     "desc": "bản đồ lớn chiến khu",
+     "kt": "",
+     "t1": 59.38
+    },
+    {
+     "id": "C01-06.2",
+     "t0": 59.38,
+     "t1": 61.68,
+     "size": "Trung",
+     "desc": "bản đồ lớn chiến khu",
+     "kt": "",
+     "goc": "C01-06"
+    }
+   ],
+   "subs": [
+    [
+     0.8,
+     3.29,
+     "Có những chiến thắng được nhớ bằng tiếng pháo mở màn."
+    ],
+    [
+     4.18,
+     7.99,
+     "Nhưng có những chiến thắng bắt đầu từ một điều tưởng như rất lặng lẽ:"
+    ],
+    [
+     7.99,
+     11.48,
+     "một con đường mòn xuyên rừng, một khúc sông khuất sau vách núi,"
+    ],
+    [
+     11.48,
+     14.24,
+     "và những bản làng đang chuẩn bị bước vào mùa đông."
+    ],
+    [
+     14.84,
+     18.86,
+     "Đó là Việt Bắc, mùa thu năm 1947."
+    ],
+    [
+     19.82,
+     24.93,
+     "Trên mặt đất, người dân gùi lương thực qua suối, những đơn vị bộ đội cơ động trong rừng,"
+    ],
+    [
+     24.93,
+     27.37,
+     "những kho tàng được chuyển sâu vào căn cứ."
+    ],
+    [
+     28.7,
+     33.05,
+     "Trên cao, những dãy núi trùng điệp che chở một vùng đất giữ vai trò đặc biệt:"
+    ],
+    [
+     33.05,
+     35.65,
+     "nơi đặt các cơ quan lãnh đạo cuộc kháng chiến."
+    ],
+    [
+     35.65,
+     40.63,
+     "Phía bên kia chiến tuyến, quân Pháp đang chuẩn bị một cuộc tiến công lớn."
+    ],
+    [
+     41.59,
+     43.07,
+     "Họ muốn tiến vào Việt Bắc,"
+    ],
+    [
+     43.07,
+     47.38,
+     "tiêu diệt lực lượng chủ lực và đánh thẳng vào trung tâm chỉ đạo kháng chiến."
+    ],
+    [
+     47.38,
+     51.51,
+     "Nhưng miền núi này không chỉ có những con đường trên bản đồ."
+    ],
+    [
+     52.56,
+     55.12,
+     "Nơi đây còn có sức dân, những đội du kích,"
+    ],
+    [
+     55.12,
+     59.7,
+     "và một cách đánh sẽ khiến đội quân tiến công phải trả giá cho từng bước đi."
+    ]
+   ]
+  },
+  {
+   "id": "C02",
+   "hoi": "Hồi 2",
+   "ten": "Tham vọng kết thúc sớm cuộc chiến",
+   "title": "Hồi 2 · Tham vọng kết thúc sớm cuộc chiến",
+   "place": "Bắc Bộ; các trục tiến quân vào Việt Bắc",
+   "date": "năm 1947",
+   "t0": 61.68,
+   "nguon": [
+    "S01",
+    "S04"
+   ],
+   "vo": [
+    "Năm 1947, cuộc kháng chiến chống thực dân Pháp bước sang một giai đoạn quyết liệt.",
+    "Sau những tháng giao tranh, quân Pháp muốn giành lại quyền chủ động bằng một đòn tiến công có quy mô lớn.",
+    "Họ dự tính nếu đánh chiếm căn cứ địa Việt Bắc, bắt giữ cơ quan đầu não và làm tan rã bộ đội chủ lực, cuộc kháng chiến sẽ bị giáng một đòn chí mạng.",
+    "Trong kế hoạch ấy, địa hình miền núi vừa là trở ngại, vừa là con đường để quân Pháp tìm cách khép vòng vây.",
+    "Từng đoàn quân, tàu chiến và máy bay được tập trung.",
+    "Các tuyến đường từ Lạng Sơn lên Cao Bằng, từ sông Hồng ngược sông Lô, cùng những bãi đáp đường không trở thành những hướng tiến quân chủ yếu.",
+    "Trước nguy cơ đó, Trung ương và Bộ Tổng chỉ huy chuẩn bị phương án bảo vệ căn cứ, phân tán cơ quan, kho tàng, đồng thời sẵn sàng đánh địch trên các tuyến cơ động.",
+    "Cuộc đối đầu lần này không đơn thuần là giữ một thị trấn hay một cứ điểm.",
+    "Đó là cuộc đấu trí về cả không gian, thời gian và khả năng tiếp tế."
+   ],
+   "t1": 130.11,
+   "shots": [
+    {
+     "id": "C02-07",
+     "t0": 61.68,
+     "size": "Đại toàn",
+     "desc": "Bắc Bộ năm 1947: vùng núi Việt Bắc",
+     "kt": "Địa hình",
+     "t1": 65.18
+    },
+    {
+     "id": "C02-07.2",
+     "t0": 65.18,
+     "t1": 69.62,
+     "size": "Trung",
+     "desc": "Bắc Bộ năm 1947: vùng núi Việt Bắc",
+     "kt": "Địa hình",
+     "goc": "C02-07"
+    },
+    {
+     "id": "C02-01",
+     "t0": 69.62,
+     "size": "Đại toàn",
+     "desc": "ba hành lang tiến công trên bản đồ",
+     "kt": "",
+     "t1": 73.12
+    },
+    {
+     "id": "C02-01.2",
+     "t0": 73.12,
+     "t1": 76.73,
+     "size": "Trung",
+     "desc": "ba hành lang tiến công trên bản đồ",
+     "kt": "",
+     "goc": "C02-01"
+    },
+    {
+     "id": "C02-02",
+     "t0": 76.73,
+     "size": "Cận",
+     "desc": "giày quân Pháp trên cầu tàu",
+     "kt": "",
+     "t1": 81.23
+    },
+    {
+     "id": "C02-02.2",
+     "t0": 81.23,
+     "t1": 84.11,
+     "size": "Trung",
+     "desc": "giày quân Pháp trên cầu tàu",
+     "kt": "",
+     "goc": "C02-02"
+    },
+    {
+     "id": "C02-02.3",
+     "t0": 84.11,
+     "t1": 86.99,
+     "size": "Cận",
+     "desc": "giày quân Pháp trên cầu tàu",
+     "kt": "",
+     "goc": "C02-02"
+    },
+    {
+     "id": "C02-04",
+     "t0": 86.99,
+     "size": "Trung",
+     "desc": "sĩ quan Pháp trải bản đồ (không gán danh tính)",
+     "kt": "",
+     "t1": 91.49
+    },
+    {
+     "id": "C02-04.2",
+     "t0": 91.49,
+     "t1": 94.23,
+     "size": "Trung",
+     "desc": "sĩ quan Pháp trải bản đồ (không gán danh tính)",
+     "kt": "",
+     "goc": "C02-04"
+    },
+    {
+     "id": "C02-05",
+     "t0": 94.23,
+     "size": "Toàn",
+     "desc": "đội hình tàu trên sông (tàu tuần tra/LCT)",
+     "kt": "",
+     "t1": 95.88
+    },
+    {
+     "id": "C02-03",
+     "t0": 95.88,
+     "size": "Cận",
+     "desc": "bánh xe tải quân sự Pháp",
+     "kt": "",
+     "t1": 98.49
+    },
+    {
+     "id": "C02-08",
+     "t0": 98.49,
+     "size": "Đại toàn",
+     "desc": "Các trục tiến quân: Đường số 4, sông Lô, bãi dù Bắc Kạn",
+     "kt": "Mũi tên",
+     "t1": 101.99
+    },
+    {
+     "id": "C02-08.2",
+     "t0": 101.99,
+     "t1": 104.7,
+     "size": "Trung",
+     "desc": "Các trục tiến quân: Đường số 4, sông Lô, bãi dù Bắc Kạn",
+     "kt": "Mũi tên",
+     "goc": "C02-08"
+    },
+    {
+     "id": "C02-08.3",
+     "t0": 104.7,
+     "t1": 107.41,
+     "size": "Cận",
+     "desc": "Các trục tiến quân: Đường số 4, sông Lô, bãi dù Bắc Kạn",
+     "kt": "Mũi tên",
+     "goc": "C02-08"
+    },
+    {
+     "id": "C02-09",
+     "t0": 107.41,
+     "size": "Trung",
+     "desc": "Bộ Tổng chỉ huy bên bàn bản đồ (MINH HOẠ hình dáng)",
+     "kt": "Sở chỉ huy",
+     "t1": 112.66
+    },
+    {
+     "id": "C02-06",
+     "t0": 112.66,
+     "size": "Toàn",
+     "desc": "khu hậu cần dân công trong rừng",
+     "kt": "",
+     "t1": 116.16
+    },
+    {
+     "id": "C02-06.2",
+     "t0": 116.16,
+     "t1": 118.83,
+     "size": "Trung",
+     "desc": "khu hậu cần dân công trong rừng",
+     "kt": "",
+     "goc": "C02-06"
+    },
+    {
+     "id": "C02-10",
+     "t0": 118.83,
+     "size": "Toàn",
+     "desc": "Cơ quan, kho tàng phân tán vào rừng",
+     "kt": "Dân công",
+     "t1": 123.17
+    },
+    {
+     "id": "C02-11",
+     "t0": 123.17,
+     "size": "Đại toàn",
+     "desc": "Không gian chiến dịch: núi rừng, sông, đường",
+     "kt": "Địa hình",
+     "t1": 126.67
+    },
+    {
+     "id": "C02-11.2",
+     "t0": 126.67,
+     "t1": 130.11,
+     "size": "Trung",
+     "desc": "Không gian chiến dịch: núi rừng, sông, đường",
+     "kt": "Địa hình",
+     "goc": "C02-11"
+    }
+   ],
+   "subs": [
+    [
+     62.83,
+     68.78,
+     "Năm 1947, cuộc kháng chiến chống thực dân Pháp bước sang một giai đoạn quyết liệt."
+    ],
+    [
+     69.87,
+     71.46,
+     "Sau những tháng giao tranh,"
+    ],
+    [
+     71.46,
+     75.98,
+     "quân Pháp muốn giành lại quyền chủ động bằng một đòn tiến công có quy mô lớn."
+    ],
+    [
+     76.98,
+     79.94,
+     "Họ dự tính nếu đánh chiếm căn cứ địa Việt Bắc,"
+    ],
+    [
+     79.94,
+     83.36,
+     "bắt giữ cơ quan đầu não và làm tan rã bộ đội chủ lực,"
+    ],
+    [
+     83.36,
+     86.32,
+     "cuộc kháng chiến sẽ bị giáng một đòn chí mạng."
+    ],
+    [
+     87.24,
+     90.42,
+     "Trong kế hoạch ấy, địa hình miền núi vừa là trở ngại,"
+    ],
+    [
+     90.42,
+     93.6,
+     "vừa là con đường để quân Pháp tìm cách khép vòng vây."
+    ],
+    [
+     94.48,
+     97.78,
+     "Từng đoàn quân, tàu chiến và máy bay được tập trung."
+    ],
+    [
+     98.74,
+     102.62,
+     "Các tuyến đường từ Lạng Sơn lên Cao Bằng, từ sông Hồng ngược sông Lô,"
+    ],
+    [
+     102.62,
+     106.61,
+     "cùng những bãi đáp đường không trở thành những hướng tiến quân chủ yếu."
+    ],
+    [
+     107.66,
+     112.94,
+     "Trước nguy cơ đó, Trung ương và Bộ Tổng chỉ huy chuẩn bị phương án bảo vệ căn cứ,"
+    ],
+    [
+     112.94,
+     118.15,
+     "phân tán cơ quan, kho tàng, đồng thời sẵn sàng đánh địch trên các tuyến cơ động."
+    ],
+    [
+     119.08,
+     123.22,
+     "Cuộc đối đầu lần này không đơn thuần là giữ một thị trấn hay một cứ điểm."
+    ],
+    [
+     123.42,
+     128.29,
+     "Đó là cuộc đấu trí về cả không gian, thời gian và khả năng tiếp tế."
+    ]
+   ]
+  },
+  {
+   "id": "C03",
+   "hoi": "Hồi 3",
+   "ten": "Hai gọng kìm và mũi dù bất ngờ",
+   "title": "Hồi 3 · Hai gọng kìm và mũi dù bất ngờ",
+   "place": "Bắc Kạn; Đường số 4 Lạng Sơn – Cao Bằng; sông Lô",
+   "date": "rạng sáng 7/10/1947",
+   "t0": 130.11,
+   "nguon": [
+    "S01",
+    "S02"
+   ],
+   "vo": [
+    "Rạng sáng ngày mùng 7 tháng 10 năm 1947, chiến dịch tiến công Việt Bắc của quân Pháp bắt đầu.",
+    "Trên bản đồ, các hướng quân đồng thời hiện ra.",
+    "Một lực lượng nhảy dù xuống Bắc Kạn và những địa bàn phụ cận, tìm cách đánh bất ngờ vào trung tâm căn cứ.",
+    "Từ phía đông, bộ binh Pháp tiến theo trục Lạng Sơn, Cao Bằng rồi hướng xuống phía nam.",
+    "Ở phía tây, những đoàn tàu chiến và lực lượng bộ binh theo sông Hồng, sông Lô tiến về Tuyên Quang, với ý định hình thành một gọng kìm khác.",
+    "Nếu các lực lượng này gặp nhau theo đúng kế hoạch, Việt Bắc có nguy cơ bị chia cắt và bao vây.",
+    "Nhưng trên thực tế, các mũi quân tiến vào những địa hình rất khác nhau.",
+    "Đường rừng nhỏ hẹp, dòng sông quanh co, những dãy núi cao và lực lượng kháng chiến tại chỗ khiến việc liên lạc, tiếp tế và yểm trợ trở nên khó khăn.",
+    "Chính ở những khoảng cách ấy, Bộ Tổng chỉ huy sẽ tìm thấy cơ hội phản công."
+   ],
+   "t1": 192.97,
+   "shots": [
+    {
+     "id": "C03-07",
+     "t0": 130.11,
+     "size": "Đại toàn",
+     "desc": "Rạng sáng 7/10/1947: thung lũng Bắc Kạn",
+     "kt": "Địa hình",
+     "t1": 133.61
+    },
+    {
+     "id": "C03-07.2",
+     "t0": 133.61,
+     "t1": 138.33,
+     "size": "Trung",
+     "desc": "Rạng sáng 7/10/1947: thung lũng Bắc Kạn",
+     "kt": "Địa hình",
+     "goc": "C03-07"
+    },
+    {
+     "id": "C03-01",
+     "t0": 138.33,
+     "size": "Đại toàn",
+     "desc": "mũi dù Bắc Kạn + hai gọng kìm",
+     "kt": "",
+     "t1": 141.83
+    },
+    {
+     "id": "C03-01.2",
+     "t0": 141.83,
+     "t1": 142.87,
+     "size": "Trung",
+     "desc": "mũi dù Bắc Kạn + hai gọng kìm",
+     "kt": "",
+     "goc": "C03-01"
+    },
+    {
+     "id": "C03-02",
+     "t0": 142.87,
+     "size": "Cận",
+     "desc": "động cơ máy bay vận tải (Ju 52 nếu xác nhận mẫu)",
+     "kt": "",
+     "t1": 145.89
+    },
+    {
+     "id": "C03-03",
+     "t0": 145.89,
+     "size": "Toàn",
+     "desc": "máy bay lướt qua núi",
+     "kt": "",
+     "t1": 150.03
+    },
+    {
+     "id": "C03-05",
+     "t0": 150.03,
+     "size": "Trung",
+     "desc": "lính Pháp cơ động đường núi",
+     "kt": "",
+     "t1": 154.53
+    },
+    {
+     "id": "C03-05.2",
+     "t0": 154.53,
+     "t1": 155.94,
+     "size": "Trung",
+     "desc": "lính Pháp cơ động đường núi",
+     "kt": "",
+     "goc": "C03-05"
+    },
+    {
+     "id": "C03-04",
+     "t0": 155.94,
+     "size": "Cận",
+     "desc": "sóng vỗ mũi tàu, pháo boong",
+     "kt": "",
+     "t1": 160.0
+    },
+    {
+     "id": "C03-08",
+     "t0": 160.0,
+     "size": "Toàn",
+     "desc": "Đoàn tàu ngược sông Lô",
+     "kt": "Tàu Pháp",
+     "t1": 163.5
+    },
+    {
+     "id": "C03-08.2",
+     "t0": 163.5,
+     "t1": 164.98,
+     "size": "Trung",
+     "desc": "Đoàn tàu ngược sông Lô",
+     "kt": "Tàu Pháp",
+     "goc": "C03-08"
+    },
+    {
+     "id": "C03-06",
+     "t0": 164.98,
+     "size": "Toàn",
+     "desc": "mũi tên không khép được",
+     "kt": "",
+     "t1": 168.48
+    },
+    {
+     "id": "C03-06.2",
+     "t0": 168.48,
+     "t1": 171.53,
+     "size": "Trung",
+     "desc": "mũi tên không khép được",
+     "kt": "",
+     "goc": "C03-06"
+    },
+    {
+     "id": "C03-09",
+     "t0": 171.53,
+     "size": "Đại toàn",
+     "desc": "Hai gọng kìm, một mũi dù (MINH HOẠ)",
+     "kt": "Mũi tên",
+     "t1": 175.03
+    },
+    {
+     "id": "C03-09.2",
+     "t0": 175.03,
+     "t1": 176.72,
+     "size": "Trung",
+     "desc": "Hai gọng kìm, một mũi dù (MINH HOẠ)",
+     "kt": "Mũi tên",
+     "goc": "C03-09"
+    },
+    {
+     "id": "C03-10",
+     "t0": 176.72,
+     "size": "Toàn",
+     "desc": "Đường rừng nhỏ hẹp, sông quanh co",
+     "kt": "Địa hình",
+     "t1": 180.22
+    },
+    {
+     "id": "C03-10.2",
+     "t0": 180.22,
+     "t1": 183.31,
+     "size": "Trung",
+     "desc": "Đường rừng nhỏ hẹp, sông quanh co",
+     "kt": "Địa hình",
+     "goc": "C03-10"
+    },
+    {
+     "id": "C03-10.3",
+     "t0": 183.31,
+     "t1": 186.4,
+     "size": "Cận",
+     "desc": "Đường rừng nhỏ hẹp, sông quanh co",
+     "kt": "Địa hình",
+     "goc": "C03-10"
+    },
+    {
+     "id": "C03-11",
+     "t0": 186.4,
+     "size": "Trung",
+     "desc": "Bộ Tổng chỉ huy theo dõi trên bản đồ",
+     "kt": "Sở chỉ huy",
+     "t1": 190.9
+    },
+    {
+     "id": "C03-11.2",
+     "t0": 190.9,
+     "t1": 192.97,
+     "size": "Trung",
+     "desc": "Bộ Tổng chỉ huy theo dõi trên bản đồ",
+     "kt": "Sở chỉ huy",
+     "goc": "C03-11"
+    }
+   ],
+   "subs": [
+    [
+     131.26,
+     134.34,
+     "Rạng sáng ngày mùng 7 tháng 10 năm 1947,"
+    ],
+    [
+     134.34,
+     138.34,
+     "chiến dịch tiến công Việt Bắc của quân Pháp bắt đầu."
+    ],
+    [
+     138.58,
+     142.12,
+     "Trên bản đồ, các hướng quân đồng thời hiện ra."
+    ],
+    [
+     143.12,
+     146.66,
+     "Một lực lượng nhảy dù xuống Bắc Kạn và những địa bàn phụ cận,"
+    ],
+    [
+     146.66,
+     149.16,
+     "tìm cách đánh bất ngờ vào trung tâm căn cứ."
+    ],
+    [
+     150.28,
+     155.11,
+     "Từ phía đông, bộ binh Pháp tiến theo trục Lạng Sơn, Cao Bằng rồi hướng xuống phía nam."
+    ],
+    [
+     156.19,
+     160.25,
+     "Ở phía tây, những đoàn tàu chiến và lực lượng bộ binh theo sông Hồng,"
+    ],
+    [
+     160.25,
+     164.3,
+     "sông Lô tiến về Tuyên Quang, với ý định hình thành một gọng kìm khác."
+    ],
+    [
+     165.23,
+     168.21,
+     "Nếu các lực lượng này gặp nhau theo đúng kế hoạch,"
+    ],
+    [
+     168.21,
+     170.77,
+     "Việt Bắc có nguy cơ bị chia cắt và bao vây."
+    ],
+    [
+     171.78,
+     175.84,
+     "Nhưng trên thực tế, các mũi quân tiến vào những địa hình rất khác nhau."
+    ],
+    [
+     176.97,
+     179.29,
+     "Đường rừng nhỏ hẹp, dòng sông quanh co,"
+    ],
+    [
+     179.29,
+     183.51,
+     "những dãy núi cao và lực lượng kháng chiến tại chỗ khiến việc liên lạc,"
+    ],
+    [
+     183.51,
+     185.65,
+     "tiếp tế và yểm trợ trở nên khó khăn."
+    ],
+    [
+     186.65,
+     190.99,
+     "Chính ở những khoảng cách ấy, Bộ Tổng chỉ huy sẽ tìm thấy cơ hội phản công."
+    ]
+   ]
+  },
+  {
+   "id": "C04",
+   "hoi": "Hồi 4",
+   "ten": "Quân dù xuống Bắc Kạn",
+   "title": "Hồi 4 · Quân dù xuống Bắc Kạn",
+   "place": "Thị xã Bắc Kạn, Chợ Mới, Chợ Đồn (bãi nhảy dù: ƯỚC LƯỢNG)",
+   "date": "7/10/1947",
+   "t0": 192.97,
+   "nguon": [
+    "S01",
+    "S03"
+   ],
+   "vo": [
+    "Bầu trời Bắc Kạn vang tiếng động cơ.",
+    "Từng chiếc máy bay vận tải bay qua thung lũng, những chiếc dù bung ra thành từng đốm trắng trên nền núi xanh.",
+    "Lính Pháp tiếp đất, nhanh chóng thu dù, tập hợp đội hình và tìm cách kiểm soát các đầu mối quan trọng.",
+    "Cuộc đổ bộ đường không nhằm tạo ra sự bất ngờ, đánh vào nơi quân Pháp tin là có các cơ quan lãnh đạo kháng chiến.",
+    "Nhưng Việt Bắc không phải một khoảng đất trống để đối phương tự do hoạt động.",
+    "Bộ đội, tự vệ và du kích địa phương tổ chức đánh trả, đồng thời bảo vệ việc chuyển người và tài liệu tới vị trí an toàn.",
+    "Trên những con đường dốc, cán bộ và dân công mang hồ sơ, máy móc, thuốc men vượt qua rừng sâu.",
+    "Các đơn vị không cố giữ mọi điểm bằng mọi giá.",
+    "Điều quan trọng là giữ được lực lượng, giữ được sự chỉ đạo thống nhất và không để địch thực hiện ý định đánh nhanh.",
+    "Cùng lúc, từng tin tức về đội hình đối phương, hướng di chuyển và vị trí đóng quân được chuyển về cơ quan chỉ huy."
+   ],
+   "t1": 259.3,
+   "shots": [
+    {
+     "id": "C04-01",
+     "t0": 192.97,
+     "size": "Đại toàn",
+     "desc": "máy bay tiếp cận thung lũng Bắc Kạn",
+     "kt": "",
+     "t1": 196.92
+    },
+    {
+     "id": "C04-02",
+     "t0": 196.92,
+     "size": "Cận",
+     "desc": "dù, dây treo",
+     "kt": "",
+     "t1": 199.95
+    },
+    {
+     "id": "C04-03",
+     "t0": 199.95,
+     "size": "Toàn",
+     "desc": "người nhảy dù xuống bãi",
+     "kt": "",
+     "t1": 204.16
+    },
+    {
+     "id": "C04-04",
+     "t0": 204.16,
+     "size": "Trung",
+     "desc": "lính thu dù tập hợp",
+     "kt": "",
+     "t1": 208.66
+    },
+    {
+     "id": "C04-04.2",
+     "t0": 208.66,
+     "t1": 211.07,
+     "size": "Trung",
+     "desc": "lính thu dù tập hợp",
+     "kt": "",
+     "goc": "C04-04"
+    },
+    {
+     "id": "C04-07",
+     "t0": 211.07,
+     "size": "Toàn",
+     "desc": "Lính dù Pháp tiến vào thị xã Bắc Kạn",
+     "kt": "Lính dù Pháp",
+     "t1": 214.57
+    },
+    {
+     "id": "C04-07.2",
+     "t0": 214.57,
+     "t1": 218.43,
+     "size": "Trung",
+     "desc": "Lính dù Pháp tiến vào thị xã Bắc Kạn",
+     "kt": "Lính dù Pháp",
+     "goc": "C04-07"
+    },
+    {
+     "id": "C04-08",
+     "t0": 218.43,
+     "size": "Trung",
+     "desc": "Du kích, tự vệ nổ súng từ bìa rừng",
+     "kt": "Du kích",
+     "t1": 223.25
+    },
+    {
+     "id": "C04-09",
+     "t0": 223.25,
+     "size": "Trung",
+     "desc": "Bộ đội đánh trả, yểm hộ cơ quan rút",
+     "kt": "Bộ đội",
+     "t1": 227.75
+    },
+    {
+     "id": "C04-09.2",
+     "t0": 227.75,
+     "t1": 231.05,
+     "size": "Trung",
+     "desc": "Bộ đội đánh trả, yểm hộ cơ quan rút",
+     "kt": "Bộ đội",
+     "goc": "C04-09"
+    },
+    {
+     "id": "C04-05",
+     "t0": 231.05,
+     "size": "Cận",
+     "desc": "dân công bọc tài liệu di chuyển",
+     "kt": "",
+     "t1": 235.55
+    },
+    {
+     "id": "C04-05.2",
+     "t0": 235.55,
+     "t1": 239.06,
+     "size": "Trung",
+     "desc": "dân công bọc tài liệu di chuyển",
+     "kt": "",
+     "goc": "C04-05"
+    },
+    {
+     "id": "C04-06",
+     "t0": 239.06,
+     "size": "Toàn",
+     "desc": "quân ta cơ động vào rừng",
+     "kt": "",
+     "t1": 242.92
+    },
+    {
+     "id": "C04-10",
+     "t0": 242.92,
+     "size": "Trung",
+     "desc": "Bộ đội rút vào rừng, giữ lực lượng",
+     "kt": "Bộ đội",
+     "t1": 247.42
+    },
+    {
+     "id": "C04-10.2",
+     "t0": 247.42,
+     "t1": 250.48,
+     "size": "Trung",
+     "desc": "Bộ đội rút vào rừng, giữ lực lượng",
+     "kt": "Bộ đội",
+     "goc": "C04-10"
+    },
+    {
+     "id": "C04-11",
+     "t0": 250.48,
+     "size": "Trung",
+     "desc": "Liên lạc chạy tin về cơ quan chỉ huy",
+     "kt": "Bộ đội",
+     "t1": 254.98
+    },
+    {
+     "id": "C04-11.2",
+     "t0": 254.98,
+     "t1": 259.3,
+     "size": "Trung",
+     "desc": "Liên lạc chạy tin về cơ quan chỉ huy",
+     "kt": "Bộ đội",
+     "goc": "C04-11"
+    }
+   ],
+   "subs": [
+    [
+     194.12,
+     196.05,
+     "Bầu trời Bắc Kạn vang tiếng động cơ."
+    ],
+    [
+     197.17,
+     199.76,
+     "Từng chiếc máy bay vận tải bay qua thung lũng,"
+    ],
+    [
+     199.76,
+     203.24,
+     "những chiếc dù bung ra thành từng đốm trắng trên nền núi xanh."
+    ],
+    [
+     204.41,
+     206.77,
+     "Lính Pháp tiếp đất, nhanh chóng thu dù,"
+    ],
+    [
+     206.77,
+     210.52,
+     "tập hợp đội hình và tìm cách kiểm soát các đầu mối quan trọng."
+    ],
+    [
+     211.32,
+     213.93,
+     "Cuộc đổ bộ đường không nhằm tạo ra sự bất ngờ,"
+    ],
+    [
+     213.93,
+     217.68,
+     "đánh vào nơi quân Pháp tin là có các cơ quan lãnh đạo kháng chiến."
+    ],
+    [
+     218.68,
+     222.42,
+     "Nhưng Việt Bắc không phải một khoảng đất trống để đối phương tự do hoạt động."
+    ],
+    [
+     223.5,
+     226.87,
+     "Bộ đội, tự vệ và du kích địa phương tổ chức đánh trả,"
+    ],
+    [
+     226.87,
+     231.06,
+     "đồng thời bảo vệ việc chuyển người và tài liệu tới vị trí an toàn."
+    ],
+    [
+     231.3,
+     236.28,
+     "Trên những con đường dốc, cán bộ và dân công mang hồ sơ, máy móc,"
+    ],
+    [
+     236.28,
+     238.42,
+     "thuốc men vượt qua rừng sâu."
+    ],
+    [
+     239.31,
+     242.0,
+     "Các đơn vị không cố giữ mọi điểm bằng mọi giá."
+    ],
+    [
+     243.17,
+     245.26,
+     "Điều quan trọng là giữ được lực lượng,"
+    ],
+    [
+     245.26,
+     249.44,
+     "giữ được sự chỉ đạo thống nhất và không để địch thực hiện ý định đánh nhanh."
+    ],
+    [
+     250.73,
+     253.45,
+     "Cùng lúc, từng tin tức về đội hình đối phương,"
+    ],
+    [
+     253.45,
+     257.4,
+     "hướng di chuyển và vị trí đóng quân được chuyển về cơ quan chỉ huy."
+    ]
+   ]
+  },
+  {
+   "id": "C05",
+   "hoi": "Hồi 5",
+   "ten": "Đòn đánh trúng bí mật của đối phương",
+   "title": "Hồi 5 · Đòn đánh trúng bí mật của đối phương",
+   "place": "Cao Bằng (vị trí khẩu đội: MINH HOẠ)",
+   "date": "9 – 15/10/1947",
+   "t0": 259.3,
+   "nguon": [
+    "S02"
+   ],
+   "vo": [
+    "Ngày mùng 9 tháng 10, trên bầu trời Cao Bằng, một khẩu đội phòng không của ta bắn rơi máy bay vận tải Pháp.",
+    "Theo tài liệu quân sử Việt Nam, từ chiếc máy bay này, quân ta thu được những tài liệu liên quan đến kế hoạch tiến công Việt Bắc.",
+    "Trong những ngày tiếp theo, Bộ Tổng chỉ huy xác định rõ hơn ý đồ của đối phương.",
+    "Đó không phải chỉ là các trận đánh riêng lẻ ở Bắc Kạn hay Tuyên Quang, mà là một cuộc hành quân hợp vây, phụ thuộc vào những cánh quân phải cơ động rất xa để gặp nhau.",
+    "Chiến trường vì thế được nhìn theo một cách khác.",
+    "Thay vì dàn lực lượng đối đầu trực diện với tất cả các mũi tiến công, quân ta có thể tập trung đánh vào những đoàn quân đang di chuyển, những vị trí cô lập và các tuyến vận tải sống còn.",
+    "Một quyết định lớn dần hình thành: không để địch hợp vây, đồng thời buộc từng cánh quân phải phân tán đối phó ngay trên đường tiến công."
+   ],
+   "t1": 317.08,
+   "shots": [
+    {
+     "id": "C05-01",
+     "t0": 259.3,
+     "size": "Toàn",
+     "desc": "khẩu đội cao xạ trên đồi Cao Bằng (12,7 mm)",
+     "kt": "",
+     "t1": 262.9
+    },
+    {
+     "id": "C05-02",
+     "t0": 262.9,
+     "size": "Cận",
+     "desc": "tay quay nòng lên trời",
+     "kt": "",
+     "t1": 264.93
+    },
+    {
+     "id": "C05-03",
+     "t0": 264.93,
+     "size": "Toàn",
+     "desc": "máy bay vận tải rơi xa",
+     "kt": "",
+     "t1": 268.0
+    },
+    {
+     "id": "C05-04",
+     "t0": 268.0,
+     "size": "Cận",
+     "desc": "bản đồ thu được (chữ minh hoạ)",
+     "kt": "",
+     "t1": 272.5
+    },
+    {
+     "id": "C05-04.2",
+     "t0": 272.5,
+     "t1": 275.97,
+     "size": "Trung",
+     "desc": "bản đồ thu được (chữ minh hoạ)",
+     "kt": "",
+     "goc": "C05-04"
+    },
+    {
+     "id": "C05-05",
+     "t0": 275.97,
+     "size": "Trung",
+     "desc": "bộ chỉ huy bên bản đồ",
+     "kt": "",
+     "t1": 280.47
+    },
+    {
+     "id": "C05-05.2",
+     "t0": 280.47,
+     "t1": 281.67,
+     "size": "Trung",
+     "desc": "bộ chỉ huy bên bản đồ",
+     "kt": "",
+     "goc": "C05-05"
+    },
+    {
+     "id": "C05-07",
+     "t0": 281.67,
+     "size": "Đại toàn",
+     "desc": "Kế hoạch hợp vây: hai gọng kìm gặp nhau (MINH HOẠ)",
+     "kt": "Mũi tên",
+     "t1": 285.17
+    },
+    {
+     "id": "C05-07.2",
+     "t0": 285.17,
+     "t1": 288.3,
+     "size": "Trung",
+     "desc": "Kế hoạch hợp vây: hai gọng kìm gặp nhau (MINH HOẠ)",
+     "kt": "Mũi tên",
+     "goc": "C05-07"
+    },
+    {
+     "id": "C05-07.3",
+     "t0": 288.3,
+     "t1": 291.43,
+     "size": "Cận",
+     "desc": "Kế hoạch hợp vây: hai gọng kìm gặp nhau (MINH HOẠ)",
+     "kt": "Mũi tên",
+     "goc": "C05-07"
+    },
+    {
+     "id": "C05-06",
+     "t0": 291.43,
+     "size": "Toàn",
+     "desc": "ba cánh quân trên lược đồ",
+     "kt": "",
+     "t1": 295.61
+    },
+    {
+     "id": "C05-08",
+     "t0": 295.61,
+     "size": "Toàn",
+     "desc": "Bộ đội phục kích trên đường hành quân của địch",
+     "kt": "Bộ đội",
+     "t1": 299.11
+    },
+    {
+     "id": "C05-08.2",
+     "t0": 299.11,
+     "t1": 302.93,
+     "size": "Trung",
+     "desc": "Bộ đội phục kích trên đường hành quân của địch",
+     "kt": "Bộ đội",
+     "goc": "C05-08"
+    },
+    {
+     "id": "C05-08.3",
+     "t0": 302.93,
+     "t1": 306.75,
+     "size": "Cận",
+     "desc": "Bộ đội phục kích trên đường hành quân của địch",
+     "kt": "Bộ đội",
+     "goc": "C05-08"
+    },
+    {
+     "id": "C05-09",
+     "t0": 306.75,
+     "size": "Đại toàn",
+     "desc": "Không để địch hợp vây",
+     "kt": "Mũi tên",
+     "t1": 310.25
+    },
+    {
+     "id": "C05-09.2",
+     "t0": 310.25,
+     "t1": 313.66,
+     "size": "Trung",
+     "desc": "Không để địch hợp vây",
+     "kt": "Mũi tên",
+     "goc": "C05-09"
+    },
+    {
+     "id": "C05-09.3",
+     "t0": 313.66,
+     "t1": 317.08,
+     "size": "Cận",
+     "desc": "Không để địch hợp vây",
+     "kt": "Mũi tên",
+     "goc": "C05-09"
+    }
+   ],
+   "subs": [
+    [
+     260.45,
+     263.32,
+     "Ngày mùng 9 tháng 10, trên bầu trời Cao Bằng,"
+    ],
+    [
+     263.32,
+     267.21,
+     "một khẩu đội phòng không của ta bắn rơi máy bay vận tải Pháp."
+    ],
+    [
+     268.25,
+     271.23,
+     "Theo tài liệu quân sử Việt Nam, từ chiếc máy bay này,"
+    ],
+    [
+     271.23,
+     275.38,
+     "quân ta thu được những tài liệu liên quan đến kế hoạch tiến công Việt Bắc."
+    ],
+    [
+     276.22,
+     281.0,
+     "Trong những ngày tiếp theo, Bộ Tổng chỉ huy xác định rõ hơn ý đồ của đối phương."
+    ],
+    [
+     281.92,
+     285.98,
+     "Đó không phải chỉ là các trận đánh riêng lẻ ở Bắc Kạn hay Tuyên Quang,"
+    ],
+    [
+     285.98,
+     287.89,
+     "mà là một cuộc hành quân hợp vây,"
+    ],
+    [
+     287.89,
+     291.48,
+     "phụ thuộc vào những cánh quân phải cơ động rất xa để gặp nhau."
+    ],
+    [
+     291.68,
+     294.94,
+     "Chiến trường vì thế được nhìn theo một cách khác."
+    ],
+    [
+     295.86,
+     299.95,
+     "Thay vì dàn lực lượng đối đầu trực diện với tất cả các mũi tiến công,"
+    ],
+    [
+     299.95,
+     303.8,
+     "quân ta có thể tập trung đánh vào những đoàn quân đang di chuyển,"
+    ],
+    [
+     303.8,
+     306.76,
+     "những vị trí cô lập và các tuyến vận tải sống còn."
+    ],
+    [
+     307.0,
+     310.58,
+     "Một quyết định lớn dần hình thành: không để địch hợp vây,"
+    ],
+    [
+     310.58,
+     315.47,
+     "đồng thời buộc từng cánh quân phải phân tán đối phó ngay trên đường tiến công."
+    ]
+   ]
+  },
+  {
+   "id": "C06",
+   "hoi": "Hồi 6",
+   "ten": "Thế trận phản công của toàn dân",
+   "title": "Hồi 6 · Thế trận phản công của toàn dân",
+   "place": "Các mặt trận Việt Bắc: sông Lô – Đường số 2, Đường số 4, Đường số 3",
+   "date": "từ 15/10/1947",
+   "t0": 317.08,
+   "nguon": [
+    "S01",
+    "S04",
+    "S03"
+   ],
+   "vo": [
+    "Ngày 15 tháng 10 năm 1947, Trung ương Đảng ra chỉ thị phải phá tan cuộc tiến công mùa đông của quân Pháp.",
+    "Trên khắp chiến khu, một thế trận phản công được hình thành.",
+    "Quân ta tập trung hoạt động tại ba mặt trận: sông Lô và Đường số 2 ở phía tây, Đường số 4 ở phía đông, Đường số 3 ở khu vực Bắc Kạn và Thái Nguyên.",
+    "Các đơn vị bộ đội chủ lực phối hợp với bộ đội địa phương, dân quân du kích.",
+    "Có nơi đánh tập trung, có nơi phục kích từng tốp quân; nơi khác phá cầu đường, cắt liên lạc, quấy rối vị trí đóng quân.",
+    "Trong khi ấy, nhân dân chuyển gạo, vận chuyển đạn dược, đưa thương binh về trạm quân y và bảo vệ kho tàng.",
+    "Lực lượng Pháp có máy bay và tàu chiến; quân ta có khả năng bám địa hình, lựa chọn thời cơ, di chuyển qua những lối nhỏ mà đối phương khó kiểm soát.",
+    "Trận đánh quyết định vì thế không chỉ diễn ra nơi hai đơn vị chạm súng.",
+    "Nó còn nằm ở một bến đò, một chặng đường tiếp tế, hay một khúc sông mà tàu chiến buộc phải đi qua."
+   ],
+   "t1": 385.09,
+   "shots": [
+    {
+     "id": "C06-07",
+     "t0": 317.08,
+     "size": "Trung",
+     "desc": "Bộ Tổng chỉ huy nhận chỉ thị 15/10",
+     "kt": "Sở chỉ huy",
+     "t1": 321.58
+    },
+    {
+     "id": "C06-07.2",
+     "t0": 321.58,
+     "t1": 326.09,
+     "size": "Trung",
+     "desc": "Bộ Tổng chỉ huy nhận chỉ thị 15/10",
+     "kt": "Sở chỉ huy",
+     "goc": "C06-07"
+    },
+    {
+     "id": "C06-01",
+     "t0": 326.09,
+     "size": "Toàn",
+     "desc": "ba khu vực tác chiến (Đường 3, 4, sông Lô)",
+     "kt": "",
+     "t1": 329.59
+    },
+    {
+     "id": "C06-01.2",
+     "t0": 329.59,
+     "t1": 331.23,
+     "size": "Trung",
+     "desc": "ba khu vực tác chiến (Đường 3, 4, sông Lô)",
+     "kt": "",
+     "goc": "C06-01"
+    },
+    {
+     "id": "C06-08",
+     "t0": 331.23,
+     "size": "Đại toàn",
+     "desc": "Ba mặt trận: sông Lô – Đường số 2, Đường số 4, Đường số 3",
+     "kt": "Mũi tên",
+     "t1": 334.73
+    },
+    {
+     "id": "C06-08.2",
+     "t0": 334.73,
+     "t1": 337.68,
+     "size": "Trung",
+     "desc": "Ba mặt trận: sông Lô – Đường số 2, Đường số 4, Đường số 3",
+     "kt": "Mũi tên",
+     "goc": "C06-08"
+    },
+    {
+     "id": "C06-08.3",
+     "t0": 337.68,
+     "t1": 340.63,
+     "size": "Cận",
+     "desc": "Ba mặt trận: sông Lô – Đường số 2, Đường số 4, Đường số 3",
+     "kt": "Mũi tên",
+     "goc": "C06-08"
+    },
+    {
+     "id": "C06-02",
+     "t0": 340.63,
+     "size": "Cận",
+     "desc": "súng trường, hộp đạn Vệ quốc quân",
+     "kt": "",
+     "t1": 345.13
+    },
+    {
+     "id": "C06-02.2",
+     "t0": 345.13,
+     "t1": 346.7,
+     "size": "Trung",
+     "desc": "súng trường, hộp đạn Vệ quốc quân",
+     "kt": "",
+     "goc": "C06-02"
+    },
+    {
+     "id": "C06-03",
+     "t0": 346.7,
+     "size": "Trung",
+     "desc": "du kích băng rừng",
+     "kt": "",
+     "t1": 350.65
+    },
+    {
+     "id": "C06-09",
+     "t0": 350.65,
+     "size": "Trung",
+     "desc": "Phá cầu đường, cắt liên lạc",
+     "kt": "Du kích",
+     "t1": 355.49
+    },
+    {
+     "id": "C06-04",
+     "t0": 355.49,
+     "size": "Cận",
+     "desc": "dân công buộc gùi, thuốc",
+     "kt": "",
+     "t1": 358.89
+    },
+    {
+     "id": "C06-05",
+     "t0": 358.89,
+     "size": "Trung",
+     "desc": "trạm cứu thương trong lán",
+     "kt": "",
+     "t1": 363.46
+    },
+    {
+     "id": "C06-10",
+     "t0": 363.46,
+     "size": "Toàn",
+     "desc": "Tàu chiến Pháp trên sông Lô",
+     "kt": "Tàu Pháp",
+     "t1": 366.96
+    },
+    {
+     "id": "C06-10.2",
+     "t0": 366.96,
+     "t1": 368.06,
+     "size": "Trung",
+     "desc": "Tàu chiến Pháp trên sông Lô",
+     "kt": "Tàu Pháp",
+     "goc": "C06-10"
+    },
+    {
+     "id": "C06-11",
+     "t0": 368.06,
+     "size": "Trung",
+     "desc": "Bộ đội luồn lối nhỏ",
+     "kt": "Bộ đội",
+     "t1": 372.56
+    },
+    {
+     "id": "C06-11.2",
+     "t0": 372.56,
+     "t1": 373.67,
+     "size": "Trung",
+     "desc": "Bộ đội luồn lối nhỏ",
+     "kt": "Bộ đội",
+     "goc": "C06-11"
+    },
+    {
+     "id": "C06-06",
+     "t0": 373.67,
+     "size": "Toàn",
+     "desc": "đường thuỷ, đường bộ đối phương bị cắt",
+     "kt": "",
+     "t1": 377.17
+    },
+    {
+     "id": "C06-06.2",
+     "t0": 377.17,
+     "t1": 378.28,
+     "size": "Trung",
+     "desc": "đường thuỷ, đường bộ đối phương bị cắt",
+     "kt": "",
+     "goc": "C06-06"
+    },
+    {
+     "id": "C06-12",
+     "t0": 378.28,
+     "size": "Toàn",
+     "desc": "Bến đò, khúc sông tàu buộc phải đi qua",
+     "kt": "Sông Lô",
+     "t1": 381.78
+    },
+    {
+     "id": "C06-12.2",
+     "t0": 381.78,
+     "t1": 385.09,
+     "size": "Trung",
+     "desc": "Bến đò, khúc sông tàu buộc phải đi qua",
+     "kt": "Sông Lô",
+     "goc": "C06-12"
+    }
+   ],
+   "subs": [
+    [
+     318.23,
+     320.22,
+     "Ngày 15 tháng 10 năm 1947,"
+    ],
+    [
+     320.22,
+     326.18,
+     "Trung ương Đảng ra chỉ thị phải phá tan cuộc tiến công mùa đông của quân Pháp."
+    ],
+    [
+     326.34,
+     330.44,
+     "Trên khắp chiến khu, một thế trận phản công được hình thành."
+    ],
+    [
+     331.48,
+     336.37,
+     "Quân ta tập trung hoạt động tại ba mặt trận: sông Lô và Đường số 2 ở phía tây,"
+    ],
+    [
+     336.37,
+     340.64,
+     "Đường số 4 ở phía đông, Đường số 3 ở khu vực Bắc Kạn và Thái Nguyên."
+    ],
+    [
+     340.88,
+     345.94,
+     "Các đơn vị bộ đội chủ lực phối hợp với bộ đội địa phương, dân quân du kích."
+    ],
+    [
+     346.95,
+     352.18,
+     "Có nơi đánh tập trung, có nơi phục kích từng tốp quân; nơi khác phá cầu đường,"
+    ],
+    [
+     352.18,
+     354.86,
+     "cắt liên lạc, quấy rối vị trí đóng quân."
+    ],
+    [
+     355.74,
+     359.3,
+     "Trong khi ấy, nhân dân chuyển gạo, vận chuyển đạn dược,"
+    ],
+    [
+     359.3,
+     362.54,
+     "đưa thương binh về trạm quân y và bảo vệ kho tàng."
+    ],
+    [
+     363.71,
+     368.28,
+     "Lực lượng Pháp có máy bay và tàu chiến; quân ta có khả năng bám địa hình,"
+    ],
+    [
+     368.28,
+     372.91,
+     "lựa chọn thời cơ, di chuyển qua những lối nhỏ mà đối phương khó kiểm soát."
+    ],
+    [
+     373.92,
+     377.53,
+     "Trận đánh quyết định vì thế không chỉ diễn ra nơi hai đơn vị chạm súng."
+    ],
+    [
+     378.53,
+     381.72,
+     "Nó còn nằm ở một bến đò, một chặng đường tiếp tế,"
+    ],
+    [
+     381.72,
+     384.84,
+     "hay một khúc sông mà tàu chiến buộc phải đi qua."
+    ]
+   ]
+  },
+  {
+   "id": "C07",
+   "hoi": "Hồi 7",
+   "ten": "Mặt trận Đường số 3",
+   "title": "Hồi 7 · Mặt trận Đường số 3",
+   "place": "Đường số 3 (đoạn Chợ Mới – Bắc Kạn, vị trí trận đánh MINH HOẠ)",
+   "date": "tháng 10/1947",
+   "t0": 385.09,
+   "nguon": [
+    "S01",
+    "S04"
+   ],
+   "vo": [
+    "Ở khu vực Bắc Kạn, quân Pháp tìm cách mở rộng địa bàn kiểm soát, nối các vị trí nhảy dù với những cánh quân tiến theo đường bộ.",
+    "Nhưng mỗi lần rời khỏi điểm đóng quân, các đơn vị ấy phải đi qua thung lũng, đèo dốc và những đoạn đường có nhiều vị trí phục kích.",
+    "Bộ đội và du kích ta bám sát, đánh vào nơi địch sơ hở, đồng thời tổ chức những trận tập kích để buộc chúng phải chia lực lượng bảo vệ các vị trí.",
+    "Trong các hoạt động ở Chợ Đồn, Chợ Mới và các trục giao thông, bộ đội ta dần làm giảm khả năng chủ động của đối phương.",
+    "Có những trận đánh chỉ diễn ra trong thời gian ngắn, nhưng buộc quân Pháp phải dừng lại, bố trí bảo vệ đoàn quân, tiêu tốn đạn dược và tăng yêu cầu tiếp tế.",
+    "Những tuyến đường tưởng chừng nối các vị trí Pháp với nhau dần trở thành khoảng cách khó vượt qua.",
+    "Trên bản đồ chiến dịch, vòng vây mà quân Pháp muốn khép lại bắt đầu xuất hiện những khoảng hở."
+   ],
+   "t1": 446.05,
+   "shots": [
+    {
+     "id": "C07-01",
+     "t0": 385.09,
+     "size": "Toàn",
+     "desc": "Đường số 3 uốn sườn núi",
+     "kt": "",
+     "t1": 388.59
+    },
+    {
+     "id": "C07-01.2",
+     "t0": 388.59,
+     "t1": 390.65,
+     "size": "Trung",
+     "desc": "Đường số 3 uốn sườn núi",
+     "kt": "",
+     "goc": "C07-01"
+    },
+    {
+     "id": "C07-02",
+     "t0": 390.65,
+     "size": "Cận",
+     "desc": "bốt Pháp, súng máy canh",
+     "kt": "",
+     "t1": 395.15
+    },
+    {
+     "id": "C07-02.2",
+     "t0": 395.15,
+     "t1": 396.43,
+     "size": "Trung",
+     "desc": "bốt Pháp, súng máy canh",
+     "kt": "",
+     "goc": "C07-02"
+    },
+    {
+     "id": "C07-07",
+     "t0": 396.43,
+     "size": "Toàn",
+     "desc": "Đơn vị Pháp rời điểm đóng quân, đi qua thung lũng",
+     "kt": "Lính Pháp",
+     "t1": 399.93
+    },
+    {
+     "id": "C07-07.2",
+     "t0": 399.93,
+     "t1": 402.64,
+     "size": "Trung",
+     "desc": "Đơn vị Pháp rời điểm đóng quân, đi qua thung lũng",
+     "kt": "Lính Pháp",
+     "goc": "C07-07"
+    },
+    {
+     "id": "C07-07.3",
+     "t0": 402.64,
+     "t1": 405.35,
+     "size": "Cận",
+     "desc": "Đơn vị Pháp rời điểm đóng quân, đi qua thung lũng",
+     "kt": "Lính Pháp",
+     "goc": "C07-07"
+    },
+    {
+     "id": "C07-03",
+     "t0": 405.35,
+     "size": "Trung",
+     "desc": "đơn vị ta luồn rừng",
+     "kt": "",
+     "t1": 409.92
+    },
+    {
+     "id": "C07-04",
+     "t0": 409.92,
+     "size": "Cận",
+     "desc": "ống nhòm quan sát",
+     "kt": "",
+     "t1": 415.17
+    },
+    {
+     "id": "C07-05",
+     "t0": 415.17,
+     "size": "Toàn",
+     "desc": "phục kích tại lối hẹp",
+     "kt": "",
+     "t1": 418.99
+    },
+    {
+     "id": "C07-08",
+     "t0": 418.99,
+     "size": "Trung",
+     "desc": "Đoàn quân Pháp dừng lại, bố trí bảo vệ",
+     "kt": "Lính Pháp",
+     "t1": 423.86
+    },
+    {
+     "id": "C07-09",
+     "t0": 423.86,
+     "size": "Trung",
+     "desc": "Tập kích chớp nhoáng",
+     "kt": "Bộ đội",
+     "t1": 428.36
+    },
+    {
+     "id": "C07-09.2",
+     "t0": 428.36,
+     "t1": 429.38,
+     "size": "Trung",
+     "desc": "Tập kích chớp nhoáng",
+     "kt": "Bộ đội",
+     "goc": "C07-09"
+    },
+    {
+     "id": "C07-10",
+     "t0": 429.38,
+     "size": "Toàn",
+     "desc": "Đường số 3 vắng xe, cầu đổ",
+     "kt": "Đường số 3",
+     "t1": 432.88
+    },
+    {
+     "id": "C07-10.2",
+     "t0": 432.88,
+     "t1": 434.02,
+     "size": "Trung",
+     "desc": "Đường số 3 vắng xe, cầu đổ",
+     "kt": "Đường số 3",
+     "goc": "C07-10"
+    },
+    {
+     "id": "C07-11",
+     "t0": 434.02,
+     "size": "Đại toàn",
+     "desc": "Khoảng cách giữa các vị trí Pháp",
+     "kt": "Địa hình",
+     "t1": 437.52
+    },
+    {
+     "id": "C07-11.2",
+     "t0": 437.52,
+     "t1": 440.13,
+     "size": "Trung",
+     "desc": "Khoảng cách giữa các vị trí Pháp",
+     "kt": "Địa hình",
+     "goc": "C07-11"
+    },
+    {
+     "id": "C07-06",
+     "t0": 440.13,
+     "size": "Đại toàn",
+     "desc": "tuyến tiếp vận đứt nhiều đoạn",
+     "kt": "",
+     "t1": 443.63
+    },
+    {
+     "id": "C07-06.2",
+     "t0": 443.63,
+     "t1": 446.05,
+     "size": "Trung",
+     "desc": "tuyến tiếp vận đứt nhiều đoạn",
+     "kt": "",
+     "goc": "C07-06"
+    }
+   ],
+   "subs": [
+    [
+     386.24,
+     390.97,
+     "Ở khu vực Bắc Kạn, quân Pháp tìm cách mở rộng địa bàn kiểm soát,"
+    ],
+    [
+     390.97,
+     395.56,
+     "nối các vị trí nhảy dù với những cánh quân tiến theo đường bộ."
+    ],
+    [
+     396.68,
+     401.29,
+     "Nhưng mỗi lần rời khỏi điểm đóng quân, các đơn vị ấy phải đi qua thung lũng,"
+    ],
+    [
+     401.29,
+     404.56,
+     "đèo dốc và những đoạn đường có nhiều vị trí phục kích."
+    ],
+    [
+     405.6,
+     409.03,
+     "Bộ đội và du kích ta bám sát, đánh vào nơi địch sơ hở,"
+    ],
+    [
+     409.03,
+     414.74,
+     "đồng thời tổ chức những trận tập kích để buộc chúng phải chia lực lượng bảo vệ các vị trí."
+    ],
+    [
+     415.42,
+     419.43,
+     "Trong các hoạt động ở Chợ Đồn, Chợ Mới và các trục giao thông,"
+    ],
+    [
+     419.43,
+     423.06,
+     "bộ đội ta dần làm giảm khả năng chủ động của đối phương."
+    ],
+    [
+     424.11,
+     429.33,
+     "Có những trận đánh chỉ diễn ra trong thời gian ngắn, nhưng buộc quân Pháp phải dừng lại,"
+    ],
+    [
+     429.33,
+     433.31,
+     "bố trí bảo vệ đoàn quân, tiêu tốn đạn dược và tăng yêu cầu tiếp tế."
+    ],
+    [
+     434.27,
+     439.33,
+     "Những tuyến đường tưởng chừng nối các vị trí Pháp với nhau dần trở thành khoảng cách khó vượt qua."
+    ],
+    [
+     440.38,
+     441.7,
+     "Trên bản đồ chiến dịch,"
+    ],
+    [
+     441.7,
+     445.72,
+     "vòng vây mà quân Pháp muốn khép lại bắt đầu xuất hiện những khoảng hở."
+    ]
+   ]
+  },
+  {
+   "id": "C08",
+   "hoi": "Hồi 8",
+   "ten": "Trên dòng sông Lô",
+   "title": "Hồi 8 · Trên dòng sông Lô",
+   "place": "Sông Lô: Khoan Bộ (ƯỚC LƯỢNG), ngã ba Đoan Hùng",
+   "date": "23 – 24/10/1947",
+   "t0": 446.05,
+   "nguon": [
+    "S02",
+    "S06"
+   ],
+   "vo": [
+    "Ở phía tây Việt Bắc, sông Lô là tuyến đường thủy quan trọng để quân Pháp đưa binh lính, vũ khí và lương thực tiến sâu vào chiến khu.",
+    "Những chiếc tàu chiến chạy thành đội hình, pháo trên boong hướng vào hai bờ sông.",
+    "Nhưng dòng nước không đi thẳng.",
+    "Tại những khúc quanh, sườn núi và bãi bồi tạo ra vị trí thuận lợi cho pháo binh và bộ binh ta bí mật bố trí trận địa.",
+    "Trong các ngày 23 và 24 tháng 10, những trận đánh tại Khoan Bộ và khu vực Đoan Hùng nổ ra.",
+    "Khi đoàn tàu lọt vào khu vực đã lựa chọn, hỏa lực từ bờ sông bất ngờ khai hỏa.",
+    "Tiếng pháo vang lên giữa vách núi, khói phủ mặt nước.",
+    "Tàu Pháp tìm cách cơ động và bắn trả, nhưng đường sông hẹp khiến đội hình khó phân tán.",
+    "Những trận đánh trên sông Lô cho thấy một lực lượng trang bị ít hơn vẫn có thể giành lợi thế nếu chủ động chọn địa hình và thời điểm khai hỏa.",
+    "Từ đây, tuyến vận tải phía tây của quân Pháp ngày càng bị uy hiếp."
+   ],
+   "t1": 511.6,
+   "shots": [
+    {
+     "id": "C08-01",
+     "t0": 446.05,
+     "size": "Đại toàn",
+     "desc": "flyover khúc quanh sông Lô",
+     "kt": "",
+     "t1": 449.55
+    },
+    {
+     "id": "C08-01.2",
+     "t0": 449.55,
+     "t1": 453.49,
+     "size": "Trung",
+     "desc": "flyover khúc quanh sông Lô",
+     "kt": "",
+     "goc": "C08-01"
+    },
+    {
+     "id": "C08-01.3",
+     "t0": 453.49,
+     "t1": 457.43,
+     "size": "Cận",
+     "desc": "flyover khúc quanh sông Lô",
+     "kt": "",
+     "goc": "C08-01"
+    },
+    {
+     "id": "C08-02",
+     "t0": 457.43,
+     "size": "Cận",
+     "desc": "pháo boong, dây chằng tàu",
+     "kt": "",
+     "t1": 459.72
+    },
+    {
+     "id": "C08-07",
+     "t0": 459.72,
+     "size": "Toàn",
+     "desc": "Đội hình tàu ngược dòng",
+     "kt": "Tàu Pháp",
+     "t1": 462.85
+    },
+    {
+     "id": "C08-08",
+     "t0": 462.85,
+     "size": "Đại toàn",
+     "desc": "Khúc quanh sông Lô",
+     "kt": "Sông Lô",
+     "t1": 465.5
+    },
+    {
+     "id": "C08-03",
+     "t0": 465.5,
+     "size": "Cận",
+     "desc": "sơn pháo 75 mm",
+     "kt": "",
+     "t1": 469.03
+    },
+    {
+     "id": "C08-04",
+     "t0": 469.03,
+     "size": "Trung",
+     "desc": "kíp pháo ngắm trực tiếp",
+     "kt": "",
+     "t1": 473.82
+    },
+    {
+     "id": "C08-09",
+     "t0": 473.82,
+     "size": "Trung",
+     "desc": "Ngã ba Đoan Hùng: sông Chảy gặp sông Lô",
+     "kt": "Sông Lô",
+     "t1": 478.32
+    },
+    {
+     "id": "C08-09.2",
+     "t0": 478.32,
+     "t1": 480.81,
+     "size": "Trung",
+     "desc": "Ngã ba Đoan Hùng: sông Chảy gặp sông Lô",
+     "kt": "Sông Lô",
+     "goc": "C08-09"
+    },
+    {
+     "id": "C08-05",
+     "t0": 480.81,
+     "size": "Toàn",
+     "desc": "pháo từ bờ đánh đội hình tàu",
+     "kt": "",
+     "t1": 483.31
+    },
+    {
+     "id": "C08-10",
+     "t0": 483.31,
+     "size": "Trung",
+     "desc": "Bộ binh ta nổ súng từ bờ",
+     "kt": "Bộ đội",
+     "t1": 486.93
+    },
+    {
+     "id": "C08-11",
+     "t0": 486.93,
+     "size": "Toàn",
+     "desc": "Tiếng pháo, khói phủ mặt nước",
+     "kt": "Khói",
+     "t1": 490.55
+    },
+    {
+     "id": "C08-12",
+     "t0": 490.55,
+     "size": "Toàn",
+     "desc": "Tàu Pháp bắn trả",
+     "kt": "Tàu Pháp",
+     "t1": 494.05
+    },
+    {
+     "id": "C08-12.2",
+     "t0": 494.05,
+     "t1": 496.83,
+     "size": "Trung",
+     "desc": "Tàu Pháp bắn trả",
+     "kt": "Tàu Pháp",
+     "goc": "C08-12"
+    },
+    {
+     "id": "C08-06",
+     "t0": 496.83,
+     "size": "Đại toàn",
+     "desc": "khói trên sông, tàu cơ động",
+     "kt": "",
+     "t1": 500.33
+    },
+    {
+     "id": "C08-06.2",
+     "t0": 500.33,
+     "t1": 504.91,
+     "size": "Trung",
+     "desc": "khói trên sông, tàu cơ động",
+     "kt": "",
+     "goc": "C08-06"
+    },
+    {
+     "id": "C08-13",
+     "t0": 504.91,
+     "size": "Đại toàn",
+     "desc": "Tuyến vận tải phía tây bị uy hiếp",
+     "kt": "Mũi tên",
+     "t1": 508.41
+    },
+    {
+     "id": "C08-13.2",
+     "t0": 508.41,
+     "t1": 511.6,
+     "size": "Trung",
+     "desc": "Tuyến vận tải phía tây bị uy hiếp",
+     "kt": "Mũi tên",
+     "goc": "C08-13"
+    }
+   ],
+   "subs": [
+    [
+     447.2,
+     453.47,
+     "Ở phía tây Việt Bắc, sông Lô là tuyến đường thủy quan trọng để quân Pháp đưa binh lính,"
+    ],
+    [
+     453.47,
+     456.64,
+     "vũ khí và lương thực tiến sâu vào chiến khu."
+    ],
+    [
+     457.68,
+     462.26,
+     "Những chiếc tàu chiến chạy thành đội hình, pháo trên boong hướng vào hai bờ sông."
+    ],
+    [
+     463.1,
+     464.71,
+     "Nhưng dòng nước không đi thẳng."
+    ],
+    [
+     465.75,
+     467.03,
+     "Tại những khúc quanh,"
+    ],
+    [
+     467.03,
+     472.82,
+     "sườn núi và bãi bồi tạo ra vị trí thuận lợi cho pháo binh và bộ binh ta bí mật bố trí trận địa."
+    ],
+    [
+     474.07,
+     476.32,
+     "Trong các ngày 23 và 24 tháng 10,"
+    ],
+    [
+     476.32,
+     480.14,
+     "những trận đánh tại Khoan Bộ và khu vực Đoan Hùng nổ ra."
+    ],
+    [
+     481.06,
+     486.05,
+     "Khi đoàn tàu lọt vào khu vực đã lựa chọn, hỏa lực từ bờ sông bất ngờ khai hỏa."
+    ],
+    [
+     487.18,
+     490.16,
+     "Tiếng pháo vang lên giữa vách núi, khói phủ mặt nước."
+    ],
+    [
+     490.8,
+     496.03,
+     "Tàu Pháp tìm cách cơ động và bắn trả, nhưng đường sông hẹp khiến đội hình khó phân tán."
+    ],
+    [
+     497.08,
+     504.92,
+     "Những trận đánh trên sông Lô cho thấy một lực lượng trang bị ít hơn vẫn có thể giành lợi thế nếu chủ động chọn địa hình và thời điểm khai hỏa."
+    ],
+    [
+     505.16,
+     509.74,
+     "Từ đây, tuyến vận tải phía tây của quân Pháp ngày càng bị uy hiếp."
+    ]
+   ]
+  },
+  {
+   "id": "C09",
+   "hoi": "Hồi 9",
+   "ten": "Bông Lau – chiếc bẫy trên Đường số 4",
+   "title": "Hồi 9 · Bông Lau – chiếc bẫy trên Đường số 4",
+   "place": "Đèo Bông Lau, Đường số 4 (đoạn Thất Khê – Đông Khê, ƯỚC LƯỢNG)",
+   "date": "30/10/1947",
+   "t0": 511.6,
+   "nguon": [
+    "S02",
+    "S04"
+   ],
+   "vo": [
+    "Ngày 30 tháng 10, trên Đường số 4, một đoàn xe Pháp di chuyển qua khu vực đèo Bông Lau.",
+    "Con đường men theo núi, một bên là sườn dốc, một bên là vực sâu.",
+    "Khoảng cách giữa những chiếc xe bị kéo giãn theo các khúc cua.",
+    "Quân ta đã lựa chọn đoạn đường hiểm trở để tổ chức phục kích.",
+    "Khi đoàn xe đi vào trận địa, hỏa lực từ những vị trí trên cao đồng loạt đánh xuống.",
+    "Xe đi đầu bị chặn, những xe phía sau khó quay đầu; đội hình rơi vào thế bị động.",
+    "Bộ đội ta đánh từ các hướng đã bố trí, cắt đoàn quân và làm rối loạn tuyến tiếp vận.",
+    "Trên sa bàn, đây là lúc cần nhìn toàn cảnh để thấy vì sao địa hình quyết định kết quả trận đánh.",
+    "Chỉ một đoạn đường núi ngắn cũng có thể khiến ưu thế cơ giới trở thành bất lợi.",
+    "Trận Bông Lau là đòn đánh nổi bật trên mặt trận Đường số 4, góp phần cắt đứt sự hỗ trợ giữa những cánh quân tiến vào Việt Bắc."
+   ],
+   "t1": 571.69,
+   "shots": [
+    {
+     "id": "C09-01",
+     "t0": 511.6,
+     "size": "Đại toàn",
+     "desc": "đèo Bông Lau từ trên cao",
+     "kt": "",
+     "t1": 515.56
+    },
+    {
+     "id": "C09-02",
+     "t0": 515.56,
+     "size": "Cận",
+     "desc": "bánh xe tải Pháp",
+     "kt": "",
+     "t1": 519.74
+    },
+    {
+     "id": "C09-03",
+     "t0": 519.74,
+     "size": "Trung",
+     "desc": "đoàn xe nối đuôi qua cua",
+     "kt": "",
+     "t1": 525.21
+    },
+    {
+     "id": "C09-07",
+     "t0": 525.21,
+     "size": "Trung",
+     "desc": "Bộ đội nằm phục trên sườn núi",
+     "kt": "Bộ đội",
+     "t1": 529.3
+    },
+    {
+     "id": "C09-04",
+     "t0": 529.3,
+     "size": "Cận",
+     "desc": "tay bộ đội ra hiệu phục kích",
+     "kt": "",
+     "t1": 533.8
+    },
+    {
+     "id": "C09-08",
+     "t0": 533.8,
+     "size": "Toàn",
+     "desc": "Hỏa lực từ trên cao đánh xuống",
+     "kt": "Bộ đội",
+     "t1": 536.23
+    },
+    {
+     "id": "C09-09",
+     "t0": 536.23,
+     "size": "Trung",
+     "desc": "Xe đi đầu trúng đạn, bốc cháy",
+     "kt": "Xe Pháp",
+     "t1": 539.75
+    },
+    {
+     "id": "C09-05",
+     "t0": 539.75,
+     "size": "Toàn",
+     "desc": "khoá đầu, khoá đuôi đoàn xe",
+     "kt": "",
+     "t1": 543.25
+    },
+    {
+     "id": "C09-05.2",
+     "t0": 543.25,
+     "t1": 545.62,
+     "size": "Trung",
+     "desc": "khoá đầu, khoá đuôi đoàn xe",
+     "kt": "",
+     "goc": "C09-05"
+    },
+    {
+     "id": "C09-10",
+     "t0": 545.62,
+     "size": "Trung",
+     "desc": "Bộ đội xung phong xuống đường",
+     "kt": "Bộ đội",
+     "t1": 548.12
+    },
+    {
+     "id": "C09-11",
+     "t0": 548.12,
+     "size": "Trung",
+     "desc": "Lính Pháp chống trả sau xe",
+     "kt": "Lính Pháp",
+     "t1": 551.65
+    },
+    {
+     "id": "C09-06",
+     "t0": 551.65,
+     "size": "Đại toàn",
+     "desc": "góc rộng đọc thế trận",
+     "kt": "",
+     "t1": 555.15
+    },
+    {
+     "id": "C09-06.2",
+     "t0": 555.15,
+     "t1": 558.17,
+     "size": "Trung",
+     "desc": "góc rộng đọc thế trận",
+     "kt": "",
+     "goc": "C09-06"
+    },
+    {
+     "id": "C09-12",
+     "t0": 558.17,
+     "size": "Toàn",
+     "desc": "Đoạn đường núi ngắn, xe nằm dọc đèo",
+     "kt": "Đường số 4",
+     "t1": 561.67
+    },
+    {
+     "id": "C09-12.2",
+     "t0": 561.67,
+     "t1": 563.43,
+     "size": "Trung",
+     "desc": "Đoạn đường núi ngắn, xe nằm dọc đèo",
+     "kt": "Đường số 4",
+     "goc": "C09-12"
+    },
+    {
+     "id": "C09-13",
+     "t0": 563.43,
+     "size": "Đại toàn",
+     "desc": "Đường số 4: cắt đứt hỗ trợ giữa các cánh quân",
+     "kt": "Mũi tên",
+     "t1": 566.93
+    },
+    {
+     "id": "C09-13.2",
+     "t0": 566.93,
+     "t1": 571.69,
+     "size": "Trung",
+     "desc": "Đường số 4: cắt đứt hỗ trợ giữa các cánh quân",
+     "kt": "Mũi tên",
+     "goc": "C09-13"
+    }
+   ],
+   "subs": [
+    [
+     512.75,
+     518.87,
+     "Ngày 30 tháng 10, trên Đường số 4, một đoàn xe Pháp di chuyển qua khu vực đèo Bông Lau."
+    ],
+    [
+     519.99,
+     524.33,
+     "Con đường men theo núi, một bên là sườn dốc, một bên là vực sâu."
+    ],
+    [
+     525.46,
+     528.51,
+     "Khoảng cách giữa những chiếc xe bị kéo giãn theo các khúc cua."
+    ],
+    [
+     529.55,
+     533.05,
+     "Quân ta đã lựa chọn đoạn đường hiểm trở để tổ chức phục kích."
+    ],
+    [
+     534.05,
+     538.92,
+     "Khi đoàn xe đi vào trận địa, hỏa lực từ những vị trí trên cao đồng loạt đánh xuống."
+    ],
+    [
+     540.0,
+     544.99,
+     "Xe đi đầu bị chặn, những xe phía sau khó quay đầu; đội hình rơi vào thế bị động."
+    ],
+    [
+     545.87,
+     550.86,
+     "Bộ đội ta đánh từ các hướng đã bố trí, cắt đoàn quân và làm rối loạn tuyến tiếp vận."
+    ],
+    [
+     551.9,
+     552.59,
+     "Trên sa bàn,"
+    ],
+    [
+     552.59,
+     557.33,
+     "đây là lúc cần nhìn toàn cảnh để thấy vì sao địa hình quyết định kết quả trận đánh."
+    ],
+    [
+     558.42,
+     562.56,
+     "Chỉ một đoạn đường núi ngắn cũng có thể khiến ưu thế cơ giới trở thành bất lợi."
+    ],
+    [
+     563.68,
+     568.0,
+     "Trận Bông Lau là đòn đánh nổi bật trên mặt trận Đường số 4,"
+    ],
+    [
+     568.0,
+     572.84,
+     "góp phần cắt đứt sự hỗ trợ giữa những cánh quân tiến vào Việt Bắc."
+    ]
+   ]
+  },
+  {
+   "id": "C10",
+   "hoi": "Hồi 10",
+   "ten": "Khe Lau – khúc ngoặt quyết định",
+   "title": "Hồi 10 · Khe Lau – khúc ngoặt quyết định",
+   "place": "Khe Lau: ngã ba sông Lô – sông Gâm (Tuyên Quang)",
+   "date": "10/11/1947",
+   "t0": 571.69,
+   "nguon": [
+    "S02",
+    "S05"
+   ],
+   "vo": [
+    "Đầu tháng 11, cuộc tiến công của quân Pháp đã gặp những trở ngại lớn.",
+    "Đường rừng bị uy hiếp, đoàn xe dễ bị chặn đánh, còn đường sông cũng không an toàn.",
+    "Ngày 10 tháng 11, tại Khe Lau, nơi sông Gâm gặp sông Lô, lực lượng pháo binh ta bố trí bí mật sát bờ nước.",
+    "Các khẩu pháo được ngụy trang, kíp pháo thủ kiên nhẫn chờ tàu địch vào đúng tầm bắn.",
+    "Khi mục tiêu xuất hiện, trận địa khai hỏa bất ngờ.",
+    "Dòng sông dội tiếng nổ, khói thuốc súng cuộn lên từ hai bờ.",
+    "Theo các tư liệu quân sử Việt Nam, trận đánh này gây thiệt hại nặng cho đoàn tàu Pháp và góp phần bẻ gãy gọng kìm phía tây.",
+    "Điều đáng chú ý không chỉ là sức mạnh của những phát đạn.",
+    "Phía sau chúng là công sức trinh sát, kéo pháo, bố trí trận địa, phối hợp với dân quân và giữ bí mật đến phút cuối.",
+    "Trên chiến trường Việt Bắc, quân Pháp đang dần mất đi lợi thế tốc độ mà họ từng kỳ vọng."
+   ],
+   "t1": 636.02,
+   "shots": [
+    {
+     "id": "C10-07",
+     "t0": 571.69,
+     "size": "Đại toàn",
+     "desc": "Đầu tháng 11: tiến công của Pháp gặp trở ngại",
+     "kt": "Địa hình",
+     "t1": 575.19
+    },
+    {
+     "id": "C10-07.2",
+     "t0": 575.19,
+     "t1": 579.31,
+     "size": "Trung",
+     "desc": "Đầu tháng 11: tiến công của Pháp gặp trở ngại",
+     "kt": "Địa hình",
+     "goc": "C10-07"
+    },
+    {
+     "id": "C10-08",
+     "t0": 579.31,
+     "size": "Toàn",
+     "desc": "Đường sông cũng không an toàn",
+     "kt": "Sông Lô",
+     "t1": 582.81
+    },
+    {
+     "id": "C10-08.2",
+     "t0": 582.81,
+     "t1": 585.3,
+     "size": "Trung",
+     "desc": "Đường sông cũng không an toàn",
+     "kt": "Sông Lô",
+     "goc": "C10-08"
+    },
+    {
+     "id": "C10-01",
+     "t0": 585.3,
+     "size": "Đại toàn",
+     "desc": "hợp lưu Lô – Gâm",
+     "kt": "",
+     "t1": 589.12
+    },
+    {
+     "id": "C10-03",
+     "t0": 589.12,
+     "size": "Trung",
+     "desc": "kíp pháo nguỵ trang bên sông",
+     "kt": "",
+     "t1": 593.93
+    },
+    {
+     "id": "C10-02",
+     "t0": 593.93,
+     "size": "Cận",
+     "desc": "bánh pháo, đạn 75 mm",
+     "kt": "",
+     "t1": 598.91
+    },
+    {
+     "id": "C10-04",
+     "t0": 598.91,
+     "size": "Cận",
+     "desc": "vỏ đạn, tay kéo dây khai hoả",
+     "kt": "",
+     "t1": 600.36
+    },
+    {
+     "id": "C10-05",
+     "t0": 600.36,
+     "size": "Toàn",
+     "desc": "tàu qua đoạn hẹp, khói pháo",
+     "kt": "",
+     "t1": 603.69
+    },
+    {
+     "id": "C10-09",
+     "t0": 603.69,
+     "size": "Toàn",
+     "desc": "Khói thuốc súng cuộn lên từ hai bờ",
+     "kt": "Khói",
+     "t1": 607.19
+    },
+    {
+     "id": "C10-09.2",
+     "t0": 607.19,
+     "t1": 608.27,
+     "size": "Trung",
+     "desc": "Khói thuốc súng cuộn lên từ hai bờ",
+     "kt": "Khói",
+     "goc": "C10-09"
+    },
+    {
+     "id": "C10-10",
+     "t0": 608.27,
+     "size": "Trung",
+     "desc": "Tàu Pháp trúng đạn, bốc cháy",
+     "kt": "Tàu Pháp",
+     "t1": 612.77
+    },
+    {
+     "id": "C10-10.2",
+     "t0": 612.77,
+     "t1": 616.27,
+     "size": "Trung",
+     "desc": "Tàu Pháp trúng đạn, bốc cháy",
+     "kt": "Tàu Pháp",
+     "goc": "C10-10"
+    },
+    {
+     "id": "C10-11",
+     "t0": 616.27,
+     "size": "Trung",
+     "desc": "Kíp pháo nạp đạn (MINH HOẠ)",
+     "kt": "Sơn pháo",
+     "t1": 620.73
+    },
+    {
+     "id": "C10-12",
+     "t0": 620.73,
+     "size": "Trung",
+     "desc": "Trinh sát, kéo pháo, dân quân",
+     "kt": "Bộ đội",
+     "t1": 625.23
+    },
+    {
+     "id": "C10-12.2",
+     "t0": 625.23,
+     "t1": 628.96,
+     "size": "Trung",
+     "desc": "Trinh sát, kéo pháo, dân quân",
+     "kt": "Bộ đội",
+     "goc": "C10-12"
+    },
+    {
+     "id": "C10-06",
+     "t0": 628.96,
+     "size": "Đại toàn",
+     "desc": "thế trận phía tây đổi chiều",
+     "kt": "",
+     "t1": 632.46
+    },
+    {
+     "id": "C10-06.2",
+     "t0": 632.46,
+     "t1": 636.02,
+     "size": "Trung",
+     "desc": "thế trận phía tây đổi chiều",
+     "kt": "",
+     "goc": "C10-06"
+    }
+   ],
+   "subs": [
+    [
+     572.84,
+     578.51,
+     "Đầu tháng 11, cuộc tiến công của quân Pháp đã gặp những trở ngại lớn."
+    ],
+    [
+     579.56,
+     584.59,
+     "Đường rừng bị uy hiếp, đoàn xe dễ bị chặn đánh, còn đường sông cũng không an toàn."
+    ],
+    [
+     585.55,
+     589.62,
+     "Ngày 10 tháng 11, tại Khe Lau, nơi sông Gâm gặp sông Lô,"
+    ],
+    [
+     589.62,
+     593.18,
+     "lực lượng pháo binh ta bố trí bí mật sát bờ nước."
+    ],
+    [
+     594.18,
+     599.16,
+     "Các khẩu pháo được ngụy trang, kíp pháo thủ kiên nhẫn chờ tàu địch vào đúng tầm bắn."
+    ],
+    [
+     599.16,
+     602.78,
+     "Khi mục tiêu xuất hiện, trận địa khai hỏa bất ngờ."
+    ],
+    [
+     603.94,
+     607.6,
+     "Dòng sông dội tiếng nổ, khói thuốc súng cuộn lên từ hai bờ."
+    ],
+    [
+     608.52,
+     610.7,
+     "Theo các tư liệu quân sử Việt Nam,"
+    ],
+    [
+     610.7,
+     616.36,
+     "trận đánh này gây thiệt hại nặng cho đoàn tàu Pháp và góp phần bẻ gãy gọng kìm phía tây."
+    ],
+    [
+     616.52,
+     619.97,
+     "Điều đáng chú ý không chỉ là sức mạnh của những phát đạn."
+    ],
+    [
+     620.98,
+     625.06,
+     "Phía sau chúng là công sức trinh sát, kéo pháo, bố trí trận địa,"
+    ],
+    [
+     625.06,
+     628.25,
+     "phối hợp với dân quân và giữ bí mật đến phút cuối."
+    ],
+    [
+     629.21,
+     634.36,
+     "Trên chiến trường Việt Bắc, quân Pháp đang dần mất đi lợi thế tốc độ mà họ từng kỳ vọng."
+    ]
+   ]
+  },
+  {
+   "id": "C11",
+   "hoi": "Hồi 11",
+   "ten": "Những gọng kìm không thể khép lại",
+   "title": "Hồi 11 · Những gọng kìm không thể khép lại",
+   "place": "Việt Bắc: Đèo Giàng, các trục rút quân",
+   "date": "21/11 – 12/1947",
+   "t0": 636.02,
+   "nguon": [
+    "S01",
+    "S03"
+   ],
+   "vo": [
+    "Đến cuối tháng 11 năm 1947, những mục tiêu lớn của cuộc tiến công vẫn chưa đạt được.",
+    "Các cơ quan đầu não kháng chiến được bảo vệ; lực lượng chủ lực của ta không bị tiêu diệt như dự định.",
+    "Trong khi đó, những cánh quân Pháp phải đối phó với phục kích, tập kích và khó khăn tiếp tế trên địa bàn rộng lớn.",
+    "Từ ngày 21 tháng 11, quân Pháp bắt đầu rút lực lượng khỏi Việt Bắc.",
+    "Nhưng rút quân qua rừng núi cũng không đơn giản hơn tiến quân.",
+    "Trên nhiều con đường, bộ đội và du kích ta tiếp tục bám đánh, phá thế phòng hộ của các đoàn quân.",
+    "Ở những địa bàn như Đèo Giàng và các tuyến giao thông về phía nam, quân ta tận dụng thời cơ để đánh địch đang cơ động.",
+    "Dân công tiếp tục tiếp tế, lực lượng quân y cứu chữa thương binh, các đơn vị bảo vệ khu căn cứ từng bước trở lại vị trí.",
+    "Trên bản đồ, những mũi tên tiến sâu vào Việt Bắc giờ đổi chiều.",
+    "Những gọng kìm lớn không những không khép được mà phải rút khỏi nơi chúng từng dự tính kết thúc cuộc chiến."
+   ],
+   "t1": 705.12,
+   "shots": [
+    {
+     "id": "C11-07",
+     "t0": 636.02,
+     "size": "Đại toàn",
+     "desc": "Cuối tháng 11/1947: Việt Bắc",
+     "kt": "Địa hình",
+     "t1": 639.52
+    },
+    {
+     "id": "C11-07.2",
+     "t0": 639.52,
+     "t1": 644.32,
+     "size": "Trung",
+     "desc": "Cuối tháng 11/1947: Việt Bắc",
+     "kt": "Địa hình",
+     "goc": "C11-07"
+    },
+    {
+     "id": "C11-08",
+     "t0": 644.32,
+     "size": "Trung",
+     "desc": "Cơ quan đầu não được bảo vệ (MINH HOẠ)",
+     "kt": "Sở chỉ huy",
+     "t1": 648.82
+    },
+    {
+     "id": "C11-08.2",
+     "t0": 648.82,
+     "t1": 651.19,
+     "size": "Trung",
+     "desc": "Cơ quan đầu não được bảo vệ (MINH HOẠ)",
+     "kt": "Sở chỉ huy",
+     "goc": "C11-08"
+    },
+    {
+     "id": "C11-09",
+     "t0": 651.19,
+     "size": "Toàn",
+     "desc": "Đoàn quân Pháp vất vả trên đường rừng",
+     "kt": "Lính Pháp",
+     "t1": 654.69
+    },
+    {
+     "id": "C11-09.2",
+     "t0": 654.69,
+     "t1": 659.26,
+     "size": "Trung",
+     "desc": "Đoàn quân Pháp vất vả trên đường rừng",
+     "kt": "Lính Pháp",
+     "goc": "C11-09"
+    },
+    {
+     "id": "C11-01",
+     "t0": 659.26,
+     "size": "Toàn",
+     "desc": "mũi tên Pháp rút theo trục đường",
+     "kt": "",
+     "t1": 662.76
+    },
+    {
+     "id": "C11-01.2",
+     "t0": 662.76,
+     "t1": 664.61,
+     "size": "Trung",
+     "desc": "mũi tên Pháp rút theo trục đường",
+     "kt": "",
+     "goc": "C11-01"
+    },
+    {
+     "id": "C11-03",
+     "t0": 664.61,
+     "size": "Toàn",
+     "desc": "đoàn lính qua đèo",
+     "kt": "",
+     "t1": 666.3
+    },
+    {
+     "id": "C11-02",
+     "t0": 666.3,
+     "size": "Cận",
+     "desc": "ủng, quân trang Pháp",
+     "kt": "",
+     "t1": 668.95
+    },
+    {
+     "id": "C11-04",
+     "t0": 668.95,
+     "size": "Trung",
+     "desc": "du kích đánh chặn từ sườn",
+     "kt": "",
+     "t1": 673.45
+    },
+    {
+     "id": "C11-04.2",
+     "t0": 673.45,
+     "t1": 675.31,
+     "size": "Trung",
+     "desc": "du kích đánh chặn từ sườn",
+     "kt": "",
+     "goc": "C11-04"
+    },
+    {
+     "id": "C11-10",
+     "t0": 675.31,
+     "size": "Toàn",
+     "desc": "Đèo Giàng: đánh địch đang cơ động",
+     "kt": "Bộ đội",
+     "t1": 678.81
+    },
+    {
+     "id": "C11-10.2",
+     "t0": 678.81,
+     "t1": 681.47,
+     "size": "Trung",
+     "desc": "Đèo Giàng: đánh địch đang cơ động",
+     "kt": "Bộ đội",
+     "goc": "C11-10"
+    },
+    {
+     "id": "C11-10.3",
+     "t0": 681.47,
+     "t1": 684.14,
+     "size": "Cận",
+     "desc": "Đèo Giàng: đánh địch đang cơ động",
+     "kt": "Bộ đội",
+     "goc": "C11-10"
+    },
+    {
+     "id": "C11-05",
+     "t0": 684.14,
+     "size": "Cận",
+     "desc": "cáng thương, dân công",
+     "kt": "",
+     "t1": 687.82
+    },
+    {
+     "id": "C11-11",
+     "t0": 687.82,
+     "size": "Trung",
+     "desc": "Bộ đội trở lại căn cứ",
+     "kt": "Bộ đội",
+     "t1": 691.73
+    },
+    {
+     "id": "C11-06",
+     "t0": 691.73,
+     "size": "Đại toàn",
+     "desc": "mũi tên rút khỏi Việt Bắc",
+     "kt": "",
+     "t1": 695.23
+    },
+    {
+     "id": "C11-06.2",
+     "t0": 695.23,
+     "t1": 697.35,
+     "size": "Trung",
+     "desc": "mũi tên rút khỏi Việt Bắc",
+     "kt": "",
+     "goc": "C11-06"
+    },
+    {
+     "id": "C11-12",
+     "t0": 697.35,
+     "size": "Đại toàn",
+     "desc": "Gọng kìm rút khỏi Việt Bắc",
+     "kt": "Mũi tên",
+     "t1": 700.85
+    },
+    {
+     "id": "C11-12.2",
+     "t0": 700.85,
+     "t1": 705.12,
+     "size": "Trung",
+     "desc": "Gọng kìm rút khỏi Việt Bắc",
+     "kt": "Mũi tên",
+     "goc": "C11-12"
+    }
+   ],
+   "subs": [
+    [
+     637.17,
+     643.64,
+     "Đến cuối tháng 11 năm 1947, những mục tiêu lớn của cuộc tiến công vẫn chưa đạt được."
+    ],
+    [
+     644.57,
+     647.22,
+     "Các cơ quan đầu não kháng chiến được bảo vệ;"
+    ],
+    [
+     647.22,
+     650.59,
+     "lực lượng chủ lực của ta không bị tiêu diệt như dự định."
+    ],
+    [
+     651.44,
+     655.32,
+     "Trong khi đó, những cánh quân Pháp phải đối phó với phục kích,"
+    ],
+    [
+     655.32,
+     658.51,
+     "tập kích và khó khăn tiếp tế trên địa bàn rộng lớn."
+    ],
+    [
+     659.51,
+     663.89,
+     "Từ ngày 21 tháng 11, quân Pháp bắt đầu rút lực lượng khỏi Việt Bắc."
+    ],
+    [
+     664.86,
+     668.24,
+     "Nhưng rút quân qua rừng núi cũng không đơn giản hơn tiến quân."
+    ],
+    [
+     669.2,
+     673.09,
+     "Trên nhiều con đường, bộ đội và du kích ta tiếp tục bám đánh,"
+    ],
+    [
+     673.09,
+     675.32,
+     "phá thế phòng hộ của các đoàn quân."
+    ],
+    [
+     675.56,
+     679.89,
+     "Ở những địa bàn như Đèo Giàng và các tuyến giao thông về phía nam,"
+    ],
+    [
+     679.89,
+     683.23,
+     "quân ta tận dụng thời cơ để đánh địch đang cơ động."
+    ],
+    [
+     684.39,
+     688.4,
+     "Dân công tiếp tục tiếp tế, lực lượng quân y cứu chữa thương binh,"
+    ],
+    [
+     688.4,
+     691.74,
+     "các đơn vị bảo vệ khu căn cứ từng bước trở lại vị trí."
+    ],
+    [
+     691.98,
+     696.72,
+     "Trên bản đồ, những mũi tên tiến sâu vào Việt Bắc giờ đổi chiều."
+    ],
+    [
+     697.6,
+     703.22,
+     "Những gọng kìm lớn không những không khép được mà phải rút khỏi nơi chúng từng dự tính kết thúc cuộc chiến."
+    ]
+   ]
+  },
+  {
+   "id": "C12",
+   "hoi": "Hồi 12",
+   "ten": "Việt Bắc đứng vững",
+   "title": "Hồi 12 · Việt Bắc đứng vững",
+   "place": "Căn cứ địa Việt Bắc",
+   "date": "20/12/1947",
+   "t0": 705.12,
+   "nguon": [
+    "S01",
+    "S03",
+    "S07"
+   ],
+   "vo": [
+    "Ngày 20 tháng 12 năm 1947, chiến dịch phản công Việt Bắc Thu – Đông kết thúc theo mốc tổng kết của Quân đội nhân dân Việt Nam.",
+    "Sau hơn hai tháng chiến đấu, quân và dân ta đã bảo vệ được căn cứ địa, giữ vững cơ quan lãnh đạo kháng chiến, bảo toàn và phát triển lực lượng chủ lực.",
+    "Cuộc tiến công nhằm đánh nhanh, giành thắng lợi quyết định của thực dân Pháp không đạt được mục tiêu đề ra.",
+    "Nhưng ý nghĩa của Việt Bắc không chỉ nằm ở một chiến dịch được ghi lại trên bản đồ.",
+    "Đó còn là sự trưởng thành của một đội quân biết phối hợp tác chiến tập trung với chiến tranh du kích, biết biến rừng núi, sông ngòi thành lợi thế và dựa vào nhân dân để duy trì sức chiến đấu.",
+    "Những người lính trên bờ sông Lô, những đội du kích trên Đường số 4, những dân công gùi gạo trong rừng đã cùng góp sức tạo nên chiến thắng.",
+    "Trở lại với những dãy núi đang chìm trong mây, người xem có thể hiểu vì sao Việt Bắc không chỉ là một địa danh.",
+    "Nơi đây là căn cứ của niềm tin, là một dấu mốc trên con đường tiến tới những chiến dịch lớn hơn sau này.",
+    "Và giữa tiếng gió rừng, câu chuyện năm 1947 vẫn còn được kể: một cuộc tiến công mạnh chưa chắc chiến thắng khi đối diện với ý chí, sự tổ chức và thế trận của cả một dân tộc."
+   ],
+   "t1": 793.7,
+   "shots": [
+    {
+     "id": "C12-01",
+     "t0": 705.12,
+     "size": "Đại toàn",
+     "desc": "mây tan trên đại ngàn",
+     "kt": "",
+     "t1": 708.62
+    },
+    {
+     "id": "C12-01.2",
+     "t0": 708.62,
+     "t1": 710.44,
+     "size": "Trung",
+     "desc": "mây tan trên đại ngàn",
+     "kt": "",
+     "goc": "C12-01"
+    },
+    {
+     "id": "C12-07",
+     "t0": 710.44,
+     "size": "Toàn",
+     "desc": "Căn cứ địa được bảo vệ",
+     "kt": "Địa hình",
+     "t1": 713.94
+    },
+    {
+     "id": "C12-07.2",
+     "t0": 713.94,
+     "t1": 715.82,
+     "size": "Trung",
+     "desc": "Căn cứ địa được bảo vệ",
+     "kt": "Địa hình",
+     "goc": "C12-07"
+    },
+    {
+     "id": "C12-02",
+     "t0": 715.82,
+     "size": "Trung",
+     "desc": "bộ đội về lán trại",
+     "kt": "",
+     "t1": 720.32
+    },
+    {
+     "id": "C12-02.2",
+     "t0": 720.32,
+     "t1": 725.35,
+     "size": "Trung",
+     "desc": "bộ đội về lán trại",
+     "kt": "",
+     "goc": "C12-02"
+    },
+    {
+     "id": "C12-05",
+     "t0": 725.35,
+     "size": "Đại toàn",
+     "desc": "bản đồ tổng kết 20/12",
+     "kt": "",
+     "t1": 728.85
+    },
+    {
+     "id": "C12-05.2",
+     "t0": 728.85,
+     "t1": 732.58,
+     "size": "Trung",
+     "desc": "bản đồ tổng kết 20/12",
+     "kt": "",
+     "goc": "C12-05"
+    },
+    {
+     "id": "C12-08",
+     "t0": 732.58,
+     "size": "Trung",
+     "desc": "Bộ đội chủ lực trưởng thành",
+     "kt": "Bộ đội",
+     "t1": 737.97
+    },
+    {
+     "id": "C12-09",
+     "t0": 737.97,
+     "size": "Toàn",
+     "desc": "Sông Lô, núi rừng thành lợi thế",
+     "kt": "Sông Lô",
+     "t1": 741.47
+    },
+    {
+     "id": "C12-09.2",
+     "t0": 741.47,
+     "t1": 745.73,
+     "size": "Trung",
+     "desc": "Sông Lô, núi rừng thành lợi thế",
+     "kt": "Sông Lô",
+     "goc": "C12-09"
+    },
+    {
+     "id": "C12-09.3",
+     "t0": 745.73,
+     "t1": 749.99,
+     "size": "Cận",
+     "desc": "Sông Lô, núi rừng thành lợi thế",
+     "kt": "Sông Lô",
+     "goc": "C12-09"
+    },
+    {
+     "id": "C12-10",
+     "t0": 749.99,
+     "size": "Toàn",
+     "desc": "Đường số 4 hôm nay",
+     "kt": "Đường số 4",
+     "t1": 753.32
+    },
+    {
+     "id": "C12-04",
+     "t0": 753.32,
+     "size": "Trung",
+     "desc": "dân công trao bát cơm",
+     "kt": "",
+     "t1": 755.81
+    },
+    {
+     "id": "C12-03",
+     "t0": 755.81,
+     "size": "Cận",
+     "desc": "đỡ thương binh lên cáng",
+     "kt": "",
+     "t1": 758.51
+    },
+    {
+     "id": "C12-11",
+     "t0": 758.51,
+     "size": "Đại toàn",
+     "desc": "Núi rừng chìm trong mây",
+     "kt": "Địa hình",
+     "t1": 762.01
+    },
+    {
+     "id": "C12-11.2",
+     "t0": 762.01,
+     "t1": 767.04,
+     "size": "Trung",
+     "desc": "Núi rừng chìm trong mây",
+     "kt": "Địa hình",
+     "goc": "C12-11"
+    },
+    {
+     "id": "C12-12",
+     "t0": 767.04,
+     "size": "Đại toàn",
+     "desc": "Việt Bắc: căn cứ của niềm tin",
+     "kt": "Địa hình",
+     "t1": 770.54
+    },
+    {
+     "id": "C12-12.2",
+     "t0": 770.54,
+     "t1": 774.19,
+     "size": "Trung",
+     "desc": "Việt Bắc: căn cứ của niềm tin",
+     "kt": "Địa hình",
+     "goc": "C12-12"
+    },
+    {
+     "id": "C12-06",
+     "t0": 774.19,
+     "size": "Toàn",
+     "desc": "camera nâng khỏi sông Lô, kết",
+     "kt": "",
+     "t1": 777.69
+    },
+    {
+     "id": "C12-06.2",
+     "t0": 777.69,
+     "t1": 781.69,
+     "size": "Trung",
+     "desc": "camera nâng khỏi sông Lô, kết",
+     "kt": "",
+     "goc": "C12-06"
+    },
+    {
+     "id": "C12-06.3",
+     "t0": 781.69,
+     "t1": 785.7,
+     "size": "Cận",
+     "desc": "camera nâng khỏi sông Lô, kết",
+     "kt": "",
+     "goc": "C12-06"
+    },
+    {
+     "id": "C12-06.4",
+     "t0": 785.7,
+     "t1": 789.7,
+     "size": "Trung",
+     "desc": "camera nâng khỏi sông Lô, kết",
+     "kt": "",
+     "goc": "C12-06"
+    },
+    {
+     "id": "C12-06.5",
+     "t0": 789.7,
+     "t1": 793.7,
+     "size": "Cận",
+     "desc": "camera nâng khỏi sông Lô, kết",
+     "kt": "",
+     "goc": "C12-06"
+    }
+   ],
+   "subs": [
+    [
+     706.27,
+     708.11,
+     "Ngày 20 tháng 12 năm 1947,"
+    ],
+    [
+     708.11,
+     715.11,
+     "chiến dịch phản công Việt Bắc Thu – Đông kết thúc theo mốc tổng kết của Quân đội nhân dân Việt Nam."
+    ],
+    [
+     716.07,
+     720.46,
+     "Sau hơn hai tháng chiến đấu, quân và dân ta đã bảo vệ được căn cứ địa,"
+    ],
+    [
+     720.46,
+     725.48,
+     "giữ vững cơ quan lãnh đạo kháng chiến, bảo toàn và phát triển lực lượng chủ lực."
+    ],
+    [
+     725.6,
+     727.46,
+     "Cuộc tiến công nhằm đánh nhanh,"
+    ],
+    [
+     727.46,
+     731.95,
+     "giành thắng lợi quyết định của thực dân Pháp không đạt được mục tiêu đề ra."
+    ],
+    [
+     732.83,
+     737.21,
+     "Nhưng ý nghĩa của Việt Bắc không chỉ nằm ở một chiến dịch được ghi lại trên bản đồ."
+    ],
+    [
+     738.22,
+     744.1,
+     "Đó còn là sự trưởng thành của một đội quân biết phối hợp tác chiến tập trung với chiến tranh du kích,"
+    ],
+    [
+     744.1,
+     745.21,
+     "biết biến rừng núi,"
+    ],
+    [
+     745.21,
+     749.23,
+     "sông ngòi thành lợi thế và dựa vào nhân dân để duy trì sức chiến đấu."
+    ],
+    [
+     750.24,
+     754.34,
+     "Những người lính trên bờ sông Lô, những đội du kích trên Đường số 4,"
+    ],
+    [
+     754.34,
+     758.56,
+     "những dân công gùi gạo trong rừng đã cùng góp sức tạo nên chiến thắng."
+    ],
+    [
+     758.76,
+     761.85,
+     "Trở lại với những dãy núi đang chìm trong mây,"
+    ],
+    [
+     761.85,
+     766.16,
+     "người xem có thể hiểu vì sao Việt Bắc không chỉ là một địa danh."
+    ],
+    [
+     767.29,
+     769.19,
+     "Nơi đây là căn cứ của niềm tin,"
+    ],
+    [
+     769.19,
+     773.6,
+     "là một dấu mốc trên con đường tiến tới những chiến dịch lớn hơn sau này."
+    ],
+    [
+     774.44,
+     778.74,
+     "Và giữa tiếng gió rừng, câu chuyện năm 1947 vẫn còn được kể:"
+    ],
+    [
+     778.74,
+     783.69,
+     "một cuộc tiến công mạnh chưa chắc chiến thắng khi đối diện với ý chí,"
+    ],
+    [
+     783.69,
+     786.7,
+     "sự tổ chức và thế trận của cả một dân tộc."
+    ]
+   ]
+  }
+ ],
+ "arrows": {},
+ "states": {
+  "none": []
+ },
+ "legend": {},
+ "refs": [],
+ "danY": [],
+ "moc": {
+  "C01.0": 0.8,
+  "C01.1": 4.18,
+  "C01.2": 14.84,
+  "C01.3": 19.82,
+  "C01.4": 28.7,
+  "C01.5": 35.65,
+  "C01.6": 41.59,
+  "C01.7": 47.38,
+  "C01.8": 52.56,
+  "C02.0": 62.83,
+  "C02.1": 69.87,
+  "C02.2": 76.98,
+  "C02.3": 87.24,
+  "C02.4": 94.48,
+  "C02.5": 98.74,
+  "C02.6": 107.66,
+  "C02.7": 119.08,
+  "C02.8": 123.42,
+  "C03.0": 131.26,
+  "C03.1": 138.58,
+  "C03.2": 143.12,
+  "C03.3": 150.28,
+  "C03.4": 156.19,
+  "C03.5": 165.23,
+  "C03.6": 171.78,
+  "C03.7": 176.97,
+  "C03.8": 186.65,
+  "C04.0": 194.12,
+  "C04.1": 197.17,
+  "C04.2": 204.41,
+  "C04.3": 211.32,
+  "C04.4": 218.68,
+  "C04.5": 223.5,
+  "C04.6": 231.3,
+  "C04.7": 239.31,
+  "C04.8": 243.17,
+  "C04.9": 250.73,
+  "C05.0": 260.45,
+  "C05.1": 268.25,
+  "C05.2": 276.22,
+  "C05.3": 281.92,
+  "C05.4": 291.68,
+  "C05.5": 295.86,
+  "C05.6": 307.0,
+  "C06.0": 318.23,
+  "C06.1": 326.34,
+  "C06.2": 331.48,
+  "C06.3": 340.88,
+  "C06.4": 346.95,
+  "C06.5": 355.74,
+  "C06.6": 363.71,
+  "C06.7": 373.92,
+  "C06.8": 378.53,
+  "C07.0": 386.24,
+  "C07.1": 396.68,
+  "C07.2": 405.6,
+  "C07.3": 415.42,
+  "C07.4": 424.11,
+  "C07.5": 434.27,
+  "C07.6": 440.38,
+  "C08.0": 447.2,
+  "C08.1": 457.68,
+  "C08.2": 463.1,
+  "C08.3": 465.75,
+  "C08.4": 474.07,
+  "C08.5": 481.06,
+  "C08.6": 487.18,
+  "C08.7": 490.8,
+  "C08.8": 497.08,
+  "C08.9": 505.16,
+  "C09.0": 512.75,
+  "C09.1": 519.99,
+  "C09.2": 525.46,
+  "C09.3": 529.55,
+  "C09.4": 534.05,
+  "C09.5": 540.0,
+  "C09.6": 545.87,
+  "C09.7": 551.9,
+  "C09.8": 558.42,
+  "C09.9": 563.68,
+  "C10.0": 572.84,
+  "C10.1": 579.56,
+  "C10.2": 585.55,
+  "C10.3": 594.18,
+  "C10.4": 599.16,
+  "C10.5": 603.94,
+  "C10.6": 608.52,
+  "C10.7": 616.52,
+  "C10.8": 620.98,
+  "C10.9": 629.21,
+  "C11.0": 637.17,
+  "C11.1": 644.57,
+  "C11.2": 651.44,
+  "C11.3": 659.51,
+  "C11.4": 664.86,
+  "C11.5": 669.2,
+  "C11.6": 675.56,
+  "C11.7": 684.39,
+  "C11.8": 691.98,
+  "C11.9": 697.6,
+  "C12.0": 706.27,
+  "C12.1": 716.07,
+  "C12.2": 725.6,
+  "C12.3": 732.83,
+  "C12.4": 738.22,
+  "C12.5": 750.24,
+  "C12.6": 758.76,
+  "C12.7": 767.29,
+  "C12.8": 774.44
+ },
+ "voice": {
+  "file": "audio/voice.mp3",
+  "nguon": "Voice Vbee giọng Trường Thắng Documentary (bản ghi 'Có những chiến thắng được…', 06/12/2026, 774 s, đọc trọn 12 hồi); chèn 0.8 s đầu phim, 1.2 s trước mỗi hồi 2–12; mốc từng từ nhận dạng bằng tools/sa_ban/voice/asr_onnx.py, khớp 98.6 % số từ lời dẫn"
+ },
+ "the": [
+  [
+   0.1,
+   4.6,
+   "HỒI 1",
+   "GIỮA MÂY NÚI VIỆT BẮC"
+  ],
+  [
+   61.78,
+   66.28,
+   "HỒI 2",
+   "THAM VỌNG KẾT THÚC SỚM CUỘC CHIẾN"
+  ],
+  [
+   130.21,
+   134.71,
+   "HỒI 3",
+   "HAI GỌNG KÌM VÀ MŨI DÙ BẤT NGỜ"
+  ],
+  [
+   193.07,
+   197.57,
+   "HỒI 4",
+   "QUÂN DÙ XUỐNG BẮC KẠN"
+  ],
+  [
+   259.4,
+   263.9,
+   "HỒI 5",
+   "ĐÒN ĐÁNH TRÚNG BÍ MẬT CỦA ĐỐI PHƯƠNG"
+  ],
+  [
+   317.18,
+   321.68,
+   "HỒI 6",
+   "THẾ TRẬN PHẢN CÔNG CỦA TOÀN DÂN"
+  ],
+  [
+   385.19,
+   389.69,
+   "HỒI 7",
+   "MẶT TRẬN ĐƯỜNG SỐ 3"
+  ],
+  [
+   446.15,
+   450.65,
+   "HỒI 8",
+   "TRÊN DÒNG SÔNG LÔ"
+  ],
+  [
+   511.7,
+   516.2,
+   "HỒI 9",
+   "BÔNG LAU – CHIẾC BẪY TRÊN ĐƯỜNG SỐ 4"
+  ],
+  [
+   571.79,
+   576.29,
+   "HỒI 10",
+   "KHE LAU – KHÚC NGOẶT QUYẾT ĐỊNH"
+  ],
+  [
+   636.12,
+   640.62,
+   "HỒI 11",
+   "NHỮNG GỌNG KÌM KHÔNG THỂ KHÉP LẠI"
+  ],
+  [
+   705.22,
+   709.72,
+   "HỒI 12",
+   "VIỆT BẮC ĐỨNG VỮNG"
+  ]
+ ]
+}

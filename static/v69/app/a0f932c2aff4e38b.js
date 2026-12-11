@@ -1,0 +1,1 @@
+window.VS39_OFFLINE_LESSONS={};

@@ -1,0 +1,29 @@
+# Học Lịch Sử — chào đón công cụ tìm kiếm và trợ lý AI đọc, trích dẫn nội dung (ghi nguồn hoclichsu.com).
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: DuckDuckBot
+User-agent: coccocbot
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /quan-tri
+
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /quan-tri
+
+Sitemap: https://hoclichsu.com/sitemap.xml
