@@ -89,6 +89,7 @@ html = re.sub(r"<title>.*?</title>", f"<title>Sa bàn {P['title']}</title>", htm
 # nút ⏻ Thoát dùng chung (chung/thoat.js, 01/12/2026): chép vào bản Artifact, sửa đường dẫn tương đối của sa-ban.html
 if "chung/thoat.js" in html:
     (RA / "chung").mkdir(exist_ok=True); shutil.copyfile(KG / "chung" / "thoat.js", RA / "chung" / "thoat.js")
+    shutil.copyfile(KG / "chung" / "dau-chim.js", RA / "chung" / "dau-chim.js")   # dấu bản quyền, thoat.js tự nạp
     html = re.sub(r'src="[./]*chung/thoat\.js"', 'src="chung/thoat.js"', html)
     # bản Artifact không đo lường (thoat.js tự nạp do-luong.js khi chưa có HLS_DO_LUONG)
     html = html.replace('<script src="chung/thoat.js"', '<script>window.HLS_DO_LUONG = { da: false, artifact: true };</script><script src="chung/thoat.js"', 1)

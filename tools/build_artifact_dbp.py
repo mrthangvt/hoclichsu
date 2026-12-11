@@ -29,7 +29,7 @@ html = (OUT / 'index.html').read_text()
 html = html.replace('<!--ASSETS-->', f'<script>window.ASSETS={json.dumps(assets)};</script>')
 # 03/12/2026: nút ⏻ Thoát dùng chung — bản artifact không có thư mục ../chung → chép thoat.js vào cạnh trang (thoat.js tự trỏ về hoclichsu.com);
 # không nạp tiến độ/đo lường trong bản xem nhanh
-(OUT / 'chung').mkdir(exist_ok=True); shutil.copy(SRC.parent / 'chung' / 'thoat.js', OUT / 'chung' / 'thoat.js')
+(OUT / 'chung').mkdir(exist_ok=True); shutil.copy(SRC.parent / 'chung' / 'thoat.js', OUT / 'chung' / 'thoat.js'); shutil.copy(SRC.parent / 'chung' / 'dau-chim.js', OUT / 'chung' / 'dau-chim.js')
 html = html.replace('<script src="../chung/thoat.js" defer></script>', '<script>window.HLS_TIEN_DO=window.HLS_DO_LUONG=1;</script><script src="chung/thoat.js" defer></script>')
 # V8.4: giao diện chung (chung/giao-dien.css|js + font/)
 (OUT / 'chung' / 'font').mkdir(parents=True, exist_ok=True)
