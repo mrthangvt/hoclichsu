@@ -320,13 +320,13 @@ def loi_dan(m, the, dau):
     if m["loai"] == "nhan-vat":
         vt = (m.get("vai_tro") or "").strip().rstrip(".")
         nd = m.get("nien_dai") or ""
-        if vt:
+        if co_thong_tin(vt, ten):
             ten_chinh = ten.split(" – ")[0]
             khac = f", còn gọi là {ten.split(' – ', 1)[1]}" if " – " in ten else ""
             vt = vt[0].lower() + vt[1:] if vt[:2] != vt[:2].upper() else vt
             return f"{ten_chinh}{' (' + nd + ')' if nd and nd != '?' else ''}{khac} là {vt}."
     mt = (the.get("mo_ta") or "").strip()
-    if mt and not mt.endswith("…") and len(mt) < 260 and not (dau and dau.startswith(mt[:50])):
+    if co_thong_tin(mt, ten) and not mt.endswith("…") and len(mt) < 260 and not (dau and dau.startswith(mt[:50])):
         return mt
     return ""
 
@@ -436,6 +436,8 @@ def co_thong_tin(s, ten=""):
              "chua co noi dung", "chua co tu lieu", "chua co thong tin", "dang tai", "n a"}:
         return False
     if re.match(r"^(?:(?:noi dung|thong tin|ho so|tu lieu)\s+)?(?:dang|se|chua|can)\s+(?:duoc\s+)?(?:cap nhat|bo sung|hoan thien|bien soan)(?:\b|$)", n):
+        return False
+    if re.match(r"^(?:chua|khong)\s+co\s+(?:noi dung|thong tin|tu lieu)(?:\b|$)", n):
         return False
     if re.match(r"^(?:nguon(?: tu lieu)?|tai lieu tham khao)\s*:", khong_dau(t), flags=re.I):
         return False
@@ -633,9 +635,7 @@ def main():
         m["tom_tat"] = loi_dan(m, the, dau)
         # Nếu chưa có thân bài thực chất, hiển thị mô tả gốc thay vì chỉ dùng nó làm metadata.
         # Không tự bịa hoặc kéo dài nội dung; giữ dấu lược của tư liệu gốc nếu có.
-        if not m["tom_tat"] and not m["so_chu"] and co_thong_tin(the.get("mo_ta"), m["ten_hien"]):
-            m["tom_tat"] = van_ban(the.get("mo_ta"))
-        elif not m["tom_tat"] and not any(k.get("k") in ("p", "q", "ul", "ol", "table") for k in m["khoi"]) and co_thong_tin(the.get("mo_ta"), m["ten_hien"]):
+        if not m["tom_tat"] and not chi_muc_ok(m) and co_thong_tin(the.get("mo_ta"), m["ten_hien"]):
             m["tom_tat"] = van_ban(the.get("mo_ta"))
         m["mo_ta_meta"] = cat(m["tom_tat"] if m["loai"] == "nhan-vat" and len(m["tom_tat"]) > 80 else (dau or m["tom_tat"] or f"{m['ten_hien']} trên {TEN}."), 158)
         m["tieu_de"] = tieu_de_trang(m)

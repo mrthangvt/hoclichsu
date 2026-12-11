@@ -8,7 +8,7 @@ from pathlib import Path
 
 SRC = Path(__file__).resolve().parents[1] / "tools" / "build_seo.py"
 TREE = ast.parse(SRC.read_text(encoding="utf-8"))
-NAMES = {"van_ban", "khong_dau", "co_thong_tin", "chi_muc_ok"}
+NAMES = {"van_ban", "khong_dau", "co_thong_tin", "chi_muc_ok", "loi_dan"}
 ENV = {"html": html, "re": re, "unicodedata": unicodedata}
 exec(compile(ast.Module(body=[n for n in TREE.body if isinstance(n, ast.FunctionDef) and n.name in NAMES], type_ignores=[]), str(SRC), "exec"), ENV)
 ok = ENV["chi_muc_ok"]
@@ -45,6 +45,10 @@ class TestChinhSachSEO(unittest.TestCase):
     def test_sa_ban(self):
         self.assertTrue(ok(self.ho_so(loai="khong-gian", url3d="khong-gian/bach-dang-938/")))
         self.assertFalse(ok(self.ho_so(loai="khong-gian")))
+
+    def test_khong_tao_tom_tat_tu_placeholder(self):
+        self.assertEqual(ENV["loi_dan"](self.ho_so(vai_tro="Đang cập nhật"), {"mo_ta": "Chưa có nội dung, vui lòng quay lại."}, ""), "")
+        self.assertFalse(ok(self.ho_so(tom_tat="Chưa có nội dung, vui lòng quay lại.")))
 
     def test_khong_ten(self):
         self.assertFalse(ok(self.ho_so(ten_hien="", tom_tat="Vua nhà Ngô.")))
