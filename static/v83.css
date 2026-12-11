@@ -1,0 +1,65 @@
+/* Học Lịch Sử V8.3 — trang Nhân vật lịch sử theo dòng thời gian (static/v83.js) */
+.v83-cho{padding:40px 10px;text-align:center;opacity:.7}
+.v83-loc{max-width:1180px;margin:4px auto 18px;display:grid;gap:10px}
+.v83-o-hang{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.v83-o{display:grid;gap:4px;min-width:0}
+.v83-o>span{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.75}
+.v83-o select{width:100%;min-width:0;font:inherit;font-size:14px;padding:9px 30px 9px 12px;border-radius:10px;border:1px solid #786c57;background:#1a2b2f;color:inherit;
+  appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+  background-position:calc(100% - 17px) 55%,calc(100% - 12px) 55%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;text-overflow:ellipsis;cursor:pointer}
+.v83-o select:focus-visible{outline:2px solid #e2c183;outline-offset:1px}
+body.theme-light .v83-o select{background-color:#fffaf2;border-color:#d4bd9f;color:#3f3124}
+.v83-kq{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.v83-kq b{font-variant-numeric:tabular-nums}
+.v83-xoa,.v83-rong button{font:inherit;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:999px;border:1px solid #c29a65;background:transparent;color:inherit;cursor:pointer}
+.v83-xoa:hover,.v83-rong button:hover{background:rgba(194,154,101,.15)}
+.v83-xoa[hidden]{display:none}
+.v83-rong{max-width:620px;margin:30px auto;padding:26px;border:1px dashed #c29a65;border-radius:14px;text-align:center;display:grid;gap:12px;justify-items:center}
+.v83-rong p{margin:0}
+
+.v83-nhay{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 22px}
+.v83-nhay a{display:inline-flex;align-items:center;gap:6px;padding:5px 11px 5px 5px;border-radius:999px;border:1px solid rgba(194,154,101,.45);font-size:13px;text-decoration:none;color:inherit;line-height:1.3}
+.v83-nhay a:not(:has(span)){padding-left:11px}
+.v83-nhay a span{display:inline-grid;place-items:center;min-width:22px;height:22px;border-radius:50%;background:#c29a65;color:#1b1408;font-weight:700;font-size:11.5px}
+.v83-nhay a small{opacity:.6;font-variant-numeric:tabular-nums}
+.v83-nhay a:hover{background:rgba(194,154,101,.14)}
+
+.v83-tk{margin:0 0 34px;scroll-margin-top:84px}
+.v83-tk-dau{display:flex;align-items:center;gap:14px;padding:12px 4px 10px;border-bottom:2px solid #c29a65;margin-bottom:10px}
+.v83-tk-dau>div{flex:1;min-width:0}
+.v83-tk-dau h2{margin:0;font-size:21px;line-height:1.3}
+.v83-tk-dau small{display:block;margin-top:2px;font-size:13px;opacity:.7}
+.v83-tk-dau>b{white-space:nowrap;font-size:13.5px;font-variant-numeric:tabular-nums;opacity:.8}
+.v83-so{flex:0 0 auto;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:2px solid #c29a65;font-weight:700;font-size:16px;color:#c29a65;font-variant-numeric:tabular-nums}
+.v83-ghi{margin:0 0 12px;padding:9px 12px;border-left:3px solid #c29a65;background:rgba(194,154,101,.08);border-radius:0 8px 8px 0;font-size:13.5px;line-height:1.55}
+.v83-tang{margin:16px 0 9px;font-size:14px;font-weight:700;letter-spacing:.02em;display:flex;align-items:center;gap:8px}
+.v83-tang small{font-weight:600;opacity:.6;font-variant-numeric:tabular-nums}
+.v83-tang-chua{opacity:.85;font-style:italic}
+.v83-luoi{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}
+.v83-the .v25-char-info{min-width:0}
+.v83-the .v25-char-info b{overflow-wrap:anywhere}
+.v83-nhan{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.v83-nhan i{font-style:normal;font-size:11px;line-height:1.3;padding:2px 7px;border-radius:999px;border:1px solid rgba(194,154,101,.55);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.v83-nhan i.pv{border-color:#b04a3a;color:#d9826f}
+.v83-nhan i.l-truyen-thuyet{border-color:#7a6bb0;color:#a99be0}
+.v83-nhan i.l-nhom{border-color:#3f8a8a;color:#6fc1c1}
+.v83-nhan i.l-van-hoa{border-color:#b07a2a;color:#e0a95a}
+.v83-nhan i.ghi{border-style:dashed}
+body.theme-light .v83-nhan i.pv{color:#9b3424}
+body.theme-light .v83-nhan i.l-truyen-thuyet{color:#5a4a96}
+body.theme-light .v83-nhan i.l-nhom{color:#256b6b}
+body.theme-light .v83-nhan i.l-van-hoa{color:#8a5a12}
+body.theme-light .v83-so{color:#8a5a12;border-color:#b07a2a}
+body.theme-light .v83-tk-dau{border-bottom-color:#c9a26b}
+
+@media (max-width:1100px){.v83-o-hang{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){
+  .v83-o-hang{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .v83-o select{font-size:14px;padding:8px 26px 8px 10px}
+  .v83-nhay{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px;margin-left:-2px;margin-right:-2px;scrollbar-width:thin}
+  .v83-nhay a{flex:0 0 auto}
+  .v83-tk-dau h2{font-size:18px}
+  .v83-so{width:36px;height:36px;font-size:14px}
+  .v83-luoi{grid-template-columns:1fr!important}
+}
+@media (max-width:420px){.v83-o-hang{grid-template-columns:1fr 1fr}.v83-o:first-child{grid-column:1/-1}}
