@@ -1,0 +1,103 @@
+{
+ "pack": "bach-dang-1288",
+ "reconstruction": "Tái dựng mô phỏng — cần đối chiếu tư liệu. Theo kịch bản 12 cảnh, 72 góc máy. Bãi cọc, đội hình, số thuyền, quân số, vị trí gò chỉ huy, mực triều là giả định; địa hình là cửa sông Bạch Đằng hiện nay. Trận Vân Đồn chỉ minh họa ở cửa sông, không phải vị trí thật.",
+ "sources": [
+  {
+   "title": "TTXVN / Bách khoa toàn thư Quân sự Việt Nam: Trận Bạch Đằng (1288)",
+   "type": "tư liệu",
+   "url": "https://nvsk.vnanet.vn/tran-bach-dang-1288-1-34397.vna",
+   "used_for": "Bối cảnh, rút quân, kết quả và vai trò Trần Quốc Tuấn",
+   "caveat": "Tổng thuật; không xác lập vị trí từng thuyền hay số liệu mô hình."
+  },
+  {
+   "title": "Bảo tàng Lịch sử Quốc gia: Kỷ niệm 726 năm (1288–2014) – Chiến thắng quân Nguyên-Mông lần thứ 3",
+   "type": "tư liệu",
+   "url": "https://baotanglichsu.vn/vi/Articles/2002/68115/ky-niem-726-nam-1288-2014-chien-thang-quan-nguyen-mong-lan-thu-3.html",
+   "used_for": "Cuộc xâm lược, Vân Đồn, Thăng Long, rút lui",
+   "caveat": "Tổng thuật; số lượng quân/thuyền không dùng để đếm asset."
+  },
+  {
+   "title": "Báo Quân đội nhân dân: Chiến dịch Bạch Đằng năm 1288 đã diễn ra như thế nào?",
+   "type": "tư liệu",
+   "url": "https://sknc.qdnd.vn/chuyen-xua-nay/chien-dich-bach-dang-nam-1288-da-dien-ra-nhu-the-nao-500930",
+   "used_for": "Diễn biến cấp chiến dịch, kết quả, ngày 9/4/1288",
+   "caveat": "Không suy ra lịch giờ tác chiến hay tọa độ chính xác."
+  },
+  {
+   "title": "Bảo tàng Lịch sử Quốc gia: Tìm hiểu về những chiếc cọc Bạch Đằng (năm 1288) hiện đang trưng bày ở Bảo tàng Lịch sử quốc gia",
+   "type": "tư liệu",
+   "url": "https://baotanglichsu.vn/VI/Articles/3096/18594/tim-hieu-ve-nhung-chiec-coc-bach-djang-nam-1288-hien-djang-trung-bay-o-bao-tang-lich-su-quoc-gia.html",
+   "used_for": "Ngày trận đánh, cọc gỗ, thủy triều, di sản",
+   "caveat": "Các chi tiết kể lại cần đối chiếu; không nội suy sơ đồ cọc đầy đủ."
+  },
+  {
+   "title": "Bảo tàng Lịch sử Quốc gia: Trận thủy chiến Bạch Đằng: Những mảnh ghép",
+   "type": "tư liệu",
+   "url": "https://baotanglichsu.vn/VI/Articles/3096/71341/tran-thuy-chien-bach-djang-nhung-manh-ghep.html",
+   "used_for": "Địa mạo cổ, trầm tích, khảo cổ, bối cảnh Vân Đồn",
+   "caveat": "Các giả thuyết địa mạo không phải bản đồ chính xác năm 1288."
+  },
+  {
+   "title": "Bảo tàng Lịch sử Quốc gia: Trận đánh kinh động cả thế giới của người Việt",
+   "type": "tư liệu",
+   "url": "https://baotanglichsu.vn/vi/Articles/2001/66229/tran-djanh-kinh-djong-ca-the-gioi-cua-nguoi-viet.html",
+   "used_for": "Vai trò Trần Khánh Dư, đoàn thuyền lương",
+   "caveat": "Không khẳng định đường vận tải hoặc hình dáng tàu chính xác."
+  },
+  {
+   "title": "Báo Quân đội nhân dân: Bãi cọc Bạch Đằng",
+   "type": "tư liệu",
+   "url": "https://www.qdnd.vn/quoc-phong-an-ninh/xay-dung-quan-doi/bai-coc-bach-dang-438608",
+   "used_for": "Vân Đồn – Cửa Lục, bối cảnh và di tích",
+   "caveat": "Bài tổng quan; kiểm niên đại cuộc xâm lược bắt đầu cuối 1287."
+  },
+  {
+   "title": "Bảo tàng Lịch sử Quốc gia: Phát hiện bãi cọc trong trận thủy chiến trên sông Bạch Đằng năm 1288",
+   "type": "tư liệu",
+   "url": "https://baotanglichsu.vn/vi/Articles/3100/71253/phat-hien-bai-coc-trong-tran-thuy-chien-tren-song-bach-djang-nam-1288.html",
+   "used_for": "Phát hiện Cao Quỳ, nhận định của giới nghiên cứu",
+   "caveat": "Không đồng nhất nhận định sơ bộ với kết luận về mọi bãi cọc."
+  },
+  {
+   "title": "Báo Quân đội nhân dân: Phát hiện mới về bãi cọc Bạch Đằng năm 1288",
+   "type": "tư liệu",
+   "url": "https://ct.qdnd.vn/van-hoa-xa-hoi/phat-hien-moi-ve-bai-coc-bach-dang-nam-1288-524277",
+   "used_for": "Yên Giang, Đồng Vạn Muối, Đồng Má Ngựa, Cao Quỳ",
+   "caveat": "Khoảng niên đại C14 rộng; chức năng cụ thể cần đối chiếu."
+  },
+  {
+   "title": "Copernicus Data Space Ecosystem: Copernicus DEM – Global and European Digital Elevation Model",
+   "type": "tư liệu",
+   "url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+   "used_for": "Nguồn DEM đề xuất cho địa hình hiện tại",
+   "caveat": "Chưa tải DEM; không phải địa hình đáy sông hoặc cổ địa hình."
+  },
+  {
+   "title": "OpenStreetMap: sông Bạch Đằng, sông Giá, sông Chanh, làng ven sông (Overpass, dùng chung với gói bach-dang-938)",
+   "type": "OSM",
+   "license": "© OpenStreetMap contributors (ODbL)",
+   "used_for": "sông, lạch, làng, rừng ngập mặn"
+  },
+  {
+   "title": "AWS Terrain Tiles (Terrarium)",
+   "type": "DEM",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "used_for": "độ cao (phóng đại 1,6 lần)"
+  },
+  {
+   "title": "Kịch bản Bạch Đằng 1288, gói bàn giao (12 cảnh, 72 góc máy, nguồn S01–S10)",
+   "type": "kịch bản",
+   "used_for": "lời bình, góc máy"
+  },
+  {
+   "title": "Nhân vật quân Trần, quân Nguyên, ngựa, chiến thuyền — kho chung của dự án (Tripo, Mixamo, Blender), dùng lại từ sa bàn Hàm Tử – Chương Dương 1285",
+   "type": "mô hình 3D",
+   "used_for": "nhân vật, thuyền"
+  },
+  {
+   "title": "Lời bình Vbee (giọng Trường Thắng Documentary); nhạc nền Epidemic Sound; tiếng động tiengdong.com",
+   "type": "âm thanh",
+   "used_for": "lời bình, nhạc, tiếng động"
+  }
+ ]
+}

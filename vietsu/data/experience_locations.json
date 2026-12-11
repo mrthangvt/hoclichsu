@@ -178,5 +178,15 @@
     "year": 1285,
     "category": "Trận đánh – sa bàn",
     "source_note": "Vị trí đại diện: bến Hàm Tử (Khoái Châu, Hưng Yên); đồn, bến Hàm Tử – Chương Dương, số thuyền, quân số trong sa bàn là minh họa, dòng sông là sông Hồng hiện nay."
+  },
+  {
+    "id": "bach-dang-1288",
+    "kind": "battle",
+    "lat": 20.9651,
+    "lon": 106.764,
+    "name": "Bạch Đằng 1288",
+    "year": 1288,
+    "category": "Trận đánh – sa bàn",
+    "source_note": "Vị trí đại diện: hạ lưu sông Bạch Đằng, vùng bãi cọc Quảng Yên (Quảng Ninh); bãi cọc, đội hình, số thuyền trong sa bàn là giả định, cảnh quan là sông hiện nay."
   }
 ]
