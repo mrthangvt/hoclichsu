@@ -1,0 +1,443 @@
+{
+ "_ghi_chu": "Teaser ra mắt Học Lịch Sử (16:9 1080p, ~90 s), lướt qua 11 sa bàn, GIỮ giao diện app (nút, thanh phim, bảng tên). Mỗi cảnh: trang = trang sa bàn (bộ máy 2.2 nhận &tang=&t=<giây>&phat=1 để mở thẳng vào đúng lúc); canh = số thứ tự hồi trong danh sách (#slist, đếm từ 0); js = lệnh chọn cảnh cho sa bàn cũ; bo_qua = giây chạy trước kể từ lúc vào cảnh (không ghi); dai = độ dài ghi; chu = chữ nhấn [{tu,den,y,dong:[{t,co,mau,dam,gian}]}]; ket = thẻ cuối. Mở: /xuat_phim/teaser.html?k=teaser_ra_mat&che_do=xem_thu | xuat. Ghép tiếng: ghep_teaser.py.",
+ "ten": "teaser_ra_mat",
+ "khung": {
+  "w": 1920,
+  "h": 1080,
+  "fps": 30
+ },
+ "dpr": 1,
+ "bitrate": 16000000,
+ "hat": 1972,
+ "ui_moi": 5,
+ "an": [
+  "#sub",
+  "#hlsXemTruoc",
+  "#hlsDongY",
+  "#fps",
+  "#voCho"
+ ],
+ "canh": [
+  {
+   "id": "c01",
+   "trang": "/khong-gian/engine/2.1.1/sa-ban.html?goi=bach-dang-938",
+   "bo_qua": 28,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.25,
+     "den": 3.2,
+     "y": 470,
+     "dong": [
+      {
+       "t": "HƠN MỘT NGHÌN NĂM",
+       "co": 96,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 4
+      },
+      {
+       "t": "giữ nước trên từng trận địa",
+       "co": 52,
+       "dam": 700,
+       "gian": 1
+      }
+     ]
+    },
+    {
+     "tu": 3.7,
+     "den": 7.3,
+     "y": 470,
+     "dong": [
+      {
+       "t": "938",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "BẠCH ĐẰNG",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    }
+   ],
+   "tat_loi": false,
+   "canh": 10,
+   "bam_cho": false
+  },
+  {
+   "id": "c02",
+   "trang": "/khong-gian/engine/2.1.0/sa-ban.html?goi=nhu-nguyet-1077",
+   "canh": 11,
+   "bo_qua": 72.5,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1077",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "PHÒNG TUYẾN NHƯ NGUYỆT",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c03",
+   "trang": "/khong-gian/engine/1.1.0/sa-ban.html?goi=rach-gam-xoai-mut",
+   "canh": 9,
+   "bo_qua": 7,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1785",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "RẠCH GẦM – XOÀI MÚT",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c04",
+   "trang": "/khong-gian/engine/1.0.0/sa-ban.html?goi=ngoc-hoi-dong-da",
+   "canh": 8,
+   "bo_qua": 4.9,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1789",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "NGỌC HỒI – ĐỐNG ĐA",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    },
+    {
+     "tu": 4.0,
+     "den": 7.3,
+     "y": 470,
+     "dong": [
+      {
+       "t": "Mỗi trận đánh – một sa bàn 3D",
+       "co": 54,
+       "dam": 800,
+       "mau": "#fff",
+       "gian": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c05",
+   "trang": "/khong-gian/dien-bien-phu/index.html",
+   "js": "__DIR.setMode('film');__DIR.goto(9,44);__DIR.setPlaying(true)",
+   "bo_qua": 0,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1954",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "ĐIỆN BIÊN PHỦ",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    }
+   ],
+   "cho_js": "!!window.__DIR"
+  },
+  {
+   "id": "c06",
+   "trang": "/khong-gian/engine/2.2.0/sa-ban.html?goi=khe-sanh-1968&tang=ta-con&t=360.5&phat=1&voice=0",
+   "bo_qua": 0,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1968",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "ĐƯỜNG 9 – KHE SANH",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    },
+    {
+     "tu": 4.0,
+     "den": 7.3,
+     "y": 470,
+     "dong": [
+      {
+       "t": "Xem phim  ·  Tự khám phá  ·  Góc nhìn người lính",
+       "co": 46,
+       "dam": 800,
+       "mau": "#fff",
+       "gian": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c07",
+   "trang": "/khong-gian/engine/2.2.0/sa-ban.html?goi=mau-than-1968&tang=hue&t=386.3&phat=1&voice=0",
+   "bo_qua": 0,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1968",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "TẾT MẬU THÂN",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c08",
+   "trang": "/khong-gian/thanh-co-quang-tri/index.html?auto",
+   "js": "(()=>{const S=__STORY;try{S.H.voice(false)}catch(e){}S.goto(S.list.findIndex(e=>e.id==='s04-duoi-hoa-luc'),24);S.D.speed=1})()",
+   "bo_qua": 0,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1972",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "THÀNH CỔ QUẢNG TRỊ",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    }
+   ],
+   "cho_js": "!!(window.__STORY&&window.__QT)"
+  },
+  {
+   "id": "c09",
+   "trang": "/khong-gian/engine/2.2.0/sa-ban.html?goi=dien-bien-phu-tren-khong-1972&tang=mien-bac&t=497.5&phat=1&voice=0",
+   "bo_qua": 0,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1972",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "ĐIỆN BIÊN PHỦ TRÊN KHÔNG",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c10",
+   "trang": "/khong-gian/engine/2.2.0/sa-ban.html?goi=chien-dich-tay-nguyen-1975&t=368.5&phat=1&voice=0",
+   "bo_qua": 0,
+   "dai": 7.6,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "1975",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "BUÔN MA THUỘT – TÂY NGUYÊN",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    },
+    {
+     "tu": 4.0,
+     "den": 7.3,
+     "y": 470,
+     "dong": [
+      {
+       "t": "Tái dựng mô phỏng theo tư liệu lịch sử",
+       "co": 46,
+       "dam": 800,
+       "mau": "#fff",
+       "gian": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "c11",
+   "trang": "/khong-gian/engine/2.2.0/sa-ban.html?goi=ho-chi-minh-1975&tang=noi-do&t=790&phat=1&voice=0",
+   "bo_qua": 0,
+   "dai": 14,
+   "chu": [
+    {
+     "tu": 0.3,
+     "den": 3.5,
+     "y": 470,
+     "dong": [
+      {
+       "t": "30.4.1975",
+       "co": 124,
+       "mau": "#f3c969",
+       "dam": 900,
+       "gian": 6
+      },
+      {
+       "t": "CHIẾN DỊCH HỒ CHÍ MINH",
+       "co": 58,
+       "dam": 800,
+       "gian": 3
+      }
+     ]
+    },
+    {
+     "tu": 3.9,
+     "den": 7.2,
+     "y": 470,
+     "dong": [
+      {
+       "t": "Non sông liền một dải",
+       "co": 60,
+       "dam": 800,
+       "mau": "#f3c969",
+       "gian": 1
+      }
+     ]
+    }
+   ],
+   "ket": {
+    "tu": 7.6,
+    "logo": "/xuat_phim/tai_nguyen/logo-hoc-lich-su-chu.webp",
+    "logo_rong": 640,
+    "logo_y": 380,
+    "chu_y": 600,
+    "dong": [
+     {
+      "t": "Sa bàn 3D các trận đánh lịch sử Việt Nam",
+      "co": 46,
+      "dam": 700
+     },
+     {
+      "t": "hoclichsu.com",
+      "co": 72,
+      "mau": "#f3c969",
+      "dam": 900,
+      "gian": 2
+     },
+     {
+      "t": "Ra mắt 22.12.2026",
+      "co": 40,
+      "dam": 600
+     }
+    ]
+   },
+   "den_ra": 0.6
+  }
+ ]
+}

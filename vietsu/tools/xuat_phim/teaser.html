@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><title>Xuất teaser nhiều sa bàn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@500;600;700;800;900&display=swap&subset=vietnamese" rel="stylesheet">
+<style>
+  /* Trang cha của teaser: iframe 1920×1080 điểm CSS chạy từng sa bàn (giữ nguyên giao diện app),
+     teaser.js ghép khung vẽ 3D + ảnh giao diện + chữ nhấn, mã hoá H.264, gửi về may_chu.py.
+     Mở: http://127.0.0.1:8765/xuat_phim/teaser.html?k=teaser_ra_mat&che_do=xem_thu  (hoặc che_do=xuat) */
+  html,body{margin:0;height:100%;background:#111;overflow:hidden;font-family:'Be Vietnam Pro',system-ui,sans-serif}
+  iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#000}
+  #xp-bang{position:fixed;left:8px;bottom:8px;z-index:9;font:13px/1.4 system-ui,sans-serif;color:#fff;background:rgba(0,0,0,.78);padding:8px 10px;border-radius:8px;max-width:60vw;white-space:pre-wrap}
+</style></head><body>
+<iframe id="app"></iframe>
+<div id="xp-bang">Đang chuẩn bị…</div>
+<script src="/xuat_phim/html-to-image.js"></script>
+<script src="/xuat_phim/teaser.js"></script>
+</body></html>
