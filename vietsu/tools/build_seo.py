@@ -12,8 +12,8 @@ Mỗi trang có nút mở bản tương tác (/?p=<đường dẫn>) — trải 
 Ngoài ra: Giới thiệu, Liên hệ, Chính sách bảo mật, Điều khoản; robots.txt; sitemap.xml (có lastmod); llms.txt và
 llms-full.txt cho trợ lý AI; khoá IndexNow (Bing → ChatGPT, Copilot); static/seo/ban-ghi.json (băm nội dung + ngày cập nhật,
 lần dựng sau đọc lại để giữ đúng ngày); dữ liệu cấu trúc WebSite + Organization cho trang chủ.
-Bài quá ngắn (< NGUONG ký tự) vẫn có trang cho người đọc nhưng gắn noindex, không vào sitemap, để không kéo chất lượng
-cả trang xuống trong mắt Google — viết dài thêm là tự vào lại sitemap.
+Hồ sơ công khai có thông tin thực chất được phép lập chỉ mục, không áp ngưỡng độ dài.
+Trang rỗng/chờ bổ sung và bản trùng có canonical vẫn noindex, không đưa vào sitemap.
 Bản GitHub Pages (SITE_URL khác hoclichsu.com) gắn noindex toàn bộ và canonical về hoclichsu.com, tránh trùng nội dung.
 """
 import datetime, hashlib, html, json, os, pathlib, re, sys, unicodedata, urllib.parse, urllib.request
@@ -32,7 +32,6 @@ TEN = "Học Lịch Sử"
 EMAIL = os.environ.get("HLS_EMAIL", "truongthangadw@gmail.com")
 INDEXNOW = "78a356685a73db59c301eabb3f7777f0"
 BING = "E39206EA0F1E1BC5153836A3FA929EAB"   # xác minh Bing Webmaster Tools (anh Thắng, 01/12/2026): thẻ meta + BingSiteAuth.xml
-NGUONG = 600          # ký tự nội dung tối thiểu để Google lập chỉ mục
 HOM_NAY = datetime.date.today().isoformat()
 UA = {"User-Agent": "Mozilla/5.0 (compatible; HocLichSu-build/1.0; +https://hoclichsu.com/gioi-thieu/)"}   # tường lửa của VPS chặn User-Agent mặc định của Python (HTTP 403)
 e = lambda s: html.escape("" if s is None else str(s), quote=True)  # noqa: E731
@@ -321,13 +320,13 @@ def loi_dan(m, the, dau):
     if m["loai"] == "nhan-vat":
         vt = (m.get("vai_tro") or "").strip().rstrip(".")
         nd = m.get("nien_dai") or ""
-        if vt:
+        if co_thong_tin(vt, ten):
             ten_chinh = ten.split(" – ")[0]
             khac = f", còn gọi là {ten.split(' – ', 1)[1]}" if " – " in ten else ""
             vt = vt[0].lower() + vt[1:] if vt[:2] != vt[:2].upper() else vt
             return f"{ten_chinh}{' (' + nd + ')' if nd and nd != '?' else ''}{khac} là {vt}."
     mt = (the.get("mo_ta") or "").strip()
-    if mt and not mt.endswith("…") and len(mt) < 260 and not (dau and dau.startswith(mt[:50])):
+    if co_thong_tin(mt, ten) and not mt.endswith("…") and len(mt) < 260 and not (dau and dau.startswith(mt[:50])):
         return mt
     return ""
 
@@ -420,10 +419,54 @@ def dung_bai(duong, m, tat_ca, co_trang, anh_og, ngay, chi_muc):
                  cua_so=(m.get("nhan") or NHAN_LOAI.get(loai, ""), ten, phu, cua_so_html))
 
 
-def chi_muc_ok(m):
-    if m.get("ban_chinh"):          # bản trùng tên của một bài khác → để Google gộp về bản chính
+def co_thong_tin(s, ten=""):
+    """Nhận diện thông tin tra cứu, không đặt ngưỡng số ký tự/từ.
+    Không tính tên hồ sơ lặp, nhãn, dấu câu, đường dẫn đơn lẻ hoặc thông báo chờ bổ sung.
+    """
+    t = van_ban(s)
+    if not t or re.fullmatch(r"(?:https?://|www\.)\S+", t, flags=re.I):
         return False
-    return m["so_chu"] >= NGUONG or m["loai"] in ("khong-gian",)
+    n = re.sub(r"[\W_]+", " ", khong_dau(t)).strip()
+    ten_n = re.sub(r"[\W_]+", " ", khong_dau(ten)).strip()
+    if not n or n == ten_n or not any(c.isalpha() for c in n):
+        return False
+    if n in {"nien dai", "vai tro", "thoi gian", "thoi ky", "nguon", "nguon tu lieu",
+             "ho so", "noi dung", "gioi thieu", "tom tat", "thong tin", "chua ro",
+             "khong ro", "chua xac dinh", "khong co thong tin", "xem them", "lien quan",
+             "chua co noi dung", "chua co tu lieu", "chua co thong tin", "dang tai", "n a"}:
+        return False
+    if re.match(r"^(?:(?:noi dung|thong tin|ho so|tu lieu)\s+)?(?:dang|se|chua|can)\s+(?:duoc\s+)?(?:cap nhat|bo sung|hoan thien|bien soan)(?:\b|$)", n):
+        return False
+    if re.match(r"^(?:chua|khong)\s+co\s+(?:noi dung|thong tin|tu lieu)(?:\b|$)", n):
+        return False
+    if re.match(r"^(?:nguon(?: tu lieu)?|tai lieu tham khao)\s*:", khong_dau(t), flags=re.I):
+        return False
+    return True
+
+
+def chi_muc_ok(m):
+    # Chỉ chạy cho hồ sơ công khai đã xuất ra. Không mở bản trùng hay nội dung bị cấm index.
+    if m.get("ban_chinh") or m.get("cho_index") is False or m.get("cho_index") == 0:
+        return False
+    if m.get("trang_thai") in ("nhap", "thung-rac", "da-len-lich") or m.get("status") in ("draft", "scheduled", "trash", "private"):
+        return False
+    ten = m.get("ten_hien") or ""
+    if not ten.strip():
+        return False
+    # Đoạn văn, danh sách, dữ liệu trong bảng; không tính tiêu đề, ảnh hoặc ghi chú nguồn.
+    for k in m.get("khoi") or []:
+        t, c = k.get("k"), k.get("c")
+        if t in ("p", "q") and co_thong_tin(c, ten):
+            return True
+        if t in ("ul", "ol") and any(co_thong_tin(x, ten) for x in (c or [])):
+            return True
+        if t == "table" and any(co_thong_tin(o.get("c"), ten) for r in (c or []) for o in r if not o.get("th")):
+            return True
+    # Tóm tắt thực sự hiển thị trong hồ sơ, hoặc vai trò có thông tin lịch sử.
+    if co_thong_tin(m.get("tom_tat"), ten) or co_thong_tin(m.get("vai_tro"), ten):
+        return True
+    # Sa bàn có địa chỉ trải nghiệm thực tế cũng là nội dung hữu ích.
+    return m.get("loai") == "khong-gian" and bool(m.get("url3d"))
 
 
 # ---------------------------------------------------------------- trang chuyên mục
@@ -590,6 +633,10 @@ def main():
             m["khoi"] = [k for k in m["khoi"] if k.get("k") != "img" or k.get("cap")]
         _, _, dau = ve_khoi(m.get("khoi"), "", set(), m["ten_hien"])
         m["tom_tat"] = loi_dan(m, the, dau)
+        # Nếu chưa có thân bài thực chất, hiển thị mô tả gốc thay vì chỉ dùng nó làm metadata.
+        # Không tự bịa hoặc kéo dài nội dung; giữ dấu lược của tư liệu gốc nếu có.
+        if not m["tom_tat"] and not chi_muc_ok(m) and co_thong_tin(the.get("mo_ta"), m["ten_hien"]):
+            m["tom_tat"] = van_ban(the.get("mo_ta"))
         m["mo_ta_meta"] = cat(m["tom_tat"] if m["loai"] == "nhan-vat" and len(m["tom_tat"]) > 80 else (dau or m["tom_tat"] or f"{m['ten_hien']} trên {TEN}."), 158)
         m["tieu_de"] = tieu_de_trang(m)
         if m["loai"] == "khong-gian":
@@ -836,7 +883,7 @@ def main():
     (SITE / "llms-full.txt").write_text("\n".join(full), encoding="utf-8")
     (SITE / "static" / "seo").mkdir(parents=True, exist_ok=True)
     (SITE / "static" / "seo" / "ban-ghi.json").write_text(json.dumps(ban_ghi, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
-    print(f"SEO ({URL}): {len(tat_ca)} bài ({dem['index']} lập chỉ mục, {dem['noindex']} noindex: ngắn < {NGUONG} ký tự hoặc trùng {so_trung}), "
+    print(f"SEO ({URL}): {len(tat_ca)} bài ({dem['index']} đủ điều kiện index, {dem['noindex']} noindex: rỗng/chờ bổ sung, không công khai hoặc trùng {so_trung}), "
           f"{len(muc_trang) + len(lop)} trang chuyên mục, 5 trang thông tin, sitemap {len(vao)} địa chỉ, "
           f"llms-full.txt {len(chr(10).join(full)) // 1024} KB")
 
