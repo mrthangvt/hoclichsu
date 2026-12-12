@@ -1,6 +1,8 @@
 """Lắp gói van-tuong-1965 (bộ máy 2.2.0): chép nhân vật, khí tài, âm thanh dùng lại từ các gói Khe Sanh 1968, Điện Biên Phủ trên không 1972, HCM 1975
 và kho chung (_KHO-CHUNG/khi-tai: M48A3, UH-1H — anh Thắng dựng), viết pack.json, sources.json, placement.json.
-python3 dung_goi.py <thư mục packs> <thư mục gói ra> <thư mục kho đã chép về: m48a3.glb, uh1h.glb, song-bien.mp3>"""
+python3 dung_goi.py <thư mục packs> <thư mục gói ra> <thư mục kho đã chép về: m48a3.glb, uh1h.glb, song-bien.mp3>
+
+V0.1. Từ V0.2 (12/12/2026) khí tài kho, nhân vật đã duyệt, pack.json do len_v02.py cập nhật — chạy len_v02.py sau tệp này."""
 import json, shutil, sys, subprocess
 from pathlib import Path
 P, G, K = Path(sys.argv[1]), Path(sys.argv[2]), Path(sys.argv[3])

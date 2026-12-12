@@ -1,6 +1,6 @@
 {
  "id": "van-tuong-1965",
- "version": "0.1.0",
+ "version": "0.2.0",
  "engine": "^2.2",
  "kind": "battle",
  "title": "Vạn Tường 1965",
@@ -47,7 +47,7 @@
     "Mốc đỏ: ghi chú review của nhóm"
    ]
   ],
-  "legendNote": "Sa bàn tương tác tái dựng mô phỏng, chưa phải tư liệu hiện trường chính thống. Vị trí thôn xóm, bãi đổ bộ, bãi đáp, hào, số tàu, xe, trực thăng trên sa bàn là MINH HOẠ theo mô tả trong nguồn; số liệu hai phía ghi rõ nguồn (sources.json). Tàu chiến, tàu đổ bộ, xe lội nước LVTP-5, trực thăng UH-34D, máy bay A-4 hiện là mẫu dựng bằng mã (chờ mẫu kho).",
+  "legendNote": "Sa bàn tương tác tái dựng mô phỏng, chưa phải tư liệu hiện trường chính thống. Vị trí thôn xóm, bãi đổ bộ, bãi đáp, hào, số tàu, xe, trực thăng trên sa bàn là MINH HOẠ theo mô tả trong nguồn; số liệu hai phía ghi rõ nguồn (sources.json). Khí tài dùng mẫu kho chung dựng theo bản vẽ (UH-34D, UH-1B, LVTP-5, LCVP, A-4C, M48A3, M50A1 Ontos, tàu Orleck DD-886, Bayfield APA-33, cối 60/82 mm); tàu đổ bộ LST-1161 và súng máy của ta còn là mẫu dựng bằng mã.",
   "gauge": false,
   "notePlaceholder": "VD: Dời bãi đáp Blue sát chân đồi Ngọc Hương",
   "loaderHtml": "\n  <div id=\"ldgo\" hidden><button id=\"bstart\" class=\"go\" aria-label=\"Phát phim\">▶ Xem phim</button><button id=\"bexplore\" class=\"go2\">🧭 Khám phá sa bàn</button><small>14 hồi · khoảng 15 phút · có lời dẫn và phụ đề · Tái dựng mô phỏng lịch sử – đối chiếu tư liệu</small></div>",
@@ -76,13 +76,13 @@
    "file": "units/linh-qgp-a.nvz",
    "image": "units/linh-qgp-a.jpg",
    "side": 0,
-   "note": "tái dùng (mũ tai bèo) — quân phục 1965 MINH HOẠ; lưới thưa units/linh-qgp-a-x.nvz"
+   "note": "mẫu đã duyệt (gói Bình Giã 1964: tay phải ở tay cầm có cò, tay trái đỡ ốp lót) — mũ tai bèo; lưới thưa units/linh-qgp-a-x.nvz"
   },
   "linh-qgp-b": {
-   "file": "units/linh-qgp-b.nvz",
+   "file": "units/linh-qgp-a.nvz",
    "image": "units/linh-qgp-b.jpg",
    "side": 0,
-   "note": "tái dùng (đầu trần) — dùng cả cho du kích; lưới thưa units/linh-qgp-b-x.nvz"
+   "note": "cùng mẫu đã duyệt, ảnh màu b (đầu trần) — dùng cả cho du kích"
   },
   "linh-kt-a": {
    "file": "units/linh-kt-a.nvz",
@@ -97,10 +97,10 @@
    "note": "như trên"
   },
   "dan-nam-bo": {
-   "file": "units/dan-nam-bo-1.nvz",
-   "image": "units/dan-nam-bo-1.jpg",
+   "file": "units/dan-nam-bo.nvz",
+   "image": "units/dan-nam-bo-nau.jpg",
    "side": 0,
-   "note": "người dân áo bà ba — tạm dùng mẫu dân Nam Bộ (gói HCM 1975), cần mẫu nông dân Quảng Ngãi 1965"
+   "note": "mẫu dân đứng thẳng đã duyệt (gói Bình Giã 1964), ba màu áo nâu / đen / trắng — tạm cho nông dân Quảng Ngãi 1965"
   },
   "linh-my": {
    "file": "units/linh-my.nvz",
@@ -122,9 +122,10 @@
  },
  "sources": "sources.json",
  "taiSau": [
-  "props/xe/*.glb",
+  "props/khi-tai/m35a2.glb",
+  "props/khi-tai/uh1b.glb",
+  "props/khi-tai/m48a3.glb",
   "props/phao/*.glb",
-  "props/may-bay/*.glb",
   "units/*.nvz",
   "units/*.jpg",
   "terrain/vung/*"

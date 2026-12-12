@@ -2,7 +2,9 @@
 (tools/sa_ban/dbpk/rieng_tu_ks.py): giữ phần máy móc chung (bầu trời, nhãn, giao tranh, đạn vạch, voice, nhạc, đi bộ, kiểm tra __kiem…),
 thay ba khối biên đạo Khe Sanh bằng mau_vt.js (mẫu tàu, xe lội nước, trực thăng… dựng bằng mã) + bien_dao_vt.js, thay mốc, tầng, góc nhìn, chữ ngày giờ, nhạc.
 
-python3 rieng_tu_ks.py <packs/khe-sanh-1968/rieng.js> <packs/van-tuong-1965/rieng.js>"""
+python3 rieng_tu_ks.py <packs/khe-sanh-1968/rieng.js> <packs/van-tuong-1965/rieng.js>
+
+CHỈ DÙNG CHO V0.1: rieng.js Khe Sanh đã đổi sau 01/12/2026 nên tệp này không còn chạy được. Từ V0.2 sửa mau_vt.js / bien_dao_vt.js rồi chạy len_v02.py."""
 import sys
 from pathlib import Path
 D = Path(__file__).resolve().parent; KS = D.parent / 'khe_sanh'
