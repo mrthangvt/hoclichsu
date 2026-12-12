@@ -1,5 +1,5 @@
 {
- "reconstruction": "Tái dựng mô phỏng lịch sử – đối chiếu tư liệu (bản V0.1, 30/11/2026). Lời dẫn, số liệu theo kịch bản anh Thắng (KICH_BAN_CLAUDE_CAMERA_14_CANH.md) và các nguồn dưới đây. Vị trí các thôn (An Cường, Nam Yên, An Thới, Lộc Tự, Vạn Tường), đồi Ngọc Hương, cánh đồng Lộc An, bãi đổ bộ, các bãi đáp là ƯỚC LƯỢNG theo mô tả khoảng cách, hướng trong nguồn Mỹ (S6, S8) — chưa có bản đồ lịch sử có lưới toạ độ. Hào, trận địa cối, số tàu, xe, trực thăng, người, đường đi là MINH HOẠ. Tàu khu trục, tàu đổ bộ LST, xuồng LCVP, LVTP-5, UH-34D, A-4, cối, súng máy là mẫu dựng bằng mã (chờ mẫu kho).",
+ "reconstruction": "Tái dựng mô phỏng lịch sử – đối chiếu tư liệu (bản V0.2, 12/12/2026). Lời dẫn, số liệu theo kịch bản anh Thắng (KICH_BAN_CLAUDE_CAMERA_14_CANH.md) và các nguồn dưới đây. Vị trí các thôn (An Cường, Nam Yên, An Thới, Lộc Tự, Vạn Tường), đồi Ngọc Hương, cánh đồng Lộc An, bãi đổ bộ, các bãi đáp là ƯỚC LƯỢNG theo mô tả khoảng cách, hướng trong nguồn Mỹ (S6, S8) — chưa có bản đồ lịch sử có lưới toạ độ. Hào, trận địa cối, số tàu, xe, trực thăng, người, đường đi là MINH HOẠ. Khí tài là mẫu kho chung dựng theo bản vẽ, số đo (K1); tàu theo S8: pháo hạm ngày 18/8 là khu trục Orleck (DD-886) và tuần dương Galveston (CLG-3, chưa có mẫu), nhóm đổ bộ Bayfield (APA-33), Cabildo (LSD-16, chưa có mẫu), Vernon County (LST-1161, mẫu dựng bằng mã). Chỗ neo tàu, số trực thăng, LVT, xe tăng, Ontos là MINH HOẠ. Súng máy của ta còn là mẫu dựng bằng mã.",
  "viTri": {
   "bai": "Green Beach (bãi An Cường): S6 — bãi phía bắc thôn ven biển An Cường; đặt ở bờ biển 15,288 B · 108,871 Đ (ước lượng).",
   "locan": "Cánh đồng Lộc An (QĐND, S2) đặt trùng vùng bãi đáp Blue của nguồn Mỹ (S6: ~2 km tây Green Beach; S8: giữa Nam Yên 3 và đồi 43) — giả định cần anh đối chiếu.",
@@ -10,17 +10,99 @@
   "chulai": "Sân bay Chu Lai: đường băng 14/32 hôm nay (OSM); đường băng SATS 1965 dài ~1,2 km vẽ giữa đường băng hôm nay (MINH HOẠ)."
  },
  "sources": [
-  {"id": "S1", "title": "Chiến thắng Vạn Tường – Đòn phủ đầu quân viễn chinh Mỹ", "type": "báo chính thống", "org": "Báo Quân đội nhân dân", "url": "https://www.qdnd.vn/ho-so-su-kien/70-nam-quan-doi-nhan-dan-viet-nam-anh-hung/chien-thang-van-tuong-don-phu-dau-quan-vien-chinh-my-261537", "used_for": "Bối cảnh, lực lượng, tên chiến dịch"},
-  {"id": "S2", "title": "Vận dụng cách đánh linh hoạt hạn chế ưu thế hỏa lực của địch", "type": "nghiên cứu nghệ thuật quân sự", "org": "Báo Quân đội nhân dân", "url": "https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/van-dung-cach-danh-linh-hoat-han-che-uu-the-hoa-luc-cua-dich-582933", "used_for": "Cối 60, 82 mm của Trung đoàn 1 đánh vào bãi đổ quân cánh đồng Lộc An (C07)"},
-  {"id": "S3", "title": "Di tích quốc gia Chiến thắng Vạn Tường", "type": "hồ sơ di tích", "org": "Thư viện di tích Quảng Ngãi (huyện Bình Sơn)", "url": "https://vanhoadulich.binhson.quangngai.gov.vn/xemchitiet/di-tich-quoc-gia-chien-thang-van-tuong-3135376", "used_for": "Mốc 6 giờ 15 (C06), 9 giờ 30 Ngọc Hương (C08), chiến hào thép Lộc Tự còn xác hai xe tăng (C10), kết quả phía Việt Nam 919 – 22 – 13 (C13)"},
-  {"id": "S4", "title": "Di tích lịch sử Quốc gia Chiến thắng Vạn Tường", "type": "hồ sơ di tích", "org": "Thư viện di tích Quảng Ngãi", "url": "https://vanhoadulich.binhson.quangngai.gov.vn/xemchitiet/di-tich-lich-su-quoc-gia-chien-thang-van-tuong-3135382", "used_for": "Đơn vị, phối hợp; rút khỏi vòng vây đêm 18 – 19/8 (C12)"},
-  {"id": "S5", "title": "Giai đoạn 1955–1975 — đánh thắng chiến lược Chiến tranh cục bộ", "type": "cổng thông tin Chính phủ", "org": "Báo Chính phủ", "url": "https://chinhphu.vn/giai-doan-1955-1975-xay-dung-cnxh-va-dau-tranh-thong-nhat-dat-nuoc/3-cuoc-tong-tien-cong-va-noi-day-tet-mau-than-1968-danh-thang-chien-luoc-chien-tranh-cuc-bo-cua--10001024", "used_for": "Bối cảnh (C02)"},
-  {"id": "S6", "title": "Operation Starlite: Plus One for Corps", "type": "tin chính thức", "org": "U.S. Marine Corps", "url": "https://www.marines.mil/News/News-Display/Article/517995/operation-starlite-plus-one-for-corps/", "used_for": "Cơ cấu đơn vị Mỹ, Green Beach, bãi đáp Red/White/Blue"},
-  {"id": "S7", "title": "By Sea, Air, and Land – Chapter 3", "type": "quân sử", "org": "U.S. Navy (Naval History and Heritage Command)", "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/b/by-sea-air-land-marolda/chapter-3-the-years-of-combat-1965-1968.html", "used_for": "Hải quân chi viện, số liệu phía Mỹ khác phía Việt Nam (C13)"},
-  {"id": "S8", "title": "U.S. Marines in Vietnam: The Landing and the Buildup, 1965 (Shulimson, Johnson)", "type": "quân sử", "org": "USMC History and Museums Division", "url": "https://www.marines.mil/Portals/1/Publications/U.S.%20Marines%20in%20Vietnam_The%20Landing%20and%20the%20Buildup%201965%20%20PCN%2019000307600_3.pdf", "used_for": "Sơ đồ Operation Starlite 18–19/8/1965: Green Beach, An Cường (1), (2), Nam Yên (3), bãi đáp Blue; 3/3 đổ bộ bằng LVT lúc 06:30"},
-  {"id": "S9", "title": "Operation STARLITE (August 17, 1965)", "type": "tư liệu kỷ niệm chính thức", "org": "U.S. Vietnam War Commemoration", "url": "https://vietnamwar50th.com/1965_stemming_the_tide/Operation-STARLITE", "used_for": "Số liệu phía Mỹ công bố: 45 TQLC tử trận, 203 bị thương, ít nhất 614 quân Giải phóng chết (cả chiến dịch 18 – 24/8) — thẻ C13-05; ảnh H-34 sơ tán thương binh, M-48 canh gác (đối chiếu khí tài)"},
-  {"id": "D1", "title": "DEM AWS Terrain Tiles (Terrarium)", "type": "DEM", "url": "https://registry.opendata.aws/terrain-tiles/", "license": "mở (nhiều nguồn, gồm SRTM)", "used_for": "Địa hình hai tầng"},
-  {"id": "D2", "title": "OpenStreetMap", "type": "OSM", "url": "https://www.openstreetmap.org", "license": "© OpenStreetMap contributors (ODbL)", "used_for": "Bờ biển, sông, đường làng, điểm dân cư hôm nay, đường băng Chu Lai"},
-  {"id": "K1", "title": "Mẫu kho chung của anh Thắng: M48A3, UH-1H (dùng minh hoạ UH-1B)", "type": "mẫu 3D", "used_for": "Xe tăng, trực thăng hộ tống"}
+  {
+   "id": "S1",
+   "title": "Chiến thắng Vạn Tường – Đòn phủ đầu quân viễn chinh Mỹ",
+   "type": "báo chính thống",
+   "org": "Báo Quân đội nhân dân",
+   "url": "https://www.qdnd.vn/ho-so-su-kien/70-nam-quan-doi-nhan-dan-viet-nam-anh-hung/chien-thang-van-tuong-don-phu-dau-quan-vien-chinh-my-261537",
+   "used_for": "Bối cảnh, lực lượng, tên chiến dịch"
+  },
+  {
+   "id": "S2",
+   "title": "Vận dụng cách đánh linh hoạt hạn chế ưu thế hỏa lực của địch",
+   "type": "nghiên cứu nghệ thuật quân sự",
+   "org": "Báo Quân đội nhân dân",
+   "url": "https://www.qdnd.vn/quoc-phong-an-ninh/nghe-thuat-quan-su-vn/van-dung-cach-danh-linh-hoat-han-che-uu-the-hoa-luc-cua-dich-582933",
+   "used_for": "Cối 60, 82 mm của Trung đoàn 1 đánh vào bãi đổ quân cánh đồng Lộc An (C07)"
+  },
+  {
+   "id": "S3",
+   "title": "Di tích quốc gia Chiến thắng Vạn Tường",
+   "type": "hồ sơ di tích",
+   "org": "Thư viện di tích Quảng Ngãi (huyện Bình Sơn)",
+   "url": "https://vanhoadulich.binhson.quangngai.gov.vn/xemchitiet/di-tich-quoc-gia-chien-thang-van-tuong-3135376",
+   "used_for": "Mốc 6 giờ 15 (C06), 9 giờ 30 Ngọc Hương (C08), chiến hào thép Lộc Tự còn xác hai xe tăng (C10), kết quả phía Việt Nam 919 – 22 – 13 (C13)"
+  },
+  {
+   "id": "S4",
+   "title": "Di tích lịch sử Quốc gia Chiến thắng Vạn Tường",
+   "type": "hồ sơ di tích",
+   "org": "Thư viện di tích Quảng Ngãi",
+   "url": "https://vanhoadulich.binhson.quangngai.gov.vn/xemchitiet/di-tich-lich-su-quoc-gia-chien-thang-van-tuong-3135382",
+   "used_for": "Đơn vị, phối hợp; rút khỏi vòng vây đêm 18 – 19/8 (C12)"
+  },
+  {
+   "id": "S5",
+   "title": "Giai đoạn 1955–1975 — đánh thắng chiến lược Chiến tranh cục bộ",
+   "type": "cổng thông tin Chính phủ",
+   "org": "Báo Chính phủ",
+   "url": "https://chinhphu.vn/giai-doan-1955-1975-xay-dung-cnxh-va-dau-tranh-thong-nhat-dat-nuoc/3-cuoc-tong-tien-cong-va-noi-day-tet-mau-than-1968-danh-thang-chien-luoc-chien-tranh-cuc-bo-cua--10001024",
+   "used_for": "Bối cảnh (C02)"
+  },
+  {
+   "id": "S6",
+   "title": "Operation Starlite: Plus One for Corps",
+   "type": "tin chính thức",
+   "org": "U.S. Marine Corps",
+   "url": "https://www.marines.mil/News/News-Display/Article/517995/operation-starlite-plus-one-for-corps/",
+   "used_for": "Cơ cấu đơn vị Mỹ, Green Beach, bãi đáp Red/White/Blue"
+  },
+  {
+   "id": "S7",
+   "title": "By Sea, Air, and Land – Chapter 3",
+   "type": "quân sử",
+   "org": "U.S. Navy (Naval History and Heritage Command)",
+   "url": "https://www.history.navy.mil/research/library/online-reading-room/title-list-alphabetically/b/by-sea-air-land-marolda/chapter-3-the-years-of-combat-1965-1968.html",
+   "used_for": "Hải quân chi viện, số liệu phía Mỹ khác phía Việt Nam (C13)"
+  },
+  {
+   "id": "S8",
+   "title": "U.S. Marines in Vietnam: The Landing and the Buildup, 1965 (Shulimson, Johnson)",
+   "type": "quân sử",
+   "org": "USMC History and Museums Division",
+   "url": "https://www.marines.mil/Portals/1/Publications/U.S.%20Marines%20in%20Vietnam_The%20Landing%20and%20the%20Buildup%201965%20%20PCN%2019000307600_3.pdf",
+   "used_for": "Sơ đồ Operation Starlite 18–19/8/1965: Green Beach, An Cường (1), (2), Nam Yên (3), bãi đáp Blue; 3/3 đổ bộ bằng LVT lúc 06:30; tàu tham gia (tr. 73–74): Orleck, Prichett (tới D+1), Galveston; Bayfield, Cabildo, Vernon County"
+  },
+  {
+   "id": "S9",
+   "title": "Operation STARLITE (August 17, 1965)",
+   "type": "tư liệu kỷ niệm chính thức",
+   "org": "U.S. Vietnam War Commemoration",
+   "url": "https://vietnamwar50th.com/1965_stemming_the_tide/Operation-STARLITE",
+   "used_for": "Số liệu phía Mỹ công bố: 45 TQLC tử trận, 203 bị thương, ít nhất 614 quân Giải phóng chết (cả chiến dịch 18 – 24/8) — thẻ C13-05; ảnh H-34 sơ tán thương binh, M-48 canh gác (đối chiếu khí tài)"
+  },
+  {
+   "id": "D1",
+   "title": "DEM AWS Terrain Tiles (Terrarium)",
+   "type": "DEM",
+   "url": "https://registry.opendata.aws/terrain-tiles/",
+   "license": "mở (nhiều nguồn, gồm SRTM)",
+   "used_for": "Địa hình hai tầng"
+  },
+  {
+   "id": "D2",
+   "title": "OpenStreetMap",
+   "type": "OSM",
+   "url": "https://www.openstreetmap.org",
+   "license": "© OpenStreetMap contributors (ODbL)",
+   "used_for": "Bờ biển, sông, đường làng, điểm dân cư hôm nay, đường băng Chu Lai"
+  },
+  {
+   "id": "K1",
+   "title": "Kho khí tài 3D dùng chung (anh Thắng dựng bằng Blender theo bản vẽ): UH-34D, UH-1B, LVTP-5, LCVP, A-4C, M48A3, M50A1 Ontos, USS Orleck DD-886, USS Bayfield APA-33, cối 60 mm Kiểu 31, 82 mm Kiểu 53, M35A2",
+   "type": "mẫu 3D",
+   "used_for": "Toàn bộ khí tài trên sa bàn (trừ LST-1161, súng máy, pháo 105 mm mẫu gói Khe Sanh)"
+  }
  ]
 }

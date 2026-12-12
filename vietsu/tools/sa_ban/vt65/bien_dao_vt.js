@@ -1,4 +1,4 @@
-// ================================================================== VẠN TƯỜNG 1965 · dàn cảnh V0.1 (30/11/2026)
+// ================================================================== VẠN TƯỜNG 1965 · dàn cảnh V0.2 (12/12/2026: khí tài kho chung, đội tàu theo nguồn, Ontos)
 // Kịch bản: KICH_BAN_CLAUDE_CAMERA_14_CANH.md (anh Thắng); voice là đồng hồ (story.moc['Cxx.n'] = giây bắt đầu câu n).
 // Vị trí thôn, bãi đổ bộ, bãi đáp, hào, trận địa cối, số tàu, xe, trực thăng, người là TÁI DỰNG MINH HOẠ theo mô tả trong nguồn (sources.json); không phải toạ độ, đội hình đã xác minh.
 // Mọi hoạt cảnh là hàm thuần của "giờ thế giới" w = TW(t): phim tua, dừng, xuất đều đúng. Hồi 1 (đoạn mở màn) và cú hồi tưởng C14-02 mượn giờ thế giới của các hồi sau.
@@ -155,7 +155,7 @@
     for (let i = 0; i < 160; i++) { const s = (i / 160 - 0.5) * 7000, p = BIEN.clone().addScaledVector(F_NGANG, s).addScaledVector(F_BIEN, -(80 + rr() * 260)); if (trongR(p, 0.95) && hG(p.x, p.z) > tideNow + 1.5 && !trongTrong(p.x, p.z)) DS.dua.push([p.x, p.z, rr() * 6, 0.8 + rr() * 0.4]); }
     for (let i = 0; i < 1400; i++) { const a = rr() * 6.28, d = Math.sqrt(rr()) * R * 0.95, x = Math.sin(a) * d, z = Math.cos(a) * d; if (hG(x, z) < tideNow + 1.5 || trongTrong(x, z)) continue; (rr() < 0.7 ? DS.bui : DS.cay).push([x, z, rr() * 6, 0.6 + rr() * 0.7]); }
     // ---------- trận địa cối của ta (sau Nam Yên, hướng bãi đáp Lộc An — MINH HOẠ)
-    { const c0 = NY.clone().add(V3(-60, 0, 150)); for (let i = 0; i < 4; i++) { const co = i < 2 ? 60 : 82, x = c0.x + (i % 2) * 22 - 11 + (i >= 2 ? 40 : 0), z = c0.z + Math.floor(i / 2) * 8; const g = VT.coi(co); g.position.set(x, hG(x, z) - 0.25, z); g.rotation.y = huong(g.position, LA); scene.add(g);
+    { const c0 = NY.clone().add(V3(-60, 0, 150)); for (let i = 0; i < 4; i++) { const co = i < 2 ? 60 : 82, x = c0.x + (i % 2) * 22 - 11 + (i >= 2 ? 40 : 0), z = c0.z + Math.floor(i / 2) * 8; const g = VT.coi(co); g.position.set(x, hG(x, z) - 0.06, z); g.rotation.y = huong(g.position, LA); scene.add(g);
         const u = new THREE.Mesh(new THREE.TorusGeometry(1.6, 0.35, 5, 16, Math.PI * 1.7).rotateX(-Math.PI / 2), mat(0x6d5338)); u.position.set(x, hG(x, z) + 0.1, z); u.rotation.y = g.rotation.y + 2.4; scene.add(u);
         for (let k = 0; k < 2; k++) { const hd = VT.homDan(); hd.position.set(x - 1.2 + k * 0.6, hG(x, z) - 0.1, z - 1.3); hd.rotation.y = rr(); scene.add(hd); } VTX.coi.push(g); } }
     // ---------- súng máy của ta ở rìa đồi Ngọc Hương (cận C08-03)
@@ -167,8 +167,10 @@
     // ---------- hạm đội ngoài khơi (MINH HOẠ: số tàu, chỗ neo; khoảng cách tới bờ thu ngắn để thấy trên sa bàn)
     const kc = (d, s) => BIEN.clone().addScaledVector(F_BIEN, d).addScaledVector(F_NGANG, s);
     const datTau = (o, p, yaw) => { o.position.set(p.x, tideNow, p.z); o.rotation.y = yaw; scene.add(o); VTX.tau.push(o); return o; };
-    VTX.dd = [datTau(VT.khuTruc('DD 821'), kc(1900, -900), Math.atan2(F_NGANG.x, F_NGANG.z)), datTau(VT.khuTruc('DD 712'), kc(2300, 1300), Math.atan2(-F_NGANG.x, -F_NGANG.z))];
-    VTX.lst = [datTau(VT.lst('1159'), kc(1250, -250), Math.atan2(-F_BIEN.x, -F_BIEN.z)), datTau(VT.lst('1160'), kc(1350, 500), Math.atan2(-F_BIEN.x, -F_BIEN.z))];
+    /* tàu theo nguồn (U.S. Marines in Vietnam 1965): pháo hạm ngày 18/8 là khu trục Orleck (DD-886) và tuần dương Galveston (CLG-3, kho chưa có mẫu — chưa đặt);
+       nhóm đổ bộ: Bayfield (APA-33), Cabildo (LSD-16, kho chưa có), Vernon County (LST-1161, dựng bằng mã). Chỗ neo MINH HOẠ */
+    VTX.dd = [datTau(VT.khuTruc('886'), kc(1900, -900), Math.atan2(F_NGANG.x, F_NGANG.z))];
+    VTX.lst = [datTau(VT.lst('1161'), kc(1250, -250), Math.atan2(-F_BIEN.x, -F_BIEN.z)), datTau(VT.bayfield('33'), kc(1700, 700), Math.atan2(-F_BIEN.x, -F_BIEN.z))];
     for (const o of VTX.tau) if (!trongR(o.position, 0.97)) { const k = (R * 0.94) / Math.hypot(o.position.x, o.position.z); o.position.x *= k; o.position.z *= k; }
     { const c = taoCo('co-my', 3.2, 6); VTX.lst[0].add(c); c.position.set(0, 21, -47); c.rotation.y = Math.PI / 2; c.scale.setScalar(1); }
     // ---------- xe lội nước LVTP-5 (8 chiếc, 2 đợt) đi từ tàu đổ bộ vào bãi An Cường, rồi tiến vào An Cường
@@ -185,6 +187,9 @@
       const D = LTD[0].clone().add(V3(i * -28, 0, i * 30)), E = LTD[1].clone().add(V3(i * -12, 0, i * 9));
       const hong = i < 2 ? M('C10', 2) + 3 + i * 6 : 1e9;
       return { L: [[M('C06', 7) + 6, A], [M('C09', 2), A], [M('C09', 6), B], [M('C10', 0) - 4, C_], [M('C10', 1) + 2, D], [hong, E]], hong, i }; });
+    // ---------- pháo tự hành chống tăng M50A1 Ontos (2 chiếc, đi sau đoàn M48A3 — TQLC 1965 có trung đội Ontos đi cùng; số xe, đường đi MINH HOẠ)
+    VTX.ontosD = [0, 1].map((j) => ({ L: VTX.m48D[2].L.map(([w, P]) => [w + 7 + j * 5, P.clone().addScaledVector(F_NGANG, -18 - j * 12).addScaledVector(F_BIEN, -10 - j * 8)]), hong: 1e9, i: 3 + j }));
+    VTX.ontos = VTX.ontosD.map((D) => { const o = VT.ontos(); o.visible = false; scene.add(o); return { o, D }; });
     // ---------- khu di tích Lộc Tự hôm nay (C10-06, C13-06, C14-04): nền, bia, hàng rào thấp — MINH HOẠ
     { const g = new THREE.Group(), p = LTD[1].clone().add(V3(-6, 0, 4)); KHONG_CAY.push([p.x, p.z, 40]); g.position.set(p.x, hG(p.x, p.z), p.z); scene.add(g);
       g.add(new THREE.Mesh(new THREE.CylinderGeometry(16, 16, 0.25, 32).translate(0, 0.05, 0), mat(0x8a8272)));
@@ -212,8 +217,8 @@
     const MT_PH = [NH.clone().add(V3(-200, 0, 260)), NY.clone().add(V3(-300, 0, 260)), BAI.clone().addScaledVector(F_BIEN, -420).addScaledVector(F_NGANG, 260), LZW.clone().add(V3(-260, 0, -80)), NH.clone().add(V3(-260, 0, -60))];
     for (const p of MT_PH) { lenDat(p); p.y = hG(p.x, p.z); }
     VTX.ban = [];
-    const loat = (w0, w1, nhip) => { for (let w = w0, k = 0; w < w1; w += nhip, k++) { const d = k % 2, P = MT_PH[(k * 3) % MT_PH.length].clone().add(V3((bam(k, 1, 2) - 0.5) * 120, 0, (bam(k, 2, 3) - 0.5) * 120)); P.y = hG(P.x, P.z);
-      VTX.ban.push({ w, d, i: k % 5, P }); no(w + 2.2, P, 14); } };
+    const loat = (w0, w1, nhip) => { for (let w = w0, k = 0; w < w1; w += nhip, k++) { const d = k % VTX.dd.length, P = MT_PH[(k * 3) % MT_PH.length].clone().add(V3((bam(k, 1, 2) - 0.5) * 120, 0, (bam(k, 2, 3) - 0.5) * 120)); P.y = hG(P.x, P.z);
+      VTX.ban.push({ w, d, i: k % 4, P }); no(w + 2.2, P, 14); } };
     loat(M('C06', 2) - 0.6, M('C06', 5) - 1, 0.9); loat(M('C09', 7) - 0.5, M('C09', 9), 1.3); loat(M('C11', 4), M('C11', 5) + 2, 1.4); loat(M('C01', 1) + 13 - 5, M('C01', 1) + 13 + 6, 0.7);
     // cối của ta bắn vào bãi đáp Lộc An (C07 câu 1–9): nổ quanh đội hình Mỹ
     VTX.coiBan = [];
@@ -227,11 +232,15 @@
     // ---------- cờ ta ở sở chỉ huy trong thôn Vạn Tường (ẩn trong xóm), cờ Mỹ ở bãi biển sau khi chiếm bãi
     VTX.coTa = taoCo(CO_TA, 1.4, 4.2); VTX.coTa.position.copy(VTU.clone().add(V3(20, 0, 30))).setY(hG(VTU.x + 20, VTU.z + 30));
     VTX.coMy = taoCo('co-my', 1.6, 4.2); { const p = BAI.clone().addScaledVector(F_BIEN, -50); VTX.coMy.position.set(p.x, hG(p.x, p.z), p.z); }
-    // ---------- 105 mm (mẫu gói Khe Sanh), M48A3, UH-1H (UH-1B MINH HOẠ) — tải sau
+    // ---------- 105 mm (mẫu gói Khe Sanh), M48A3, UH-1B (mẫu kho; data/may-bay/uh1h.glb → khi-tai/uh1b.glb qua KHO_KT) — tải sau
     glbLoad('data/xe/m48a3.glb').then((g) => { VTX.m48 = VTX.m48D.map((D) => { const o = g.scene.clone(true); o.visible = false; scene.add(o); const N = {}; o.traverse((c) => { if (c.name) N[c.name] = c; if (c.isMesh) c.frustumCulled = false; });
         const x = []; o.traverse((c) => { if (c.morphTargetDictionary && /xich/.test(c.name + (c.parent ? c.parent.name : ''))) x.push(c); }); return { o, N, xich: x, D }; }); napSan(VTX.m48[0].o); }).catch((e) => console.warn('M48A3', e));
     glbLoad('data/may-bay/uh1h.glb').then((g) => { VTX.ub = [0, 1].map(() => { const o = g.scene.clone(true); o.visible = false; scene.add(o); const N = {}; o.traverse((c) => { if (c.name) N[c.name] = c; }); return { o, N }; }); napSan(VTX.ub[0].o); }).catch((e) => console.warn('UH-1', e));
     glbLoad('data/phao/m2a1-105mm.glb').then((g) => { VTX.p105 = [0, 1, 2].map((i) => { const o = g.scene.clone(true), x = VTX.p105c.x + (i - 1) * 22, z = VTX.p105c.z + (i % 2) * 10; o.position.set(x, hG(x, z), z); o.rotation.y = huong(o.position, NH); scene.add(o); return o; }); napSan(VTX.p105[0]); }).catch((e) => console.warn('105', e));
+    /* V0.2: dọn nhà, tre, cây dọc đường xe trên cạn (LVT, M48, Ontos) — xe không đi xuyên nhà */
+    { const Z = []; for (const Lc of [...VTX.m48D, ...VTX.ontosD, ...VTX.lvt].map((D) => D.L)) for (let k = 1; k < Lc.length; k++) { const a = Lc[k - 1][1], b = Lc[k][1], n = Math.max(1, Math.ceil(a.distanceTo(b) / 8));
+        for (let j = 0; j <= n; j++) { const p = a.clone().lerp(b, j / n); if (hG(p.x, p.z) > tideNow) Z.push([p.x, p.z]); } }
+      const xa = (e) => Z.every(([a, b]) => (e[0] - a) ** 2 + (e[1] - b) ** 2 > 110); for (const k of ['nha', 'tre', 'dua', 'cay']) if (DS[k]) DS[k] = DS[k].filter(xa); }
     // xếp cây sau cùng (đã biết chỗ trống)
     datHL(VT.nhaTranh, DS.nha); datHL(VT.tre, DS.tre); datHL(VT.dua, DS.dua); datHL(VT.cay, DS.cay); datHL(VT.bui, DS.bui);
   }
@@ -258,17 +267,22 @@
     const BC = PM('baichulai'); lenDat(BC, 2500); VG.bc = BC;
     for (let i = 0; i < 6; i++) { const o = VT.lvt('' + (11 + i)), p = BC.clone().add(V3(-40 + i * 15, 0, -30 - (i % 2) * 6)); lenDat(p, 1500); o.position.set(p.x, hG(p.x, p.z), p.z); o.rotation.y = 0.6; scene.add(o); VG.lvt.push(o); }
     glbLoad('data/xe/m48a3.glb').then((g) => { VG.m48 = [0, 1].map((i) => { const o = g.scene.clone(true), p = VG.bc.clone().add(V3(-40 + i * 16, 0, -70)); lenDat(p, 1500); o.position.set(p.x, hG(p.x, p.z), p.z); o.rotation.y = 0.6; scene.add(o); return o; }); }).catch(() => {});
+    VG.ontos = [0, 1].map((i) => { const o = VT.ontos(), p = VG.bc.clone().add(V3(-12 + i * 10, 0, -82)); lenDat(p, 1500); o.position.set(p.x, hG(p.x, p.z), p.z); o.rotation.y = 0.6; scene.add(o); return o; });
     glbLoad('data/xe/xe-tai.glb').then((g) => { VG.xe = [0, 1, 2].map((i) => { const o = g.scene.clone(true); o.visible = false; scene.add(o); return o; }); }).catch(() => {});
     /* hạm đội ngoài khơi Vạn Tường (C05: đêm 17/8 tập kết) và tàu đổ bộ minh hoạ ngoài khơi Chu Lai (C02-02) */
     let best = 0, bd = 1e9; for (let k = 0; k < 36; k++) { const a = k / 36 * 6.28; let d = 0; while (d < 6000 && hG(VTV.x + Math.sin(a) * d, VTV.z + Math.cos(a) * d) > tideNow) d += 30; if (d < bd) { bd = d; best = a; } }
     const FB = V3(Math.sin(best), 0, Math.cos(best)), FN = V3(FB.z, 0, -FB.x); BIENV = VTV.clone().addScaledVector(FB, bd); VG.FB = FB; VG.FN = FN;
     const tau = (o, p, yaw) => { o.position.set(p.x, tideNow, p.z); o.rotation.y = yaw; scene.add(o); VG.tau.push(o); return o; };
-    VG.ham = [tau(VT.khuTruc('DD 821'), BIENV.clone().addScaledVector(FB, 3200).addScaledVector(FN, -1500), Math.atan2(FN.x, FN.z)), tau(VT.khuTruc('DD 712'), BIENV.clone().addScaledVector(FB, 3800).addScaledVector(FN, 1800), Math.atan2(FN.x, FN.z)),
-      tau(VT.lst('1159'), BIENV.clone().addScaledVector(FB, 2400), Math.atan2(-FB.x, -FB.z)), tau(VT.lst('1160'), BIENV.clone().addScaledVector(FB, 2600).addScaledVector(FN, 600), Math.atan2(-FB.x, -FB.z))];
+    /* [0] Orleck DD-886, [1] Vernon County LST-1161, [2] Bayfield APA-33 (theo nguồn; chỗ neo MINH HOẠ) */
+    VG.ham = [tau(VT.khuTruc('886'), BIENV.clone().addScaledVector(FB, 3200).addScaledVector(FN, -1500), Math.atan2(FN.x, FN.z)),
+      tau(VT.lst('1161'), BIENV.clone().addScaledVector(FB, 2400), Math.atan2(-FB.x, -FB.z)), tau(VT.bayfield('33'), BIENV.clone().addScaledVector(FB, 2900).addScaledVector(FN, 900), Math.atan2(-FB.x, -FB.z))];
     for (const o of VG.ham) if (!trongR(o.position, 0.96)) { const k = (R * 0.94) / Math.hypot(o.position.x, o.position.z); o.position.x *= k; o.position.z *= k; }
-    VG.lcvp = [0, 1, 2].map((i) => { const o = VT.lcvp(), L = VG.ham[2]; const p = L.position.clone().addScaledVector(FN, -22 - i * 6).addScaledVector(FB, -30 + i * 14); o.position.set(p.x, tideNow, p.z); o.rotation.y = L.rotation.y; scene.add(o); return o; });
-    VG.tauCL = [0, 1].map((i) => { const B = PM('baichulai'); const o = VT.lst('' + (1150 + i)); o.position.set(B.x + 900 + i * 500, tideNow, B.z - 1100 - i * 300); o.rotation.y = 3.6; if (!trongR(o.position)) o.visible = false; scene.add(o); return o; });
-    { const c = taoCo('co-my', 3.2, 6); VG.ham[2].add(c); c.position.set(0, 21, -47); }
+    /* xuồng LCVP hạ từ giàn Welin của Bayfield (điểm diem_ha_xuong_1…4 của mẫu kho), nằm sát mạn tàu */
+    VG.ham[2].updateMatrixWorld(true);
+    VG.lcvp = [0, 1, 2].map((i) => { const o = VT.lcvp(), L = VG.ham[2], q = VT.diemHaXuong(L, i), ra = L.localToWorld(V3(i === 2 ? -1 : 1, 0, 0)).sub(L.position).setY(0).normalize();
+      const p = q.addScaledVector(ra, 4.5); o.position.set(p.x, tideNow, p.z); o.rotation.y = L.rotation.y; scene.add(o); return o; });
+    VG.tauCL = [0, 1].map((i) => { const B = PM('baichulai'); const o = VT.lst(''); o.position.set(B.x + 900 + i * 500, tideNow, B.z - 1100 - i * 300); o.rotation.y = 3.6; if (!trongR(o.position)) o.visible = false; scene.add(o); return o; });
+    { const c = taoCo('co-my', 3.2, 6); VG.ham[1].add(c); c.position.set(0, 21, -47); }
     /* tổ quan sát của ta trên đồi cát ven biển (C05-05, MINH HOẠ) */
     VG.quanSat = BIENV.clone().addScaledVector(FB, -260); lenDat(VG.quanSat); VG.quanSat.y = hG(VG.quanSat.x, VG.quanSat.z);
     { const q = VG.quanSat, L = []; for (let k = -6; k <= 6; k++) { const p = q.clone().addScaledVector(FN, k * 2.5); L.push([p.x, p.z]); } dai(L, 1.1, 0x3b2e20, 0.05); }
@@ -391,7 +405,7 @@
       for (const o of VTX.tau) { o.position.y = tideNow + Math.sin(w * 0.5 + o.position.x) * 0.15; o.rotation.z = Math.sin(w * 0.4 + o.position.z) * 0.012; o.visible = scn.id !== 'C14' || w < H('C14').t0; }
       for (const [k, D] of VTX.dd.entries()) { const L = VTX.ban.filter((b) => b.d === k && w >= b.w - 3 && w < b.w + 1.5); const b = L[L.length - 1];
         const tgt = b ? b.P : NH; VT.khuTrucNgam(D, huong(D.position, tgt), 0.22, b ? clamp(1 - (w - b.w) / 0.4, 0, 1) * (w >= b.w ? 1 : 0) : 0);
-        for (const e of L) { const a = w - e.w; if (a < 0 || a > 1.4) continue; const m = VT.dauNong(D, e.i % 5); dom(true, 0xffd090, m.x, m.y, m.z, 6 + a * 10, 0.95 * (1 - a / 1.4)); dom(false, 0x8d8a84, m.x + a * 4, m.y + a * 6, m.z, 8 + a * 22, 0.55 * (1 - a / 1.4)); if (a < 0.15) denNo(m, 40, 1); } }
+        for (const e of L) { const a = w - e.w; if (a < 0 || a > 1.4) continue; const m = VT.dauNong(D, e.i % 4); dom(true, 0xffd090, m.x, m.y, m.z, 6 + a * 10, 0.95 * (1 - a / 1.4)); dom(false, 0x8d8a84, m.x + a * 4, m.y + a * 6, m.z, 8 + a * 22, 0.55 * (1 - a / 1.4)); if (a < 0.15) denNo(m, 40, 1); } }
       // LVT
       for (const X of VTX.lvt) { const vis = (w >= X.L[0][0] - 2 && w < H('C13').t0) && scn.id !== 'C14' && !(scn.id === 'C13'); X.o.visible = vis; if (!vis) continue;
         const r = lvtViTri(X, w); X.o.position.copy(r.p); X.o.rotation.set(0, Math.atan2(r.f.x, r.f.z), 0);
@@ -404,12 +418,15 @@
       if (VTX.m48) for (const X of VTX.m48) { const r = m48ViTri(X.D, w); const xac = shot.id === 'C10-06' || shot.id === 'C13-06' || shot.id === 'C14-04', vis = xac ? X.D.i < 2 : !['C13', 'C14'].includes(scn.id);
         X.o.visible = !!r && vis; if (!X.o.visible) continue; X.o.position.copy(r.p); X.o.rotation.set(0, Math.atan2(r.f.x, r.f.z), 0); X.chay = r.chay && !r.hong;
         const pitch = Math.atan2(hG(r.p.x + r.f.x * 3, r.p.z + r.f.z * 3) - hG(r.p.x - r.f.x * 3, r.p.z - r.f.z * 3), 6); X.o.rotateX(-pitch);
-        const s = (r.d / 0.1749) % 2; for (const m of X.xich) { const I = m.morphTargetInfluences, Dd = m.morphTargetDictionary; if (!I || !Dd) continue; if (Dd.chay1 !== undefined) I[Dd.chay1] = s < 1 ? s : 2 - s; if (Dd.chay2 !== undefined) I[Dd.chay2] = s < 1 ? 0 : s - 1; }
-        for (const [n, c] of Object.entries(X.N)) if (/^banh/.test(n)) c.rotation.x = r.d / (/banh_do/.test(n) ? 0.15 : /banh_(chu|dan)/.test(n) ? 0.3 : 0.33);
         if (X.N.thap) X.N.thap.rotation.y = (X.D.i - 1) * 0.35 + Math.sin(w * 0.2 + X.D.i) * 0.25;
         if (r.hong) { const a = w - X.D.hong; if (a < 1.2) { dom(true, 0xffb060, r.p.x, r.p.y + 2.5, r.p.z, 10 + a * 18, 0.95 * (1 - a / 1.2)); denNo(r.p.clone().add(V3(0, 3, 0)), 30, 1 - a / 1.2); }
           const k = (scn.id === 'C13' || scn.id === 'C14' || shot.id === 'C10-06') ? 0 : 1; if (k) for (let j = 0; j < 6; j++) { const u = (w * 0.35 + j / 6) % 1; dom(false, 0x2b2824, r.p.x + u * 10, r.p.y + 3 + u * 26, r.p.z - u * 4, 3 + u * 12, 0.55 * (1 - u)); if (j < 2 && a < 60) dom(true, 0xff7a2a, r.p.x, r.p.y + 2 + u * 2, r.p.z, 3 - u * 2, 0.7 * (1 - u)); } }
         else if (X.chay) for (let j = 0; j < 2; j++) { const u = (w * 0.9 + j / 2 + X.D.i * 0.3) % 1; dom(false, 0xb09878, r.p.x - r.f.x * (4 + u * 10), r.p.y + 0.6 + u * 2.5, r.p.z - r.f.z * (4 + u * 10), 2 + u * 6, 0.35 * (1 - u)); } }
+      // Ontos: theo đoàn xe tăng; tháp sáu nòng xoay dò
+      for (const X of VTX.ontos) { const r = m48ViTri(X.D, w); X.o.visible = !!r && !['C13', 'C14'].includes(scn.id) && !(shot.id === 'C10-06'); if (!X.o.visible) continue;
+        X.o.position.copy(r.p); X.o.rotation.set(0, Math.atan2(r.f.x, r.f.z), 0); X.o.rotateX(-Math.atan2(hG(r.p.x + r.f.x * 2, r.p.z + r.f.z * 2) - hG(r.p.x - r.f.x * 2, r.p.z - r.f.z * 2), 4));
+        VT.ontosCap(X.o, Math.sin(w * 0.15 + X.D.i) * 0.45);
+        if (r.chay) { const u = (w * 0.9 + X.D.i * 0.3) % 1; dom(false, 0xb09878, r.p.x - r.f.x * (3 + u * 8), r.p.y + 0.5 + u * 2, r.p.z - r.f.z * (3 + u * 8), 2 + u * 5, 0.3 * (1 - u)); } }
       if (VTX.diTich) VTX.diTich.visible = shot.id === 'C10-06' || shot.id === 'C13-06' || shot.id === 'C14-04' || (scn.id === 'C14' && shot.id !== 'C14-02');
       // UH-34D
       VTX.dUH.forEach((D, k) => { const o = VTX.uh[k], r = uhViTri(D, w); o.visible = !!r && scn.id !== 'C12' && scn.id !== 'C13' && scn.id !== 'C14' || (shot.id === 'C14-02' && !!r); if (!o.visible) return;
@@ -417,8 +434,7 @@
         if (r.p.y - hG(r.p.x, r.p.z) < 30) for (let j = 0; j < 5; j++) { const u = (w * 1.6 + j / 5) % 1, a = j * 1.25 + w; const g = hG(r.p.x, r.p.z); dom(false, 0xb8a37e, r.p.x + Math.sin(a) * (4 + u * 14), g + 0.8 + u * 2, r.p.z + Math.cos(a) * (4 + u * 14), 3 + u * 8, 0.38 * (1 - u) * (1 - (r.p.y - g) / 30)); } });   /* bụi cánh quạt */
       // UH-1B hộ tống: bay vòng quanh bãi đáp (C06 câu 9 → hết C07)
       if (VTX.ub) VTX.ub.forEach((U, j) => { const on = w >= M('C06', 8) && w < H('C07').t1 && !['C12', 'C13', 'C14'].includes(scn.id); U.o.visible = on; if (!on) return; const a = w * 0.12 + j * Math.PI, c = LA.clone(), r_ = 520;
-        const p = V3(c.x + Math.sin(a) * r_, c.y + 140 + j * 20, c.z + Math.cos(a) * r_), f = V3(Math.cos(a), 0, -Math.sin(a)); datBay(U.o, p, f, -0.25, 0.08);
-        if (U.N.canh_quat) U.N.canh_quat.rotation.z = w * 34; if (U.N.canh_quat_duoi) U.N.canh_quat_duoi.rotation.x = w * 170; });
+        const p = V3(c.x + Math.sin(a) * r_, c.y + 140 + j * 20, c.z + Math.cos(a) * r_), f = V3(Math.cos(a), 0, -Math.sin(a)); datBay(U.o, p, f, -0.25, 0.08); });
       // A-4
       for (const A of VTX.a4) { const D = A.D, u = (w - D.w) / 9; A.o.visible = u > 0 && u < 1 && !['C12', 'C13', 'C14'].includes(scn.id); if (!A.o.visible) continue; const f = D.b.clone().sub(D.a).normalize(), r = V3(f.z, 0, -f.x);
         const p = D.a.clone().lerp(D.b, u).addScaledVector(f, -A.j * 60).addScaledVector(r, A.j * 40); p.y -= 140 * Math.sin(u * Math.PI); datBay(A.o, p, f, A.j ? 0.2 : -0.2, -0.3 * Math.cos(u * Math.PI)); }
@@ -579,7 +595,7 @@
     C['C01-02'] = vat(uhO(0), -7, 2.6, 6, 0, 3.6, 1, 50, [-5, 1.8, 2]);
     C['C01-01'] = (u) => { const D = VTX.dd[0].position; return [D.clone().addScaledVector(F_BIEN, 220).addScaledVector(F_NGANG, -120 + u * 60).setY(38), D.clone().lerp(NH, 0.45).setY(20), 46]; };
     C['C01-04'] = (u) => { const p = BAI.clone().addScaledVector(F_BIEN, -150).addScaledVector(F_NGANG, 30); return [cao(p, 2.2), BAI.clone().addScaledVector(F_BIEN, -30 - u * 40).setY(BAI.y + 1.5), 48]; };
-    C['C01-03'] = vat(lvtO(1), 7.5, 1.4, 4, 0, 1.0, 8, 46, [7, 1.6, -1]);
+    C['C01-03'] = vat(lvtO(1), 7.5, 1.4, 4, 0, 0.9, 1.5, 46, [7, 1.6, -1]);
     C['C01-07'] = cumCam(VTX.haoNH, 3, 0, LA, 6, 2.2);
     C['C01-05'] = (u) => { const p = LT.clone().add(V3(-420, 0, 260)); return [cao(p, 70 - u * 20), LT.clone().add(V3(-100, 0, 40)).setY(LT.y + 10), 46]; };
     C['C01-06'] = quanh(tamBD, 4200, 2800, 3.4, 4.6, 42, 3400);
@@ -592,7 +608,7 @@
     C['C03-06'] = quanh(tamBD, 5200, 3600, 5.3, 5.6, 44);
     // Hồi 6
     C['C06-01'] = (u) => { const D = VTX.dd[0].position, p = D.clone().addScaledVector(F_NGANG, -260).addScaledVector(F_BIEN, 160); return [cao(p, 60 + u * 40), D.clone().lerp(NH, 0.15 + u * 0.5).setY(10), 44]; };
-    C['C06-02'] = vat(() => VTX.dd[0], 8, 9.5, 53, 0, 7.6, 45, 46, [6, 9, 51]);
+    C['C06-02'] = vat(() => VTX.dd[0], 12, 10.5, 54, 0, 6.3, 41.5, 46, [10, 10, 50]);
     C['C06-03'] = (u, t) => { const X = VTX.lvt[2]; if (!X.o.visible) return null; const p = X.o.position; return [cao(p.clone().addScaledVector(F_NGANG, 90).addScaledVector(F_BIEN, 60), 26), p.clone().addScaledVector(F_BIEN, -40), 46]; };
     C['C06-04'] = vat(lvtO(1), -5.5, 1.3, 7.5, 0, 1.2, 1.0, 46, [-6, 1.5, 5]);
     C['C06-05'] = (u, t) => { const o = VTX.uh[2]; const c = cao(LA.clone().addScaledVector(VTX.vaoTu, 90).addScaledVector(V3(VTX.vaoTu.z, 0, -VTX.vaoTu.x), 70), 14); if (!o.visible) return [c, LA.clone().setY(LA.y + 10), 50]; return [c, o.position.clone().lerp(LA, 0.25), 52]; };
@@ -666,7 +682,7 @@
     // Hồi 4
     C['C04-01'] = (u) => { const p = VG.banP; return [p.clone().add(V3(Math.sin(u * 1.2 + 0.4) * 5, 3.4, Math.cos(u * 1.2 + 0.4) * 5)), p.clone().add(V3(0, 1, 0)), 48]; };
     C['C04-03'] = quanh(cl.clone().lerp(vtv, 0.5), 20000, 22000, 3.5, 3.55, 44);
-    C['C04-02'] = vat(() => VG.ham[0], 8, 9.5, 53, 0, 7.6, 45, 46, [6, 9, 51]);
+    C['C04-02'] = vat(() => VG.ham[0], 12, 10.5, 54, 0, 6.3, 41.5, 46, [10, 10, 50]);
     C['C04-04'] = vat(() => VG.uh[2], -9, 2.8, 7, 0, 4.3, 2, 50, [-7, 2.0, 3]);
     C['C04-05'] = (u) => { const o = VG.lvt[2]; return [o.position.clone().add(V3(-10 + u * 5, 2.4, 9)), o.position.clone().add(V3(0, 1.4, 0)), 46]; };
     C['C04-06'] = (u) => { const o = VG.ham[2]; return [o.position.clone().addScaledVector(VG.FN, 600).addScaledVector(VG.FB, 300).setY(90), o.position.clone().setY(10), 44]; };
@@ -683,13 +699,15 @@
   // ================================================================== GHIM TÊN khí tài, địa danh
   GHIM_SAU.push(() => { const gx = (ten, get, dy, xa, cls = 'hero ly') => { const L = addLabel(ten, 0, 0, cls, { grp: 'hero', maxDist: xa }); L.dyn = () => { try { return get(); } catch (e) { return null; } }; L.dy = dy; };
     if (VTG) {
-      gx('Tàu khu trục Mỹ — pháo hạm 127 mm (mẫu MINH HOẠ)', () => (VTX.dd[0].visible ? VTX.dd[0].position : null), 30, 9000, 'hero ly dich');
-      gx('Tàu đổ bộ LST Mỹ (mẫu MINH HOẠ)', () => (VTX.lst[0].visible ? VTX.lst[0].position : null), 26, 9000, 'hero ly dich');
+      gx('Tàu khu trục USS Orleck (DD-886) — pháo hạm 127 mm', () => (VTX.dd[0].visible ? VTX.dd[0].position : null), 30, 9000, 'hero ly dich');
+      gx('Tàu đổ bộ USS Vernon County (LST-1161, mẫu dựng bằng mã)', () => (VTX.lst[0].visible ? VTX.lst[0].position : null), 26, 9000, 'hero ly dich');
+      gx('Tàu vận tải tấn công USS Bayfield (APA-33)', () => (VTX.lst[1].visible ? VTX.lst[1].position : null), 34, 9000, 'hero ly dich');
       gx('Xe lội nước LVTP-5 (TQLC Mỹ)', () => { const X = VTX.lvt.find((X) => X.o.visible); return X ? X.o.position : null; }, 4, 1500, 'hero ly dich');
       gx('Trực thăng UH-34D (TQLC Mỹ)', () => { const o = VTX.uh.find((o) => o.visible); return o ? o.position : null; }, 6, 2500, 'hero ly dich');
-      gx('Trực thăng UH-1B hộ tống (mẫu UH-1H, MINH HOẠ)', () => (VTX.ub && VTX.ub[0].o.visible ? VTX.ub[0].o.position : null), 5, 2500, 'hero ly dich');
-      gx('Cường kích A-4 Skyhawk (mẫu MINH HOẠ)', () => { const A = VTX.a4.find((A) => A.o.visible); return A ? A.o.position : null; }, 5, 4000, 'hero ly dich');
+      gx('Trực thăng vũ trang UH-1B hộ tống (TQLC 1965 dùng UH-1E cùng thân)', () => (VTX.ub && VTX.ub[0].o.visible ? VTX.ub[0].o.position : null), 5, 2500, 'hero ly dich');
+      gx('Cường kích A-4C Skyhawk', () => { const A = VTX.a4.find((A) => A.o.visible); return A ? A.o.position : null; }, 5, 4000, 'hero ly dich');
       gx('Xe tăng M48A3 (TQLC Mỹ)', () => (VTX.m48 && VTX.m48[2].o.visible ? VTX.m48[2].o.position : null), 5, 1500, 'hero ly dich');
+      gx('Pháo tự hành chống tăng M50A1 Ontos (TQLC Mỹ)', () => { const X = VTX.ontos.find((X) => X.o.visible); return X ? X.o.position : null; }, 3.5, 1500, 'hero ly dich');
       gx('Cối 82 mm, 60 mm — Trung đoàn 1 (vị trí MINH HOẠ)', () => VTX.coi[2].position, 2.5, 700);
       gx('Súng máy — quân Giải phóng (MINH HOẠ)', () => (VTX.sm ? VTX.sm.position : null), 1.6, 400);
       gx('Pháo 105 mm M101A1 Mỹ (vị trí MINH HOẠ)', () => (VTX.p105 ? VTX.p105[1].position : null), 4, 900, 'hero ly dich');
@@ -699,8 +717,9 @@
       gx('Sân bay Chu Lai — đường băng SATS 1965 (MINH HOẠ)', () => CL, 20, 30000, 'hero ly dich');
       gx('Trực thăng UH-34D (TQLC Mỹ)', () => VG.uh[0].position, 6, 3000, 'hero ly dich');
       gx('Xe lội nước LVTP-5', () => VG.lvt[0].position, 4, 3000, 'hero ly dich');
-      gx('Tàu khu trục Mỹ (MINH HOẠ)', () => VG.ham[0].position, 30, 30000, 'hero ly dich');
-      gx('Tàu đổ bộ LST Mỹ (MINH HOẠ)', () => VG.ham[2].position, 26, 30000, 'hero ly dich');
+      gx('Tàu khu trục USS Orleck (DD-886)', () => VG.ham[0].position, 30, 30000, 'hero ly dich');
+      gx('Tàu đổ bộ USS Vernon County (LST-1161)', () => VG.ham[1].position, 26, 30000, 'hero ly dich');
+      gx('Tàu vận tải tấn công USS Bayfield (APA-33)', () => VG.ham[2].position, 34, 30000, 'hero ly dich');
     } });
   /* phim: ghim địa danh chỉ hiện ở cú đại toàn / toàn (đỡ rối hình) */
   GHIM_SAU.push(() => { for (const L of labels) if (L.grp === 'key' && !L.show) L.show = () => appMode !== 'film' || /Đại toàn|Toàn/.test(shotAt(T).size || ''); });
@@ -733,8 +752,8 @@
   KS.amLap = () => VTG ? [[M('C07', 1), H('C07').t1, 'no', 0.25, 1.2, 1.6], [H('C08').t0, H('C11').t1, 'no', 0.2, 1.8, 2.4]] : [];
 
   // ---------------------------------------------------------------- nút Trang chủ, chỗ bắt đầu đi bộ
-  KS.veTrang = () => { const u = (PACK.ui && PACK.ui.trangChu) || '/', ngoai = window.parent !== window && window.parent.__doiTang;
+  KS.veTrang = () => { if (window.HLS_THOAT) return window.HLS_THOAT.mo(); /* nút Thoát chung 01/12/2026 */ const u = (PACK.ui && PACK.ui.trangChu) || '/', ngoai = window.parent !== window && window.parent.__doiTang;
     if (ngoai) { if (/^https?:/.test(u)) window.open(u, '_blank', 'noopener'); else window.parent.__doiTang(''); } else location.href = u; };
-  { const tag = document.querySelector('.card.title .tag'); if (tag) { const b = document.createElement('button'); b.id = 'btTrangChu'; b.type = 'button'; b.textContent = '⌂ Trang chủ'; b.title = 'Về Trang chủ'; b.onclick = () => KS.veTrang(); tag.replaceWith(b); } }
+  { const tag = document.querySelector('.card.title .tag'); if (tag) { const b = document.createElement('button'); b.id = 'btTrangChu'; b.type = 'button'; b.textContent = '⌂ Trang chủ'; b.title = 'Về Trang chủ'; b.onclick = () => KS.veTrang(); tag.after(b); } }   /* giữ nhãn Tái dựng mô phỏng; nút ⏻ Thoát chung thay cho nút này */
   if (VTG) { const p = AC2.clone().add(V3(-40, 0, 40)); lenDat(p); KS.diBo = [p.x, p.z]; } else { KS.diBo = [CL.x + RW_R.x * 120, CL.z + RW_R.z * 120]; }
 }
